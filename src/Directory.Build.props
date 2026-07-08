@@ -11,9 +11,8 @@
 
     <!-- Documentation-->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <!-- Disable missing XML documentation warnings. 1570 (malformed XML) is disabled
-         because generated doc comments embed API descriptions containing raw `<` and `&`. -->
-    <NoWarn>$(NoWarn),1570,1573,1591</NoWarn>
+    <!-- Disable missing XML documentation warnings. -->
+    <NoWarn>$(NoWarn),1573,1591</NoWarn>
 
     <!-- Source link -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
