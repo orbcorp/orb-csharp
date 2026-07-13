@@ -40,6 +40,7 @@ public class MetricListPageResponseTest : TestBase
                     },
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    Sql = "sql",
                     Status = Status.Active,
                     ParameterDefinitions =
                     [
@@ -78,6 +79,7 @@ public class MetricListPageResponseTest : TestBase
                 },
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
+                Sql = "sql",
                 Status = Status.Active,
                 ParameterDefinitions =
                 [
@@ -132,6 +134,7 @@ public class MetricListPageResponseTest : TestBase
                     },
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    Sql = "sql",
                     Status = Status.Active,
                     ParameterDefinitions =
                     [
@@ -184,6 +187,7 @@ public class MetricListPageResponseTest : TestBase
                     },
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    Sql = "sql",
                     Status = Status.Active,
                     ParameterDefinitions =
                     [
@@ -229,6 +233,7 @@ public class MetricListPageResponseTest : TestBase
                 },
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
+                Sql = "sql",
                 Status = Status.Active,
                 ParameterDefinitions =
                 [
@@ -283,6 +288,7 @@ public class MetricListPageResponseTest : TestBase
                     },
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    Sql = "sql",
                     Status = Status.Active,
                     ParameterDefinitions =
                     [
@@ -329,6 +335,7 @@ public class MetricListPageResponseTest : TestBase
                     },
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    Sql = "sql",
                     Status = Status.Active,
                     ParameterDefinitions =
                     [

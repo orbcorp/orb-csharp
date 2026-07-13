@@ -36,6 +36,7 @@ public class BillableMetricTest : TestBase
             },
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
             Status = Status.Active,
             ParameterDefinitions =
             [
@@ -66,6 +67,7 @@ public class BillableMetricTest : TestBase
         };
         Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
         string expectedName = "name";
+        string expectedSql = "sql";
         ApiEnum<string, Status> expectedStatus = Status.Active;
         List<Dictionary<string, JsonElement>> expectedParameterDefinitions =
         [
@@ -86,6 +88,7 @@ public class BillableMetricTest : TestBase
             Assert.Equal(value, model.Metadata[item.Key]);
         }
         Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedSql, model.Sql);
         Assert.Equal(expectedStatus, model.Status);
         Assert.NotNull(model.ParameterDefinitions);
         Assert.Equal(expectedParameterDefinitions.Count, model.ParameterDefinitions.Count);
@@ -130,6 +133,7 @@ public class BillableMetricTest : TestBase
             },
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
             Status = Status.Active,
             ParameterDefinitions =
             [
@@ -175,6 +179,7 @@ public class BillableMetricTest : TestBase
             },
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
             Status = Status.Active,
             ParameterDefinitions =
             [
@@ -212,6 +217,7 @@ public class BillableMetricTest : TestBase
         };
         Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
         string expectedName = "name";
+        string expectedSql = "sql";
         ApiEnum<string, Status> expectedStatus = Status.Active;
         List<Dictionary<string, JsonElement>> expectedParameterDefinitions =
         [
@@ -232,6 +238,7 @@ public class BillableMetricTest : TestBase
             Assert.Equal(value, deserialized.Metadata[item.Key]);
         }
         Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedSql, deserialized.Sql);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.NotNull(deserialized.ParameterDefinitions);
         Assert.Equal(expectedParameterDefinitions.Count, deserialized.ParameterDefinitions.Count);
@@ -280,6 +287,7 @@ public class BillableMetricTest : TestBase
             },
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
             Status = Status.Active,
             ParameterDefinitions =
             [
@@ -319,6 +327,7 @@ public class BillableMetricTest : TestBase
             },
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
             Status = Status.Active,
         };
 
@@ -352,6 +361,7 @@ public class BillableMetricTest : TestBase
             },
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
             Status = Status.Active,
         };
 
@@ -384,6 +394,7 @@ public class BillableMetricTest : TestBase
             },
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
             Status = Status.Active,
 
             ParameterDefinitions = null,
@@ -419,6 +430,7 @@ public class BillableMetricTest : TestBase
             },
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
             Status = Status.Active,
 
             ParameterDefinitions = null,
@@ -453,6 +465,7 @@ public class BillableMetricTest : TestBase
             },
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
             Status = Status.Active,
             ParameterDefinitions =
             [

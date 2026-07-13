@@ -87,6 +87,20 @@ public sealed record class BillableMetric : JsonModel
         init { this._rawData.Set("name", value); }
     }
 
+    /// <summary>
+    /// The SQL definition of the metric. For metrics defined via configuration rather
+    /// than SQL, this is a derived SQL representation.
+    /// </summary>
+    public required string Sql
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("sql");
+        }
+        init { this._rawData.Set("sql", value); }
+    }
+
     public required ApiEnum<string, Status> Status
     {
         get
@@ -130,6 +144,7 @@ public sealed record class BillableMetric : JsonModel
         this.Item.Validate();
         _ = this.Metadata;
         _ = this.Name;
+        _ = this.Sql;
         this.Status.Validate();
         _ = this.ParameterDefinitions;
     }
