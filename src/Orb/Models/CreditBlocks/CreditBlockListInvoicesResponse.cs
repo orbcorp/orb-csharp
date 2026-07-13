@@ -125,9 +125,10 @@ public sealed record class Block : JsonModel
 
     /// <summary>
     /// How this credit block was created: `allocation` (a subscription's recurring
-    /// credit allocation), `top_up` (an automatic balance-threshold top-up), or
-    /// `manual` (a manual credit ledger increment, including credits voided or expired
-    /// off another block).
+    /// credit allocation), `top_up` (an automatic balance-threshold top-up), `commitment`
+    /// (a subscription commitment true-up rolled forward as credit), or `manual`
+    /// (a manual credit ledger increment, including credits voided or expired off
+    /// another block).
     /// </summary>
     public required ApiEnum<string, BlockCreditBlockSource> CreditBlockSource
     {
@@ -243,6 +244,20 @@ public sealed record class Block : JsonModel
         init { this._rawData.Set("credit_allocation", value); }
     }
 
+    /// <summary>
+    /// The subscription commitment whose true-up rolled forward into this credit
+    /// block. Present only when `credit_block_source` is `commitment`.
+    /// </summary>
+    public BlockCreditCommitment? CreditCommitment
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<BlockCreditCommitment>("credit_commitment");
+        }
+        init { this._rawData.Set("credit_commitment", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -260,6 +275,7 @@ public sealed record class Block : JsonModel
         _ = this.PerUnitCostBasis;
         this.Status.Validate();
         this.CreditAllocation?.Validate();
+        this.CreditCommitment?.Validate();
     }
 
     public Block() { }
@@ -299,14 +315,16 @@ class BlockFromRaw : IFromRawJson<Block>
 
 /// <summary>
 /// How this credit block was created: `allocation` (a subscription's recurring credit
-/// allocation), `top_up` (an automatic balance-threshold top-up), or `manual` (a
-/// manual credit ledger increment, including credits voided or expired off another block).
+/// allocation), `top_up` (an automatic balance-threshold top-up), `commitment` (a
+/// subscription commitment true-up rolled forward as credit), or `manual` (a manual
+/// credit ledger increment, including credits voided or expired off another block).
 /// </summary>
 [JsonConverter(typeof(BlockCreditBlockSourceConverter))]
 public enum BlockCreditBlockSource
 {
     Allocation,
     TopUp,
+    Commitment,
     Manual,
 }
 
@@ -322,6 +340,7 @@ sealed class BlockCreditBlockSourceConverter : JsonConverter<BlockCreditBlockSou
         {
             "allocation" => BlockCreditBlockSource.Allocation,
             "top_up" => BlockCreditBlockSource.TopUp,
+            "commitment" => BlockCreditBlockSource.Commitment,
             "manual" => BlockCreditBlockSource.Manual,
             _ => (BlockCreditBlockSource)(-1),
         };
@@ -339,6 +358,7 @@ sealed class BlockCreditBlockSourceConverter : JsonConverter<BlockCreditBlockSou
             {
                 BlockCreditBlockSource.Allocation => "allocation",
                 BlockCreditBlockSource.TopUp => "top_up",
+                BlockCreditBlockSource.Commitment => "commitment",
                 BlockCreditBlockSource.Manual => "manual",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -926,6 +946,91 @@ sealed class BlockCreditAllocationFilterOperatorConverter
             options
         );
     }
+}
+
+/// <summary>
+/// The subscription commitment whose true-up rolled forward into this credit block.
+/// Present only when `credit_block_source` is `commitment`.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<BlockCreditCommitment, BlockCreditCommitmentFromRaw>))]
+public sealed record class BlockCreditCommitment : JsonModel
+{
+    /// <summary>
+    /// The ID of the subscription commitment this block was rolled forward from.
+    /// </summary>
+    public required string ID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("id");
+        }
+        init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// The subscription the commitment belongs to.
+    /// </summary>
+    public string? SubscriptionID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("subscription_id");
+        }
+        init { this._rawData.Set("subscription_id", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.ID;
+        _ = this.SubscriptionID;
+    }
+
+    public BlockCreditCommitment() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public BlockCreditCommitment(BlockCreditCommitment blockCreditCommitment)
+        : base(blockCreditCommitment) { }
+#pragma warning restore CS8618
+
+    public BlockCreditCommitment(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    BlockCreditCommitment(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="BlockCreditCommitmentFromRaw.FromRawUnchecked"/>
+    public static BlockCreditCommitment FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+
+    [SetsRequiredMembers]
+    public BlockCreditCommitment(string id)
+        : this()
+    {
+        this.ID = id;
+    }
+}
+
+class BlockCreditCommitmentFromRaw : IFromRawJson<BlockCreditCommitment>
+{
+    /// <inheritdoc/>
+    public BlockCreditCommitment FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => BlockCreditCommitment.FromRawUnchecked(rawData);
 }
 
 [JsonConverter(typeof(JsonModelConverter<Invoice, InvoiceFromRaw>))]

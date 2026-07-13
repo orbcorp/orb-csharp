@@ -54,6 +54,7 @@ public class CreditBlockRetrieveResponseTest : TestBase
                 ],
                 LicenseTypeID = "license_type_id",
             },
+            CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
         };
 
         string expectedID = "id";
@@ -95,6 +96,11 @@ public class CreditBlockRetrieveResponseTest : TestBase
             ],
             LicenseTypeID = "license_type_id",
         };
+        CreditCommitment expectedCreditCommitment = new()
+        {
+            ID = "id",
+            SubscriptionID = "subscription_id",
+        };
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedBalance, model.Balance);
@@ -117,6 +123,7 @@ public class CreditBlockRetrieveResponseTest : TestBase
         Assert.Equal(expectedPerUnitCostBasis, model.PerUnitCostBasis);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedCreditAllocation, model.CreditAllocation);
+        Assert.Equal(expectedCreditCommitment, model.CreditCommitment);
     }
 
     [Fact]
@@ -163,6 +170,7 @@ public class CreditBlockRetrieveResponseTest : TestBase
                 ],
                 LicenseTypeID = "license_type_id",
             },
+            CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -218,6 +226,7 @@ public class CreditBlockRetrieveResponseTest : TestBase
                 ],
                 LicenseTypeID = "license_type_id",
             },
+            CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -266,6 +275,11 @@ public class CreditBlockRetrieveResponseTest : TestBase
             ],
             LicenseTypeID = "license_type_id",
         };
+        CreditCommitment expectedCreditCommitment = new()
+        {
+            ID = "id",
+            SubscriptionID = "subscription_id",
+        };
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedBalance, deserialized.Balance);
@@ -288,6 +302,7 @@ public class CreditBlockRetrieveResponseTest : TestBase
         Assert.Equal(expectedPerUnitCostBasis, deserialized.PerUnitCostBasis);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedCreditAllocation, deserialized.CreditAllocation);
+        Assert.Equal(expectedCreditCommitment, deserialized.CreditCommitment);
     }
 
     [Fact]
@@ -334,6 +349,7 @@ public class CreditBlockRetrieveResponseTest : TestBase
                 ],
                 LicenseTypeID = "license_type_id",
             },
+            CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
         };
 
         model.Validate();
@@ -366,6 +382,8 @@ public class CreditBlockRetrieveResponseTest : TestBase
 
         Assert.Null(model.CreditAllocation);
         Assert.False(model.RawData.ContainsKey("credit_allocation"));
+        Assert.Null(model.CreditCommitment);
+        Assert.False(model.RawData.ContainsKey("credit_commitment"));
     }
 
     [Fact]
@@ -421,10 +439,13 @@ public class CreditBlockRetrieveResponseTest : TestBase
             Status = Status.Active,
 
             CreditAllocation = null,
+            CreditCommitment = null,
         };
 
         Assert.Null(model.CreditAllocation);
         Assert.True(model.RawData.ContainsKey("credit_allocation"));
+        Assert.Null(model.CreditCommitment);
+        Assert.True(model.RawData.ContainsKey("credit_commitment"));
     }
 
     [Fact]
@@ -452,6 +473,7 @@ public class CreditBlockRetrieveResponseTest : TestBase
             Status = Status.Active,
 
             CreditAllocation = null,
+            CreditCommitment = null,
         };
 
         model.Validate();
@@ -501,6 +523,7 @@ public class CreditBlockRetrieveResponseTest : TestBase
                 ],
                 LicenseTypeID = "license_type_id",
             },
+            CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
         };
 
         CreditBlockRetrieveResponse copied = new(model);
@@ -514,6 +537,7 @@ public class CreditBlockSourceTest : TestBase
     [Theory]
     [InlineData(CreditBlockSource.Allocation)]
     [InlineData(CreditBlockSource.TopUp)]
+    [InlineData(CreditBlockSource.Commitment)]
     [InlineData(CreditBlockSource.Manual)]
     public void Validation_Works(CreditBlockSource rawValue)
     {
@@ -537,6 +561,7 @@ public class CreditBlockSourceTest : TestBase
     [Theory]
     [InlineData(CreditBlockSource.Allocation)]
     [InlineData(CreditBlockSource.TopUp)]
+    [InlineData(CreditBlockSource.Commitment)]
     [InlineData(CreditBlockSource.Manual)]
     public void SerializationRoundtrip_Works(CreditBlockSource rawValue)
     {
@@ -1484,5 +1509,115 @@ public class CreditAllocationFilterOperatorTest : TestBase
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
+    }
+}
+
+public class CreditCommitmentTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new CreditCommitment { ID = "id", SubscriptionID = "subscription_id" };
+
+        string expectedID = "id";
+        string expectedSubscriptionID = "subscription_id";
+
+        Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedSubscriptionID, model.SubscriptionID);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new CreditCommitment { ID = "id", SubscriptionID = "subscription_id" };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CreditCommitment>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new CreditCommitment { ID = "id", SubscriptionID = "subscription_id" };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CreditCommitment>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedID = "id";
+        string expectedSubscriptionID = "subscription_id";
+
+        Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedSubscriptionID, deserialized.SubscriptionID);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new CreditCommitment { ID = "id", SubscriptionID = "subscription_id" };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new CreditCommitment { ID = "id" };
+
+        Assert.Null(model.SubscriptionID);
+        Assert.False(model.RawData.ContainsKey("subscription_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new CreditCommitment { ID = "id" };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new CreditCommitment
+        {
+            ID = "id",
+
+            SubscriptionID = null,
+        };
+
+        Assert.Null(model.SubscriptionID);
+        Assert.True(model.RawData.ContainsKey("subscription_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new CreditCommitment
+        {
+            ID = "id",
+
+            SubscriptionID = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new CreditCommitment { ID = "id", SubscriptionID = "subscription_id" };
+
+        CreditCommitment copied = new(model);
+
+        Assert.Equal(model, copied);
     }
 }

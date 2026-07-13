@@ -59,6 +59,7 @@ public class CreditListByExternalIDPageResponseTest : TestBase
                         ],
                         LicenseTypeID = "license_type_id",
                     },
+                    CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -109,6 +110,7 @@ public class CreditListByExternalIDPageResponseTest : TestBase
                     ],
                     LicenseTypeID = "license_type_id",
                 },
+                CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
             },
         ];
         PaginationMetadata expectedPaginationMetadata = new()
@@ -175,6 +177,7 @@ public class CreditListByExternalIDPageResponseTest : TestBase
                         ],
                         LicenseTypeID = "license_type_id",
                     },
+                    CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -239,6 +242,7 @@ public class CreditListByExternalIDPageResponseTest : TestBase
                         ],
                         LicenseTypeID = "license_type_id",
                     },
+                    CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -296,6 +300,7 @@ public class CreditListByExternalIDPageResponseTest : TestBase
                     ],
                     LicenseTypeID = "license_type_id",
                 },
+                CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
             },
         ];
         PaginationMetadata expectedPaginationMetadata = new()
@@ -362,6 +367,7 @@ public class CreditListByExternalIDPageResponseTest : TestBase
                         ],
                         LicenseTypeID = "license_type_id",
                     },
+                    CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -420,6 +426,7 @@ public class CreditListByExternalIDPageResponseTest : TestBase
                         ],
                         LicenseTypeID = "license_type_id",
                     },
+                    CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
