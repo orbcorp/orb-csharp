@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -33,10 +34,7 @@ public sealed record class EventIngestResponse : JsonModel
         }
     }
 
-    /// <summary>
-    /// Optional debug information (only present when debug=true is passed to the
-    /// endpoint). Contains ingested and duplicate event idempotency keys.
-    /// </summary>
+    [Obsolete("deprecated")]
     public Debug? Debug
     {
         get
@@ -180,10 +178,7 @@ class ValidationFailedFromRaw : IFromRawJson<ValidationFailed>
         ValidationFailed.FromRawUnchecked(rawData);
 }
 
-/// <summary>
-/// Optional debug information (only present when debug=true is passed to the endpoint).
-/// Contains ingested and duplicate event idempotency keys.
-/// </summary>
+[Obsolete("deprecated")]
 [JsonConverter(typeof(JsonModelConverter<Debug, DebugFromRaw>))]
 public sealed record class Debug : JsonModel
 {
