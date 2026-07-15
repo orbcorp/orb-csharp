@@ -53,9 +53,9 @@ public interface ICreditBlockService
     /// purchase of the credit block, they will be deleted if in draft status,   voided
     /// if issued, or a credit note will be issued if the invoice is paid.</para>
     ///
-    /// <para><Note> Issued invoices that had credits applied from this block will not
-    /// be regenerated, but the ledger will reflect the state as if credits from the
-    /// deleted block were never applied. </Note></para>
+    /// <para>&lt;Note&gt; Issued invoices that had credits applied from this block will
+    /// not be regenerated, but the ledger will reflect the state as if credits from the
+    /// deleted block were never applied. &lt;/Note&gt;</para>
     /// </summary>
     Task Delete(CreditBlockDeleteParams parameters, CancellationToken cancellationToken = default);
 

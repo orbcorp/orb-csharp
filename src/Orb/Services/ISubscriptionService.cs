@@ -63,10 +63,10 @@ public interface ISubscriptionService
     /// the subscription being created. This is useful when a customer has prices that
     /// differ from the default prices for a specific plan.</para>
     ///
-    /// <para><Note> This feature is only available for accounts that have migrated to
-    /// Subscription Overrides Version 2. You can find your Subscription Overrides
-    /// Version at the bottom of your [Plans page](https://app.withorb.com/plans)
-    /// </Note></para>
+    /// <para>&lt;Note&gt; This feature is only available for accounts that have
+    /// migrated to Subscription Overrides Version 2. You can find your Subscription
+    /// Overrides Version at the bottom of your [Plans
+    /// page](https://app.withorb.com/plans) &lt;/Note&gt;</para>
     ///
     /// <para>### Adding Prices</para>
     ///
@@ -166,9 +166,9 @@ public interface ISubscriptionService
     ///
     /// <para>## Price overrides (DEPRECATED)</para>
     ///
-    /// <para><Note> Price overrides are being phased out in favor
+    /// <para>&lt;Note&gt; Price overrides are being phased out in favor
     /// adding/removing/replacing prices. (See [Customize your customer's
-    /// subscriptions](/api-reference/subscription/create-subscription)) </Note></para>
+    /// subscriptions](/api-reference/subscription/create-subscription)) &lt;/Note&gt;</para>
     ///
     /// <para>Price overrides are used to update some or all prices in a plan for the
     /// specific subscription being created. This is useful when a new customer has
@@ -274,7 +274,7 @@ public interface ISubscriptionService
     /// <para>Subscriptions can be filtered by status using the status query parameter
     /// (one of `active`, `ended`, or `upcoming`). To filter for multiple statuses in a
     /// single request, use the status[] query parameter, e.g.
-    /// `status[]=active&status[]=ended`.</para>
+    /// `status[]=active&amp;status[]=ended`.</para>
     /// </summary>
     Task<SubscriptionListPage> List(
         SubscriptionListParams? parameters = null,
@@ -706,10 +706,10 @@ public interface ISubscriptionService
     /// subscription when you schedule the plan change. This is useful when a customer
     /// has prices that differ from the default prices for a specific plan.</para>
     ///
-    /// <para><Note> This feature is only available for accounts that have migrated to
-    /// Subscription Overrides Version 2. You can find your Subscription Overrides
-    /// Version at the bottom of your [Plans page](https://app.withorb.com/plans)
-    /// </Note></para>
+    /// <para>&lt;Note&gt; This feature is only available for accounts that have
+    /// migrated to Subscription Overrides Version 2. You can find your Subscription
+    /// Overrides Version at the bottom of your [Plans
+    /// page](https://app.withorb.com/plans) &lt;/Note&gt;</para>
     ///
     /// <para>### Adding Prices</para>
     ///
@@ -809,9 +809,9 @@ public interface ISubscriptionService
     ///
     /// <para>## Price overrides (DEPRECATED)</para>
     ///
-    /// <para><Note> Price overrides are being phased out in favor
+    /// <para>&lt;Note&gt; Price overrides are being phased out in favor
     /// adding/removing/replacing prices. (See [Customize your customer's
-    /// subscriptions](/api-reference/subscription/schedule-plan-change)) </Note></para>
+    /// subscriptions](/api-reference/subscription/schedule-plan-change)) &lt;/Note&gt;</para>
     ///
     /// <para>Price overrides are used to update some or all prices in a plan for the
     /// specific subscription being created. This is useful when a new customer has

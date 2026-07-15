@@ -1578,7 +1578,11 @@ sealed class CustomDueDateConverter : JsonConverter<CustomDueDate?>
         try
         {
             var deserialized = JsonSerializer.Deserialize<string>(element, options);
-            if (deserialized != null)
+            if (
+                deserialized != null
+                && !(deserialized.Contains("T") || deserialized.Contains("t"))
+                && !deserialized.Contains(":")
+            )
             {
                 return new(deserialized, element);
             }
@@ -1590,10 +1594,17 @@ sealed class CustomDueDateConverter : JsonConverter<CustomDueDate?>
 
         try
         {
-            return new(
-                JsonSerializer.Deserialize<System::DateTimeOffset>(element, options),
-                element
-            );
+            if (
+                element.ValueKind == JsonValueKind.String
+                && element.GetString() is string rawString
+                && (rawString.Contains("T") || rawString.Contains("t"))
+            )
+            {
+                return new(
+                    JsonSerializer.Deserialize<System::DateTimeOffset>(element, options),
+                    element
+                );
+            }
         }
         catch (System::Exception e) when (e is JsonException || e is OrbInvalidDataException)
         {
@@ -1828,7 +1839,11 @@ sealed class InvoiceDateConverter : JsonConverter<InvoiceDate?>
         try
         {
             var deserialized = JsonSerializer.Deserialize<string>(element, options);
-            if (deserialized != null)
+            if (
+                deserialized != null
+                && !(deserialized.Contains("T") || deserialized.Contains("t"))
+                && !deserialized.Contains(":")
+            )
             {
                 return new(deserialized, element);
             }
@@ -1840,10 +1855,17 @@ sealed class InvoiceDateConverter : JsonConverter<InvoiceDate?>
 
         try
         {
-            return new(
-                JsonSerializer.Deserialize<System::DateTimeOffset>(element, options),
-                element
-            );
+            if (
+                element.ValueKind == JsonValueKind.String
+                && element.GetString() is string rawString
+                && (rawString.Contains("T") || rawString.Contains("t"))
+            )
+            {
+                return new(
+                    JsonSerializer.Deserialize<System::DateTimeOffset>(element, options),
+                    element
+                );
+            }
         }
         catch (System::Exception e) when (e is JsonException || e is OrbInvalidDataException)
         {
