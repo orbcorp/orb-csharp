@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -34,17 +33,6 @@ public sealed record class EventIngestResponse : JsonModel
         }
     }
 
-    [Obsolete("deprecated")]
-    public Debug? Debug
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<Debug>("debug");
-        }
-        init { this._rawData.Set("debug", value); }
-    }
-
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -52,7 +40,6 @@ public sealed record class EventIngestResponse : JsonModel
         {
             item.Validate();
         }
-        this.Debug?.Validate();
     }
 
     public EventIngestResponse() { }
@@ -176,82 +163,4 @@ class ValidationFailedFromRaw : IFromRawJson<ValidationFailed>
     /// <inheritdoc/>
     public ValidationFailed FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         ValidationFailed.FromRawUnchecked(rawData);
-}
-
-[Obsolete("deprecated")]
-[JsonConverter(typeof(JsonModelConverter<Debug, DebugFromRaw>))]
-public sealed record class Debug : JsonModel
-{
-    public required IReadOnlyList<string> Duplicate
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<string>>("duplicate");
-        }
-        init
-        {
-            this._rawData.Set<ImmutableArray<string>>(
-                "duplicate",
-                ImmutableArray.ToImmutableArray(value)
-            );
-        }
-    }
-
-    public required IReadOnlyList<string> Ingested
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<string>>("ingested");
-        }
-        init
-        {
-            this._rawData.Set<ImmutableArray<string>>(
-                "ingested",
-                ImmutableArray.ToImmutableArray(value)
-            );
-        }
-    }
-
-    /// <inheritdoc/>
-    public override void Validate()
-    {
-        _ = this.Duplicate;
-        _ = this.Ingested;
-    }
-
-    public Debug() { }
-
-#pragma warning disable CS8618
-    [SetsRequiredMembers]
-    public Debug(Debug debug)
-        : base(debug) { }
-#pragma warning restore CS8618
-
-    public Debug(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-
-#pragma warning disable CS8618
-    [SetsRequiredMembers]
-    Debug(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
-
-    /// <inheritdoc cref="DebugFromRaw.FromRawUnchecked"/>
-    public static Debug FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-}
-
-class DebugFromRaw : IFromRawJson<Debug>
-{
-    /// <inheritdoc/>
-    public Debug FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        Debug.FromRawUnchecked(rawData);
 }

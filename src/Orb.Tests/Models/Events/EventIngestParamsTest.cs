@@ -29,7 +29,6 @@ public class EventIngestParamsTest : TestBase
                 },
             ],
             BackfillID = "backfill_id",
-            Debug = true,
         };
 
         List<Event> expectedEvents =
@@ -48,7 +47,6 @@ public class EventIngestParamsTest : TestBase
             },
         ];
         string expectedBackfillID = "backfill_id";
-        bool expectedDebug = true;
 
         Assert.Equal(expectedEvents.Count, parameters.Events.Count);
         for (int i = 0; i < expectedEvents.Count; i++)
@@ -56,64 +54,6 @@ public class EventIngestParamsTest : TestBase
             Assert.Equal(expectedEvents[i], parameters.Events[i]);
         }
         Assert.Equal(expectedBackfillID, parameters.BackfillID);
-        Assert.Equal(expectedDebug, parameters.Debug);
-    }
-
-    [Fact]
-    public void OptionalNonNullableParamsUnsetAreNotSet_Works()
-    {
-        var parameters = new EventIngestParams
-        {
-            Events =
-            [
-                new()
-                {
-                    EventName = "event_name",
-                    IdempotencyKey = "idempotency_key",
-                    Properties = new Dictionary<string, JsonElement>()
-                    {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
-                    },
-                    Timestamp = DateTimeOffset.Parse("2020-12-09T16:09:53Z"),
-                    CustomerID = "customer_id",
-                    ExternalCustomerID = "external_customer_id",
-                },
-            ],
-            BackfillID = "backfill_id",
-        };
-
-        Assert.Null(parameters.Debug);
-        Assert.False(parameters.RawQueryData.ContainsKey("debug"));
-    }
-
-    [Fact]
-    public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
-    {
-        var parameters = new EventIngestParams
-        {
-            Events =
-            [
-                new()
-                {
-                    EventName = "event_name",
-                    IdempotencyKey = "idempotency_key",
-                    Properties = new Dictionary<string, JsonElement>()
-                    {
-                        { "foo", JsonSerializer.SerializeToElement("bar") },
-                    },
-                    Timestamp = DateTimeOffset.Parse("2020-12-09T16:09:53Z"),
-                    CustomerID = "customer_id",
-                    ExternalCustomerID = "external_customer_id",
-                },
-            ],
-            BackfillID = "backfill_id",
-
-            // Null should be interpreted as omitted for these properties
-            Debug = null,
-        };
-
-        Assert.Null(parameters.Debug);
-        Assert.False(parameters.RawQueryData.ContainsKey("debug"));
     }
 
     [Fact]
@@ -136,7 +76,6 @@ public class EventIngestParamsTest : TestBase
                     ExternalCustomerID = "external_customer_id",
                 },
             ],
-            Debug = true,
         };
 
         Assert.Null(parameters.BackfillID);
@@ -163,7 +102,6 @@ public class EventIngestParamsTest : TestBase
                     ExternalCustomerID = "external_customer_id",
                 },
             ],
-            Debug = true,
 
             BackfillID = null,
         };
@@ -193,14 +131,13 @@ public class EventIngestParamsTest : TestBase
                 },
             ],
             BackfillID = "backfill_id",
-            Debug = true,
         };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(
             TestBase.UrisEqual(
-                new Uri("https://api.withorb.com/v1/ingest?backfill_id=backfill_id&debug=true"),
+                new Uri("https://api.withorb.com/v1/ingest?backfill_id=backfill_id"),
                 url
             )
         );
@@ -227,7 +164,6 @@ public class EventIngestParamsTest : TestBase
                 },
             ],
             BackfillID = "backfill_id",
-            Debug = true,
         };
 
         EventIngestParams copied = new(parameters);

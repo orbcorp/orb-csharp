@@ -199,28 +199,6 @@ public record class EventIngestParams : ParamsBase
         init { this._rawQueryData.Set("backfill_id", value); }
     }
 
-    /// <summary>
-    /// Pending Deprecation: Flag to enable additional debug information in the endpoint response
-    /// </summary>
-    [Obsolete("deprecated")]
-    public bool? Debug
-    {
-        get
-        {
-            this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<bool>("debug");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawQueryData.Set("debug", value);
-        }
-    }
-
     public EventIngestParams() { }
 
 #pragma warning disable CS8618
