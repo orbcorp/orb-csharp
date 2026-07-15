@@ -35,6 +35,16 @@ public class AlertServiceTest : TestBase
     }
 
     [Fact]
+    public async Task Delete_Works()
+    {
+        await this.client.Alerts.Delete(
+            "alert_configuration_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+    }
+
+    [Fact]
     public async Task CreateForCustomer_Works()
     {
         var alert = await this.client.Alerts.CreateForCustomer(

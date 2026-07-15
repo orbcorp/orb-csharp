@@ -43,6 +43,28 @@ public class CustomerServiceTest : TestBase
     }
 
     [Fact]
+    public async Task CreatePortalSession_Works()
+    {
+        var response = await this.client.Customers.CreatePortalSession(
+            "customer_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        response.Validate();
+    }
+
+    [Fact]
+    public async Task CreatePortalSessionByExternalID_Works()
+    {
+        var response = await this.client.Customers.CreatePortalSessionByExternalID(
+            "external_customer_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        response.Validate();
+    }
+
+    [Fact]
     public async Task Fetch_Works()
     {
         var customer = await this.client.Customers.Fetch(

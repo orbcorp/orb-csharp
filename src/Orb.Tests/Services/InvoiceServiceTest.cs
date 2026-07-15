@@ -137,6 +137,28 @@ public class InvoiceServiceTest : TestBase
     }
 
     [Fact]
+    public async Task RegenerateInvoicePdf_Works()
+    {
+        var invoice = await this.client.Invoices.RegenerateInvoicePdf(
+            "invoice_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        invoice.Validate();
+    }
+
+    [Fact]
+    public async Task RegenerateReceiptPdf_Works()
+    {
+        var invoice = await this.client.Invoices.RegenerateReceiptPdf(
+            "invoice_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        invoice.Validate();
+    }
+
+    [Fact]
     public async Task Void_Works()
     {
         var invoice = await this.client.Invoices.Void(

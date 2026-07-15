@@ -77,6 +77,25 @@ public interface IAlertService
     );
 
     /// <summary>
+    /// This endpoint trashes a subscription- or customer-scoped alert. The alert is
+    /// soft-deleted: it stops firing immediately and no longer appears in fetch or list
+    /// responses, while the underlying record is retained internally for audit.
+    ///
+    /// <para>Plan-level alerts cannot be trashed via the API — disable them instead
+    /// (`POST /v1/alerts/{alert_configuration_id}/disable`). Their removal would need
+    /// to be unwound from every subscription the alert was propagated to, which isn't
+    /// supported yet.</para>
+    /// </summary>
+    Task Delete(AlertDeleteParams parameters, CancellationToken cancellationToken = default);
+
+    /// <inheritdoc cref="Delete(AlertDeleteParams, CancellationToken)"/>
+    Task Delete(
+        string alertConfigurationID,
+        AlertDeleteParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     ///  This endpoint creates a new alert to monitor a customer's credit balance. There are
     /// three types of alerts that can be scoped to  customers:
     /// `credit_balance_depleted`, `credit_balance_dropped`, and
@@ -228,6 +247,22 @@ public interface IAlertServiceWithRawResponse
     /// </summary>
     Task<HttpResponse<AlertListPage>> List(
         AlertListParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>delete /alerts/{alert_configuration_id}</c>, but is otherwise the
+    /// same as <see cref="IAlertService.Delete(AlertDeleteParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse> Delete(
+        AlertDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Delete(AlertDeleteParams, CancellationToken)"/>
+    Task<HttpResponse> Delete(
+        string alertConfigurationID,
+        AlertDeleteParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 

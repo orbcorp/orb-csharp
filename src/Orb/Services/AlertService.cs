@@ -99,6 +99,31 @@ public sealed class AlertService : IAlertService
     }
 
     /// <inheritdoc/>
+    public Task Delete(AlertDeleteParams parameters, CancellationToken cancellationToken = default)
+    {
+        return this.WithRawResponse.Delete(parameters, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task Delete(
+        string alertConfigurationID,
+        AlertDeleteParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        await this.Delete(
+                parameters with
+                {
+                    AlertConfigurationID = alertConfigurationID,
+                },
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
     public async Task<Alert> CreateForCustomer(
         AlertCreateForCustomerParams parameters,
         CancellationToken cancellationToken = default
@@ -376,6 +401,43 @@ public sealed class AlertServiceWithRawResponse : IAlertServiceWithRawResponse
                 }
                 return new AlertListPage(this, parameters, page);
             }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse> Delete(
+        AlertDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.AlertConfigurationID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.AlertConfigurationID' cannot be null");
+        }
+
+        HttpRequest<AlertDeleteParams> request = new()
+        {
+            Method = HttpMethod.Delete,
+            Params = parameters,
+        };
+        return this._client.Execute(request, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse> Delete(
+        string alertConfigurationID,
+        AlertDeleteParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Delete(
+            parameters with
+            {
+                AlertConfigurationID = alertConfigurationID,
+            },
+            cancellationToken
         );
     }
 

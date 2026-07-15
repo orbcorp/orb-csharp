@@ -244,6 +244,66 @@ public sealed class InvoiceService : IInvoiceService
     }
 
     /// <inheritdoc/>
+    public async Task<Invoice> RegenerateInvoicePdf(
+        InvoiceRegenerateInvoicePdfParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.RegenerateInvoicePdf(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<Invoice> RegenerateInvoicePdf(
+        string invoiceID,
+        InvoiceRegenerateInvoicePdfParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.RegenerateInvoicePdf(
+            parameters with
+            {
+                InvoiceID = invoiceID,
+            },
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public async Task<Invoice> RegenerateReceiptPdf(
+        InvoiceRegenerateReceiptPdfParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.RegenerateReceiptPdf(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<Invoice> RegenerateReceiptPdf(
+        string invoiceID,
+        InvoiceRegenerateReceiptPdfParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.RegenerateReceiptPdf(
+            parameters with
+            {
+                InvoiceID = invoiceID,
+            },
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
     public async Task<Invoice> Void(
         InvoiceVoidParams parameters,
         CancellationToken cancellationToken = default
@@ -681,6 +741,104 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
     )
     {
         return this.Pay(parameters with { InvoiceID = invoiceID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<Invoice>> RegenerateInvoicePdf(
+        InvoiceRegenerateInvoicePdfParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.InvoiceID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.InvoiceID' cannot be null");
+        }
+
+        HttpRequest<InvoiceRegenerateInvoicePdfParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    invoice.Validate();
+                }
+                return invoice;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<Invoice>> RegenerateInvoicePdf(
+        string invoiceID,
+        InvoiceRegenerateInvoicePdfParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.RegenerateInvoicePdf(
+            parameters with
+            {
+                InvoiceID = invoiceID,
+            },
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<Invoice>> RegenerateReceiptPdf(
+        InvoiceRegenerateReceiptPdfParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.InvoiceID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.InvoiceID' cannot be null");
+        }
+
+        HttpRequest<InvoiceRegenerateReceiptPdfParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    invoice.Validate();
+                }
+                return invoice;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<Invoice>> RegenerateReceiptPdf(
+        string invoiceID,
+        InvoiceRegenerateReceiptPdfParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.RegenerateReceiptPdf(
+            parameters with
+            {
+                InvoiceID = invoiceID,
+            },
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>

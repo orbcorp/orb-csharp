@@ -127,6 +127,66 @@ public sealed class CustomerService : ICustomerService
     }
 
     /// <inheritdoc/>
+    public async Task<CustomerCreatePortalSessionResponse> CreatePortalSession(
+        CustomerCreatePortalSessionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.CreatePortalSession(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<CustomerCreatePortalSessionResponse> CreatePortalSession(
+        string customerID,
+        CustomerCreatePortalSessionParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.CreatePortalSession(
+            parameters with
+            {
+                CustomerID = customerID,
+            },
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public async Task<CustomerCreatePortalSessionByExternalIDResponse> CreatePortalSessionByExternalID(
+        CustomerCreatePortalSessionByExternalIDParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.CreatePortalSessionByExternalID(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<CustomerCreatePortalSessionByExternalIDResponse> CreatePortalSessionByExternalID(
+        string externalCustomerID,
+        CustomerCreatePortalSessionByExternalIDParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.CreatePortalSessionByExternalID(
+            parameters with
+            {
+                ExternalCustomerID = externalCustomerID,
+            },
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
     public async Task<Customer> Fetch(
         CustomerFetchParams parameters,
         CancellationToken cancellationToken = default
@@ -430,6 +490,112 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
         parameters ??= new();
 
         return this.Delete(parameters with { CustomerID = customerID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<CustomerCreatePortalSessionResponse>> CreatePortalSession(
+        CustomerCreatePortalSessionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.CustomerID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.CustomerID' cannot be null");
+        }
+
+        HttpRequest<CustomerCreatePortalSessionParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var deserializedResponse = await response
+                    .Deserialize<CustomerCreatePortalSessionResponse>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    deserializedResponse.Validate();
+                }
+                return deserializedResponse;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<CustomerCreatePortalSessionResponse>> CreatePortalSession(
+        string customerID,
+        CustomerCreatePortalSessionParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.CreatePortalSession(
+            parameters with
+            {
+                CustomerID = customerID,
+            },
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public async Task<
+        HttpResponse<CustomerCreatePortalSessionByExternalIDResponse>
+    > CreatePortalSessionByExternalID(
+        CustomerCreatePortalSessionByExternalIDParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.ExternalCustomerID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.ExternalCustomerID' cannot be null");
+        }
+
+        HttpRequest<CustomerCreatePortalSessionByExternalIDParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var deserializedResponse = await response
+                    .Deserialize<CustomerCreatePortalSessionByExternalIDResponse>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    deserializedResponse.Validate();
+                }
+                return deserializedResponse;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<
+        HttpResponse<CustomerCreatePortalSessionByExternalIDResponse>
+    > CreatePortalSessionByExternalID(
+        string externalCustomerID,
+        CustomerCreatePortalSessionByExternalIDParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.CreatePortalSessionByExternalID(
+            parameters with
+            {
+                ExternalCustomerID = externalCustomerID,
+            },
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>

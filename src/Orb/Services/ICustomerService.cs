@@ -124,6 +124,44 @@ public interface ICustomerService
     );
 
     /// <summary>
+    /// Creates a portal session for the customer, returning a short-lived URL that
+    /// provides authenticated access to the customer's billing portal. The session
+    /// expires after `expires_in_minutes` (default 60, max 180). By default, creating a
+    /// new session invalidates any other active portal sessions for the customer; pass
+    /// `invalidate_existing=false` to allow concurrent sessions.
+    /// </summary>
+    Task<CustomerCreatePortalSessionResponse> CreatePortalSession(
+        CustomerCreatePortalSessionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CreatePortalSession(CustomerCreatePortalSessionParams, CancellationToken)"/>
+    Task<CustomerCreatePortalSessionResponse> CreatePortalSession(
+        string customerID,
+        CustomerCreatePortalSessionParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Creates a portal session for the customer, returning a short-lived URL that
+    /// provides authenticated access to the customer's billing portal. The session
+    /// expires after `expires_in_minutes` (default 60, max 180). By default, creating a
+    /// new session invalidates any other active portal sessions for the customer; pass
+    /// `invalidate_existing=false` to allow concurrent sessions.
+    /// </summary>
+    Task<CustomerCreatePortalSessionByExternalIDResponse> CreatePortalSessionByExternalID(
+        CustomerCreatePortalSessionByExternalIDParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CreatePortalSessionByExternalID(CustomerCreatePortalSessionByExternalIDParams, CancellationToken)"/>
+    Task<CustomerCreatePortalSessionByExternalIDResponse> CreatePortalSessionByExternalID(
+        string externalCustomerID,
+        CustomerCreatePortalSessionByExternalIDParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// This endpoint is used to fetch customer details given an identifier. If the
     /// `Customer` is in the process of being deleted, only the properties `id` and
     /// `deleted: true` will be returned.
@@ -289,6 +327,42 @@ public interface ICustomerServiceWithRawResponse
     Task<HttpResponse> Delete(
         string customerID,
         CustomerDeleteParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /customers/{customer_id}/portal_sessions</c>, but is otherwise the
+    /// same as <see cref="ICustomerService.CreatePortalSession(CustomerCreatePortalSessionParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<CustomerCreatePortalSessionResponse>> CreatePortalSession(
+        CustomerCreatePortalSessionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CreatePortalSession(CustomerCreatePortalSessionParams, CancellationToken)"/>
+    Task<HttpResponse<CustomerCreatePortalSessionResponse>> CreatePortalSession(
+        string customerID,
+        CustomerCreatePortalSessionParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /customers/external_customer_id/{external_customer_id}/portal_sessions</c>, but is otherwise the
+    /// same as <see cref="ICustomerService.CreatePortalSessionByExternalID(CustomerCreatePortalSessionByExternalIDParams, CancellationToken)"/>.
+    /// </summary>
+    Task<
+        HttpResponse<CustomerCreatePortalSessionByExternalIDResponse>
+    > CreatePortalSessionByExternalID(
+        CustomerCreatePortalSessionByExternalIDParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CreatePortalSessionByExternalID(CustomerCreatePortalSessionByExternalIDParams, CancellationToken)"/>
+    Task<
+        HttpResponse<CustomerCreatePortalSessionByExternalIDResponse>
+    > CreatePortalSessionByExternalID(
+        string externalCustomerID,
+        CustomerCreatePortalSessionByExternalIDParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
