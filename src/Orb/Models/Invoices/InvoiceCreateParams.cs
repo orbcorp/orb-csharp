@@ -42,9 +42,10 @@ public record class InvoiceCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// An ISO 8601 date or timestamp, interpreted in the customer's timezone. Must
-    /// be in the past. If a date is set without a time, `invoice_date` is set to
-    /// midnight on the chosen date in the customer's timezone.
+    /// An ISO 8601 date or timestamp, interpreted in the customer's timezone. If
+    /// a date is set without a time, `invoice_date` is set to midnight on the chosen
+    /// date in the customer's timezone. `invoice_date` cannot be more than one year
+    /// in the future.
     /// </summary>
     public required System::DateTimeOffset InvoiceDate
     {
@@ -198,8 +199,9 @@ public record class InvoiceCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// When true, this invoice will be submitted for issuance upon creation. When
-    /// false, the resulting invoice will require manual review to issue. Defaulted
+    /// When true, auto-issues the invoice on the invoice date. If the invoice date
+    /// is today's date or earlier, the invoice will be issued upon creation. When
+    /// false, the resulting invoice will require manual review to issue. Defaults
     /// to false.
     /// </summary>
     public bool? WillAutoIssue
