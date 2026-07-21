@@ -28,8 +28,9 @@ public sealed record class MigrationRetrieveResponse : JsonModel
     }
 
     /// <summary>
-    /// When the migration takes effect. Can be a specific date/time, or 'end_of_term'
-    /// when scheduled to be at the end of the current billing period.
+    /// When the migration takes effect. Can be a specific date/time, 'end_of_term'
+    /// when scheduled to be at the end of the current billing period, or 'end_of_invoice'
+    /// when scheduled to be at the start of the next invoice.
     /// </summary>
     public required EffectiveTime? EffectiveTime
     {
@@ -116,8 +117,9 @@ class MigrationRetrieveResponseFromRaw : IFromRawJson<MigrationRetrieveResponse>
 }
 
 /// <summary>
-/// When the migration takes effect. Can be a specific date/time, or 'end_of_term'
-/// when scheduled to be at the end of the current billing period.
+/// When the migration takes effect. Can be a specific date/time, 'end_of_term' when
+/// scheduled to be at the end of the current billing period, or 'end_of_invoice'
+/// when scheduled to be at the start of the next invoice.
 /// </summary>
 [JsonConverter(typeof(EffectiveTimeConverter))]
 public record class EffectiveTime : ModelBase
@@ -442,6 +444,7 @@ sealed class EffectiveTimeConverter : JsonConverter<EffectiveTime?>
 public enum UnionMember2
 {
     EndOfTerm,
+    EndOfInvoice,
 }
 
 sealed class UnionMember2Converter : JsonConverter<UnionMember2>
@@ -455,6 +458,7 @@ sealed class UnionMember2Converter : JsonConverter<UnionMember2>
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
             "end_of_term" => UnionMember2.EndOfTerm,
+            "end_of_invoice" => UnionMember2.EndOfInvoice,
             _ => (UnionMember2)(-1),
         };
     }
@@ -470,6 +474,7 @@ sealed class UnionMember2Converter : JsonConverter<UnionMember2>
             value switch
             {
                 UnionMember2.EndOfTerm => "end_of_term",
+                UnionMember2.EndOfInvoice => "end_of_invoice",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

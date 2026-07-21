@@ -177,6 +177,7 @@ public class UnionMember2Test : TestBase
 {
     [Theory]
     [InlineData(UnionMember2.EndOfTerm)]
+    [InlineData(UnionMember2.EndOfInvoice)]
     public void Validation_Works(UnionMember2 rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -198,6 +199,7 @@ public class UnionMember2Test : TestBase
 
     [Theory]
     [InlineData(UnionMember2.EndOfTerm)]
+    [InlineData(UnionMember2.EndOfInvoice)]
     public void SerializationRoundtrip_Works(UnionMember2 rawValue)
     {
         // force implicit conversion because Theory can't do that for us

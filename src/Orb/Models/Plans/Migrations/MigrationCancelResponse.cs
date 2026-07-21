@@ -26,8 +26,9 @@ public sealed record class MigrationCancelResponse : JsonModel
     }
 
     /// <summary>
-    /// When the migration takes effect. Can be a specific date/time, or 'end_of_term'
-    /// when scheduled to be at the end of the current billing period.
+    /// When the migration takes effect. Can be a specific date/time, 'end_of_term'
+    /// when scheduled to be at the end of the current billing period, or 'end_of_invoice'
+    /// when scheduled to be at the start of the next invoice.
     /// </summary>
     public required MigrationCancelResponseEffectiveTime? EffectiveTime
     {
@@ -118,8 +119,9 @@ class MigrationCancelResponseFromRaw : IFromRawJson<MigrationCancelResponse>
 }
 
 /// <summary>
-/// When the migration takes effect. Can be a specific date/time, or 'end_of_term'
-/// when scheduled to be at the end of the current billing period.
+/// When the migration takes effect. Can be a specific date/time, 'end_of_term' when
+/// scheduled to be at the end of the current billing period, or 'end_of_invoice'
+/// when scheduled to be at the start of the next invoice.
 /// </summary>
 [JsonConverter(typeof(MigrationCancelResponseEffectiveTimeConverter))]
 public record class MigrationCancelResponseEffectiveTime : ModelBase
@@ -472,6 +474,7 @@ sealed class MigrationCancelResponseEffectiveTimeConverter
 public enum MigrationCancelResponseEffectiveTimeUnionMember2
 {
     EndOfTerm,
+    EndOfInvoice,
 }
 
 sealed class MigrationCancelResponseEffectiveTimeUnionMember2Converter
@@ -486,6 +489,7 @@ sealed class MigrationCancelResponseEffectiveTimeUnionMember2Converter
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
             "end_of_term" => MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm,
+            "end_of_invoice" => MigrationCancelResponseEffectiveTimeUnionMember2.EndOfInvoice,
             _ => (MigrationCancelResponseEffectiveTimeUnionMember2)(-1),
         };
     }
@@ -501,6 +505,7 @@ sealed class MigrationCancelResponseEffectiveTimeUnionMember2Converter
             value switch
             {
                 MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm => "end_of_term",
+                MigrationCancelResponseEffectiveTimeUnionMember2.EndOfInvoice => "end_of_invoice",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

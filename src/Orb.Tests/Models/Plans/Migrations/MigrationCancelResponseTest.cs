@@ -187,6 +187,7 @@ public class MigrationCancelResponseEffectiveTimeUnionMember2Test : TestBase
 {
     [Theory]
     [InlineData(MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm)]
+    [InlineData(MigrationCancelResponseEffectiveTimeUnionMember2.EndOfInvoice)]
     public void Validation_Works(MigrationCancelResponseEffectiveTimeUnionMember2 rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -207,6 +208,7 @@ public class MigrationCancelResponseEffectiveTimeUnionMember2Test : TestBase
 
     [Theory]
     [InlineData(MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm)]
+    [InlineData(MigrationCancelResponseEffectiveTimeUnionMember2.EndOfInvoice)]
     public void SerializationRoundtrip_Works(
         MigrationCancelResponseEffectiveTimeUnionMember2 rawValue
     )
