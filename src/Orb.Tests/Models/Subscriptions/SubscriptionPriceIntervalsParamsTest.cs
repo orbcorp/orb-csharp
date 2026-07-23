@@ -2165,7 +2165,7 @@ public class FixedFeeQuantityTransitionTest : TestBase
         };
 
         DateTimeOffset expectedEffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        long expectedQuantity = 5;
+        double expectedQuantity = 5;
 
         Assert.Equal(expectedEffectiveDate, model.EffectiveDate);
         Assert.Equal(expectedQuantity, model.Quantity);
@@ -2206,7 +2206,7 @@ public class FixedFeeQuantityTransitionTest : TestBase
         Assert.NotNull(deserialized);
 
         DateTimeOffset expectedEffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        long expectedQuantity = 5;
+        double expectedQuantity = 5;
 
         Assert.Equal(expectedEffectiveDate, deserialized.EffectiveDate);
         Assert.Equal(expectedQuantity, deserialized.Quantity);
@@ -16976,7 +16976,7 @@ public class EditFixedFeeQuantityTransitionTest : TestBase
         };
 
         DateTimeOffset expectedEffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        long expectedQuantity = 5;
+        double expectedQuantity = 5;
 
         Assert.Equal(expectedEffectiveDate, model.EffectiveDate);
         Assert.Equal(expectedQuantity, model.Quantity);
@@ -17019,7 +17019,7 @@ public class EditFixedFeeQuantityTransitionTest : TestBase
         Assert.NotNull(deserialized);
 
         DateTimeOffset expectedEffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        long expectedQuantity = 5;
+        double expectedQuantity = 5;
 
         Assert.Equal(expectedEffectiveDate, deserialized.EffectiveDate);
         Assert.Equal(expectedQuantity, deserialized.Quantity);

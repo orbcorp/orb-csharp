@@ -33,12 +33,12 @@ public sealed record class FixedFeeQuantityTransition : JsonModel
         init { this._rawData.Set("price_id", value); }
     }
 
-    public required long Quantity
+    public required double Quantity
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<long>("quantity");
+            return this._rawData.GetNotNullStruct<double>("quantity");
         }
         init { this._rawData.Set("quantity", value); }
     }

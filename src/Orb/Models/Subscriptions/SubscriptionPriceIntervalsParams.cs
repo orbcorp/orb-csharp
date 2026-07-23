@@ -1768,12 +1768,12 @@ public sealed record class FixedFeeQuantityTransition : JsonModel
     /// <summary>
     /// The quantity of the fixed fee quantity transition.
     /// </summary>
-    public required long Quantity
+    public required double Quantity
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<long>("quantity");
+            return this._rawData.GetNotNullStruct<double>("quantity");
         }
         init { this._rawData.Set("quantity", value); }
     }
@@ -14317,12 +14317,12 @@ public sealed record class EditFixedFeeQuantityTransition : JsonModel
     /// <summary>
     /// The quantity of the fixed fee quantity transition.
     /// </summary>
-    public required long Quantity
+    public required double Quantity
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<long>("quantity");
+            return this._rawData.GetNotNullStruct<double>("quantity");
         }
         init { this._rawData.Set("quantity", value); }
     }
