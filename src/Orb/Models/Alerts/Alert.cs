@@ -490,6 +490,7 @@ public enum AlertType
     CreditBalanceRecovered,
     UsageExceeded,
     CostExceeded,
+    SpendExceeded,
     LicenseBalanceThresholdReached,
 }
 
@@ -508,6 +509,7 @@ sealed class AlertTypeConverter : JsonConverter<AlertType>
             "credit_balance_recovered" => AlertType.CreditBalanceRecovered,
             "usage_exceeded" => AlertType.UsageExceeded,
             "cost_exceeded" => AlertType.CostExceeded,
+            "spend_exceeded" => AlertType.SpendExceeded,
             "license_balance_threshold_reached" => AlertType.LicenseBalanceThresholdReached,
             _ => (AlertType)(-1),
         };
@@ -528,6 +530,7 @@ sealed class AlertTypeConverter : JsonConverter<AlertType>
                 AlertType.CreditBalanceRecovered => "credit_balance_recovered",
                 AlertType.UsageExceeded => "usage_exceeded",
                 AlertType.CostExceeded => "cost_exceeded",
+                AlertType.SpendExceeded => "spend_exceeded",
                 AlertType.LicenseBalanceThresholdReached => "license_balance_threshold_reached",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

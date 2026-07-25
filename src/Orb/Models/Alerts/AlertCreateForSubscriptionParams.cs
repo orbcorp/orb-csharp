@@ -15,15 +15,17 @@ namespace Orb.Models.Alerts;
 /// <summary>
 /// This endpoint is used to create alerts at the subscription level.
 ///
-/// <para>Subscription level alerts can be one of two types: `usage_exceeded` or `cost_exceeded`.
-/// A `usage_exceeded` alert is scoped to a particular metric and is triggered when
-/// the usage of that metric exceeds predefined thresholds during the current billing
-/// cycle. A `cost_exceeded` alert is triggered when the total amount due during the
-/// current billing cycle surpasses predefined thresholds. `cost_exceeded` alerts
-/// do not include burndown of pre-purchase credits. Each subscription can have one
-/// `cost_exceeded` alert and one `usage_exceeded` alert per metric that is a part
-/// of the subscription. Alerts are triggered based on usage or cost conditions met
-/// during the current billing cycle.</para>
+/// <para>Subscription level alerts can be one of three types: `usage_exceeded`,
+/// `cost_exceeded`, or `spend_exceeded`. A `usage_exceeded` alert is scoped to a
+/// particular metric and is triggered when the usage of that metric exceeds predefined
+/// thresholds during the current billing cycle. A `cost_exceeded` alert is triggered
+/// when the total amount due during the current billing cycle surpasses predefined
+/// thresholds. `cost_exceeded` alerts do not include burndown of pre-purchase credits.
+/// A `spend_exceeded` alert is triggered when the rated spend (the pricing subtotal,
+/// before invoice-level adjustments and credits) denominated in the alert's currency
+/// exceeds predefined thresholds during the current billing cycle; `price_filters`
+/// can scope which prices contribute. Each subscription can have one `cost_exceeded`
+/// alert and one `usage_exceeded` alert per metric that is a part of the subscription.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -74,8 +76,8 @@ public record class AlertCreateForSubscriptionParams : ParamsBase
     }
 
     /// <summary>
-    /// The case sensitive currency or custom pricing unit to use for grouped cost
-    /// alerts. Required when grouping_keys is set.
+    /// The case sensitive currency or custom pricing unit the alert is denominated
+    /// in. Required for spend_exceeded alerts and when grouping_keys is set.
     /// </summary>
     public string? Currency
     {
@@ -120,9 +122,9 @@ public record class AlertCreateForSubscriptionParams : ParamsBase
     }
 
     /// <summary>
-    /// Filters to scope which prices are included in grouped cost alert evaluation.
-    /// Supports filtering by price_id, item_id, or price_type with includes/excludes
-    /// operators. Only applicable when grouping_keys is set.
+    /// Filters to scope which prices are included in alert evaluation. Supports filtering
+    /// by price_id, item_id, or price_type with includes/excludes operators. Only
+    /// applicable to spend_exceeded alerts and to cost_exceeded alerts with grouping_keys set.
     /// </summary>
     public IReadOnlyList<AlertCreateForSubscriptionParamsPriceFilter>? PriceFilters
     {
@@ -298,6 +300,7 @@ public enum AlertCreateForSubscriptionParamsType
 {
     UsageExceeded,
     CostExceeded,
+    SpendExceeded,
 }
 
 sealed class AlertCreateForSubscriptionParamsTypeConverter
@@ -313,6 +316,7 @@ sealed class AlertCreateForSubscriptionParamsTypeConverter
         {
             "usage_exceeded" => AlertCreateForSubscriptionParamsType.UsageExceeded,
             "cost_exceeded" => AlertCreateForSubscriptionParamsType.CostExceeded,
+            "spend_exceeded" => AlertCreateForSubscriptionParamsType.SpendExceeded,
             _ => (AlertCreateForSubscriptionParamsType)(-1),
         };
     }
@@ -329,6 +333,7 @@ sealed class AlertCreateForSubscriptionParamsTypeConverter
             {
                 AlertCreateForSubscriptionParamsType.UsageExceeded => "usage_exceeded",
                 AlertCreateForSubscriptionParamsType.CostExceeded => "cost_exceeded",
+                AlertCreateForSubscriptionParamsType.SpendExceeded => "spend_exceeded",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

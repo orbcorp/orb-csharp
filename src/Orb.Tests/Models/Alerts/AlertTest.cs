@@ -669,6 +669,7 @@ public class AlertTypeTest : TestBase
     [InlineData(AlertType.CreditBalanceRecovered)]
     [InlineData(AlertType.UsageExceeded)]
     [InlineData(AlertType.CostExceeded)]
+    [InlineData(AlertType.SpendExceeded)]
     [InlineData(AlertType.LicenseBalanceThresholdReached)]
     public void Validation_Works(AlertType rawValue)
     {
@@ -695,6 +696,7 @@ public class AlertTypeTest : TestBase
     [InlineData(AlertType.CreditBalanceRecovered)]
     [InlineData(AlertType.UsageExceeded)]
     [InlineData(AlertType.CostExceeded)]
+    [InlineData(AlertType.SpendExceeded)]
     [InlineData(AlertType.LicenseBalanceThresholdReached)]
     public void SerializationRoundtrip_Works(AlertType rawValue)
     {

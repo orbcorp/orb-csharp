@@ -186,6 +186,7 @@ public class AlertCreateForSubscriptionParamsTypeTest : TestBase
     [Theory]
     [InlineData(AlertCreateForSubscriptionParamsType.UsageExceeded)]
     [InlineData(AlertCreateForSubscriptionParamsType.CostExceeded)]
+    [InlineData(AlertCreateForSubscriptionParamsType.SpendExceeded)]
     public void Validation_Works(AlertCreateForSubscriptionParamsType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -207,6 +208,7 @@ public class AlertCreateForSubscriptionParamsTypeTest : TestBase
     [Theory]
     [InlineData(AlertCreateForSubscriptionParamsType.UsageExceeded)]
     [InlineData(AlertCreateForSubscriptionParamsType.CostExceeded)]
+    [InlineData(AlertCreateForSubscriptionParamsType.SpendExceeded)]
     public void SerializationRoundtrip_Works(AlertCreateForSubscriptionParamsType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
