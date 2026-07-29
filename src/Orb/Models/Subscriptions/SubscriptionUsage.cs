@@ -227,7 +227,7 @@ sealed class SubscriptionUsageConverter : JsonConverter<SubscriptionUsage>
         var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
         try
         {
-            var deserialized = JsonSerializer.Deserialize<UngroupedSubscriptionUsage>(
+            var deserialized = JsonSerializer.Deserialize<GroupedSubscriptionUsage>(
                 element,
                 options
             );
@@ -244,7 +244,7 @@ sealed class SubscriptionUsageConverter : JsonConverter<SubscriptionUsage>
 
         try
         {
-            var deserialized = JsonSerializer.Deserialize<GroupedSubscriptionUsage>(
+            var deserialized = JsonSerializer.Deserialize<UngroupedSubscriptionUsage>(
                 element,
                 options
             );

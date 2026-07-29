@@ -262,7 +262,7 @@ public sealed record class InvoiceFetchUpcomingResponse : JsonModel
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<JsonElement>("discount");
+            return this._rawData.GetNotAbsentElement("discount");
         }
         init { this._rawData.Set("discount", value); }
     }
