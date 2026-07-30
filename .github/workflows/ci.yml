@@ -62,6 +62,19 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      - name: Install mono
+        # Orb.Tests targets net8.0;net472 — the net472 pass exercises the SDK's
+        # netstandard2.0 DLL, and vstest launches .NET Framework test hosts
+        # through mono, which the Linux runner image doesn't ship. Without this,
+        # that pass dies with "Could not find 'mono' host" and prints
+        # "Test Run Aborted", which fails the step via its exit code even though
+        # every net8.0 test passed. mono-complete rather than mono-devel: we
+        # only need to *run* net472 assemblies, and -complete is the variant
+        # carrying the full framework assemblies they load.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mono-complete
+
       - name: Run tests
         run: ./scripts/test
         shell: bash
