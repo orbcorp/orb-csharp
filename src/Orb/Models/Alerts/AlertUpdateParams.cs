@@ -13,7 +13,9 @@ using System = System;
 namespace Orb.Models.Alerts;
 
 /// <summary>
-/// This endpoint updates the thresholds of an alert.
+/// This endpoint updates the thresholds of an alert. On cost alerts it also updates
+/// `price_filters`, and on subscription-scoped grouped cost alerts `threshold_overrides`;
+/// omitting either leaves it unchanged, and an empty list clears it.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -49,8 +51,9 @@ public record class AlertUpdateParams : ParamsBase
     }
 
     /// <summary>
-    /// Replaces the price filters on a grouped cost alert; an empty list clears them.
-    /// Only applicable to cost alerts with grouping_keys. Omit to leave unchanged.
+    /// Replaces the price filters on the alert; an empty list clears them. Only applicable
+    /// to spend_exceeded alerts and to cost_exceeded alerts with grouping_keys set.
+    /// Alerts accept the price_id, item_id, and price_type fields only. Omit to leave unchanged.
     /// </summary>
     public IReadOnlyList<PriceFilter>? PriceFilters
     {

@@ -210,7 +210,9 @@ public sealed record class Alert : JsonModel
     }
 
     /// <summary>
-    /// Filters scoping which prices are included in grouped cost alert evaluation.
+    /// Filters scoping which prices are included in spend and grouped cost alert
+    /// evaluation. Alerts use the price_id, item_id, and price_type fields only;
+    /// the alert's pricing unit is reported by currency.
     /// </summary>
     public IReadOnlyList<AlertPriceFilter>? PriceFilters
     {

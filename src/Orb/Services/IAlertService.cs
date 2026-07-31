@@ -47,7 +47,10 @@ public interface IAlertService
     );
 
     /// <summary>
-    /// This endpoint updates the thresholds of an alert.
+    /// This endpoint updates the thresholds of an alert. On cost alerts it also updates
+    /// `price_filters`, and on subscription-scoped grouped cost alerts
+    /// `threshold_overrides`; omitting either leaves it unchanged, and an empty list
+    /// clears it.
     /// </summary>
     Task<Alert> Update(AlertUpdateParams parameters, CancellationToken cancellationToken = default);
 
