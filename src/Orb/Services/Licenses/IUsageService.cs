@@ -40,6 +40,10 @@ public interface IUsageService
     /// <summary>
     /// Returns usage and remaining credits for a specific license over a date range.
     ///
+    /// <para>Resolves the license by ID regardless of whether it is currently active,
+    /// unlike the external-license-ID variant, which only resolves a currently active
+    /// license.</para>
+    ///
     /// <para>Date range defaults to the current billing period if not specified.</para>
     /// </summary>
     Task<UsageGetUsageResponse> GetUsage(

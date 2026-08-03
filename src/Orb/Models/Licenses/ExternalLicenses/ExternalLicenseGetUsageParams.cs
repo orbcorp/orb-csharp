@@ -12,6 +12,12 @@ namespace Orb.Models.Licenses.ExternalLicenses;
 /// Returns usage and remaining credits for a license identified by its external
 /// license ID.
 ///
+/// <para>Resolves the currently active license with this external ID, i.e. the license
+/// whose active window contains the current time. An external license ID can map
+/// to multiple licenses over time, so if none is currently active (deactivated, window
+/// ended, or not yet started) this returns a 404. To fetch usage for a license regardless
+/// of active state, use the endpoint that takes Orb's internal license ID.</para>
+///
 /// <para>Date range defaults to the current billing period if not specified.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
