@@ -2374,6 +2374,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.ItemID,
                 newSubscriptionTieredWithMinimum: (x) => x.ItemID,
                 newSubscriptionGroupedTiered: (x) => x.ItemID,
+                groupedTieredMatrix: (x) => x.ItemID,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.ItemID,
                 newSubscriptionPackageWithAllocation: (x) => x.ItemID,
                 newSubscriptionUnitWithPercent: (x) => x.ItemID,
@@ -2417,6 +2418,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.Name,
                 newSubscriptionTieredWithMinimum: (x) => x.Name,
                 newSubscriptionGroupedTiered: (x) => x.Name,
+                groupedTieredMatrix: (x) => x.Name,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.Name,
                 newSubscriptionPackageWithAllocation: (x) => x.Name,
                 newSubscriptionUnitWithPercent: (x) => x.Name,
@@ -2460,6 +2462,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.BillableMetricID,
                 newSubscriptionTieredWithMinimum: (x) => x.BillableMetricID,
                 newSubscriptionGroupedTiered: (x) => x.BillableMetricID,
+                groupedTieredMatrix: (x) => x.BillableMetricID,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.BillableMetricID,
                 newSubscriptionPackageWithAllocation: (x) => x.BillableMetricID,
                 newSubscriptionUnitWithPercent: (x) => x.BillableMetricID,
@@ -2503,6 +2506,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.BilledInAdvance,
                 newSubscriptionTieredWithMinimum: (x) => x.BilledInAdvance,
                 newSubscriptionGroupedTiered: (x) => x.BilledInAdvance,
+                groupedTieredMatrix: (x) => x.BilledInAdvance,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.BilledInAdvance,
                 newSubscriptionPackageWithAllocation: (x) => x.BilledInAdvance,
                 newSubscriptionUnitWithPercent: (x) => x.BilledInAdvance,
@@ -2546,6 +2550,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.BillingCycleConfiguration,
                 newSubscriptionTieredWithMinimum: (x) => x.BillingCycleConfiguration,
                 newSubscriptionGroupedTiered: (x) => x.BillingCycleConfiguration,
+                groupedTieredMatrix: (x) => x.BillingCycleConfiguration,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.BillingCycleConfiguration,
                 newSubscriptionPackageWithAllocation: (x) => x.BillingCycleConfiguration,
                 newSubscriptionUnitWithPercent: (x) => x.BillingCycleConfiguration,
@@ -2589,6 +2594,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.ConversionRate,
                 newSubscriptionTieredWithMinimum: (x) => x.ConversionRate,
                 newSubscriptionGroupedTiered: (x) => x.ConversionRate,
+                groupedTieredMatrix: (x) => x.ConversionRate,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.ConversionRate,
                 newSubscriptionPackageWithAllocation: (x) => x.ConversionRate,
                 newSubscriptionUnitWithPercent: (x) => x.ConversionRate,
@@ -2632,6 +2638,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.Currency,
                 newSubscriptionTieredWithMinimum: (x) => x.Currency,
                 newSubscriptionGroupedTiered: (x) => x.Currency,
+                groupedTieredMatrix: (x) => x.Currency,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.Currency,
                 newSubscriptionPackageWithAllocation: (x) => x.Currency,
                 newSubscriptionUnitWithPercent: (x) => x.Currency,
@@ -2675,6 +2682,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.DimensionalPriceConfiguration,
                 newSubscriptionTieredWithMinimum: (x) => x.DimensionalPriceConfiguration,
                 newSubscriptionGroupedTiered: (x) => x.DimensionalPriceConfiguration,
+                groupedTieredMatrix: (x) => x.DimensionalPriceConfiguration,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.DimensionalPriceConfiguration,
                 newSubscriptionPackageWithAllocation: (x) => x.DimensionalPriceConfiguration,
                 newSubscriptionUnitWithPercent: (x) => x.DimensionalPriceConfiguration,
@@ -2720,6 +2728,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.ExternalPriceID,
                 newSubscriptionTieredWithMinimum: (x) => x.ExternalPriceID,
                 newSubscriptionGroupedTiered: (x) => x.ExternalPriceID,
+                groupedTieredMatrix: (x) => x.ExternalPriceID,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.ExternalPriceID,
                 newSubscriptionPackageWithAllocation: (x) => x.ExternalPriceID,
                 newSubscriptionUnitWithPercent: (x) => x.ExternalPriceID,
@@ -2763,6 +2772,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.FixedPriceQuantity,
                 newSubscriptionTieredWithMinimum: (x) => x.FixedPriceQuantity,
                 newSubscriptionGroupedTiered: (x) => x.FixedPriceQuantity,
+                groupedTieredMatrix: (x) => x.FixedPriceQuantity,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.FixedPriceQuantity,
                 newSubscriptionPackageWithAllocation: (x) => x.FixedPriceQuantity,
                 newSubscriptionUnitWithPercent: (x) => x.FixedPriceQuantity,
@@ -2806,6 +2816,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.InvoiceGroupingKey,
                 newSubscriptionTieredWithMinimum: (x) => x.InvoiceGroupingKey,
                 newSubscriptionGroupedTiered: (x) => x.InvoiceGroupingKey,
+                groupedTieredMatrix: (x) => x.InvoiceGroupingKey,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.InvoiceGroupingKey,
                 newSubscriptionPackageWithAllocation: (x) => x.InvoiceGroupingKey,
                 newSubscriptionUnitWithPercent: (x) => x.InvoiceGroupingKey,
@@ -2849,6 +2860,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.InvoicingCycleConfiguration,
                 newSubscriptionTieredWithMinimum: (x) => x.InvoicingCycleConfiguration,
                 newSubscriptionGroupedTiered: (x) => x.InvoicingCycleConfiguration,
+                groupedTieredMatrix: (x) => x.InvoicingCycleConfiguration,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.InvoicingCycleConfiguration,
                 newSubscriptionPackageWithAllocation: (x) => x.InvoicingCycleConfiguration,
                 newSubscriptionUnitWithPercent: (x) => x.InvoicingCycleConfiguration,
@@ -2893,6 +2905,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.LicenseTypeID,
                 newSubscriptionTieredWithMinimum: (x) => x.LicenseTypeID,
                 newSubscriptionGroupedTiered: (x) => x.LicenseTypeID,
+                groupedTieredMatrix: (x) => x.LicenseTypeID,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.LicenseTypeID,
                 newSubscriptionPackageWithAllocation: (x) => x.LicenseTypeID,
                 newSubscriptionUnitWithPercent: (x) => x.LicenseTypeID,
@@ -2936,6 +2949,7 @@ public record class Price : ModelBase
                 newSubscriptionTieredPackage: (x) => x.ReferenceID,
                 newSubscriptionTieredWithMinimum: (x) => x.ReferenceID,
                 newSubscriptionGroupedTiered: (x) => x.ReferenceID,
+                groupedTieredMatrix: (x) => x.ReferenceID,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.ReferenceID,
                 newSubscriptionPackageWithAllocation: (x) => x.ReferenceID,
                 newSubscriptionUnitWithPercent: (x) => x.ReferenceID,
@@ -3019,6 +3033,12 @@ public record class Price : ModelBase
     }
 
     public Price(NewSubscriptionGroupedTieredPrice value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Price(GroupedTieredMatrix value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -3400,6 +3420,27 @@ public record class Price : ModelBase
     )
     {
         value = this.Value as NewSubscriptionGroupedTieredPrice;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="GroupedTieredMatrix"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickGroupedTieredMatrix(out var value)) {
+    ///     // `value` is of type `GroupedTieredMatrix`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickGroupedTieredMatrix([NotNullWhen(true)] out GroupedTieredMatrix? value)
+    {
+        value = this.Value as GroupedTieredMatrix;
         return value != null;
     }
 
@@ -3969,6 +4010,7 @@ public record class Price : ModelBase
     ///     (NewSubscriptionTieredPackagePrice value) =&gt; {...},
     ///     (NewSubscriptionTieredWithMinimumPrice value) =&gt; {...},
     ///     (NewSubscriptionGroupedTieredPrice value) =&gt; {...},
+    ///     (GroupedTieredMatrix value) =&gt; {...},
     ///     (NewSubscriptionTieredPackageWithMinimumPrice value) =&gt; {...},
     ///     (NewSubscriptionPackageWithAllocationPrice value) =&gt; {...},
     ///     (NewSubscriptionUnitWithPercentPrice value) =&gt; {...},
@@ -4008,6 +4050,7 @@ public record class Price : ModelBase
         System::Action<NewSubscriptionTieredPackagePrice> newSubscriptionTieredPackage,
         System::Action<NewSubscriptionTieredWithMinimumPrice> newSubscriptionTieredWithMinimum,
         System::Action<NewSubscriptionGroupedTieredPrice> newSubscriptionGroupedTiered,
+        System::Action<GroupedTieredMatrix> groupedTieredMatrix,
         System::Action<NewSubscriptionTieredPackageWithMinimumPrice> newSubscriptionTieredPackageWithMinimum,
         System::Action<NewSubscriptionPackageWithAllocationPrice> newSubscriptionPackageWithAllocation,
         System::Action<NewSubscriptionUnitWithPercentPrice> newSubscriptionUnitWithPercent,
@@ -4065,6 +4108,9 @@ public record class Price : ModelBase
                 break;
             case NewSubscriptionGroupedTieredPrice value:
                 newSubscriptionGroupedTiered(value);
+                break;
+            case GroupedTieredMatrix value:
+                groupedTieredMatrix(value);
                 break;
             case NewSubscriptionTieredPackageWithMinimumPrice value:
                 newSubscriptionTieredPackageWithMinimum(value);
@@ -4168,6 +4214,7 @@ public record class Price : ModelBase
     ///     (NewSubscriptionTieredPackagePrice value) =&gt; {...},
     ///     (NewSubscriptionTieredWithMinimumPrice value) =&gt; {...},
     ///     (NewSubscriptionGroupedTieredPrice value) =&gt; {...},
+    ///     (GroupedTieredMatrix value) =&gt; {...},
     ///     (NewSubscriptionTieredPackageWithMinimumPrice value) =&gt; {...},
     ///     (NewSubscriptionPackageWithAllocationPrice value) =&gt; {...},
     ///     (NewSubscriptionUnitWithPercentPrice value) =&gt; {...},
@@ -4210,6 +4257,7 @@ public record class Price : ModelBase
         System::Func<NewSubscriptionTieredPackagePrice, T> newSubscriptionTieredPackage,
         System::Func<NewSubscriptionTieredWithMinimumPrice, T> newSubscriptionTieredWithMinimum,
         System::Func<NewSubscriptionGroupedTieredPrice, T> newSubscriptionGroupedTiered,
+        System::Func<GroupedTieredMatrix, T> groupedTieredMatrix,
         System::Func<
             NewSubscriptionTieredPackageWithMinimumPrice,
             T
@@ -4283,6 +4331,7 @@ public record class Price : ModelBase
             NewSubscriptionTieredPackagePrice value => newSubscriptionTieredPackage(value),
             NewSubscriptionTieredWithMinimumPrice value => newSubscriptionTieredWithMinimum(value),
             NewSubscriptionGroupedTieredPrice value => newSubscriptionGroupedTiered(value),
+            GroupedTieredMatrix value => groupedTieredMatrix(value),
             NewSubscriptionTieredPackageWithMinimumPrice value =>
                 newSubscriptionTieredPackageWithMinimum(value),
             NewSubscriptionPackageWithAllocationPrice value => newSubscriptionPackageWithAllocation(
@@ -4349,6 +4398,8 @@ public record class Price : ModelBase
         new(value);
 
     public static implicit operator Price(NewSubscriptionGroupedTieredPrice value) => new(value);
+
+    public static implicit operator Price(GroupedTieredMatrix value) => new(value);
 
     public static implicit operator Price(NewSubscriptionTieredPackageWithMinimumPrice value) =>
         new(value);
@@ -4441,6 +4492,7 @@ public record class Price : ModelBase
             (newSubscriptionTieredPackage) => newSubscriptionTieredPackage.Validate(),
             (newSubscriptionTieredWithMinimum) => newSubscriptionTieredWithMinimum.Validate(),
             (newSubscriptionGroupedTiered) => newSubscriptionGroupedTiered.Validate(),
+            (groupedTieredMatrix) => groupedTieredMatrix.Validate(),
             (newSubscriptionTieredPackageWithMinimum) =>
                 newSubscriptionTieredPackageWithMinimum.Validate(),
             (newSubscriptionPackageWithAllocation) =>
@@ -4507,30 +4559,31 @@ public record class Price : ModelBase
             NewSubscriptionTieredPackagePrice _ => 7,
             NewSubscriptionTieredWithMinimumPrice _ => 8,
             NewSubscriptionGroupedTieredPrice _ => 9,
-            NewSubscriptionTieredPackageWithMinimumPrice _ => 10,
-            NewSubscriptionPackageWithAllocationPrice _ => 11,
-            NewSubscriptionUnitWithPercentPrice _ => 12,
-            NewSubscriptionMatrixWithAllocationPrice _ => 13,
-            MatrixWithThresholdDiscounts _ => 14,
-            TieredWithProration _ => 15,
-            NewSubscriptionUnitWithProrationPrice _ => 16,
-            NewSubscriptionGroupedAllocationPrice _ => 17,
-            NewSubscriptionBulkWithProrationPrice _ => 18,
-            NewSubscriptionGroupedWithProratedMinimumPrice _ => 19,
-            NewSubscriptionGroupedWithMeteredMinimumPrice _ => 20,
-            GroupedWithMinMaxThresholds _ => 21,
-            NewSubscriptionMatrixWithDisplayNamePrice _ => 22,
-            NewSubscriptionGroupedTieredPackagePrice _ => 23,
-            NewSubscriptionMaxGroupTieredPackagePrice _ => 24,
-            NewSubscriptionScalableMatrixWithUnitPricingPrice _ => 25,
-            NewSubscriptionScalableMatrixWithTieredPricingPrice _ => 26,
-            NewSubscriptionCumulativeGroupedBulkPrice _ => 27,
-            CumulativeGroupedAllocation _ => 28,
-            DailyCreditAllowance _ => 29,
-            MeteredAllowance _ => 30,
-            NewSubscriptionMinimumCompositePrice _ => 31,
-            Percent _ => 32,
-            EventOutput _ => 33,
+            GroupedTieredMatrix _ => 10,
+            NewSubscriptionTieredPackageWithMinimumPrice _ => 11,
+            NewSubscriptionPackageWithAllocationPrice _ => 12,
+            NewSubscriptionUnitWithPercentPrice _ => 13,
+            NewSubscriptionMatrixWithAllocationPrice _ => 14,
+            MatrixWithThresholdDiscounts _ => 15,
+            TieredWithProration _ => 16,
+            NewSubscriptionUnitWithProrationPrice _ => 17,
+            NewSubscriptionGroupedAllocationPrice _ => 18,
+            NewSubscriptionBulkWithProrationPrice _ => 19,
+            NewSubscriptionGroupedWithProratedMinimumPrice _ => 20,
+            NewSubscriptionGroupedWithMeteredMinimumPrice _ => 21,
+            GroupedWithMinMaxThresholds _ => 22,
+            NewSubscriptionMatrixWithDisplayNamePrice _ => 23,
+            NewSubscriptionGroupedTieredPackagePrice _ => 24,
+            NewSubscriptionMaxGroupTieredPackagePrice _ => 25,
+            NewSubscriptionScalableMatrixWithUnitPricingPrice _ => 26,
+            NewSubscriptionScalableMatrixWithTieredPricingPrice _ => 27,
+            NewSubscriptionCumulativeGroupedBulkPrice _ => 28,
+            CumulativeGroupedAllocation _ => 29,
+            DailyCreditAllowance _ => 30,
+            MeteredAllowance _ => 31,
+            NewSubscriptionMinimumCompositePrice _ => 32,
+            Percent _ => 33,
+            EventOutput _ => 34,
             _ => -1,
         };
     }
@@ -4749,6 +4802,26 @@ sealed class PriceConverter : JsonConverter<Price?>
                             element,
                             options
                         );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "grouped_tiered_matrix":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<GroupedTieredMatrix>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -6202,6 +6275,905 @@ sealed class ConversionRateConfigConverter : JsonConverter<ConversionRateConfig>
     public override void Write(
         Utf8JsonWriter writer,
         ConversionRateConfig value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(writer, value.Json, options);
+    }
+}
+
+[JsonConverter(typeof(JsonModelConverter<GroupedTieredMatrix, GroupedTieredMatrixFromRaw>))]
+public sealed record class GroupedTieredMatrix : JsonModel
+{
+    /// <summary>
+    /// The cadence to bill for this price on.
+    /// </summary>
+    public required ApiEnum<string, GroupedTieredMatrixCadence> Cadence
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, GroupedTieredMatrixCadence>>(
+                "cadence"
+            );
+        }
+        init { this._rawData.Set("cadence", value); }
+    }
+
+    /// <summary>
+    /// Configuration for grouped_tiered_matrix pricing
+    /// </summary>
+    public required GroupedTieredMatrixConfig GroupedTieredMatrixConfig
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<GroupedTieredMatrixConfig>(
+                "grouped_tiered_matrix_config"
+            );
+        }
+        init { this._rawData.Set("grouped_tiered_matrix_config", value); }
+    }
+
+    /// <summary>
+    /// The id of the item the price will be associated with.
+    /// </summary>
+    public required string ItemID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("item_id");
+        }
+        init { this._rawData.Set("item_id", value); }
+    }
+
+    /// <summary>
+    /// The pricing model type
+    /// </summary>
+    public JsonElement ModelType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("model_type");
+        }
+        init { this._rawData.Set("model_type", value); }
+    }
+
+    /// <summary>
+    /// The name of the price.
+    /// </summary>
+    public required string Name
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("name");
+        }
+        init { this._rawData.Set("name", value); }
+    }
+
+    /// <summary>
+    /// The id of the billable metric for the price. Only needed if the price is usage-based.
+    /// </summary>
+    public string? BillableMetricID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billable_metric_id");
+        }
+        init { this._rawData.Set("billable_metric_id", value); }
+    }
+
+    /// <summary>
+    /// If the Price represents a fixed cost, the price will be billed in-advance
+    /// if this is true, and in-arrears if this is false.
+    /// </summary>
+    public bool? BilledInAdvance
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("billed_in_advance");
+        }
+        init { this._rawData.Set("billed_in_advance", value); }
+    }
+
+    /// <summary>
+    /// For custom cadence: specifies the duration of the billing period in days
+    /// or months.
+    /// </summary>
+    public NewBillingCycleConfiguration? BillingCycleConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewBillingCycleConfiguration>(
+                "billing_cycle_configuration"
+            );
+        }
+        init { this._rawData.Set("billing_cycle_configuration", value); }
+    }
+
+    /// <summary>
+    /// The per unit conversion rate of the price currency to the invoicing currency.
+    /// </summary>
+    public double? ConversionRate
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("conversion_rate");
+        }
+        init { this._rawData.Set("conversion_rate", value); }
+    }
+
+    /// <summary>
+    /// The configuration for the rate of the price currency to the invoicing currency.
+    /// </summary>
+    public GroupedTieredMatrixConversionRateConfig? ConversionRateConfig
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<GroupedTieredMatrixConversionRateConfig>(
+                "conversion_rate_config"
+            );
+        }
+        init { this._rawData.Set("conversion_rate_config", value); }
+    }
+
+    /// <summary>
+    /// An ISO 4217 currency string, or custom pricing unit identifier, in which
+    /// this price is billed.
+    /// </summary>
+    public string? Currency
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("currency");
+        }
+        init { this._rawData.Set("currency", value); }
+    }
+
+    /// <summary>
+    /// For dimensional price: specifies a price group and dimension values
+    /// </summary>
+    public NewDimensionalPriceConfiguration? DimensionalPriceConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewDimensionalPriceConfiguration>(
+                "dimensional_price_configuration"
+            );
+        }
+        init { this._rawData.Set("dimensional_price_configuration", value); }
+    }
+
+    /// <summary>
+    /// An alias for the price.
+    /// </summary>
+    public string? ExternalPriceID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("external_price_id");
+        }
+        init { this._rawData.Set("external_price_id", value); }
+    }
+
+    /// <summary>
+    /// If the Price represents a fixed cost, this represents the quantity of units applied.
+    /// </summary>
+    public double? FixedPriceQuantity
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("fixed_price_quantity");
+        }
+        init { this._rawData.Set("fixed_price_quantity", value); }
+    }
+
+    /// <summary>
+    /// The property used to group this price on an invoice
+    /// </summary>
+    public string? InvoiceGroupingKey
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("invoice_grouping_key");
+        }
+        init { this._rawData.Set("invoice_grouping_key", value); }
+    }
+
+    /// <summary>
+    /// Within each billing cycle, specifies the cadence at which invoices are produced.
+    /// If unspecified, a single invoice is produced per billing cycle.
+    /// </summary>
+    public NewBillingCycleConfiguration? InvoicingCycleConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewBillingCycleConfiguration>(
+                "invoicing_cycle_configuration"
+            );
+        }
+        init { this._rawData.Set("invoicing_cycle_configuration", value); }
+    }
+
+    /// <summary>
+    /// The ID of the license type to associate with this price.
+    /// </summary>
+    public string? LicenseTypeID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("license_type_id");
+        }
+        init { this._rawData.Set("license_type_id", value); }
+    }
+
+    /// <summary>
+    /// User-specified key/value pairs for the resource. Individual keys can be removed
+    /// by setting the value to `null`, and the entire metadata mapping can be cleared
+    /// by setting `metadata` to `null`.
+    /// </summary>
+    public IReadOnlyDictionary<string, string?>? Metadata
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FrozenDictionary<string, string?>>("metadata");
+        }
+        init
+        {
+            this._rawData.Set<FrozenDictionary<string, string?>?>(
+                "metadata",
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// A transient ID that can be used to reference this price when adding adjustments
+    /// in the same API call.
+    /// </summary>
+    public string? ReferenceID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("reference_id");
+        }
+        init { this._rawData.Set("reference_id", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        this.Cadence.Validate();
+        this.GroupedTieredMatrixConfig.Validate();
+        _ = this.ItemID;
+        if (
+            !JsonElement.DeepEquals(
+                this.ModelType,
+                JsonSerializer.SerializeToElement("grouped_tiered_matrix")
+            )
+        )
+        {
+            throw new OrbInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.Name;
+        _ = this.BillableMetricID;
+        _ = this.BilledInAdvance;
+        this.BillingCycleConfiguration?.Validate();
+        _ = this.ConversionRate;
+        this.ConversionRateConfig?.Validate();
+        _ = this.Currency;
+        this.DimensionalPriceConfiguration?.Validate();
+        _ = this.ExternalPriceID;
+        _ = this.FixedPriceQuantity;
+        _ = this.InvoiceGroupingKey;
+        this.InvoicingCycleConfiguration?.Validate();
+        _ = this.LicenseTypeID;
+        _ = this.Metadata;
+        _ = this.ReferenceID;
+    }
+
+    public GroupedTieredMatrix()
+    {
+        this.ModelType = JsonSerializer.SerializeToElement("grouped_tiered_matrix");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public GroupedTieredMatrix(GroupedTieredMatrix groupedTieredMatrix)
+        : base(groupedTieredMatrix) { }
+#pragma warning restore CS8618
+
+    public GroupedTieredMatrix(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.ModelType = JsonSerializer.SerializeToElement("grouped_tiered_matrix");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    GroupedTieredMatrix(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="GroupedTieredMatrixFromRaw.FromRawUnchecked"/>
+    public static GroupedTieredMatrix FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class GroupedTieredMatrixFromRaw : IFromRawJson<GroupedTieredMatrix>
+{
+    /// <inheritdoc/>
+    public GroupedTieredMatrix FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        GroupedTieredMatrix.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The cadence to bill for this price on.
+/// </summary>
+[JsonConverter(typeof(GroupedTieredMatrixCadenceConverter))]
+public enum GroupedTieredMatrixCadence
+{
+    Annual,
+    SemiAnnual,
+    Monthly,
+    Quarterly,
+    OneTime,
+    Custom,
+}
+
+sealed class GroupedTieredMatrixCadenceConverter : JsonConverter<GroupedTieredMatrixCadence>
+{
+    public override GroupedTieredMatrixCadence Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "annual" => GroupedTieredMatrixCadence.Annual,
+            "semi_annual" => GroupedTieredMatrixCadence.SemiAnnual,
+            "monthly" => GroupedTieredMatrixCadence.Monthly,
+            "quarterly" => GroupedTieredMatrixCadence.Quarterly,
+            "one_time" => GroupedTieredMatrixCadence.OneTime,
+            "custom" => GroupedTieredMatrixCadence.Custom,
+            _ => (GroupedTieredMatrixCadence)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        GroupedTieredMatrixCadence value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                GroupedTieredMatrixCadence.Annual => "annual",
+                GroupedTieredMatrixCadence.SemiAnnual => "semi_annual",
+                GroupedTieredMatrixCadence.Monthly => "monthly",
+                GroupedTieredMatrixCadence.Quarterly => "quarterly",
+                GroupedTieredMatrixCadence.OneTime => "one_time",
+                GroupedTieredMatrixCadence.Custom => "custom",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// Configuration for grouped_tiered_matrix pricing
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<GroupedTieredMatrixConfig, GroupedTieredMatrixConfigFromRaw>)
+)]
+public sealed record class GroupedTieredMatrixConfig : JsonModel
+{
+    /// <summary>
+    /// Per unit rate for usage whose dimension value has no configured tiers
+    /// </summary>
+    public required string DefaultUnitAmount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("default_unit_amount");
+        }
+        init { this._rawData.Set("default_unit_amount", value); }
+    }
+
+    /// <summary>
+    /// The billable metric property used to group usage before tiering
+    /// </summary>
+    public required string Dimension
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("dimension");
+        }
+        init { this._rawData.Set("dimension", value); }
+    }
+
+    /// <summary>
+    /// Graduated tiers keyed by dimension value; usage for a value is tiered only
+    /// against its own rows
+    /// </summary>
+    public required IReadOnlyList<GroupedTieredMatrixConfigTier> Tiers
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<GroupedTieredMatrixConfigTier>>(
+                "tiers"
+            );
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<GroupedTieredMatrixConfigTier>>(
+                "tiers",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.DefaultUnitAmount;
+        _ = this.Dimension;
+        foreach (var item in this.Tiers)
+        {
+            item.Validate();
+        }
+    }
+
+    public GroupedTieredMatrixConfig() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public GroupedTieredMatrixConfig(GroupedTieredMatrixConfig groupedTieredMatrixConfig)
+        : base(groupedTieredMatrixConfig) { }
+#pragma warning restore CS8618
+
+    public GroupedTieredMatrixConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    GroupedTieredMatrixConfig(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="GroupedTieredMatrixConfigFromRaw.FromRawUnchecked"/>
+    public static GroupedTieredMatrixConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class GroupedTieredMatrixConfigFromRaw : IFromRawJson<GroupedTieredMatrixConfig>
+{
+    /// <inheritdoc/>
+    public GroupedTieredMatrixConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => GroupedTieredMatrixConfig.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// Configuration for a single tier scoped to a dimension value
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<GroupedTieredMatrixConfigTier, GroupedTieredMatrixConfigTierFromRaw>)
+)]
+public sealed record class GroupedTieredMatrixConfigTier : JsonModel
+{
+    /// <summary>
+    /// The dimension value this tier applies to
+    /// </summary>
+    public required string DimensionValue
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("dimension_value");
+        }
+        init { this._rawData.Set("dimension_value", value); }
+    }
+
+    public required string TierLowerBound
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("tier_lower_bound");
+        }
+        init { this._rawData.Set("tier_lower_bound", value); }
+    }
+
+    /// <summary>
+    /// Per unit amount
+    /// </summary>
+    public required string UnitAmount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("unit_amount");
+        }
+        init { this._rawData.Set("unit_amount", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.DimensionValue;
+        _ = this.TierLowerBound;
+        _ = this.UnitAmount;
+    }
+
+    public GroupedTieredMatrixConfigTier() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public GroupedTieredMatrixConfigTier(
+        GroupedTieredMatrixConfigTier groupedTieredMatrixConfigTier
+    )
+        : base(groupedTieredMatrixConfigTier) { }
+#pragma warning restore CS8618
+
+    public GroupedTieredMatrixConfigTier(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    GroupedTieredMatrixConfigTier(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="GroupedTieredMatrixConfigTierFromRaw.FromRawUnchecked"/>
+    public static GroupedTieredMatrixConfigTier FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class GroupedTieredMatrixConfigTierFromRaw : IFromRawJson<GroupedTieredMatrixConfigTier>
+{
+    /// <inheritdoc/>
+    public GroupedTieredMatrixConfigTier FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => GroupedTieredMatrixConfigTier.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(GroupedTieredMatrixConversionRateConfigConverter))]
+public record class GroupedTieredMatrixConversionRateConfig : ModelBase
+{
+    public object? Value { get; } = null;
+
+    JsonElement? _element = null;
+
+    public JsonElement Json
+    {
+        get
+        {
+            return this._element ??= JsonSerializer.SerializeToElement(
+                this.Value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public GroupedTieredMatrixConversionRateConfig(
+        SharedUnitConversionRateConfig value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public GroupedTieredMatrixConversionRateConfig(
+        SharedTieredConversionRateConfig value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public GroupedTieredMatrixConversionRateConfig(JsonElement element)
+    {
+        this._element = element;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="SharedUnitConversionRateConfig"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickUnit(out var value)) {
+    ///     // `value` is of type `SharedUnitConversionRateConfig`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickUnit([NotNullWhen(true)] out SharedUnitConversionRateConfig? value)
+    {
+        value = this.Value as SharedUnitConversionRateConfig;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="SharedTieredConversionRateConfig"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickTiered(out var value)) {
+    ///     // `value` is of type `SharedTieredConversionRateConfig`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickTiered([NotNullWhen(true)] out SharedTieredConversionRateConfig? value)
+    {
+        value = this.Value as SharedTieredConversionRateConfig;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
+    /// if you need your function parameters to return something.</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// instance.Switch(
+    ///     (SharedUnitConversionRateConfig value) =&gt; {...},
+    ///     (SharedTieredConversionRateConfig value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public void Switch(
+        System::Action<SharedUnitConversionRateConfig> unit,
+        System::Action<SharedTieredConversionRateConfig> tiered
+    )
+    {
+        switch (this.Value)
+        {
+            case SharedUnitConversionRateConfig value:
+                unit(value);
+                break;
+            case SharedTieredConversionRateConfig value:
+                tiered(value);
+                break;
+            default:
+                throw new OrbInvalidDataException(
+                    "Data did not match any variant of GroupedTieredMatrixConversionRateConfig"
+                );
+        }
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with and
+    /// returns its result.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
+    /// if you don't need your function parameters to return a value.</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// var result = instance.Match(
+    ///     (SharedUnitConversionRateConfig value) =&gt; {...},
+    ///     (SharedTieredConversionRateConfig value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public T Match<T>(
+        System::Func<SharedUnitConversionRateConfig, T> unit,
+        System::Func<SharedTieredConversionRateConfig, T> tiered
+    )
+    {
+        return this.Value switch
+        {
+            SharedUnitConversionRateConfig value => unit(value),
+            SharedTieredConversionRateConfig value => tiered(value),
+            _ => throw new OrbInvalidDataException(
+                "Data did not match any variant of GroupedTieredMatrixConversionRateConfig"
+            ),
+        };
+    }
+
+    public static implicit operator GroupedTieredMatrixConversionRateConfig(
+        SharedUnitConversionRateConfig value
+    ) => new(value);
+
+    public static implicit operator GroupedTieredMatrixConversionRateConfig(
+        SharedTieredConversionRateConfig value
+    ) => new(value);
+
+    /// <summary>
+    /// Validates that the instance was constructed with a known variant and that this variant is valid
+    /// (based on its own <c>Validate</c> method).
+    ///
+    /// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance does not pass validation.
+    /// </exception>
+    /// </summary>
+    public override void Validate()
+    {
+        if (this.Value == null)
+        {
+            throw new OrbInvalidDataException(
+                "Data did not match any variant of GroupedTieredMatrixConversionRateConfig"
+            );
+        }
+        this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
+    }
+
+    public virtual bool Equals(GroupedTieredMatrixConversionRateConfig? other) =>
+        other != null
+        && this.VariantIndex() == other.VariantIndex()
+        && JsonElement.DeepEquals(this.Json, other.Json);
+
+    public override int GetHashCode()
+    {
+        return 0;
+    }
+
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(this.Json),
+            ModelBase.ToStringSerializerOptions
+        );
+
+    int VariantIndex()
+    {
+        return this.Value switch
+        {
+            SharedUnitConversionRateConfig _ => 0,
+            SharedTieredConversionRateConfig _ => 1,
+            _ => -1,
+        };
+    }
+}
+
+sealed class GroupedTieredMatrixConversionRateConfigConverter
+    : JsonConverter<GroupedTieredMatrixConversionRateConfig>
+{
+    public override GroupedTieredMatrixConversionRateConfig? Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        string? conversionRateType;
+        try
+        {
+            conversionRateType = element.GetProperty("conversion_rate_type").GetString();
+        }
+        catch
+        {
+            conversionRateType = null;
+        }
+
+        switch (conversionRateType)
+        {
+            case "unit":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<SharedUnitConversionRateConfig>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "tiered":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<SharedTieredConversionRateConfig>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            default:
+            {
+                return new GroupedTieredMatrixConversionRateConfig(element);
+            }
+        }
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        GroupedTieredMatrixConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -14911,6 +15883,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.ItemID,
                 newSubscriptionTieredWithMinimum: (x) => x.ItemID,
                 newSubscriptionGroupedTiered: (x) => x.ItemID,
+                groupedTieredMatrix: (x) => x.ItemID,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.ItemID,
                 newSubscriptionPackageWithAllocation: (x) => x.ItemID,
                 newSubscriptionUnitWithPercent: (x) => x.ItemID,
@@ -14954,6 +15927,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.Name,
                 newSubscriptionTieredWithMinimum: (x) => x.Name,
                 newSubscriptionGroupedTiered: (x) => x.Name,
+                groupedTieredMatrix: (x) => x.Name,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.Name,
                 newSubscriptionPackageWithAllocation: (x) => x.Name,
                 newSubscriptionUnitWithPercent: (x) => x.Name,
@@ -14997,6 +15971,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.BillableMetricID,
                 newSubscriptionTieredWithMinimum: (x) => x.BillableMetricID,
                 newSubscriptionGroupedTiered: (x) => x.BillableMetricID,
+                groupedTieredMatrix: (x) => x.BillableMetricID,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.BillableMetricID,
                 newSubscriptionPackageWithAllocation: (x) => x.BillableMetricID,
                 newSubscriptionUnitWithPercent: (x) => x.BillableMetricID,
@@ -15040,6 +16015,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.BilledInAdvance,
                 newSubscriptionTieredWithMinimum: (x) => x.BilledInAdvance,
                 newSubscriptionGroupedTiered: (x) => x.BilledInAdvance,
+                groupedTieredMatrix: (x) => x.BilledInAdvance,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.BilledInAdvance,
                 newSubscriptionPackageWithAllocation: (x) => x.BilledInAdvance,
                 newSubscriptionUnitWithPercent: (x) => x.BilledInAdvance,
@@ -15083,6 +16059,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.BillingCycleConfiguration,
                 newSubscriptionTieredWithMinimum: (x) => x.BillingCycleConfiguration,
                 newSubscriptionGroupedTiered: (x) => x.BillingCycleConfiguration,
+                groupedTieredMatrix: (x) => x.BillingCycleConfiguration,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.BillingCycleConfiguration,
                 newSubscriptionPackageWithAllocation: (x) => x.BillingCycleConfiguration,
                 newSubscriptionUnitWithPercent: (x) => x.BillingCycleConfiguration,
@@ -15126,6 +16103,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.ConversionRate,
                 newSubscriptionTieredWithMinimum: (x) => x.ConversionRate,
                 newSubscriptionGroupedTiered: (x) => x.ConversionRate,
+                groupedTieredMatrix: (x) => x.ConversionRate,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.ConversionRate,
                 newSubscriptionPackageWithAllocation: (x) => x.ConversionRate,
                 newSubscriptionUnitWithPercent: (x) => x.ConversionRate,
@@ -15169,6 +16147,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.Currency,
                 newSubscriptionTieredWithMinimum: (x) => x.Currency,
                 newSubscriptionGroupedTiered: (x) => x.Currency,
+                groupedTieredMatrix: (x) => x.Currency,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.Currency,
                 newSubscriptionPackageWithAllocation: (x) => x.Currency,
                 newSubscriptionUnitWithPercent: (x) => x.Currency,
@@ -15212,6 +16191,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.DimensionalPriceConfiguration,
                 newSubscriptionTieredWithMinimum: (x) => x.DimensionalPriceConfiguration,
                 newSubscriptionGroupedTiered: (x) => x.DimensionalPriceConfiguration,
+                groupedTieredMatrix: (x) => x.DimensionalPriceConfiguration,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.DimensionalPriceConfiguration,
                 newSubscriptionPackageWithAllocation: (x) => x.DimensionalPriceConfiguration,
                 newSubscriptionUnitWithPercent: (x) => x.DimensionalPriceConfiguration,
@@ -15257,6 +16237,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.ExternalPriceID,
                 newSubscriptionTieredWithMinimum: (x) => x.ExternalPriceID,
                 newSubscriptionGroupedTiered: (x) => x.ExternalPriceID,
+                groupedTieredMatrix: (x) => x.ExternalPriceID,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.ExternalPriceID,
                 newSubscriptionPackageWithAllocation: (x) => x.ExternalPriceID,
                 newSubscriptionUnitWithPercent: (x) => x.ExternalPriceID,
@@ -15300,6 +16281,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.FixedPriceQuantity,
                 newSubscriptionTieredWithMinimum: (x) => x.FixedPriceQuantity,
                 newSubscriptionGroupedTiered: (x) => x.FixedPriceQuantity,
+                groupedTieredMatrix: (x) => x.FixedPriceQuantity,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.FixedPriceQuantity,
                 newSubscriptionPackageWithAllocation: (x) => x.FixedPriceQuantity,
                 newSubscriptionUnitWithPercent: (x) => x.FixedPriceQuantity,
@@ -15343,6 +16325,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.InvoiceGroupingKey,
                 newSubscriptionTieredWithMinimum: (x) => x.InvoiceGroupingKey,
                 newSubscriptionGroupedTiered: (x) => x.InvoiceGroupingKey,
+                groupedTieredMatrix: (x) => x.InvoiceGroupingKey,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.InvoiceGroupingKey,
                 newSubscriptionPackageWithAllocation: (x) => x.InvoiceGroupingKey,
                 newSubscriptionUnitWithPercent: (x) => x.InvoiceGroupingKey,
@@ -15386,6 +16369,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.InvoicingCycleConfiguration,
                 newSubscriptionTieredWithMinimum: (x) => x.InvoicingCycleConfiguration,
                 newSubscriptionGroupedTiered: (x) => x.InvoicingCycleConfiguration,
+                groupedTieredMatrix: (x) => x.InvoicingCycleConfiguration,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.InvoicingCycleConfiguration,
                 newSubscriptionPackageWithAllocation: (x) => x.InvoicingCycleConfiguration,
                 newSubscriptionUnitWithPercent: (x) => x.InvoicingCycleConfiguration,
@@ -15430,6 +16414,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.LicenseTypeID,
                 newSubscriptionTieredWithMinimum: (x) => x.LicenseTypeID,
                 newSubscriptionGroupedTiered: (x) => x.LicenseTypeID,
+                groupedTieredMatrix: (x) => x.LicenseTypeID,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.LicenseTypeID,
                 newSubscriptionPackageWithAllocation: (x) => x.LicenseTypeID,
                 newSubscriptionUnitWithPercent: (x) => x.LicenseTypeID,
@@ -15473,6 +16458,7 @@ public record class ReplacePricePrice : ModelBase
                 newSubscriptionTieredPackage: (x) => x.ReferenceID,
                 newSubscriptionTieredWithMinimum: (x) => x.ReferenceID,
                 newSubscriptionGroupedTiered: (x) => x.ReferenceID,
+                groupedTieredMatrix: (x) => x.ReferenceID,
                 newSubscriptionTieredPackageWithMinimum: (x) => x.ReferenceID,
                 newSubscriptionPackageWithAllocation: (x) => x.ReferenceID,
                 newSubscriptionUnitWithPercent: (x) => x.ReferenceID,
@@ -15562,6 +16548,15 @@ public record class ReplacePricePrice : ModelBase
     }
 
     public ReplacePricePrice(NewSubscriptionGroupedTieredPrice value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ReplacePricePrice(
+        ReplacePricePriceGroupedTieredMatrix value,
+        JsonElement? element = null
+    )
     {
         this.Value = value;
         this._element = element;
@@ -15999,6 +16994,29 @@ public record class ReplacePricePrice : ModelBase
     )
     {
         value = this.Value as NewSubscriptionGroupedTieredPrice;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="ReplacePricePriceGroupedTieredMatrix"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickGroupedTieredMatrix(out var value)) {
+    ///     // `value` is of type `ReplacePricePriceGroupedTieredMatrix`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickGroupedTieredMatrix(
+        [NotNullWhen(true)] out ReplacePricePriceGroupedTieredMatrix? value
+    )
+    {
+        value = this.Value as ReplacePricePriceGroupedTieredMatrix;
         return value != null;
     }
 
@@ -16574,6 +17592,7 @@ public record class ReplacePricePrice : ModelBase
     ///     (NewSubscriptionTieredPackagePrice value) =&gt; {...},
     ///     (NewSubscriptionTieredWithMinimumPrice value) =&gt; {...},
     ///     (NewSubscriptionGroupedTieredPrice value) =&gt; {...},
+    ///     (ReplacePricePriceGroupedTieredMatrix value) =&gt; {...},
     ///     (NewSubscriptionTieredPackageWithMinimumPrice value) =&gt; {...},
     ///     (NewSubscriptionPackageWithAllocationPrice value) =&gt; {...},
     ///     (NewSubscriptionUnitWithPercentPrice value) =&gt; {...},
@@ -16613,6 +17632,7 @@ public record class ReplacePricePrice : ModelBase
         System::Action<NewSubscriptionTieredPackagePrice> newSubscriptionTieredPackage,
         System::Action<NewSubscriptionTieredWithMinimumPrice> newSubscriptionTieredWithMinimum,
         System::Action<NewSubscriptionGroupedTieredPrice> newSubscriptionGroupedTiered,
+        System::Action<ReplacePricePriceGroupedTieredMatrix> groupedTieredMatrix,
         System::Action<NewSubscriptionTieredPackageWithMinimumPrice> newSubscriptionTieredPackageWithMinimum,
         System::Action<NewSubscriptionPackageWithAllocationPrice> newSubscriptionPackageWithAllocation,
         System::Action<NewSubscriptionUnitWithPercentPrice> newSubscriptionUnitWithPercent,
@@ -16670,6 +17690,9 @@ public record class ReplacePricePrice : ModelBase
                 break;
             case NewSubscriptionGroupedTieredPrice value:
                 newSubscriptionGroupedTiered(value);
+                break;
+            case ReplacePricePriceGroupedTieredMatrix value:
+                groupedTieredMatrix(value);
                 break;
             case NewSubscriptionTieredPackageWithMinimumPrice value:
                 newSubscriptionTieredPackageWithMinimum(value);
@@ -16775,6 +17798,7 @@ public record class ReplacePricePrice : ModelBase
     ///     (NewSubscriptionTieredPackagePrice value) =&gt; {...},
     ///     (NewSubscriptionTieredWithMinimumPrice value) =&gt; {...},
     ///     (NewSubscriptionGroupedTieredPrice value) =&gt; {...},
+    ///     (ReplacePricePriceGroupedTieredMatrix value) =&gt; {...},
     ///     (NewSubscriptionTieredPackageWithMinimumPrice value) =&gt; {...},
     ///     (NewSubscriptionPackageWithAllocationPrice value) =&gt; {...},
     ///     (NewSubscriptionUnitWithPercentPrice value) =&gt; {...},
@@ -16817,6 +17841,7 @@ public record class ReplacePricePrice : ModelBase
         System::Func<NewSubscriptionTieredPackagePrice, T> newSubscriptionTieredPackage,
         System::Func<NewSubscriptionTieredWithMinimumPrice, T> newSubscriptionTieredWithMinimum,
         System::Func<NewSubscriptionGroupedTieredPrice, T> newSubscriptionGroupedTiered,
+        System::Func<ReplacePricePriceGroupedTieredMatrix, T> groupedTieredMatrix,
         System::Func<
             NewSubscriptionTieredPackageWithMinimumPrice,
             T
@@ -16890,6 +17915,7 @@ public record class ReplacePricePrice : ModelBase
             NewSubscriptionTieredPackagePrice value => newSubscriptionTieredPackage(value),
             NewSubscriptionTieredWithMinimumPrice value => newSubscriptionTieredWithMinimum(value),
             NewSubscriptionGroupedTieredPrice value => newSubscriptionGroupedTiered(value),
+            ReplacePricePriceGroupedTieredMatrix value => groupedTieredMatrix(value),
             NewSubscriptionTieredPackageWithMinimumPrice value =>
                 newSubscriptionTieredPackageWithMinimum(value),
             NewSubscriptionPackageWithAllocationPrice value => newSubscriptionPackageWithAllocation(
@@ -16971,6 +17997,9 @@ public record class ReplacePricePrice : ModelBase
     ) => new(value);
 
     public static implicit operator ReplacePricePrice(NewSubscriptionGroupedTieredPrice value) =>
+        new(value);
+
+    public static implicit operator ReplacePricePrice(ReplacePricePriceGroupedTieredMatrix value) =>
         new(value);
 
     public static implicit operator ReplacePricePrice(
@@ -17091,6 +18120,7 @@ public record class ReplacePricePrice : ModelBase
             (newSubscriptionTieredPackage) => newSubscriptionTieredPackage.Validate(),
             (newSubscriptionTieredWithMinimum) => newSubscriptionTieredWithMinimum.Validate(),
             (newSubscriptionGroupedTiered) => newSubscriptionGroupedTiered.Validate(),
+            (groupedTieredMatrix) => groupedTieredMatrix.Validate(),
             (newSubscriptionTieredPackageWithMinimum) =>
                 newSubscriptionTieredPackageWithMinimum.Validate(),
             (newSubscriptionPackageWithAllocation) =>
@@ -17157,30 +18187,31 @@ public record class ReplacePricePrice : ModelBase
             NewSubscriptionTieredPackagePrice _ => 7,
             NewSubscriptionTieredWithMinimumPrice _ => 8,
             NewSubscriptionGroupedTieredPrice _ => 9,
-            NewSubscriptionTieredPackageWithMinimumPrice _ => 10,
-            NewSubscriptionPackageWithAllocationPrice _ => 11,
-            NewSubscriptionUnitWithPercentPrice _ => 12,
-            NewSubscriptionMatrixWithAllocationPrice _ => 13,
-            ReplacePricePriceMatrixWithThresholdDiscounts _ => 14,
-            ReplacePricePriceTieredWithProration _ => 15,
-            NewSubscriptionUnitWithProrationPrice _ => 16,
-            NewSubscriptionGroupedAllocationPrice _ => 17,
-            NewSubscriptionBulkWithProrationPrice _ => 18,
-            NewSubscriptionGroupedWithProratedMinimumPrice _ => 19,
-            NewSubscriptionGroupedWithMeteredMinimumPrice _ => 20,
-            ReplacePricePriceGroupedWithMinMaxThresholds _ => 21,
-            NewSubscriptionMatrixWithDisplayNamePrice _ => 22,
-            NewSubscriptionGroupedTieredPackagePrice _ => 23,
-            NewSubscriptionMaxGroupTieredPackagePrice _ => 24,
-            NewSubscriptionScalableMatrixWithUnitPricingPrice _ => 25,
-            NewSubscriptionScalableMatrixWithTieredPricingPrice _ => 26,
-            NewSubscriptionCumulativeGroupedBulkPrice _ => 27,
-            ReplacePricePriceCumulativeGroupedAllocation _ => 28,
-            ReplacePricePriceDailyCreditAllowance _ => 29,
-            ReplacePricePriceMeteredAllowance _ => 30,
-            NewSubscriptionMinimumCompositePrice _ => 31,
-            ReplacePricePricePercent _ => 32,
-            ReplacePricePriceEventOutput _ => 33,
+            ReplacePricePriceGroupedTieredMatrix _ => 10,
+            NewSubscriptionTieredPackageWithMinimumPrice _ => 11,
+            NewSubscriptionPackageWithAllocationPrice _ => 12,
+            NewSubscriptionUnitWithPercentPrice _ => 13,
+            NewSubscriptionMatrixWithAllocationPrice _ => 14,
+            ReplacePricePriceMatrixWithThresholdDiscounts _ => 15,
+            ReplacePricePriceTieredWithProration _ => 16,
+            NewSubscriptionUnitWithProrationPrice _ => 17,
+            NewSubscriptionGroupedAllocationPrice _ => 18,
+            NewSubscriptionBulkWithProrationPrice _ => 19,
+            NewSubscriptionGroupedWithProratedMinimumPrice _ => 20,
+            NewSubscriptionGroupedWithMeteredMinimumPrice _ => 21,
+            ReplacePricePriceGroupedWithMinMaxThresholds _ => 22,
+            NewSubscriptionMatrixWithDisplayNamePrice _ => 23,
+            NewSubscriptionGroupedTieredPackagePrice _ => 24,
+            NewSubscriptionMaxGroupTieredPackagePrice _ => 25,
+            NewSubscriptionScalableMatrixWithUnitPricingPrice _ => 26,
+            NewSubscriptionScalableMatrixWithTieredPricingPrice _ => 27,
+            NewSubscriptionCumulativeGroupedBulkPrice _ => 28,
+            ReplacePricePriceCumulativeGroupedAllocation _ => 29,
+            ReplacePricePriceDailyCreditAllowance _ => 30,
+            ReplacePricePriceMeteredAllowance _ => 31,
+            NewSubscriptionMinimumCompositePrice _ => 32,
+            ReplacePricePricePercent _ => 33,
+            ReplacePricePriceEventOutput _ => 34,
             _ => -1,
         };
     }
@@ -17396,6 +18427,27 @@ sealed class ReplacePricePriceConverter : JsonConverter<ReplacePricePrice?>
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<NewSubscriptionGroupedTieredPrice>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "grouped_tiered_matrix":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<ReplacePricePriceGroupedTieredMatrix>(
                             element,
                             options
                         );
@@ -18928,6 +19980,934 @@ sealed class ReplacePricePriceBulkWithFiltersConversionRateConfigConverter
     public override void Write(
         Utf8JsonWriter writer,
         ReplacePricePriceBulkWithFiltersConversionRateConfig value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(writer, value.Json, options);
+    }
+}
+
+[JsonConverter(
+    typeof(JsonModelConverter<
+        ReplacePricePriceGroupedTieredMatrix,
+        ReplacePricePriceGroupedTieredMatrixFromRaw
+    >)
+)]
+public sealed record class ReplacePricePriceGroupedTieredMatrix : JsonModel
+{
+    /// <summary>
+    /// The cadence to bill for this price on.
+    /// </summary>
+    public required ApiEnum<string, ReplacePricePriceGroupedTieredMatrixCadence> Cadence
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, ReplacePricePriceGroupedTieredMatrixCadence>
+            >("cadence");
+        }
+        init { this._rawData.Set("cadence", value); }
+    }
+
+    /// <summary>
+    /// Configuration for grouped_tiered_matrix pricing
+    /// </summary>
+    public required ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig GroupedTieredMatrixConfig
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig>(
+                "grouped_tiered_matrix_config"
+            );
+        }
+        init { this._rawData.Set("grouped_tiered_matrix_config", value); }
+    }
+
+    /// <summary>
+    /// The id of the item the price will be associated with.
+    /// </summary>
+    public required string ItemID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("item_id");
+        }
+        init { this._rawData.Set("item_id", value); }
+    }
+
+    /// <summary>
+    /// The pricing model type
+    /// </summary>
+    public JsonElement ModelType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("model_type");
+        }
+        init { this._rawData.Set("model_type", value); }
+    }
+
+    /// <summary>
+    /// The name of the price.
+    /// </summary>
+    public required string Name
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("name");
+        }
+        init { this._rawData.Set("name", value); }
+    }
+
+    /// <summary>
+    /// The id of the billable metric for the price. Only needed if the price is usage-based.
+    /// </summary>
+    public string? BillableMetricID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billable_metric_id");
+        }
+        init { this._rawData.Set("billable_metric_id", value); }
+    }
+
+    /// <summary>
+    /// If the Price represents a fixed cost, the price will be billed in-advance
+    /// if this is true, and in-arrears if this is false.
+    /// </summary>
+    public bool? BilledInAdvance
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("billed_in_advance");
+        }
+        init { this._rawData.Set("billed_in_advance", value); }
+    }
+
+    /// <summary>
+    /// For custom cadence: specifies the duration of the billing period in days
+    /// or months.
+    /// </summary>
+    public NewBillingCycleConfiguration? BillingCycleConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewBillingCycleConfiguration>(
+                "billing_cycle_configuration"
+            );
+        }
+        init { this._rawData.Set("billing_cycle_configuration", value); }
+    }
+
+    /// <summary>
+    /// The per unit conversion rate of the price currency to the invoicing currency.
+    /// </summary>
+    public double? ConversionRate
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("conversion_rate");
+        }
+        init { this._rawData.Set("conversion_rate", value); }
+    }
+
+    /// <summary>
+    /// The configuration for the rate of the price currency to the invoicing currency.
+    /// </summary>
+    public ReplacePricePriceGroupedTieredMatrixConversionRateConfig? ConversionRateConfig
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ReplacePricePriceGroupedTieredMatrixConversionRateConfig>(
+                "conversion_rate_config"
+            );
+        }
+        init { this._rawData.Set("conversion_rate_config", value); }
+    }
+
+    /// <summary>
+    /// An ISO 4217 currency string, or custom pricing unit identifier, in which
+    /// this price is billed.
+    /// </summary>
+    public string? Currency
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("currency");
+        }
+        init { this._rawData.Set("currency", value); }
+    }
+
+    /// <summary>
+    /// For dimensional price: specifies a price group and dimension values
+    /// </summary>
+    public NewDimensionalPriceConfiguration? DimensionalPriceConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewDimensionalPriceConfiguration>(
+                "dimensional_price_configuration"
+            );
+        }
+        init { this._rawData.Set("dimensional_price_configuration", value); }
+    }
+
+    /// <summary>
+    /// An alias for the price.
+    /// </summary>
+    public string? ExternalPriceID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("external_price_id");
+        }
+        init { this._rawData.Set("external_price_id", value); }
+    }
+
+    /// <summary>
+    /// If the Price represents a fixed cost, this represents the quantity of units applied.
+    /// </summary>
+    public double? FixedPriceQuantity
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("fixed_price_quantity");
+        }
+        init { this._rawData.Set("fixed_price_quantity", value); }
+    }
+
+    /// <summary>
+    /// The property used to group this price on an invoice
+    /// </summary>
+    public string? InvoiceGroupingKey
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("invoice_grouping_key");
+        }
+        init { this._rawData.Set("invoice_grouping_key", value); }
+    }
+
+    /// <summary>
+    /// Within each billing cycle, specifies the cadence at which invoices are produced.
+    /// If unspecified, a single invoice is produced per billing cycle.
+    /// </summary>
+    public NewBillingCycleConfiguration? InvoicingCycleConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewBillingCycleConfiguration>(
+                "invoicing_cycle_configuration"
+            );
+        }
+        init { this._rawData.Set("invoicing_cycle_configuration", value); }
+    }
+
+    /// <summary>
+    /// The ID of the license type to associate with this price.
+    /// </summary>
+    public string? LicenseTypeID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("license_type_id");
+        }
+        init { this._rawData.Set("license_type_id", value); }
+    }
+
+    /// <summary>
+    /// User-specified key/value pairs for the resource. Individual keys can be removed
+    /// by setting the value to `null`, and the entire metadata mapping can be cleared
+    /// by setting `metadata` to `null`.
+    /// </summary>
+    public IReadOnlyDictionary<string, string?>? Metadata
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FrozenDictionary<string, string?>>("metadata");
+        }
+        init
+        {
+            this._rawData.Set<FrozenDictionary<string, string?>?>(
+                "metadata",
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// A transient ID that can be used to reference this price when adding adjustments
+    /// in the same API call.
+    /// </summary>
+    public string? ReferenceID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("reference_id");
+        }
+        init { this._rawData.Set("reference_id", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        this.Cadence.Validate();
+        this.GroupedTieredMatrixConfig.Validate();
+        _ = this.ItemID;
+        if (
+            !JsonElement.DeepEquals(
+                this.ModelType,
+                JsonSerializer.SerializeToElement("grouped_tiered_matrix")
+            )
+        )
+        {
+            throw new OrbInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.Name;
+        _ = this.BillableMetricID;
+        _ = this.BilledInAdvance;
+        this.BillingCycleConfiguration?.Validate();
+        _ = this.ConversionRate;
+        this.ConversionRateConfig?.Validate();
+        _ = this.Currency;
+        this.DimensionalPriceConfiguration?.Validate();
+        _ = this.ExternalPriceID;
+        _ = this.FixedPriceQuantity;
+        _ = this.InvoiceGroupingKey;
+        this.InvoicingCycleConfiguration?.Validate();
+        _ = this.LicenseTypeID;
+        _ = this.Metadata;
+        _ = this.ReferenceID;
+    }
+
+    public ReplacePricePriceGroupedTieredMatrix()
+    {
+        this.ModelType = JsonSerializer.SerializeToElement("grouped_tiered_matrix");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public ReplacePricePriceGroupedTieredMatrix(
+        ReplacePricePriceGroupedTieredMatrix replacePricePriceGroupedTieredMatrix
+    )
+        : base(replacePricePriceGroupedTieredMatrix) { }
+#pragma warning restore CS8618
+
+    public ReplacePricePriceGroupedTieredMatrix(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.ModelType = JsonSerializer.SerializeToElement("grouped_tiered_matrix");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    ReplacePricePriceGroupedTieredMatrix(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="ReplacePricePriceGroupedTieredMatrixFromRaw.FromRawUnchecked"/>
+    public static ReplacePricePriceGroupedTieredMatrix FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class ReplacePricePriceGroupedTieredMatrixFromRaw
+    : IFromRawJson<ReplacePricePriceGroupedTieredMatrix>
+{
+    /// <inheritdoc/>
+    public ReplacePricePriceGroupedTieredMatrix FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => ReplacePricePriceGroupedTieredMatrix.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The cadence to bill for this price on.
+/// </summary>
+[JsonConverter(typeof(ReplacePricePriceGroupedTieredMatrixCadenceConverter))]
+public enum ReplacePricePriceGroupedTieredMatrixCadence
+{
+    Annual,
+    SemiAnnual,
+    Monthly,
+    Quarterly,
+    OneTime,
+    Custom,
+}
+
+sealed class ReplacePricePriceGroupedTieredMatrixCadenceConverter
+    : JsonConverter<ReplacePricePriceGroupedTieredMatrixCadence>
+{
+    public override ReplacePricePriceGroupedTieredMatrixCadence Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "annual" => ReplacePricePriceGroupedTieredMatrixCadence.Annual,
+            "semi_annual" => ReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual,
+            "monthly" => ReplacePricePriceGroupedTieredMatrixCadence.Monthly,
+            "quarterly" => ReplacePricePriceGroupedTieredMatrixCadence.Quarterly,
+            "one_time" => ReplacePricePriceGroupedTieredMatrixCadence.OneTime,
+            "custom" => ReplacePricePriceGroupedTieredMatrixCadence.Custom,
+            _ => (ReplacePricePriceGroupedTieredMatrixCadence)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        ReplacePricePriceGroupedTieredMatrixCadence value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                ReplacePricePriceGroupedTieredMatrixCadence.Annual => "annual",
+                ReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceGroupedTieredMatrixCadence.Monthly => "monthly",
+                ReplacePricePriceGroupedTieredMatrixCadence.Quarterly => "quarterly",
+                ReplacePricePriceGroupedTieredMatrixCadence.OneTime => "one_time",
+                ReplacePricePriceGroupedTieredMatrixCadence.Custom => "custom",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// Configuration for grouped_tiered_matrix pricing
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<
+        ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig,
+        ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigFromRaw
+    >)
+)]
+public sealed record class ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig : JsonModel
+{
+    /// <summary>
+    /// Per unit rate for usage whose dimension value has no configured tiers
+    /// </summary>
+    public required string DefaultUnitAmount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("default_unit_amount");
+        }
+        init { this._rawData.Set("default_unit_amount", value); }
+    }
+
+    /// <summary>
+    /// The billable metric property used to group usage before tiering
+    /// </summary>
+    public required string Dimension
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("dimension");
+        }
+        init { this._rawData.Set("dimension", value); }
+    }
+
+    /// <summary>
+    /// Graduated tiers keyed by dimension value; usage for a value is tiered only
+    /// against its own rows
+    /// </summary>
+    public required IReadOnlyList<ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier> Tiers
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier>
+            >("tiers");
+        }
+        init
+        {
+            this._rawData.Set<
+                ImmutableArray<ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier>
+            >("tiers", ImmutableArray.ToImmutableArray(value));
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.DefaultUnitAmount;
+        _ = this.Dimension;
+        foreach (var item in this.Tiers)
+        {
+            item.Validate();
+        }
+    }
+
+    public ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig(
+        ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig replacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig
+    )
+        : base(replacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig) { }
+#pragma warning restore CS8618
+
+    public ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig(
+        FrozenDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigFromRaw.FromRawUnchecked"/>
+    public static ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigFromRaw
+    : IFromRawJson<ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig>
+{
+    /// <inheritdoc/>
+    public ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// Configuration for a single tier scoped to a dimension value
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<
+        ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier,
+        ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTierFromRaw
+    >)
+)]
+public sealed record class ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier
+    : JsonModel
+{
+    /// <summary>
+    /// The dimension value this tier applies to
+    /// </summary>
+    public required string DimensionValue
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("dimension_value");
+        }
+        init { this._rawData.Set("dimension_value", value); }
+    }
+
+    public required string TierLowerBound
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("tier_lower_bound");
+        }
+        init { this._rawData.Set("tier_lower_bound", value); }
+    }
+
+    /// <summary>
+    /// Per unit amount
+    /// </summary>
+    public required string UnitAmount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("unit_amount");
+        }
+        init { this._rawData.Set("unit_amount", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.DimensionValue;
+        _ = this.TierLowerBound;
+        _ = this.UnitAmount;
+    }
+
+    public ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier(
+        ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier replacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier
+    )
+        : base(replacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier) { }
+#pragma warning restore CS8618
+
+    public ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier(
+        FrozenDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTierFromRaw.FromRawUnchecked"/>
+    public static ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTierFromRaw
+    : IFromRawJson<ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier>
+{
+    /// <inheritdoc/>
+    public ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) =>
+        ReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(ReplacePricePriceGroupedTieredMatrixConversionRateConfigConverter))]
+public record class ReplacePricePriceGroupedTieredMatrixConversionRateConfig : ModelBase
+{
+    public object? Value { get; } = null;
+
+    JsonElement? _element = null;
+
+    public JsonElement Json
+    {
+        get
+        {
+            return this._element ??= JsonSerializer.SerializeToElement(
+                this.Value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public ReplacePricePriceGroupedTieredMatrixConversionRateConfig(
+        SharedUnitConversionRateConfig value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ReplacePricePriceGroupedTieredMatrixConversionRateConfig(
+        SharedTieredConversionRateConfig value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ReplacePricePriceGroupedTieredMatrixConversionRateConfig(JsonElement element)
+    {
+        this._element = element;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="SharedUnitConversionRateConfig"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickUnit(out var value)) {
+    ///     // `value` is of type `SharedUnitConversionRateConfig`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickUnit([NotNullWhen(true)] out SharedUnitConversionRateConfig? value)
+    {
+        value = this.Value as SharedUnitConversionRateConfig;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="SharedTieredConversionRateConfig"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickTiered(out var value)) {
+    ///     // `value` is of type `SharedTieredConversionRateConfig`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickTiered([NotNullWhen(true)] out SharedTieredConversionRateConfig? value)
+    {
+        value = this.Value as SharedTieredConversionRateConfig;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
+    /// if you need your function parameters to return something.</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// instance.Switch(
+    ///     (SharedUnitConversionRateConfig value) =&gt; {...},
+    ///     (SharedTieredConversionRateConfig value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public void Switch(
+        System::Action<SharedUnitConversionRateConfig> unit,
+        System::Action<SharedTieredConversionRateConfig> tiered
+    )
+    {
+        switch (this.Value)
+        {
+            case SharedUnitConversionRateConfig value:
+                unit(value);
+                break;
+            case SharedTieredConversionRateConfig value:
+                tiered(value);
+                break;
+            default:
+                throw new OrbInvalidDataException(
+                    "Data did not match any variant of ReplacePricePriceGroupedTieredMatrixConversionRateConfig"
+                );
+        }
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with and
+    /// returns its result.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
+    /// if you don't need your function parameters to return a value.</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// var result = instance.Match(
+    ///     (SharedUnitConversionRateConfig value) =&gt; {...},
+    ///     (SharedTieredConversionRateConfig value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public T Match<T>(
+        System::Func<SharedUnitConversionRateConfig, T> unit,
+        System::Func<SharedTieredConversionRateConfig, T> tiered
+    )
+    {
+        return this.Value switch
+        {
+            SharedUnitConversionRateConfig value => unit(value),
+            SharedTieredConversionRateConfig value => tiered(value),
+            _ => throw new OrbInvalidDataException(
+                "Data did not match any variant of ReplacePricePriceGroupedTieredMatrixConversionRateConfig"
+            ),
+        };
+    }
+
+    public static implicit operator ReplacePricePriceGroupedTieredMatrixConversionRateConfig(
+        SharedUnitConversionRateConfig value
+    ) => new(value);
+
+    public static implicit operator ReplacePricePriceGroupedTieredMatrixConversionRateConfig(
+        SharedTieredConversionRateConfig value
+    ) => new(value);
+
+    /// <summary>
+    /// Validates that the instance was constructed with a known variant and that this variant is valid
+    /// (based on its own <c>Validate</c> method).
+    ///
+    /// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance does not pass validation.
+    /// </exception>
+    /// </summary>
+    public override void Validate()
+    {
+        if (this.Value == null)
+        {
+            throw new OrbInvalidDataException(
+                "Data did not match any variant of ReplacePricePriceGroupedTieredMatrixConversionRateConfig"
+            );
+        }
+        this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
+    }
+
+    public virtual bool Equals(ReplacePricePriceGroupedTieredMatrixConversionRateConfig? other) =>
+        other != null
+        && this.VariantIndex() == other.VariantIndex()
+        && JsonElement.DeepEquals(this.Json, other.Json);
+
+    public override int GetHashCode()
+    {
+        return 0;
+    }
+
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(this.Json),
+            ModelBase.ToStringSerializerOptions
+        );
+
+    int VariantIndex()
+    {
+        return this.Value switch
+        {
+            SharedUnitConversionRateConfig _ => 0,
+            SharedTieredConversionRateConfig _ => 1,
+            _ => -1,
+        };
+    }
+}
+
+sealed class ReplacePricePriceGroupedTieredMatrixConversionRateConfigConverter
+    : JsonConverter<ReplacePricePriceGroupedTieredMatrixConversionRateConfig>
+{
+    public override ReplacePricePriceGroupedTieredMatrixConversionRateConfig? Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        string? conversionRateType;
+        try
+        {
+            conversionRateType = element.GetProperty("conversion_rate_type").GetString();
+        }
+        catch
+        {
+            conversionRateType = null;
+        }
+
+        switch (conversionRateType)
+        {
+            case "unit":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<SharedUnitConversionRateConfig>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "tiered":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<SharedTieredConversionRateConfig>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            default:
+            {
+                return new ReplacePricePriceGroupedTieredMatrixConversionRateConfig(element);
+            }
+        }
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        ReplacePricePriceGroupedTieredMatrixConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
