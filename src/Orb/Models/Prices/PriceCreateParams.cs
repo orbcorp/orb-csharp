@@ -3297,7 +3297,11 @@ public sealed record class BulkWithFilters : JsonModel
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -4218,7 +4222,11 @@ public sealed record class GroupedTieredMatrix : JsonModel
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -5103,7 +5111,11 @@ public sealed record class MatrixWithThresholdDiscounts : JsonModel
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -6130,7 +6142,11 @@ public sealed record class GroupedWithMinMaxThresholds : JsonModel
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -6932,7 +6948,11 @@ public sealed record class CumulativeGroupedAllocation : JsonModel
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -7732,7 +7752,11 @@ public sealed record class DailyCreditAllowance : JsonModel
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -8651,7 +8675,11 @@ public sealed record class MeteredAllowance : JsonModel
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -9487,7 +9515,11 @@ public sealed record class Percent : JsonModel
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -10280,7 +10312,11 @@ public sealed record class EventOutput : JsonModel
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {

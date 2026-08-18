@@ -3927,7 +3927,11 @@ public sealed record class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceB
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -4977,7 +4981,11 @@ public sealed record class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceG
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -5940,7 +5948,11 @@ public sealed record class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceM
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -7067,7 +7079,11 @@ public sealed record class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceG
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -7927,7 +7943,11 @@ public sealed record class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceC
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -8787,7 +8807,11 @@ public sealed record class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceD
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -9781,7 +9805,11 @@ public sealed record class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceM
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -10683,7 +10711,11 @@ public sealed record class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceP
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
@@ -11541,7 +11573,11 @@ public sealed record class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceE
     }
 
     /// <summary>
-    /// The ID of the license type to associate with this price.
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
     /// </summary>
     public string? LicenseTypeID
     {
