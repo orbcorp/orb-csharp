@@ -12,12 +12,12 @@ public class NewDimensionalPriceConfigurationTest : TestBase
     {
         var model = new NewDimensionalPriceConfiguration
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
 
-        List<string> expectedDimensionValues = ["string"];
+        List<string> expectedDimensionValues = ["x"];
         string expectedDimensionalPriceGroupID = "dimensional_price_group_id";
         string expectedExternalDimensionalPriceGroupID = "external_dimensional_price_group_id";
 
@@ -38,7 +38,7 @@ public class NewDimensionalPriceConfigurationTest : TestBase
     {
         var model = new NewDimensionalPriceConfiguration
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -57,7 +57,7 @@ public class NewDimensionalPriceConfigurationTest : TestBase
     {
         var model = new NewDimensionalPriceConfiguration
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -69,7 +69,7 @@ public class NewDimensionalPriceConfigurationTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        List<string> expectedDimensionValues = ["string"];
+        List<string> expectedDimensionValues = ["x"];
         string expectedDimensionalPriceGroupID = "dimensional_price_group_id";
         string expectedExternalDimensionalPriceGroupID = "external_dimensional_price_group_id";
 
@@ -90,7 +90,7 @@ public class NewDimensionalPriceConfigurationTest : TestBase
     {
         var model = new NewDimensionalPriceConfiguration
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -101,7 +101,7 @@ public class NewDimensionalPriceConfigurationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new NewDimensionalPriceConfiguration { DimensionValues = ["string"] };
+        var model = new NewDimensionalPriceConfiguration { DimensionValues = ["x"] };
 
         Assert.Null(model.DimensionalPriceGroupID);
         Assert.False(model.RawData.ContainsKey("dimensional_price_group_id"));
@@ -112,7 +112,7 @@ public class NewDimensionalPriceConfigurationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new NewDimensionalPriceConfiguration { DimensionValues = ["string"] };
+        var model = new NewDimensionalPriceConfiguration { DimensionValues = ["x"] };
 
         model.Validate();
     }
@@ -122,7 +122,7 @@ public class NewDimensionalPriceConfigurationTest : TestBase
     {
         var model = new NewDimensionalPriceConfiguration
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
 
             DimensionalPriceGroupID = null,
             ExternalDimensionalPriceGroupID = null,
@@ -139,7 +139,7 @@ public class NewDimensionalPriceConfigurationTest : TestBase
     {
         var model = new NewDimensionalPriceConfiguration
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
 
             DimensionalPriceGroupID = null,
             ExternalDimensionalPriceGroupID = null,
@@ -153,7 +153,7 @@ public class NewDimensionalPriceConfigurationTest : TestBase
     {
         var model = new NewDimensionalPriceConfiguration
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };

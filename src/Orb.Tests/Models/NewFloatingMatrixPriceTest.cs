@@ -20,7 +20,16 @@ public class NewFloatingMatrixPriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -39,7 +48,7 @@ public class NewFloatingMatrixPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -63,7 +72,16 @@ public class NewFloatingMatrixPriceTest : TestBase
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+            ScalingFactor = 0,
         };
         ApiEnum<string, NewFloatingMatrixPriceModelType> expectedModelType =
             NewFloatingMatrixPriceModelType.Matrix;
@@ -84,7 +102,7 @@ public class NewFloatingMatrixPriceTest : TestBase
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -138,7 +156,16 @@ public class NewFloatingMatrixPriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -157,7 +184,7 @@ public class NewFloatingMatrixPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -194,7 +221,16 @@ public class NewFloatingMatrixPriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -213,7 +249,7 @@ public class NewFloatingMatrixPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -244,7 +280,16 @@ public class NewFloatingMatrixPriceTest : TestBase
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+            ScalingFactor = 0,
         };
         ApiEnum<string, NewFloatingMatrixPriceModelType> expectedModelType =
             NewFloatingMatrixPriceModelType.Matrix;
@@ -265,7 +310,7 @@ public class NewFloatingMatrixPriceTest : TestBase
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -322,7 +367,16 @@ public class NewFloatingMatrixPriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -341,7 +395,7 @@ public class NewFloatingMatrixPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -372,7 +426,16 @@ public class NewFloatingMatrixPriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -416,7 +479,16 @@ public class NewFloatingMatrixPriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -437,7 +509,16 @@ public class NewFloatingMatrixPriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -494,7 +575,16 @@ public class NewFloatingMatrixPriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -528,7 +618,16 @@ public class NewFloatingMatrixPriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -547,7 +646,7 @@ public class NewFloatingMatrixPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },

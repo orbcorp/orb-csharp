@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -47,11 +48,26 @@ public sealed record class UnitConfig : JsonModel
         }
     }
 
+    /// <summary>
+    /// Optional multiplier applied to rated quantity before unit_amount.
+    /// </summary>
+    [Obsolete("deprecated")]
+    public double? ScalingFactor
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("scaling_factor");
+        }
+        init { this._rawData.Set("scaling_factor", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.UnitAmount;
         _ = this.Prorated;
+        _ = this.ScalingFactor;
     }
 
     public UnitConfig() { }

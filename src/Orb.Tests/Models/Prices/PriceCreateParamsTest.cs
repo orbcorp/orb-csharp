@@ -22,7 +22,12 @@ public class PriceCreateParamsTest : TestBase
                 ItemID = "item_id",
                 ModelType = Models::NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -39,7 +44,7 @@ public class PriceCreateParamsTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -63,7 +68,12 @@ public class PriceCreateParamsTest : TestBase
             ItemID = "item_id",
             ModelType = Models::NewFloatingUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -79,7 +89,7 @@ public class PriceCreateParamsTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -110,7 +120,12 @@ public class PriceCreateParamsTest : TestBase
                 ItemID = "item_id",
                 ModelType = Models::NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -127,7 +142,7 @@ public class PriceCreateParamsTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -161,7 +176,12 @@ public class PriceCreateParamsTest : TestBase
                 ItemID = "item_id",
                 ModelType = Models::NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -178,7 +198,7 @@ public class PriceCreateParamsTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -213,7 +233,12 @@ public class BodyTest : TestBase
             ItemID = "item_id",
             ModelType = Models::NewFloatingUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -229,7 +254,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -285,7 +310,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -329,7 +354,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -380,7 +405,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -424,7 +449,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -454,7 +479,16 @@ public class BodyTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = Models::NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -473,7 +507,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -525,7 +559,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -577,7 +611,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -640,7 +674,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -692,7 +726,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -748,7 +782,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -811,7 +845,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -861,7 +895,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -905,7 +939,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -936,7 +970,16 @@ public class BodyTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = Models::NewFloatingMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -955,7 +998,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1023,7 +1066,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1069,7 +1112,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1113,7 +1156,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1162,7 +1205,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1211,7 +1254,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1261,7 +1304,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1320,7 +1363,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1369,7 +1412,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1426,7 +1469,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1479,7 +1522,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1533,7 +1576,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1594,7 +1637,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1657,7 +1700,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1714,7 +1757,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1763,7 +1806,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1813,7 +1856,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1864,7 +1907,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1908,7 +1951,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1957,7 +2000,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2005,7 +2048,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2033,7 +2076,12 @@ public class BodyTest : TestBase
             ItemID = "item_id",
             ModelType = Models::NewFloatingUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -2049,7 +2097,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2108,7 +2156,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2155,7 +2203,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2209,7 +2257,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2256,7 +2304,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2289,7 +2337,16 @@ public class BodyTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = Models::NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -2308,7 +2365,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2363,7 +2420,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2418,7 +2475,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2484,7 +2541,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2539,7 +2596,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2598,7 +2655,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2664,7 +2721,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2717,7 +2774,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2764,7 +2821,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2798,7 +2855,16 @@ public class BodyTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = Models::NewFloatingMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -2817,7 +2883,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2888,7 +2954,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2937,7 +3003,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2984,7 +3050,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3036,7 +3102,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3088,7 +3154,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3141,7 +3207,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3203,7 +3269,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3255,7 +3321,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3315,7 +3381,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3371,7 +3437,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3428,7 +3494,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3492,7 +3558,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3558,7 +3624,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3618,7 +3684,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3670,7 +3736,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3723,7 +3789,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3777,7 +3843,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3824,7 +3890,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3876,7 +3942,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3927,7 +3993,7 @@ public class BodyTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3984,7 +4050,7 @@ public class BulkWithFiltersTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4030,7 +4096,7 @@ public class BulkWithFiltersTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -4105,7 +4171,7 @@ public class BulkWithFiltersTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4163,7 +4229,7 @@ public class BulkWithFiltersTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4216,7 +4282,7 @@ public class BulkWithFiltersTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -4294,7 +4360,7 @@ public class BulkWithFiltersTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4510,7 +4576,7 @@ public class BulkWithFiltersTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5009,7 +5075,7 @@ public class GroupedTieredMatrixTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5061,7 +5127,7 @@ public class GroupedTieredMatrixTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -5141,7 +5207,7 @@ public class GroupedTieredMatrixTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5204,7 +5270,7 @@ public class GroupedTieredMatrixTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5263,7 +5329,7 @@ public class GroupedTieredMatrixTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -5346,7 +5412,7 @@ public class GroupedTieredMatrixTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5587,7 +5653,7 @@ public class GroupedTieredMatrixTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6060,7 +6126,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6126,7 +6192,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -6221,7 +6287,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6296,7 +6362,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6369,7 +6435,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -6467,7 +6533,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6768,7 +6834,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7797,7 +7863,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7844,7 +7910,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -7920,7 +7986,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7976,7 +8042,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -8030,7 +8096,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -8109,7 +8175,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -8315,7 +8381,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -8621,7 +8687,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -8668,7 +8734,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -8744,7 +8810,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -8800,7 +8866,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -8854,7 +8920,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -8933,7 +8999,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -9139,7 +9205,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -9446,7 +9512,7 @@ public class DailyCreditAllowanceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -9492,7 +9558,7 @@ public class DailyCreditAllowanceTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -9566,7 +9632,7 @@ public class DailyCreditAllowanceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -9623,7 +9689,7 @@ public class DailyCreditAllowanceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -9676,7 +9742,7 @@ public class DailyCreditAllowanceTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -9753,7 +9819,7 @@ public class DailyCreditAllowanceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -9964,7 +10030,7 @@ public class DailyCreditAllowanceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -10397,7 +10463,7 @@ public class MeteredAllowanceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -10443,7 +10509,7 @@ public class MeteredAllowanceTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -10518,7 +10584,7 @@ public class MeteredAllowanceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -10576,7 +10642,7 @@ public class MeteredAllowanceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -10629,7 +10695,7 @@ public class MeteredAllowanceTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -10707,7 +10773,7 @@ public class MeteredAllowanceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -10923,7 +10989,7 @@ public class MeteredAllowanceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11313,7 +11379,7 @@ public class PercentTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11357,7 +11423,7 @@ public class PercentTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -11430,7 +11496,7 @@ public class PercentTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11483,7 +11549,7 @@ public class PercentTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11534,7 +11600,7 @@ public class PercentTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -11610,7 +11676,7 @@ public class PercentTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11816,7 +11882,7 @@ public class PercentTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12229,7 +12295,7 @@ public class EventOutputTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12272,7 +12338,7 @@ public class EventOutputTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -12344,7 +12410,7 @@ public class EventOutputTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12399,7 +12465,7 @@ public class EventOutputTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12449,7 +12515,7 @@ public class EventOutputTest : TestBase
             };
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -12524,7 +12590,7 @@ public class EventOutputTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12725,7 +12791,7 @@ public class EventOutputTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },

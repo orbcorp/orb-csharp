@@ -21,7 +21,16 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -41,7 +50,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -66,7 +75,16 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+            ScalingFactor = "scaling_factor",
         };
         ApiEnum<string, NewSubscriptionMatrixWithAllocationPriceModelType> expectedModelType =
             NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation;
@@ -88,7 +106,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -144,7 +162,16 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -164,7 +191,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -202,7 +229,16 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -222,7 +258,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -254,7 +290,16 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+            ScalingFactor = "scaling_factor",
         };
         ApiEnum<string, NewSubscriptionMatrixWithAllocationPriceModelType> expectedModelType =
             NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation;
@@ -276,7 +321,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -335,7 +380,16 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -355,7 +409,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -387,7 +441,16 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -435,7 +498,16 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -456,7 +528,16 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -519,7 +600,16 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -555,7 +645,16 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -575,7 +674,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },

@@ -252,7 +252,12 @@ public class InvoiceListPageResponseTest : TestBase
                                 PlanPhaseOrder = 0,
                                 PriceType = UnitPriceType.UsagePrice,
                                 ReplacesPriceID = "replaces_price_id",
-                                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                                UnitConfig = new()
+                                {
+                                    UnitAmount = "unit_amount",
+                                    Prorated = true,
+                                    ScalingFactor = 0,
+                                },
                                 DimensionalPriceConfiguration = new()
                                 {
                                     DimensionValues = ["string"],
@@ -600,7 +605,12 @@ public class InvoiceListPageResponseTest : TestBase
                             PlanPhaseOrder = 0,
                             PriceType = UnitPriceType.UsagePrice,
                             ReplacesPriceID = "replaces_price_id",
-                            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                            UnitConfig = new()
+                            {
+                                UnitAmount = "unit_amount",
+                                Prorated = true,
+                                ScalingFactor = 0,
+                            },
                             DimensionalPriceConfiguration = new()
                             {
                                 DimensionValues = ["string"],
@@ -966,7 +976,12 @@ public class InvoiceListPageResponseTest : TestBase
                                 PlanPhaseOrder = 0,
                                 PriceType = UnitPriceType.UsagePrice,
                                 ReplacesPriceID = "replaces_price_id",
-                                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                                UnitConfig = new()
+                                {
+                                    UnitAmount = "unit_amount",
+                                    Prorated = true,
+                                    ScalingFactor = 0,
+                                },
                                 DimensionalPriceConfiguration = new()
                                 {
                                     DimensionValues = ["string"],
@@ -1330,7 +1345,12 @@ public class InvoiceListPageResponseTest : TestBase
                                 PlanPhaseOrder = 0,
                                 PriceType = UnitPriceType.UsagePrice,
                                 ReplacesPriceID = "replaces_price_id",
-                                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                                UnitConfig = new()
+                                {
+                                    UnitAmount = "unit_amount",
+                                    Prorated = true,
+                                    ScalingFactor = 0,
+                                },
                                 DimensionalPriceConfiguration = new()
                                 {
                                     DimensionValues = ["string"],
@@ -1685,7 +1705,12 @@ public class InvoiceListPageResponseTest : TestBase
                             PlanPhaseOrder = 0,
                             PriceType = UnitPriceType.UsagePrice,
                             ReplacesPriceID = "replaces_price_id",
-                            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                            UnitConfig = new()
+                            {
+                                UnitAmount = "unit_amount",
+                                Prorated = true,
+                                ScalingFactor = 0,
+                            },
                             DimensionalPriceConfiguration = new()
                             {
                                 DimensionValues = ["string"],
@@ -2051,7 +2076,12 @@ public class InvoiceListPageResponseTest : TestBase
                                 PlanPhaseOrder = 0,
                                 PriceType = UnitPriceType.UsagePrice,
                                 ReplacesPriceID = "replaces_price_id",
-                                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                                UnitConfig = new()
+                                {
+                                    UnitAmount = "unit_amount",
+                                    Prorated = true,
+                                    ScalingFactor = 0,
+                                },
                                 DimensionalPriceConfiguration = new()
                                 {
                                     DimensionValues = ["string"],
@@ -2409,7 +2439,12 @@ public class InvoiceListPageResponseTest : TestBase
                                 PlanPhaseOrder = 0,
                                 PriceType = UnitPriceType.UsagePrice,
                                 ReplacesPriceID = "replaces_price_id",
-                                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                                UnitConfig = new()
+                                {
+                                    UnitAmount = "unit_amount",
+                                    Prorated = true,
+                                    ScalingFactor = 0,
+                                },
                                 DimensionalPriceConfiguration = new()
                                 {
                                     DimensionValues = ["string"],

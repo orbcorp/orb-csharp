@@ -125,7 +125,12 @@ public class PriceListPageResponseTest : TestBase
                     PlanPhaseOrder = 0,
                     PriceType = Models::UnitPriceType.UsagePrice,
                     ReplacesPriceID = "replaces_price_id",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                     DimensionalPriceConfiguration = new()
                     {
                         DimensionValues = ["string"],
@@ -253,7 +258,12 @@ public class PriceListPageResponseTest : TestBase
                 PlanPhaseOrder = 0,
                 PriceType = Models::UnitPriceType.UsagePrice,
                 ReplacesPriceID = "replaces_price_id",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 DimensionalPriceConfiguration = new()
                 {
                     DimensionValues = ["string"],
@@ -397,7 +407,12 @@ public class PriceListPageResponseTest : TestBase
                     PlanPhaseOrder = 0,
                     PriceType = Models::UnitPriceType.UsagePrice,
                     ReplacesPriceID = "replaces_price_id",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                     DimensionalPriceConfiguration = new()
                     {
                         DimensionValues = ["string"],
@@ -539,7 +554,12 @@ public class PriceListPageResponseTest : TestBase
                     PlanPhaseOrder = 0,
                     PriceType = Models::UnitPriceType.UsagePrice,
                     ReplacesPriceID = "replaces_price_id",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                     DimensionalPriceConfiguration = new()
                     {
                         DimensionValues = ["string"],
@@ -674,7 +694,12 @@ public class PriceListPageResponseTest : TestBase
                 PlanPhaseOrder = 0,
                 PriceType = Models::UnitPriceType.UsagePrice,
                 ReplacesPriceID = "replaces_price_id",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 DimensionalPriceConfiguration = new()
                 {
                     DimensionValues = ["string"],
@@ -818,7 +843,12 @@ public class PriceListPageResponseTest : TestBase
                     PlanPhaseOrder = 0,
                     PriceType = Models::UnitPriceType.UsagePrice,
                     ReplacesPriceID = "replaces_price_id",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                     DimensionalPriceConfiguration = new()
                     {
                         DimensionValues = ["string"],
@@ -954,7 +984,12 @@ public class PriceListPageResponseTest : TestBase
                     PlanPhaseOrder = 0,
                     PriceType = Models::UnitPriceType.UsagePrice,
                     ReplacesPriceID = "replaces_price_id",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                     DimensionalPriceConfiguration = new()
                     {
                         DimensionValues = ["string"],

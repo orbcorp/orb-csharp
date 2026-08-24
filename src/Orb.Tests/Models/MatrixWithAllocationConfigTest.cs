@@ -15,7 +15,16 @@ public class MatrixWithAllocationConfigTest : TestBase
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+            ScalingFactor = "scaling_factor",
         };
 
         string expectedAllocation = "allocation";
@@ -23,8 +32,14 @@ public class MatrixWithAllocationConfigTest : TestBase
         List<string?> expectedDimensions = ["string"];
         List<MatrixWithAllocationConfigMatrixValue> expectedMatrixValues =
         [
-            new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+            new()
+            {
+                DimensionValues = ["string"],
+                UnitAmount = "unit_amount",
+                ScalingFactor = "scaling_factor",
+            },
         ];
+        string expectedScalingFactor = "scaling_factor";
 
         Assert.Equal(expectedAllocation, model.Allocation);
         Assert.Equal(expectedDefaultUnitAmount, model.DefaultUnitAmount);
@@ -38,6 +53,7 @@ public class MatrixWithAllocationConfigTest : TestBase
         {
             Assert.Equal(expectedMatrixValues[i], model.MatrixValues[i]);
         }
+        Assert.Equal(expectedScalingFactor, model.ScalingFactor);
     }
 
     [Fact]
@@ -48,7 +64,16 @@ public class MatrixWithAllocationConfigTest : TestBase
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+            ScalingFactor = "scaling_factor",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -68,7 +93,16 @@ public class MatrixWithAllocationConfigTest : TestBase
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+            ScalingFactor = "scaling_factor",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -83,8 +117,14 @@ public class MatrixWithAllocationConfigTest : TestBase
         List<string?> expectedDimensions = ["string"];
         List<MatrixWithAllocationConfigMatrixValue> expectedMatrixValues =
         [
-            new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+            new()
+            {
+                DimensionValues = ["string"],
+                UnitAmount = "unit_amount",
+                ScalingFactor = "scaling_factor",
+            },
         ];
+        string expectedScalingFactor = "scaling_factor";
 
         Assert.Equal(expectedAllocation, deserialized.Allocation);
         Assert.Equal(expectedDefaultUnitAmount, deserialized.DefaultUnitAmount);
@@ -98,6 +138,7 @@ public class MatrixWithAllocationConfigTest : TestBase
         {
             Assert.Equal(expectedMatrixValues[i], deserialized.MatrixValues[i]);
         }
+        Assert.Equal(expectedScalingFactor, deserialized.ScalingFactor);
     }
 
     [Fact]
@@ -108,7 +149,110 @@ public class MatrixWithAllocationConfigTest : TestBase
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+            ScalingFactor = "scaling_factor",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new MatrixWithAllocationConfig
+        {
+            Allocation = "allocation",
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["string"],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+        };
+
+        Assert.Null(model.ScalingFactor);
+        Assert.False(model.RawData.ContainsKey("scaling_factor"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new MatrixWithAllocationConfig
+        {
+            Allocation = "allocation",
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["string"],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new MatrixWithAllocationConfig
+        {
+            Allocation = "allocation",
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["string"],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+
+            ScalingFactor = null,
+        };
+
+        Assert.Null(model.ScalingFactor);
+        Assert.True(model.RawData.ContainsKey("scaling_factor"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new MatrixWithAllocationConfig
+        {
+            Allocation = "allocation",
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["string"],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+
+            ScalingFactor = null,
         };
 
         model.Validate();
@@ -122,7 +266,16 @@ public class MatrixWithAllocationConfigTest : TestBase
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+            ScalingFactor = "scaling_factor",
         };
 
         MatrixWithAllocationConfig copied = new(model);
@@ -140,10 +293,12 @@ public class MatrixWithAllocationConfigMatrixValueTest : TestBase
         {
             DimensionValues = ["string"],
             UnitAmount = "unit_amount",
+            ScalingFactor = "scaling_factor",
         };
 
         List<string?> expectedDimensionValues = ["string"];
         string expectedUnitAmount = "unit_amount";
+        string expectedScalingFactor = "scaling_factor";
 
         Assert.Equal(expectedDimensionValues.Count, model.DimensionValues.Count);
         for (int i = 0; i < expectedDimensionValues.Count; i++)
@@ -151,6 +306,7 @@ public class MatrixWithAllocationConfigMatrixValueTest : TestBase
             Assert.Equal(expectedDimensionValues[i], model.DimensionValues[i]);
         }
         Assert.Equal(expectedUnitAmount, model.UnitAmount);
+        Assert.Equal(expectedScalingFactor, model.ScalingFactor);
     }
 
     [Fact]
@@ -160,6 +316,7 @@ public class MatrixWithAllocationConfigMatrixValueTest : TestBase
         {
             DimensionValues = ["string"],
             UnitAmount = "unit_amount",
+            ScalingFactor = "scaling_factor",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -178,6 +335,7 @@ public class MatrixWithAllocationConfigMatrixValueTest : TestBase
         {
             DimensionValues = ["string"],
             UnitAmount = "unit_amount",
+            ScalingFactor = "scaling_factor",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -189,6 +347,7 @@ public class MatrixWithAllocationConfigMatrixValueTest : TestBase
 
         List<string?> expectedDimensionValues = ["string"];
         string expectedUnitAmount = "unit_amount";
+        string expectedScalingFactor = "scaling_factor";
 
         Assert.Equal(expectedDimensionValues.Count, deserialized.DimensionValues.Count);
         for (int i = 0; i < expectedDimensionValues.Count; i++)
@@ -196,6 +355,7 @@ public class MatrixWithAllocationConfigMatrixValueTest : TestBase
             Assert.Equal(expectedDimensionValues[i], deserialized.DimensionValues[i]);
         }
         Assert.Equal(expectedUnitAmount, deserialized.UnitAmount);
+        Assert.Equal(expectedScalingFactor, deserialized.ScalingFactor);
     }
 
     [Fact]
@@ -205,6 +365,61 @@ public class MatrixWithAllocationConfigMatrixValueTest : TestBase
         {
             DimensionValues = ["string"],
             UnitAmount = "unit_amount",
+            ScalingFactor = "scaling_factor",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new MatrixWithAllocationConfigMatrixValue
+        {
+            DimensionValues = ["string"],
+            UnitAmount = "unit_amount",
+        };
+
+        Assert.Null(model.ScalingFactor);
+        Assert.False(model.RawData.ContainsKey("scaling_factor"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new MatrixWithAllocationConfigMatrixValue
+        {
+            DimensionValues = ["string"],
+            UnitAmount = "unit_amount",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new MatrixWithAllocationConfigMatrixValue
+        {
+            DimensionValues = ["string"],
+            UnitAmount = "unit_amount",
+
+            ScalingFactor = null,
+        };
+
+        Assert.Null(model.ScalingFactor);
+        Assert.True(model.RawData.ContainsKey("scaling_factor"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new MatrixWithAllocationConfigMatrixValue
+        {
+            DimensionValues = ["string"],
+            UnitAmount = "unit_amount",
+
+            ScalingFactor = null,
         };
 
         model.Validate();
@@ -217,6 +432,7 @@ public class MatrixWithAllocationConfigMatrixValueTest : TestBase
         {
             DimensionValues = ["string"],
             UnitAmount = "unit_amount",
+            ScalingFactor = "scaling_factor",
         };
 
         MatrixWithAllocationConfigMatrixValue copied = new(model);

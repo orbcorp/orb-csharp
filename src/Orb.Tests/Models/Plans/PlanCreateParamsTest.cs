@@ -61,7 +61,12 @@ public class PlanCreateParamsTest : TestBase
                         ],
                         ModelType = ModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -79,7 +84,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -102,7 +107,12 @@ public class PlanCreateParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = Models::NewPlanUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -120,7 +130,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -230,7 +240,12 @@ public class PlanCreateParamsTest : TestBase
                     ],
                     ModelType = ModelType.Unit,
                     Name = "Annual fee",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                     BillableMetricID = "billable_metric_id",
                     BilledInAdvance = true,
                     BillingCycleConfiguration = new()
@@ -248,7 +263,7 @@ public class PlanCreateParamsTest : TestBase
                     Currency = "currency",
                     DimensionalPriceConfiguration = new()
                     {
-                        DimensionValues = ["string"],
+                        DimensionValues = ["x"],
                         DimensionalPriceGroupID = "dimensional_price_group_id",
                         ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                     },
@@ -271,7 +286,12 @@ public class PlanCreateParamsTest : TestBase
                     ItemID = "item_id",
                     ModelType = Models::NewPlanUnitPriceModelType.Unit,
                     Name = "Annual fee",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                     BillableMetricID = "billable_metric_id",
                     BilledInAdvance = true,
                     BillingCycleConfiguration = new()
@@ -289,7 +309,7 @@ public class PlanCreateParamsTest : TestBase
                     Currency = "currency",
                     DimensionalPriceConfiguration = new()
                     {
-                        DimensionValues = ["string"],
+                        DimensionValues = ["x"],
                         DimensionalPriceGroupID = "dimensional_price_group_id",
                         ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                     },
@@ -436,7 +456,12 @@ public class PlanCreateParamsTest : TestBase
                         ],
                         ModelType = ModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -454,7 +479,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -477,7 +502,12 @@ public class PlanCreateParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = Models::NewPlanUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -495,7 +525,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -613,7 +643,12 @@ public class PlanCreateParamsTest : TestBase
                         ],
                         ModelType = ModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -631,7 +666,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -654,7 +689,12 @@ public class PlanCreateParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = Models::NewPlanUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -672,7 +712,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -793,7 +833,12 @@ public class PlanCreateParamsTest : TestBase
                         ],
                         ModelType = ModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -811,7 +856,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -834,7 +879,12 @@ public class PlanCreateParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = Models::NewPlanUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -852,7 +902,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -940,7 +990,12 @@ public class PlanCreateParamsTest : TestBase
                         ],
                         ModelType = ModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -958,7 +1013,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -981,7 +1036,12 @@ public class PlanCreateParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = Models::NewPlanUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -999,7 +1059,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -1095,7 +1155,12 @@ public class PlanCreateParamsTest : TestBase
                         ],
                         ModelType = ModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -1113,7 +1178,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -1136,7 +1201,12 @@ public class PlanCreateParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = Models::NewPlanUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -1154,7 +1224,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -1230,7 +1300,12 @@ public class PlanCreateParamsTest : TestBase
                         ],
                         ModelType = ModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -1248,7 +1323,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -1271,7 +1346,12 @@ public class PlanCreateParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = Models::NewPlanUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -1289,7 +1369,7 @@ public class PlanCreateParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -1406,7 +1486,12 @@ public class PriceTest : TestBase
                 ],
                 ModelType = ModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -1424,7 +1509,7 @@ public class PriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1447,7 +1532,12 @@ public class PriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Models::NewPlanUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -1465,7 +1555,7 @@ public class PriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1523,7 +1613,12 @@ public class PriceTest : TestBase
             ],
             ModelType = ModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -1540,7 +1635,7 @@ public class PriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1563,7 +1658,12 @@ public class PriceTest : TestBase
             ItemID = "item_id",
             ModelType = Models::NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -1580,7 +1680,7 @@ public class PriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1648,7 +1748,12 @@ public class PriceTest : TestBase
                 ],
                 ModelType = ModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -1666,7 +1771,7 @@ public class PriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1689,7 +1794,12 @@ public class PriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Models::NewPlanUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -1707,7 +1817,7 @@ public class PriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1776,7 +1886,12 @@ public class PriceTest : TestBase
                 ],
                 ModelType = ModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -1794,7 +1909,7 @@ public class PriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1817,7 +1932,12 @@ public class PriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Models::NewPlanUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -1835,7 +1955,7 @@ public class PriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1897,7 +2017,12 @@ public class PriceTest : TestBase
             ],
             ModelType = ModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -1914,7 +2039,7 @@ public class PriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1937,7 +2062,12 @@ public class PriceTest : TestBase
             ItemID = "item_id",
             ModelType = Models::NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -1954,7 +2084,7 @@ public class PriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2022,7 +2152,12 @@ public class PriceTest : TestBase
                 ],
                 ModelType = ModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -2040,7 +2175,7 @@ public class PriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2063,7 +2198,12 @@ public class PriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Models::NewPlanUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -2081,7 +2221,7 @@ public class PriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2205,7 +2345,12 @@ public class PriceTest : TestBase
                 ],
                 ModelType = ModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -2223,7 +2368,7 @@ public class PriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2246,7 +2391,12 @@ public class PriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Models::NewPlanUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -2264,7 +2414,7 @@ public class PriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2308,7 +2458,12 @@ public class LicenseAllocationPriceTest : TestBase
             ],
             ModelType = ModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -2325,7 +2480,7 @@ public class LicenseAllocationPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2359,6 +2514,7 @@ public class LicenseAllocationPriceTest : TestBase
         {
             UnitAmount = "unit_amount",
             Prorated = true,
+            ScalingFactor = 0,
         };
         string expectedBillableMetricID = "billable_metric_id";
         bool expectedBilledInAdvance = true;
@@ -2377,7 +2533,7 @@ public class LicenseAllocationPriceTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -2444,7 +2600,12 @@ public class LicenseAllocationPriceTest : TestBase
             ],
             ModelType = ModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -2461,7 +2622,7 @@ public class LicenseAllocationPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2505,7 +2666,12 @@ public class LicenseAllocationPriceTest : TestBase
             ],
             ModelType = ModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -2522,7 +2688,7 @@ public class LicenseAllocationPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2563,6 +2729,7 @@ public class LicenseAllocationPriceTest : TestBase
         {
             UnitAmount = "unit_amount",
             Prorated = true,
+            ScalingFactor = 0,
         };
         string expectedBillableMetricID = "billable_metric_id";
         bool expectedBilledInAdvance = true;
@@ -2581,7 +2748,7 @@ public class LicenseAllocationPriceTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -2651,7 +2818,12 @@ public class LicenseAllocationPriceTest : TestBase
             ],
             ModelType = ModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -2668,7 +2840,7 @@ public class LicenseAllocationPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -2706,7 +2878,12 @@ public class LicenseAllocationPriceTest : TestBase
             ],
             ModelType = ModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
         };
 
         Assert.Null(model.BillableMetricID);
@@ -2757,7 +2934,12 @@ public class LicenseAllocationPriceTest : TestBase
             ],
             ModelType = ModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
         };
 
         model.Validate();
@@ -2781,7 +2963,12 @@ public class LicenseAllocationPriceTest : TestBase
             ],
             ModelType = ModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
 
             BillableMetricID = null,
             BilledInAdvance = null,
@@ -2847,7 +3034,12 @@ public class LicenseAllocationPriceTest : TestBase
             ],
             ModelType = ModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
 
             BillableMetricID = null,
             BilledInAdvance = null,
@@ -2886,7 +3078,12 @@ public class LicenseAllocationPriceTest : TestBase
             ],
             ModelType = ModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -2903,7 +3100,7 @@ public class LicenseAllocationPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3277,7 +3474,12 @@ public class PricePriceTest : TestBase
             ItemID = "item_id",
             ModelType = Models::NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -3294,7 +3496,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3351,7 +3553,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3396,7 +3598,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3448,7 +3650,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3493,7 +3695,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3523,7 +3725,16 @@ public class PricePriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = Models::NewPlanMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -3543,7 +3754,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3596,7 +3807,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3649,7 +3860,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3713,7 +3924,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3766,7 +3977,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3823,7 +4034,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3887,7 +4098,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3937,7 +4148,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3982,7 +4193,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4013,7 +4224,16 @@ public class PricePriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = Models::NewPlanMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -4033,7 +4253,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4102,7 +4322,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4148,7 +4368,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4193,7 +4413,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4243,7 +4463,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4293,7 +4513,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4344,7 +4564,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4404,7 +4624,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4454,7 +4674,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4511,7 +4731,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4565,7 +4785,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4619,7 +4839,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4681,7 +4901,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4745,7 +4965,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4802,7 +5022,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4852,7 +5072,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4903,7 +5123,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -4955,7 +5175,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5000,7 +5220,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5050,7 +5270,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5099,7 +5319,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5127,7 +5347,12 @@ public class PricePriceTest : TestBase
             ItemID = "item_id",
             ModelType = Models::NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -5144,7 +5369,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5207,7 +5432,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5258,7 +5483,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5316,7 +5541,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5367,7 +5592,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5403,7 +5628,16 @@ public class PricePriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = Models::NewPlanMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -5423,7 +5657,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5482,7 +5716,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5541,7 +5775,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5611,7 +5845,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5670,7 +5904,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5733,7 +5967,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5803,7 +6037,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5859,7 +6093,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5910,7 +6144,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5947,7 +6181,16 @@ public class PricePriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             ModelType = Models::NewPlanMatrixWithAllocationPriceModelType.MatrixWithAllocation,
             Name = "Annual fee",
@@ -5967,7 +6210,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6042,7 +6285,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6094,7 +6337,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6145,7 +6388,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6201,7 +6444,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6257,7 +6500,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6314,7 +6557,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6380,7 +6623,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6436,7 +6679,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6499,7 +6742,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6559,7 +6802,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6619,7 +6862,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6687,7 +6930,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6757,7 +7000,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6820,7 +7063,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6876,7 +7119,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6933,7 +7176,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6991,7 +7234,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7042,7 +7285,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7098,7 +7341,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7153,7 +7396,7 @@ public class PricePriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7214,7 +7457,7 @@ public class BulkWithFiltersTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7261,7 +7504,7 @@ public class BulkWithFiltersTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -7338,7 +7581,7 @@ public class BulkWithFiltersTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7397,7 +7640,7 @@ public class BulkWithFiltersTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7451,7 +7694,7 @@ public class BulkWithFiltersTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -7531,7 +7774,7 @@ public class BulkWithFiltersTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7756,7 +7999,7 @@ public class BulkWithFiltersTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -8256,7 +8499,7 @@ public class GroupedTieredMatrixTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -8309,7 +8552,7 @@ public class GroupedTieredMatrixTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -8391,7 +8634,7 @@ public class GroupedTieredMatrixTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -8455,7 +8698,7 @@ public class GroupedTieredMatrixTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -8515,7 +8758,7 @@ public class GroupedTieredMatrixTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -8600,7 +8843,7 @@ public class GroupedTieredMatrixTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -8850,7 +9093,7 @@ public class GroupedTieredMatrixTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -9324,7 +9567,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -9391,7 +9634,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -9488,7 +9731,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -9564,7 +9807,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -9638,7 +9881,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -9738,7 +9981,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -10048,7 +10291,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11074,7 +11317,7 @@ public class TieredWithProrationTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11116,7 +11359,7 @@ public class TieredWithProrationTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -11187,7 +11430,7 @@ public class TieredWithProrationTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11240,7 +11483,7 @@ public class TieredWithProrationTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11289,7 +11532,7 @@ public class TieredWithProrationTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -11363,7 +11606,7 @@ public class TieredWithProrationTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11558,7 +11801,7 @@ public class TieredWithProrationTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11936,7 +12179,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11984,7 +12227,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -12062,7 +12305,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12119,7 +12362,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12174,7 +12417,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -12255,7 +12498,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12470,7 +12713,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12777,7 +13020,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12825,7 +13068,7 @@ public class CumulativeGroupedAllocationTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -12903,7 +13146,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12960,7 +13203,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -13015,7 +13258,7 @@ public class CumulativeGroupedAllocationTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -13096,7 +13339,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -13311,7 +13554,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -13619,7 +13862,7 @@ public class DailyCreditAllowanceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -13666,7 +13909,7 @@ public class DailyCreditAllowanceTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -13742,7 +13985,7 @@ public class DailyCreditAllowanceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -13800,7 +14043,7 @@ public class DailyCreditAllowanceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -13854,7 +14097,7 @@ public class DailyCreditAllowanceTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -13933,7 +14176,7 @@ public class DailyCreditAllowanceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -14153,7 +14396,7 @@ public class DailyCreditAllowanceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -14587,7 +14830,7 @@ public class MeteredAllowanceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -14634,7 +14877,7 @@ public class MeteredAllowanceTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -14711,7 +14954,7 @@ public class MeteredAllowanceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -14770,7 +15013,7 @@ public class MeteredAllowanceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -14824,7 +15067,7 @@ public class MeteredAllowanceTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -14904,7 +15147,7 @@ public class MeteredAllowanceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -15129,7 +15372,7 @@ public class MeteredAllowanceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -15520,7 +15763,7 @@ public class PercentTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -15565,7 +15808,7 @@ public class PercentTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -15640,7 +15883,7 @@ public class PercentTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -15694,7 +15937,7 @@ public class PercentTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -15746,7 +15989,7 @@ public class PercentTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -15824,7 +16067,7 @@ public class PercentTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -16039,7 +16282,7 @@ public class PercentTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -16453,7 +16696,7 @@ public class EventOutputTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -16497,7 +16740,7 @@ public class EventOutputTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -16571,7 +16814,7 @@ public class EventOutputTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -16627,7 +16870,7 @@ public class EventOutputTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -16678,7 +16921,7 @@ public class EventOutputTest : TestBase
         string expectedCurrency = "currency";
         Models::NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -16755,7 +16998,7 @@ public class EventOutputTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -16965,7 +17208,7 @@ public class EventOutputTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },

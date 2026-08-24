@@ -51,7 +51,12 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = NewFloatingUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -68,7 +73,7 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                         },
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -124,7 +129,12 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                     ItemID = "item_id",
                     ModelType = NewFloatingUnitPriceModelType.Unit,
                     Name = "Annual fee",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                     BillableMetricID = "billable_metric_id",
                     BilledInAdvance = true,
                     BillingCycleConfiguration = new()
@@ -140,7 +150,7 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                     },
                     DimensionalPriceConfiguration = new()
                     {
-                        DimensionValues = ["string"],
+                        DimensionValues = ["x"],
                         DimensionalPriceGroupID = "dimensional_price_group_id",
                         ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                     },
@@ -254,7 +264,12 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = NewFloatingUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -271,7 +286,7 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                         },
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -336,7 +351,12 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = NewFloatingUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -353,7 +373,7 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                         },
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -442,7 +462,12 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = NewFloatingUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -459,7 +484,7 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                         },
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -722,7 +747,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -738,7 +768,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -774,7 +804,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -790,7 +825,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -846,7 +881,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -862,7 +902,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -909,7 +949,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -925,7 +970,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -969,7 +1014,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -985,7 +1035,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1046,7 +1096,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -1062,7 +1117,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1101,7 +1156,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -1117,7 +1177,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1157,7 +1217,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -1173,7 +1238,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1212,7 +1277,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -1228,7 +1298,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1271,7 +1341,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -1287,7 +1362,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1404,7 +1479,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -1420,7 +1500,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1456,7 +1536,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             ItemID = "item_id",
             ModelType = NewFloatingUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -1472,7 +1557,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1528,7 +1613,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1572,7 +1657,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1625,7 +1710,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1669,7 +1754,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1699,7 +1784,16 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -1718,7 +1812,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -1771,7 +1865,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1824,7 +1918,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1888,7 +1982,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1941,7 +2035,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -1999,7 +2093,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2063,7 +2157,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2113,7 +2207,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2158,7 +2252,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2192,8 +2286,14 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                     Dimensions = ["string"],
                     MatrixValues =
                     [
-                        new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+                        new()
+                        {
+                            DimensionValues = ["string"],
+                            UnitAmount = "unit_amount",
+                            ScalingFactor = "scaling_factor",
+                        },
                     ],
+                    ScalingFactor = "scaling_factor",
                 },
                 ModelType = NewFloatingMatrixWithAllocationPriceModelType.MatrixWithAllocation,
                 Name = "Annual fee",
@@ -2212,7 +2312,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2284,7 +2384,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2331,7 +2431,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2376,7 +2476,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2426,7 +2526,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2476,7 +2576,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2527,7 +2627,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2591,7 +2691,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2642,7 +2742,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2699,7 +2799,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2753,7 +2853,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2807,7 +2907,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2869,7 +2969,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2933,7 +3033,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -2990,7 +3090,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3041,7 +3141,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3096,7 +3196,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3149,7 +3249,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3198,7 +3298,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3248,7 +3348,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3298,7 +3398,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3326,7 +3426,12 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             ItemID = "item_id",
             ModelType = NewFloatingUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -3342,7 +3447,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3405,7 +3510,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3456,7 +3561,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3516,7 +3621,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3567,7 +3672,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3604,7 +3709,16 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             ModelType = NewFloatingMatrixPriceModelType.Matrix,
             Name = "Annual fee",
@@ -3623,7 +3737,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -3683,7 +3797,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3743,7 +3857,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3814,7 +3928,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3874,7 +3988,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3939,7 +4053,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4010,7 +4124,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4067,7 +4181,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4119,7 +4233,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4160,8 +4274,14 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                     Dimensions = ["string"],
                     MatrixValues =
                     [
-                        new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+                        new()
+                        {
+                            DimensionValues = ["string"],
+                            UnitAmount = "unit_amount",
+                            ScalingFactor = "scaling_factor",
+                        },
                     ],
+                    ScalingFactor = "scaling_factor",
                 },
                 ModelType = NewFloatingMatrixWithAllocationPriceModelType.MatrixWithAllocation,
                 Name = "Annual fee",
@@ -4180,7 +4300,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4259,7 +4379,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4313,7 +4433,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4365,7 +4485,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4422,7 +4542,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4479,7 +4599,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4537,7 +4657,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4608,7 +4728,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4666,7 +4786,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4730,7 +4850,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4791,7 +4911,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4852,7 +4972,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4921,7 +5041,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4992,7 +5112,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5056,7 +5176,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5114,7 +5234,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5176,7 +5296,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5236,7 +5356,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5292,7 +5412,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5349,7 +5469,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5406,7 +5526,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5468,7 +5588,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5519,7 +5639,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -5595,7 +5715,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5655,7 +5775,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -5714,7 +5834,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -5793,7 +5913,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6014,7 +6134,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6643,7 +6763,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6699,7 +6819,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -6780,7 +6900,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6845,7 +6965,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -6909,7 +7029,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -6993,7 +7113,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7239,7 +7359,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -7783,7 +7903,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7853,7 +7973,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -7952,7 +8072,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8032,7 +8152,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8110,7 +8230,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -8212,7 +8332,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8533,7 +8653,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -9657,7 +9777,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -9708,7 +9828,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -9786,7 +9906,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -9845,7 +9965,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -9904,7 +10024,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -9985,7 +10105,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -10201,7 +10321,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -10566,7 +10686,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -10617,7 +10737,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -10695,7 +10815,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -10754,7 +10874,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -10813,7 +10933,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -10894,7 +11014,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -11110,7 +11230,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
                 },
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -11474,7 +11594,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11524,7 +11644,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -11599,7 +11719,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11658,7 +11778,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -11716,7 +11836,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -11794,7 +11914,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12010,7 +12130,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12510,7 +12630,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12561,7 +12681,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -12637,7 +12757,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12697,7 +12817,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -12756,7 +12876,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -12835,7 +12955,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -13056,7 +13176,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -13501,7 +13621,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -13550,7 +13670,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -13623,7 +13743,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -13680,7 +13800,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -13737,7 +13857,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -13813,7 +13933,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -14019,7 +14139,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -14453,7 +14573,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -14501,7 +14621,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -14573,7 +14693,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -14629,7 +14749,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -14685,7 +14805,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
             };
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -14760,7 +14880,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -14961,7 +15081,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
             },
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },

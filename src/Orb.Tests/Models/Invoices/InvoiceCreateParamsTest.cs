@@ -27,7 +27,12 @@ public class InvoiceCreateParamsTest : TestBase
                     Name = "Line Item Name",
                     Quantity = 1,
                     StartDate = "2023-09-22",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                 },
             ],
             AutoCollection = true,
@@ -68,7 +73,12 @@ public class InvoiceCreateParamsTest : TestBase
                 Name = "Line Item Name",
                 Quantity = 1,
                 StartDate = "2023-09-22",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
             },
         ];
         bool expectedAutoCollection = true;
@@ -138,7 +148,12 @@ public class InvoiceCreateParamsTest : TestBase
                     Name = "Line Item Name",
                     Quantity = 1,
                     StartDate = "2023-09-22",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                 },
             ],
             AutoCollection = true,
@@ -187,7 +202,12 @@ public class InvoiceCreateParamsTest : TestBase
                     Name = "Line Item Name",
                     Quantity = 1,
                     StartDate = "2023-09-22",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                 },
             ],
             AutoCollection = true,
@@ -239,7 +259,12 @@ public class InvoiceCreateParamsTest : TestBase
                     Name = "Line Item Name",
                     Quantity = 1,
                     StartDate = "2023-09-22",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                 },
             ],
             WillAutoIssue = false,
@@ -280,7 +305,12 @@ public class InvoiceCreateParamsTest : TestBase
                     Name = "Line Item Name",
                     Quantity = 1,
                     StartDate = "2023-09-22",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                 },
             ],
             WillAutoIssue = false,
@@ -330,7 +360,12 @@ public class InvoiceCreateParamsTest : TestBase
                     Name = "Line Item Name",
                     Quantity = 1,
                     StartDate = "2023-09-22",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                 },
             ],
         };
@@ -357,7 +392,12 @@ public class InvoiceCreateParamsTest : TestBase
                     Name = "Line Item Name",
                     Quantity = 1,
                     StartDate = "2023-09-22",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                 },
             ],
             AutoCollection = true,
@@ -405,7 +445,12 @@ public class LineItemTest : TestBase
             Name = "Line Item Name",
             Quantity = 1,
             StartDate = "2023-09-22",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
         };
 
         string expectedEndDate = "2023-09-22";
@@ -418,6 +463,7 @@ public class LineItemTest : TestBase
         {
             UnitAmount = "unit_amount",
             Prorated = true,
+            ScalingFactor = 0,
         };
 
         Assert.Equal(expectedEndDate, model.EndDate);
@@ -440,7 +486,12 @@ public class LineItemTest : TestBase
             Name = "Line Item Name",
             Quantity = 1,
             StartDate = "2023-09-22",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -460,7 +511,12 @@ public class LineItemTest : TestBase
             Name = "Line Item Name",
             Quantity = 1,
             StartDate = "2023-09-22",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -480,6 +536,7 @@ public class LineItemTest : TestBase
         {
             UnitAmount = "unit_amount",
             Prorated = true,
+            ScalingFactor = 0,
         };
 
         Assert.Equal(expectedEndDate, deserialized.EndDate);
@@ -502,7 +559,12 @@ public class LineItemTest : TestBase
             Name = "Line Item Name",
             Quantity = 1,
             StartDate = "2023-09-22",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
         };
 
         model.Validate();
@@ -519,7 +581,12 @@ public class LineItemTest : TestBase
             Name = "Line Item Name",
             Quantity = 1,
             StartDate = "2023-09-22",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
         };
 
         LineItem copied = new(model);

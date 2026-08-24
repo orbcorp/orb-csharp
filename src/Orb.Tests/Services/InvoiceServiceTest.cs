@@ -24,7 +24,12 @@ public class InvoiceServiceTest : TestBase
                         Name = "Line Item Name",
                         Quantity = 1,
                         StartDate = "2023-09-22",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                     },
                 ],
             },

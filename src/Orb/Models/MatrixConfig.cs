@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -65,6 +66,20 @@ public sealed record class MatrixConfig : JsonModel
         }
     }
 
+    /// <summary>
+    /// Optional multiplier applied to default-bucket quantity before default_unit_amount.
+    /// </summary>
+    [Obsolete("deprecated")]
+    public double? ScalingFactor
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("scaling_factor");
+        }
+        init { this._rawData.Set("scaling_factor", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -74,6 +89,7 @@ public sealed record class MatrixConfig : JsonModel
         {
             item.Validate();
         }
+        _ = this.ScalingFactor;
     }
 
     public MatrixConfig() { }

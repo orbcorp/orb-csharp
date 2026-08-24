@@ -112,7 +112,12 @@ public class PriceTest : TestBase
             PlanPhaseOrder = 0,
             PriceType = UnitPriceType.UsagePrice,
             ReplacesPriceID = "replaces_price_id",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             DimensionalPriceConfiguration = new()
             {
                 DimensionValues = ["string"],
@@ -696,7 +701,16 @@ public class PriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             Maximum = new()
             {
@@ -1852,7 +1866,16 @@ public class PriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             Maximum = new()
             {
@@ -4557,7 +4580,12 @@ public class PriceTest : TestBase
             PlanPhaseOrder = 0,
             PriceType = UnitPriceType.UsagePrice,
             ReplacesPriceID = "replaces_price_id",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             DimensionalPriceConfiguration = new()
             {
                 DimensionValues = ["string"],
@@ -5156,7 +5184,16 @@ public class PriceTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             Maximum = new()
             {
@@ -6339,7 +6376,16 @@ public class PriceTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             Maximum = new()
             {
@@ -9110,7 +9156,12 @@ public class UnitTest : TestBase
             PlanPhaseOrder = 0,
             PriceType = UnitPriceType.UsagePrice,
             ReplacesPriceID = "replaces_price_id",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             DimensionalPriceConfiguration = new()
             {
                 DimensionValues = ["string"],
@@ -9231,7 +9282,12 @@ public class UnitTest : TestBase
         long expectedPlanPhaseOrder = 0;
         ApiEnum<string, UnitPriceType> expectedPriceType = UnitPriceType.UsagePrice;
         string expectedReplacesPriceID = "replaces_price_id";
-        UnitConfig expectedUnitConfig = new() { UnitAmount = "unit_amount", Prorated = true };
+        UnitConfig expectedUnitConfig = new()
+        {
+            UnitAmount = "unit_amount",
+            Prorated = true,
+            ScalingFactor = 0,
+        };
         DimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
             DimensionValues = ["string"],
@@ -9390,7 +9446,12 @@ public class UnitTest : TestBase
             PlanPhaseOrder = 0,
             PriceType = UnitPriceType.UsagePrice,
             ReplacesPriceID = "replaces_price_id",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             DimensionalPriceConfiguration = new()
             {
                 DimensionValues = ["string"],
@@ -9513,7 +9574,12 @@ public class UnitTest : TestBase
             PlanPhaseOrder = 0,
             PriceType = UnitPriceType.UsagePrice,
             ReplacesPriceID = "replaces_price_id",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             DimensionalPriceConfiguration = new()
             {
                 DimensionValues = ["string"],
@@ -9638,7 +9704,12 @@ public class UnitTest : TestBase
         long expectedPlanPhaseOrder = 0;
         ApiEnum<string, UnitPriceType> expectedPriceType = UnitPriceType.UsagePrice;
         string expectedReplacesPriceID = "replaces_price_id";
-        UnitConfig expectedUnitConfig = new() { UnitAmount = "unit_amount", Prorated = true };
+        UnitConfig expectedUnitConfig = new()
+        {
+            UnitAmount = "unit_amount",
+            Prorated = true,
+            ScalingFactor = 0,
+        };
         DimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
             DimensionValues = ["string"],
@@ -9800,7 +9871,12 @@ public class UnitTest : TestBase
             PlanPhaseOrder = 0,
             PriceType = UnitPriceType.UsagePrice,
             ReplacesPriceID = "replaces_price_id",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             DimensionalPriceConfiguration = new()
             {
                 DimensionValues = ["string"],
@@ -9920,7 +9996,12 @@ public class UnitTest : TestBase
             PlanPhaseOrder = 0,
             PriceType = UnitPriceType.UsagePrice,
             ReplacesPriceID = "replaces_price_id",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
         };
 
         Assert.Null(model.DimensionalPriceConfiguration);
@@ -10032,7 +10113,12 @@ public class UnitTest : TestBase
             PlanPhaseOrder = 0,
             PriceType = UnitPriceType.UsagePrice,
             ReplacesPriceID = "replaces_price_id",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
         };
 
         model.Validate();
@@ -10141,7 +10227,12 @@ public class UnitTest : TestBase
             PlanPhaseOrder = 0,
             PriceType = UnitPriceType.UsagePrice,
             ReplacesPriceID = "replaces_price_id",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
 
             DimensionalPriceConfiguration = null,
             LicenseType = null,
@@ -10256,7 +10347,12 @@ public class UnitTest : TestBase
             PlanPhaseOrder = 0,
             PriceType = UnitPriceType.UsagePrice,
             ReplacesPriceID = "replaces_price_id",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
 
             DimensionalPriceConfiguration = null,
             LicenseType = null,
@@ -10368,7 +10464,12 @@ public class UnitTest : TestBase
             PlanPhaseOrder = 0,
             PriceType = UnitPriceType.UsagePrice,
             ReplacesPriceID = "replaces_price_id",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             DimensionalPriceConfiguration = new()
             {
                 DimensionValues = ["string"],
@@ -19478,7 +19579,16 @@ public class MatrixTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             Maximum = new()
             {
@@ -19604,7 +19714,16 @@ public class MatrixTest : TestBase
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+            ScalingFactor = 0,
         };
         Maximum expectedMaximum = new()
         {
@@ -19769,7 +19888,16 @@ public class MatrixTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             Maximum = new()
             {
@@ -19897,7 +20025,16 @@ public class MatrixTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             Maximum = new()
             {
@@ -20027,7 +20164,16 @@ public class MatrixTest : TestBase
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+            ScalingFactor = 0,
         };
         Maximum expectedMaximum = new()
         {
@@ -20195,7 +20341,16 @@ public class MatrixTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             Maximum = new()
             {
@@ -20320,7 +20475,16 @@ public class MatrixTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             Maximum = new()
             {
@@ -20437,7 +20601,16 @@ public class MatrixTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             Maximum = new()
             {
@@ -20551,7 +20724,16 @@ public class MatrixTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             Maximum = new()
             {
@@ -20671,7 +20853,16 @@ public class MatrixTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             Maximum = new()
             {
@@ -20788,7 +20979,16 @@ public class MatrixTest : TestBase
             {
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = 0,
+                    },
+                ],
+                ScalingFactor = 0,
             },
             Maximum = new()
             {
@@ -39996,7 +40196,16 @@ public class MatrixWithAllocationTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             Maximum = new()
             {
@@ -40125,7 +40334,16 @@ public class MatrixWithAllocationTest : TestBase
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+            ScalingFactor = "scaling_factor",
         };
         Maximum expectedMaximum = new()
         {
@@ -40292,7 +40510,16 @@ public class MatrixWithAllocationTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             Maximum = new()
             {
@@ -40424,7 +40651,16 @@ public class MatrixWithAllocationTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             Maximum = new()
             {
@@ -40560,7 +40796,16 @@ public class MatrixWithAllocationTest : TestBase
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = "scaling_factor",
+                },
+            ],
+            ScalingFactor = "scaling_factor",
         };
         Maximum expectedMaximum = new()
         {
@@ -40730,7 +40975,16 @@ public class MatrixWithAllocationTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             Maximum = new()
             {
@@ -40856,7 +41110,16 @@ public class MatrixWithAllocationTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             Maximum = new()
             {
@@ -40974,7 +41237,16 @@ public class MatrixWithAllocationTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             Maximum = new()
             {
@@ -41089,7 +41361,16 @@ public class MatrixWithAllocationTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             Maximum = new()
             {
@@ -41210,7 +41491,16 @@ public class MatrixWithAllocationTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             Maximum = new()
             {
@@ -41328,7 +41618,16 @@ public class MatrixWithAllocationTest : TestBase
                 Allocation = "allocation",
                 DefaultUnitAmount = "default_unit_amount",
                 Dimensions = ["string"],
-                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+                MatrixValues =
+                [
+                    new()
+                    {
+                        DimensionValues = ["string"],
+                        UnitAmount = "unit_amount",
+                        ScalingFactor = "scaling_factor",
+                    },
+                ],
+                ScalingFactor = "scaling_factor",
             },
             Maximum = new()
             {

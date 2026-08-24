@@ -14,15 +14,30 @@ public class MatrixConfigTest : TestBase
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+            ScalingFactor = 0,
         };
 
         string expectedDefaultUnitAmount = "default_unit_amount";
         List<string?> expectedDimensions = ["string"];
         List<MatrixValue> expectedMatrixValues =
         [
-            new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+            new()
+            {
+                DimensionValues = ["string"],
+                UnitAmount = "unit_amount",
+                ScalingFactor = 0,
+            },
         ];
+        double expectedScalingFactor = 0;
 
         Assert.Equal(expectedDefaultUnitAmount, model.DefaultUnitAmount);
         Assert.Equal(expectedDimensions.Count, model.Dimensions.Count);
@@ -35,6 +50,7 @@ public class MatrixConfigTest : TestBase
         {
             Assert.Equal(expectedMatrixValues[i], model.MatrixValues[i]);
         }
+        Assert.Equal(expectedScalingFactor, model.ScalingFactor);
     }
 
     [Fact]
@@ -44,7 +60,16 @@ public class MatrixConfigTest : TestBase
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+            ScalingFactor = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -63,7 +88,16 @@ public class MatrixConfigTest : TestBase
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+            ScalingFactor = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -77,8 +111,14 @@ public class MatrixConfigTest : TestBase
         List<string?> expectedDimensions = ["string"];
         List<MatrixValue> expectedMatrixValues =
         [
-            new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+            new()
+            {
+                DimensionValues = ["string"],
+                UnitAmount = "unit_amount",
+                ScalingFactor = 0,
+            },
         ];
+        double expectedScalingFactor = 0;
 
         Assert.Equal(expectedDefaultUnitAmount, deserialized.DefaultUnitAmount);
         Assert.Equal(expectedDimensions.Count, deserialized.Dimensions.Count);
@@ -91,6 +131,7 @@ public class MatrixConfigTest : TestBase
         {
             Assert.Equal(expectedMatrixValues[i], deserialized.MatrixValues[i]);
         }
+        Assert.Equal(expectedScalingFactor, deserialized.ScalingFactor);
     }
 
     [Fact]
@@ -100,7 +141,106 @@ public class MatrixConfigTest : TestBase
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+            ScalingFactor = 0,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new MatrixConfig
+        {
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["string"],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+        };
+
+        Assert.Null(model.ScalingFactor);
+        Assert.False(model.RawData.ContainsKey("scaling_factor"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new MatrixConfig
+        {
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["string"],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new MatrixConfig
+        {
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["string"],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+
+            ScalingFactor = null,
+        };
+
+        Assert.Null(model.ScalingFactor);
+        Assert.True(model.RawData.ContainsKey("scaling_factor"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new MatrixConfig
+        {
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["string"],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+
+            ScalingFactor = null,
         };
 
         model.Validate();
@@ -113,7 +253,16 @@ public class MatrixConfigTest : TestBase
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimensions = ["string"],
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            MatrixValues =
+            [
+                new()
+                {
+                    DimensionValues = ["string"],
+                    UnitAmount = "unit_amount",
+                    ScalingFactor = 0,
+                },
+            ],
+            ScalingFactor = 0,
         };
 
         MatrixConfig copied = new(model);

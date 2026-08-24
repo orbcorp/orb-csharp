@@ -101,7 +101,12 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -119,7 +124,7 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -248,7 +253,12 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -266,7 +276,7 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -378,7 +388,12 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                     ItemID = "item_id",
                     ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                     Name = "Annual fee",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                     BillableMetricID = "billable_metric_id",
                     BilledInAdvance = true,
                     BillingCycleConfiguration = new()
@@ -395,7 +410,7 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                     Currency = "currency",
                     DimensionalPriceConfiguration = new()
                     {
-                        DimensionValues = ["string"],
+                        DimensionValues = ["x"],
                         DimensionalPriceGroupID = "dimensional_price_group_id",
                         ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                     },
@@ -528,7 +543,12 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                     ItemID = "item_id",
                     ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                     Name = "Annual fee",
-                    UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                    UnitConfig = new()
+                    {
+                        UnitAmount = "unit_amount",
+                        Prorated = true,
+                        ScalingFactor = 0,
+                    },
                     BillableMetricID = "billable_metric_id",
                     BilledInAdvance = true,
                     BillingCycleConfiguration = new()
@@ -545,7 +565,7 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                     Currency = "currency",
                     DimensionalPriceConfiguration = new()
                     {
-                        DimensionValues = ["string"],
+                        DimensionValues = ["x"],
                         DimensionalPriceGroupID = "dimensional_price_group_id",
                         ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                     },
@@ -913,7 +933,12 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -931,7 +956,7 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -1060,7 +1085,12 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                         ItemID = "item_id",
                         ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                         Name = "Annual fee",
-                        UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
                         BillableMetricID = "billable_metric_id",
                         BilledInAdvance = true,
                         BillingCycleConfiguration = new()
@@ -1078,7 +1108,7 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                         Currency = "currency",
                         DimensionalPriceConfiguration = new()
                         {
-                            DimensionValues = ["string"],
+                            DimensionValues = ["x"],
                             DimensionalPriceGroupID = "dimensional_price_group_id",
                             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                         },
@@ -3401,7 +3431,12 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -3418,7 +3453,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3489,7 +3524,12 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -3506,7 +3546,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3605,7 +3645,12 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -3622,7 +3667,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3707,7 +3752,12 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -3724,7 +3774,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3803,7 +3853,12 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -3820,7 +3875,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -3924,7 +3979,12 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -3941,7 +4001,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4119,7 +4179,12 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -4136,7 +4201,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4174,7 +4239,12 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -4191,7 +4261,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4249,7 +4319,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4295,7 +4365,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4349,7 +4419,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4395,7 +4465,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4428,8 +4498,14 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                     Dimensions = ["string"],
                     MatrixValues =
                     [
-                        new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+                        new()
+                        {
+                            DimensionValues = ["string"],
+                            UnitAmount = "unit_amount",
+                            ScalingFactor = 0,
+                        },
                     ],
+                    ScalingFactor = 0,
                 },
                 ModelType = Subscriptions::NewSubscriptionMatrixPriceModelType.Matrix,
                 Name = "Annual fee",
@@ -4449,7 +4525,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4504,7 +4580,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4558,7 +4634,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4624,7 +4700,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4678,7 +4754,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4737,7 +4813,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4802,7 +4878,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4854,7 +4930,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4901,7 +4977,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -4935,8 +5011,14 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                     Dimensions = ["string"],
                     MatrixValues =
                     [
-                        new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+                        new()
+                        {
+                            DimensionValues = ["string"],
+                            UnitAmount = "unit_amount",
+                            ScalingFactor = "scaling_factor",
+                        },
                     ],
+                    ScalingFactor = "scaling_factor",
                 },
                 ModelType =
                     Subscriptions::NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
@@ -4957,7 +5039,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5030,7 +5112,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5078,7 +5160,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5125,7 +5207,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5177,7 +5259,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5229,7 +5311,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5282,7 +5364,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5348,7 +5430,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5400,7 +5482,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5459,7 +5541,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5515,7 +5597,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5571,7 +5653,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5635,7 +5717,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5701,7 +5783,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5760,7 +5842,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5812,7 +5894,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5868,7 +5950,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5922,7 +6004,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -5973,7 +6055,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6025,7 +6107,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6076,7 +6158,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6105,7 +6187,12 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -6122,7 +6209,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6187,7 +6274,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6240,7 +6327,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6301,7 +6388,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6354,7 +6441,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6394,8 +6481,14 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                     Dimensions = ["string"],
                     MatrixValues =
                     [
-                        new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+                        new()
+                        {
+                            DimensionValues = ["string"],
+                            UnitAmount = "unit_amount",
+                            ScalingFactor = 0,
+                        },
                     ],
+                    ScalingFactor = 0,
                 },
                 ModelType = Subscriptions::NewSubscriptionMatrixPriceModelType.Matrix,
                 Name = "Annual fee",
@@ -6415,7 +6508,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6477,7 +6570,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6538,7 +6631,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6611,7 +6704,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6672,7 +6765,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6738,7 +6831,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6810,7 +6903,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6869,7 +6962,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6923,7 +7016,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -6964,8 +7057,14 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                     Dimensions = ["string"],
                     MatrixValues =
                     [
-                        new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+                        new()
+                        {
+                            DimensionValues = ["string"],
+                            UnitAmount = "unit_amount",
+                            ScalingFactor = "scaling_factor",
+                        },
                     ],
+                    ScalingFactor = "scaling_factor",
                 },
                 ModelType =
                     Subscriptions::NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
@@ -6986,7 +7085,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7066,7 +7165,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7121,7 +7220,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7175,7 +7274,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7234,7 +7333,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7293,7 +7392,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7353,7 +7452,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7426,7 +7525,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7485,7 +7584,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7551,7 +7650,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7614,7 +7713,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7677,7 +7776,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7748,7 +7847,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7821,7 +7920,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7887,7 +7986,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -7946,7 +8045,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8009,7 +8108,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8070,7 +8169,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8128,7 +8227,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8187,7 +8286,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8245,7 +8344,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8309,7 +8408,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8361,7 +8460,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -8440,7 +8539,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8502,7 +8601,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8562,7 +8661,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -8644,7 +8743,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -8879,7 +8978,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -9526,7 +9625,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -9583,7 +9682,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -9667,7 +9766,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -9734,7 +9833,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -9799,7 +9898,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -9886,7 +9985,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -10146,7 +10245,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -10692,7 +10791,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -10763,7 +10862,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -10864,7 +10963,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -10945,7 +11044,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -11024,7 +11123,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -11128,7 +11227,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -11458,7 +11557,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -12578,7 +12677,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -12622,7 +12721,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -12695,7 +12794,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -12751,7 +12850,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -12803,7 +12902,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -12879,7 +12978,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -13084,7 +13183,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -13532,7 +13631,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -13584,7 +13683,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -13664,7 +13763,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -13724,7 +13823,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -13784,7 +13883,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -13867,7 +13966,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -14092,7 +14191,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -14458,7 +14557,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -14510,7 +14609,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -14590,7 +14689,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -14650,7 +14749,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -14710,7 +14809,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -14793,7 +14892,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -15018,7 +15117,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -15387,7 +15486,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -15438,7 +15537,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -15519,7 +15618,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -15583,7 +15682,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -15642,7 +15741,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -15726,7 +15825,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -15971,7 +16070,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -16472,7 +16571,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -16524,7 +16623,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -16603,7 +16702,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -16665,7 +16764,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -16725,7 +16824,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -16807,7 +16906,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -17042,7 +17141,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -17497,7 +17596,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -17547,7 +17646,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -17623,7 +17722,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -17682,7 +17781,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -17740,7 +17839,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -17819,7 +17918,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -18039,7 +18138,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -18527,7 +18626,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -18576,7 +18675,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -18651,7 +18750,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -18709,7 +18808,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -18766,7 +18865,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -18844,7 +18943,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -19059,7 +19158,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -21781,7 +21880,12 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -21798,7 +21902,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -21868,7 +21972,12 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -21885,7 +21994,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -21982,7 +22091,12 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -21999,7 +22113,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22083,7 +22197,12 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -22100,7 +22219,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22178,7 +22297,12 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -22195,7 +22319,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22297,7 +22421,12 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -22314,7 +22443,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22489,7 +22618,12 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -22506,7 +22640,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22543,7 +22677,12 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -22560,7 +22699,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22618,7 +22757,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22664,7 +22803,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22718,7 +22857,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22764,7 +22903,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22797,8 +22936,14 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                     Dimensions = ["string"],
                     MatrixValues =
                     [
-                        new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+                        new()
+                        {
+                            DimensionValues = ["string"],
+                            UnitAmount = "unit_amount",
+                            ScalingFactor = 0,
+                        },
                     ],
+                    ScalingFactor = 0,
                 },
                 ModelType = Subscriptions::NewSubscriptionMatrixPriceModelType.Matrix,
                 Name = "Annual fee",
@@ -22818,7 +22963,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22873,7 +23018,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22927,7 +23072,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -22993,7 +23138,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23047,7 +23192,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23106,7 +23251,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23171,7 +23316,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23223,7 +23368,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23270,7 +23415,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23304,8 +23449,14 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                     Dimensions = ["string"],
                     MatrixValues =
                     [
-                        new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+                        new()
+                        {
+                            DimensionValues = ["string"],
+                            UnitAmount = "unit_amount",
+                            ScalingFactor = "scaling_factor",
+                        },
                     ],
+                    ScalingFactor = "scaling_factor",
                 },
                 ModelType =
                     Subscriptions::NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
@@ -23326,7 +23477,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23399,7 +23550,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23447,7 +23598,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23494,7 +23645,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23546,7 +23697,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23598,7 +23749,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23651,7 +23802,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23717,7 +23868,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23769,7 +23920,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23828,7 +23979,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23884,7 +24035,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -23940,7 +24091,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24004,7 +24155,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24070,7 +24221,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24129,7 +24280,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24181,7 +24332,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24237,7 +24388,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24291,7 +24442,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24342,7 +24493,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24394,7 +24545,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24445,7 +24596,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24474,7 +24625,12 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
-                UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+                UnitConfig = new()
+                {
+                    UnitAmount = "unit_amount",
+                    Prorated = true,
+                    ScalingFactor = 0,
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -24491,7 +24647,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24556,7 +24712,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24609,7 +24765,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24670,7 +24826,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24723,7 +24879,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24763,8 +24919,14 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                     Dimensions = ["string"],
                     MatrixValues =
                     [
-                        new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+                        new()
+                        {
+                            DimensionValues = ["string"],
+                            UnitAmount = "unit_amount",
+                            ScalingFactor = 0,
+                        },
                     ],
+                    ScalingFactor = 0,
                 },
                 ModelType = Subscriptions::NewSubscriptionMatrixPriceModelType.Matrix,
                 Name = "Annual fee",
@@ -24784,7 +24946,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24846,7 +25008,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24907,7 +25069,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -24980,7 +25142,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25041,7 +25203,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25107,7 +25269,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25179,7 +25341,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25238,7 +25400,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25292,7 +25454,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25333,8 +25495,14 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                     Dimensions = ["string"],
                     MatrixValues =
                     [
-                        new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
+                        new()
+                        {
+                            DimensionValues = ["string"],
+                            UnitAmount = "unit_amount",
+                            ScalingFactor = "scaling_factor",
+                        },
                     ],
+                    ScalingFactor = "scaling_factor",
                 },
                 ModelType =
                     Subscriptions::NewSubscriptionMatrixWithAllocationPriceModelType.MatrixWithAllocation,
@@ -25355,7 +25523,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25435,7 +25603,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25490,7 +25658,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25544,7 +25712,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25603,7 +25771,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25662,7 +25830,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25722,7 +25890,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25795,7 +25963,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25854,7 +26022,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25920,7 +26088,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -25983,7 +26151,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26046,7 +26214,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26117,7 +26285,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26190,7 +26358,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26256,7 +26424,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26315,7 +26483,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26378,7 +26546,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26439,7 +26607,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26497,7 +26665,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26556,7 +26724,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26614,7 +26782,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26678,7 +26846,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26730,7 +26898,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -26809,7 +26977,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26871,7 +27039,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -26931,7 +27099,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -27013,7 +27181,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -27248,7 +27416,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -27896,7 +28064,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -27953,7 +28121,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -28037,7 +28205,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -28104,7 +28272,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -28169,7 +28337,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -28256,7 +28424,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -28516,7 +28684,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -29062,7 +29230,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -29133,7 +29301,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -29234,7 +29402,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -29315,7 +29483,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -29394,7 +29562,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -29498,7 +29666,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -29828,7 +29996,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -30948,7 +31116,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -30992,7 +31160,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -31065,7 +31233,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -31121,7 +31289,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -31173,7 +31341,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -31249,7 +31417,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -31454,7 +31622,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -31902,7 +32070,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -31954,7 +32122,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -32034,7 +32202,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -32094,7 +32262,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -32154,7 +32322,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -32237,7 +32405,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -32462,7 +32630,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -32828,7 +32996,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -32880,7 +33048,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -32960,7 +33128,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -33020,7 +33188,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -33080,7 +33248,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -33163,7 +33331,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -33388,7 +33556,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -33758,7 +33926,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -33809,7 +33977,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -33890,7 +34058,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -33954,7 +34122,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -34013,7 +34181,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -34097,7 +34265,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -34342,7 +34510,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -34843,7 +35011,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -34895,7 +35063,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -34974,7 +35142,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -35036,7 +35204,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -35096,7 +35264,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -35178,7 +35346,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -35413,7 +35581,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -35869,7 +36037,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -35919,7 +36087,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -35995,7 +36163,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -36054,7 +36222,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -36112,7 +36280,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -36191,7 +36359,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -36411,7 +36579,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -36903,7 +37071,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -36952,7 +37120,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -37028,7 +37196,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -37087,7 +37255,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -37144,7 +37312,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -37223,7 +37391,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },
@@ -37443,7 +37611,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
                 Currency = "currency",
                 DimensionalPriceConfiguration = new()
                 {
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     DimensionalPriceGroupID = "dimensional_price_group_id",
                     ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
                 },

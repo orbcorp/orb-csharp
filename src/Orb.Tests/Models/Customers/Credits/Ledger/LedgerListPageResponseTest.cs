@@ -305,6 +305,7 @@ public class LedgerListPageResponseTest : TestBase
                                         {
                                             UnitAmount = "unit_amount",
                                             Prorated = true,
+                                            ScalingFactor = 0,
                                         },
                                         DimensionalPriceConfiguration = new()
                                         {
@@ -702,6 +703,7 @@ public class LedgerListPageResponseTest : TestBase
                                     {
                                         UnitAmount = "unit_amount",
                                         Prorated = true,
+                                        ScalingFactor = 0,
                                     },
                                     DimensionalPriceConfiguration = new()
                                     {
@@ -1123,6 +1125,7 @@ public class LedgerListPageResponseTest : TestBase
                                         {
                                             UnitAmount = "unit_amount",
                                             Prorated = true,
+                                            ScalingFactor = 0,
                                         },
                                         DimensionalPriceConfiguration = new()
                                         {
@@ -1542,6 +1545,7 @@ public class LedgerListPageResponseTest : TestBase
                                         {
                                             UnitAmount = "unit_amount",
                                             Prorated = true,
+                                            ScalingFactor = 0,
                                         },
                                         DimensionalPriceConfiguration = new()
                                         {
@@ -1946,6 +1950,7 @@ public class LedgerListPageResponseTest : TestBase
                                     {
                                         UnitAmount = "unit_amount",
                                         Prorated = true,
+                                        ScalingFactor = 0,
                                     },
                                     DimensionalPriceConfiguration = new()
                                     {
@@ -2367,6 +2372,7 @@ public class LedgerListPageResponseTest : TestBase
                                         {
                                             UnitAmount = "unit_amount",
                                             Prorated = true,
+                                            ScalingFactor = 0,
                                         },
                                         DimensionalPriceConfiguration = new()
                                         {
@@ -2780,6 +2786,7 @@ public class LedgerListPageResponseTest : TestBase
                                         {
                                             UnitAmount = "unit_amount",
                                             Prorated = true,
+                                            ScalingFactor = 0,
                                         },
                                         DimensionalPriceConfiguration = new()
                                         {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -82,6 +83,20 @@ public sealed record class MatrixWithAllocationConfig : JsonModel
         }
     }
 
+    /// <summary>
+    /// Optional multiplier applied to default-bucket quantity before default_unit_amount.
+    /// </summary>
+    [Obsolete("deprecated")]
+    public string? ScalingFactor
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("scaling_factor");
+        }
+        init { this._rawData.Set("scaling_factor", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -92,6 +107,7 @@ public sealed record class MatrixWithAllocationConfig : JsonModel
         {
             item.Validate();
         }
+        _ = this.ScalingFactor;
     }
 
     public MatrixWithAllocationConfig() { }
@@ -177,11 +193,26 @@ public sealed record class MatrixWithAllocationConfigMatrixValue : JsonModel
         init { this._rawData.Set("unit_amount", value); }
     }
 
+    /// <summary>
+    /// Optional multiplier applied to rated quantity before unit_amount.
+    /// </summary>
+    [Obsolete("deprecated")]
+    public string? ScalingFactor
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("scaling_factor");
+        }
+        init { this._rawData.Set("scaling_factor", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.DimensionValues;
         _ = this.UnitAmount;
+        _ = this.ScalingFactor;
     }
 
     public MatrixWithAllocationConfigMatrixValue() { }

@@ -17,7 +17,12 @@ public class NewPlanUnitPriceTest : TestBase
             ItemID = "item_id",
             ModelType = NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -34,7 +39,7 @@ public class NewPlanUnitPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -56,7 +61,12 @@ public class NewPlanUnitPriceTest : TestBase
         ApiEnum<string, NewPlanUnitPriceModelType> expectedModelType =
             NewPlanUnitPriceModelType.Unit;
         string expectedName = "Annual fee";
-        UnitConfig expectedUnitConfig = new() { UnitAmount = "unit_amount", Prorated = true };
+        UnitConfig expectedUnitConfig = new()
+        {
+            UnitAmount = "unit_amount",
+            Prorated = true,
+            ScalingFactor = 0,
+        };
         string expectedBillableMetricID = "billable_metric_id";
         bool expectedBilledInAdvance = true;
         NewBillingCycleConfiguration expectedBillingCycleConfiguration = new()
@@ -74,7 +84,7 @@ public class NewPlanUnitPriceTest : TestBase
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -127,7 +137,12 @@ public class NewPlanUnitPriceTest : TestBase
             ItemID = "item_id",
             ModelType = NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -144,7 +159,7 @@ public class NewPlanUnitPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -179,7 +194,12 @@ public class NewPlanUnitPriceTest : TestBase
             ItemID = "item_id",
             ModelType = NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -196,7 +216,7 @@ public class NewPlanUnitPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -225,7 +245,12 @@ public class NewPlanUnitPriceTest : TestBase
         ApiEnum<string, NewPlanUnitPriceModelType> expectedModelType =
             NewPlanUnitPriceModelType.Unit;
         string expectedName = "Annual fee";
-        UnitConfig expectedUnitConfig = new() { UnitAmount = "unit_amount", Prorated = true };
+        UnitConfig expectedUnitConfig = new()
+        {
+            UnitAmount = "unit_amount",
+            Prorated = true,
+            ScalingFactor = 0,
+        };
         string expectedBillableMetricID = "billable_metric_id";
         bool expectedBilledInAdvance = true;
         NewBillingCycleConfiguration expectedBillingCycleConfiguration = new()
@@ -243,7 +268,7 @@ public class NewPlanUnitPriceTest : TestBase
         string expectedCurrency = "currency";
         NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
         {
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             DimensionalPriceGroupID = "dimensional_price_group_id",
             ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
         };
@@ -299,7 +324,12 @@ public class NewPlanUnitPriceTest : TestBase
             ItemID = "item_id",
             ModelType = NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -316,7 +346,7 @@ public class NewPlanUnitPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
@@ -345,7 +375,12 @@ public class NewPlanUnitPriceTest : TestBase
             ItemID = "item_id",
             ModelType = NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
         };
 
         Assert.Null(model.BillableMetricID);
@@ -387,7 +422,12 @@ public class NewPlanUnitPriceTest : TestBase
             ItemID = "item_id",
             ModelType = NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
         };
 
         model.Validate();
@@ -402,7 +442,12 @@ public class NewPlanUnitPriceTest : TestBase
             ItemID = "item_id",
             ModelType = NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
 
             BillableMetricID = null,
             BilledInAdvance = null,
@@ -459,7 +504,12 @@ public class NewPlanUnitPriceTest : TestBase
             ItemID = "item_id",
             ModelType = NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
 
             BillableMetricID = null,
             BilledInAdvance = null,
@@ -489,7 +539,12 @@ public class NewPlanUnitPriceTest : TestBase
             ItemID = "item_id",
             ModelType = NewPlanUnitPriceModelType.Unit,
             Name = "Annual fee",
-            UnitConfig = new() { UnitAmount = "unit_amount", Prorated = true },
+            UnitConfig = new()
+            {
+                UnitAmount = "unit_amount",
+                Prorated = true,
+                ScalingFactor = 0,
+            },
             BillableMetricID = "billable_metric_id",
             BilledInAdvance = true,
             BillingCycleConfiguration = new()
@@ -506,7 +561,7 @@ public class NewPlanUnitPriceTest : TestBase
             Currency = "currency",
             DimensionalPriceConfiguration = new()
             {
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 DimensionalPriceGroupID = "dimensional_price_group_id",
                 ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
             },
