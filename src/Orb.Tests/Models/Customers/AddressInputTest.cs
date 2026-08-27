@@ -11,23 +11,23 @@ public class AddressInputTest : TestBase
     {
         var model = new AddressInput
         {
+            Country = "x",
             City = "city",
-            Country = "country",
             Line1 = "line1",
             Line2 = "line2",
             PostalCode = "postal_code",
             State = "state",
         };
 
+        string expectedCountry = "x";
         string expectedCity = "city";
-        string expectedCountry = "country";
         string expectedLine1 = "line1";
         string expectedLine2 = "line2";
         string expectedPostalCode = "postal_code";
         string expectedState = "state";
 
-        Assert.Equal(expectedCity, model.City);
         Assert.Equal(expectedCountry, model.Country);
+        Assert.Equal(expectedCity, model.City);
         Assert.Equal(expectedLine1, model.Line1);
         Assert.Equal(expectedLine2, model.Line2);
         Assert.Equal(expectedPostalCode, model.PostalCode);
@@ -39,8 +39,8 @@ public class AddressInputTest : TestBase
     {
         var model = new AddressInput
         {
+            Country = "x",
             City = "city",
-            Country = "country",
             Line1 = "line1",
             Line2 = "line2",
             PostalCode = "postal_code",
@@ -61,8 +61,8 @@ public class AddressInputTest : TestBase
     {
         var model = new AddressInput
         {
+            Country = "x",
             City = "city",
-            Country = "country",
             Line1 = "line1",
             Line2 = "line2",
             PostalCode = "postal_code",
@@ -76,15 +76,15 @@ public class AddressInputTest : TestBase
         );
         Assert.NotNull(deserialized);
 
+        string expectedCountry = "x";
         string expectedCity = "city";
-        string expectedCountry = "country";
         string expectedLine1 = "line1";
         string expectedLine2 = "line2";
         string expectedPostalCode = "postal_code";
         string expectedState = "state";
 
-        Assert.Equal(expectedCity, deserialized.City);
         Assert.Equal(expectedCountry, deserialized.Country);
+        Assert.Equal(expectedCity, deserialized.City);
         Assert.Equal(expectedLine1, deserialized.Line1);
         Assert.Equal(expectedLine2, deserialized.Line2);
         Assert.Equal(expectedPostalCode, deserialized.PostalCode);
@@ -96,8 +96,8 @@ public class AddressInputTest : TestBase
     {
         var model = new AddressInput
         {
+            Country = "x",
             City = "city",
-            Country = "country",
             Line1 = "line1",
             Line2 = "line2",
             PostalCode = "postal_code",
@@ -110,12 +110,10 @@ public class AddressInputTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new AddressInput { };
+        var model = new AddressInput { Country = "x" };
 
         Assert.Null(model.City);
         Assert.False(model.RawData.ContainsKey("city"));
-        Assert.Null(model.Country);
-        Assert.False(model.RawData.ContainsKey("country"));
         Assert.Null(model.Line1);
         Assert.False(model.RawData.ContainsKey("line1"));
         Assert.Null(model.Line2);
@@ -129,7 +127,7 @@ public class AddressInputTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new AddressInput { };
+        var model = new AddressInput { Country = "x" };
 
         model.Validate();
     }
@@ -139,8 +137,9 @@ public class AddressInputTest : TestBase
     {
         var model = new AddressInput
         {
+            Country = "x",
+
             City = null,
-            Country = null,
             Line1 = null,
             Line2 = null,
             PostalCode = null,
@@ -149,8 +148,6 @@ public class AddressInputTest : TestBase
 
         Assert.Null(model.City);
         Assert.True(model.RawData.ContainsKey("city"));
-        Assert.Null(model.Country);
-        Assert.True(model.RawData.ContainsKey("country"));
         Assert.Null(model.Line1);
         Assert.True(model.RawData.ContainsKey("line1"));
         Assert.Null(model.Line2);
@@ -166,8 +163,9 @@ public class AddressInputTest : TestBase
     {
         var model = new AddressInput
         {
+            Country = "x",
+
             City = null,
-            Country = null,
             Line1 = null,
             Line2 = null,
             PostalCode = null,
@@ -182,8 +180,8 @@ public class AddressInputTest : TestBase
     {
         var model = new AddressInput
         {
+            Country = "x",
             City = "city",
-            Country = "country",
             Line1 = "line1",
             Line2 = "line2",
             PostalCode = "postal_code",

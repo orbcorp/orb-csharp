@@ -10,6 +10,16 @@ namespace Orb.Models.Customers;
 [JsonConverter(typeof(JsonModelConverter<AddressInput, AddressInputFromRaw>))]
 public sealed record class AddressInput : JsonModel
 {
+    public required string Country
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("country");
+        }
+        init { this._rawData.Set("country", value); }
+    }
+
     public string? City
     {
         get
@@ -18,16 +28,6 @@ public sealed record class AddressInput : JsonModel
             return this._rawData.GetNullableClass<string>("city");
         }
         init { this._rawData.Set("city", value); }
-    }
-
-    public string? Country
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("country");
-        }
-        init { this._rawData.Set("country", value); }
     }
 
     public string? Line1
@@ -73,8 +73,8 @@ public sealed record class AddressInput : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
-        _ = this.City;
         _ = this.Country;
+        _ = this.City;
         _ = this.Line1;
         _ = this.Line2;
         _ = this.PostalCode;
@@ -106,6 +106,13 @@ public sealed record class AddressInput : JsonModel
     public static AddressInput FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+
+    [SetsRequiredMembers]
+    public AddressInput(string country)
+        : this()
+    {
+        this.Country = country;
     }
 }
 

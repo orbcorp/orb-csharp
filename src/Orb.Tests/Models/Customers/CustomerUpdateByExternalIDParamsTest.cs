@@ -33,8 +33,8 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
             AutoIssuance = true,
             BillingAddress = new()
             {
+                Country = "x",
                 City = "city",
-                Country = "country",
                 Line1 = "line1",
                 Line2 = "line2",
                 PostalCode = "postal_code",
@@ -70,8 +70,8 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
             ReportingConfiguration = new(true),
             ShippingAddress = new()
             {
+                Country = "x",
                 City = "city",
-                Country = "country",
                 Line1 = "line1",
                 Line2 = "line2",
                 PostalCode = "postal_code",
@@ -110,8 +110,8 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
         bool expectedAutoIssuance = true;
         AddressInput expectedBillingAddress = new()
         {
+            Country = "x",
             City = "city",
-            Country = "country",
             Line1 = "line1",
             Line2 = "line2",
             PostalCode = "postal_code",
@@ -148,8 +148,8 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
         NewReportingConfiguration expectedReportingConfiguration = new(true);
         AddressInput expectedShippingAddress = new()
         {
+            Country = "x",
             City = "city",
-            Country = "country",
             Line1 = "line1",
             Line2 = "line2",
             PostalCode = "postal_code",
@@ -363,8 +363,8 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
             AutoIssuance = true,
             BillingAddress = new()
             {
+                Country = "x",
                 City = "city",
-                Country = "country",
                 Line1 = "line1",
                 Line2 = "line2",
                 PostalCode = "postal_code",
@@ -400,8 +400,8 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
             ReportingConfiguration = new(true),
             ShippingAddress = new()
             {
+                Country = "x",
                 City = "city",
-                Country = "country",
                 Line1 = "line1",
                 Line2 = "line2",
                 PostalCode = "postal_code",
