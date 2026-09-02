@@ -419,8 +419,8 @@ public sealed record class ThresholdOverride : JsonModel
 {
     /// <summary>
     /// The values of the grouping keys that identify this group. The list length
-    /// must match the alert's grouping_keys, and values appear in the same order
-    /// as grouping_keys.
+    /// must match group_keys when it is set, and the alert's grouping_keys otherwise,
+    /// with values in the same order as whichever applies.
     /// </summary>
     public required IReadOnlyList<string> GroupValues
     {
@@ -458,6 +458,28 @@ public sealed record class ThresholdOverride : JsonModel
         }
     }
 
+    /// <summary>
+    /// The subset of the alert's grouping_keys that this override binds. Any grouping
+    /// key not named is unconstrained, so the override applies to every group matching
+    /// the named values. When omitted, group_values must cover every grouping key
+    /// in order.
+    /// </summary>
+    public IReadOnlyList<string>? GroupKeys
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("group_keys");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>?>(
+                "group_keys",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -466,6 +488,7 @@ public sealed record class ThresholdOverride : JsonModel
         {
             item.Validate();
         }
+        _ = this.GroupKeys;
     }
 
     public ThresholdOverride() { }

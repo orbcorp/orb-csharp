@@ -43,7 +43,15 @@ public class AlertTest : TestBase
                     Values = ["string"],
                 },
             ],
-            ThresholdOverrides = [new() { GroupValues = ["string"], Thresholds = [new(0)] }],
+            ThresholdOverrides =
+            [
+                new()
+                {
+                    GroupValues = ["string"],
+                    Thresholds = [new(0)],
+                    GroupKeys = ["string"],
+                },
+            ],
         };
 
         string expectedID = "XuxCbt7x9L82yyeF";
@@ -83,7 +91,12 @@ public class AlertTest : TestBase
         ];
         List<AlertThresholdOverride> expectedThresholdOverrides =
         [
-            new() { GroupValues = ["string"], Thresholds = [new(0)] },
+            new()
+            {
+                GroupValues = ["string"],
+                Thresholds = [new(0)],
+                GroupKeys = ["string"],
+            },
         ];
 
         Assert.Equal(expectedID, model.ID);
@@ -161,7 +174,15 @@ public class AlertTest : TestBase
                     Values = ["string"],
                 },
             ],
-            ThresholdOverrides = [new() { GroupValues = ["string"], Thresholds = [new(0)] }],
+            ThresholdOverrides =
+            [
+                new()
+                {
+                    GroupValues = ["string"],
+                    Thresholds = [new(0)],
+                    GroupKeys = ["string"],
+                },
+            ],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -203,7 +224,15 @@ public class AlertTest : TestBase
                     Values = ["string"],
                 },
             ],
-            ThresholdOverrides = [new() { GroupValues = ["string"], Thresholds = [new(0)] }],
+            ThresholdOverrides =
+            [
+                new()
+                {
+                    GroupValues = ["string"],
+                    Thresholds = [new(0)],
+                    GroupKeys = ["string"],
+                },
+            ],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -247,7 +276,12 @@ public class AlertTest : TestBase
         ];
         List<AlertThresholdOverride> expectedThresholdOverrides =
         [
-            new() { GroupValues = ["string"], Thresholds = [new(0)] },
+            new()
+            {
+                GroupValues = ["string"],
+                Thresholds = [new(0)],
+                GroupKeys = ["string"],
+            },
         ];
 
         Assert.Equal(expectedID, deserialized.ID);
@@ -325,7 +359,15 @@ public class AlertTest : TestBase
                     Values = ["string"],
                 },
             ],
-            ThresholdOverrides = [new() { GroupValues = ["string"], Thresholds = [new(0)] }],
+            ThresholdOverrides =
+            [
+                new()
+                {
+                    GroupValues = ["string"],
+                    Thresholds = [new(0)],
+                    GroupKeys = ["string"],
+                },
+            ],
         };
 
         model.Validate();
@@ -498,7 +540,15 @@ public class AlertTest : TestBase
                     Values = ["string"],
                 },
             ],
-            ThresholdOverrides = [new() { GroupValues = ["string"], Thresholds = [new(0)] }],
+            ThresholdOverrides =
+            [
+                new()
+                {
+                    GroupValues = ["string"],
+                    Thresholds = [new(0)],
+                    GroupKeys = ["string"],
+                },
+            ],
         };
 
         Alert copied = new(model);
@@ -1089,10 +1139,16 @@ public class AlertThresholdOverrideTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new AlertThresholdOverride { GroupValues = ["string"], Thresholds = [new(0)] };
+        var model = new AlertThresholdOverride
+        {
+            GroupValues = ["string"],
+            Thresholds = [new(0)],
+            GroupKeys = ["string"],
+        };
 
         List<string> expectedGroupValues = ["string"];
         List<Threshold> expectedThresholds = [new(0)];
+        List<string> expectedGroupKeys = ["string"];
 
         Assert.Equal(expectedGroupValues.Count, model.GroupValues.Count);
         for (int i = 0; i < expectedGroupValues.Count; i++)
@@ -1104,12 +1160,23 @@ public class AlertThresholdOverrideTest : TestBase
         {
             Assert.Equal(expectedThresholds[i], model.Thresholds[i]);
         }
+        Assert.NotNull(model.GroupKeys);
+        Assert.Equal(expectedGroupKeys.Count, model.GroupKeys.Count);
+        for (int i = 0; i < expectedGroupKeys.Count; i++)
+        {
+            Assert.Equal(expectedGroupKeys[i], model.GroupKeys[i]);
+        }
     }
 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new AlertThresholdOverride { GroupValues = ["string"], Thresholds = [new(0)] };
+        var model = new AlertThresholdOverride
+        {
+            GroupValues = ["string"],
+            Thresholds = [new(0)],
+            GroupKeys = ["string"],
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<AlertThresholdOverride>(
@@ -1123,7 +1190,12 @@ public class AlertThresholdOverrideTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new AlertThresholdOverride { GroupValues = ["string"], Thresholds = [new(0)] };
+        var model = new AlertThresholdOverride
+        {
+            GroupValues = ["string"],
+            Thresholds = [new(0)],
+            GroupKeys = ["string"],
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<AlertThresholdOverride>(
@@ -1134,6 +1206,7 @@ public class AlertThresholdOverrideTest : TestBase
 
         List<string> expectedGroupValues = ["string"];
         List<Threshold> expectedThresholds = [new(0)];
+        List<string> expectedGroupKeys = ["string"];
 
         Assert.Equal(expectedGroupValues.Count, deserialized.GroupValues.Count);
         for (int i = 0; i < expectedGroupValues.Count; i++)
@@ -1145,10 +1218,38 @@ public class AlertThresholdOverrideTest : TestBase
         {
             Assert.Equal(expectedThresholds[i], deserialized.Thresholds[i]);
         }
+        Assert.NotNull(deserialized.GroupKeys);
+        Assert.Equal(expectedGroupKeys.Count, deserialized.GroupKeys.Count);
+        for (int i = 0; i < expectedGroupKeys.Count; i++)
+        {
+            Assert.Equal(expectedGroupKeys[i], deserialized.GroupKeys[i]);
+        }
     }
 
     [Fact]
     public void Validation_Works()
+    {
+        var model = new AlertThresholdOverride
+        {
+            GroupValues = ["string"],
+            Thresholds = [new(0)],
+            GroupKeys = ["string"],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new AlertThresholdOverride { GroupValues = ["string"], Thresholds = [new(0)] };
+
+        Assert.Null(model.GroupKeys);
+        Assert.False(model.RawData.ContainsKey("group_keys"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
     {
         var model = new AlertThresholdOverride { GroupValues = ["string"], Thresholds = [new(0)] };
 
@@ -1156,9 +1257,43 @@ public class AlertThresholdOverrideTest : TestBase
     }
 
     [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new AlertThresholdOverride
+        {
+            GroupValues = ["string"],
+            Thresholds = [new(0)],
+
+            GroupKeys = null,
+        };
+
+        Assert.Null(model.GroupKeys);
+        Assert.True(model.RawData.ContainsKey("group_keys"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new AlertThresholdOverride
+        {
+            GroupValues = ["string"],
+            Thresholds = [new(0)],
+
+            GroupKeys = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new AlertThresholdOverride { GroupValues = ["string"], Thresholds = [new(0)] };
+        var model = new AlertThresholdOverride
+        {
+            GroupValues = ["string"],
+            Thresholds = [new(0)],
+            GroupKeys = ["string"],
+        };
 
         AlertThresholdOverride copied = new(model);
 

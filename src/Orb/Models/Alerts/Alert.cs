@@ -891,8 +891,8 @@ sealed class AlertPriceFilterOperatorConverter : JsonConverter<AlertPriceFilterO
 public sealed record class AlertThresholdOverride : JsonModel
 {
     /// <summary>
-    /// The values of the grouping keys that identify this group. The list length
-    /// matches the alert's grouping_keys.
+    /// The values identifying this group, ordered to match group_keys when set and
+    /// the alert's grouping_keys otherwise.
     /// </summary>
     public required IReadOnlyList<string> GroupValues
     {
@@ -929,6 +929,26 @@ public sealed record class AlertThresholdOverride : JsonModel
         }
     }
 
+    /// <summary>
+    /// The subset of the alert's grouping_keys this override binds. Null when the
+    /// override targets one exact group across every grouping key.
+    /// </summary>
+    public IReadOnlyList<string>? GroupKeys
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("group_keys");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>?>(
+                "group_keys",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -937,6 +957,7 @@ public sealed record class AlertThresholdOverride : JsonModel
         {
             item.Validate();
         }
+        _ = this.GroupKeys;
     }
 
     public AlertThresholdOverride() { }

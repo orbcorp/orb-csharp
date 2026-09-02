@@ -29,7 +29,15 @@ public class AlertCreateForSubscriptionParamsTest : TestBase
                     Values = ["string"],
                 },
             ],
-            ThresholdOverrides = [new() { GroupValues = ["string"], Thresholds = [new(0)] }],
+            ThresholdOverrides =
+            [
+                new()
+                {
+                    GroupValues = ["string"],
+                    Thresholds = [new(0)],
+                    GroupKeys = ["string"],
+                },
+            ],
         };
 
         string expectedSubscriptionID = "subscription_id";
@@ -50,7 +58,12 @@ public class AlertCreateForSubscriptionParamsTest : TestBase
         ];
         List<AlertCreateForSubscriptionParamsThresholdOverride> expectedThresholdOverrides =
         [
-            new() { GroupValues = ["string"], Thresholds = [new(0)] },
+            new()
+            {
+                GroupValues = ["string"],
+                Thresholds = [new(0)],
+                GroupKeys = ["string"],
+            },
         ];
 
         Assert.Equal(expectedSubscriptionID, parameters.SubscriptionID);
@@ -172,7 +185,15 @@ public class AlertCreateForSubscriptionParamsTest : TestBase
                     Values = ["string"],
                 },
             ],
-            ThresholdOverrides = [new() { GroupValues = ["string"], Thresholds = [new(0)] }],
+            ThresholdOverrides =
+            [
+                new()
+                {
+                    GroupValues = ["string"],
+                    Thresholds = [new(0)],
+                    GroupKeys = ["string"],
+                },
+            ],
         };
 
         AlertCreateForSubscriptionParams copied = new(parameters);
@@ -471,10 +492,12 @@ public class AlertCreateForSubscriptionParamsThresholdOverrideTest : TestBase
         {
             GroupValues = ["string"],
             Thresholds = [new(0)],
+            GroupKeys = ["string"],
         };
 
         List<string> expectedGroupValues = ["string"];
         List<Threshold> expectedThresholds = [new(0)];
+        List<string> expectedGroupKeys = ["string"];
 
         Assert.Equal(expectedGroupValues.Count, model.GroupValues.Count);
         for (int i = 0; i < expectedGroupValues.Count; i++)
@@ -486,6 +509,12 @@ public class AlertCreateForSubscriptionParamsThresholdOverrideTest : TestBase
         {
             Assert.Equal(expectedThresholds[i], model.Thresholds[i]);
         }
+        Assert.NotNull(model.GroupKeys);
+        Assert.Equal(expectedGroupKeys.Count, model.GroupKeys.Count);
+        for (int i = 0; i < expectedGroupKeys.Count; i++)
+        {
+            Assert.Equal(expectedGroupKeys[i], model.GroupKeys[i]);
+        }
     }
 
     [Fact]
@@ -495,6 +524,7 @@ public class AlertCreateForSubscriptionParamsThresholdOverrideTest : TestBase
         {
             GroupValues = ["string"],
             Thresholds = [new(0)],
+            GroupKeys = ["string"],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -514,6 +544,7 @@ public class AlertCreateForSubscriptionParamsThresholdOverrideTest : TestBase
         {
             GroupValues = ["string"],
             Thresholds = [new(0)],
+            GroupKeys = ["string"],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -526,6 +557,7 @@ public class AlertCreateForSubscriptionParamsThresholdOverrideTest : TestBase
 
         List<string> expectedGroupValues = ["string"];
         List<Threshold> expectedThresholds = [new(0)];
+        List<string> expectedGroupKeys = ["string"];
 
         Assert.Equal(expectedGroupValues.Count, deserialized.GroupValues.Count);
         for (int i = 0; i < expectedGroupValues.Count; i++)
@@ -537,6 +569,12 @@ public class AlertCreateForSubscriptionParamsThresholdOverrideTest : TestBase
         {
             Assert.Equal(expectedThresholds[i], deserialized.Thresholds[i]);
         }
+        Assert.NotNull(deserialized.GroupKeys);
+        Assert.Equal(expectedGroupKeys.Count, deserialized.GroupKeys.Count);
+        for (int i = 0; i < expectedGroupKeys.Count; i++)
+        {
+            Assert.Equal(expectedGroupKeys[i], deserialized.GroupKeys[i]);
+        }
     }
 
     [Fact]
@@ -546,6 +584,61 @@ public class AlertCreateForSubscriptionParamsThresholdOverrideTest : TestBase
         {
             GroupValues = ["string"],
             Thresholds = [new(0)],
+            GroupKeys = ["string"],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new AlertCreateForSubscriptionParamsThresholdOverride
+        {
+            GroupValues = ["string"],
+            Thresholds = [new(0)],
+        };
+
+        Assert.Null(model.GroupKeys);
+        Assert.False(model.RawData.ContainsKey("group_keys"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new AlertCreateForSubscriptionParamsThresholdOverride
+        {
+            GroupValues = ["string"],
+            Thresholds = [new(0)],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new AlertCreateForSubscriptionParamsThresholdOverride
+        {
+            GroupValues = ["string"],
+            Thresholds = [new(0)],
+
+            GroupKeys = null,
+        };
+
+        Assert.Null(model.GroupKeys);
+        Assert.True(model.RawData.ContainsKey("group_keys"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new AlertCreateForSubscriptionParamsThresholdOverride
+        {
+            GroupValues = ["string"],
+            Thresholds = [new(0)],
+
+            GroupKeys = null,
         };
 
         model.Validate();
@@ -558,6 +651,7 @@ public class AlertCreateForSubscriptionParamsThresholdOverrideTest : TestBase
         {
             GroupValues = ["string"],
             Thresholds = [new(0)],
+            GroupKeys = ["string"],
         };
 
         AlertCreateForSubscriptionParamsThresholdOverride copied = new(model);

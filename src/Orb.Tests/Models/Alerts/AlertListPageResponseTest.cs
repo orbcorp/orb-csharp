@@ -48,7 +48,12 @@ public class AlertListPageResponseTest : TestBase
                     ],
                     ThresholdOverrides =
                     [
-                        new() { GroupValues = ["string"], Thresholds = [new(0)] },
+                        new()
+                        {
+                            GroupValues = ["string"],
+                            Thresholds = [new(0)],
+                            GroupKeys = ["string"],
+                        },
                     ],
                 },
             ],
@@ -87,7 +92,15 @@ public class AlertListPageResponseTest : TestBase
                         Values = ["string"],
                     },
                 ],
-                ThresholdOverrides = [new() { GroupValues = ["string"], Thresholds = [new(0)] }],
+                ThresholdOverrides =
+                [
+                    new()
+                    {
+                        GroupValues = ["string"],
+                        Thresholds = [new(0)],
+                        GroupKeys = ["string"],
+                    },
+                ],
             },
         ];
         PaginationMetadata expectedPaginationMetadata = new()
@@ -143,7 +156,12 @@ public class AlertListPageResponseTest : TestBase
                     ],
                     ThresholdOverrides =
                     [
-                        new() { GroupValues = ["string"], Thresholds = [new(0)] },
+                        new()
+                        {
+                            GroupValues = ["string"],
+                            Thresholds = [new(0)],
+                            GroupKeys = ["string"],
+                        },
                     ],
                 },
             ],
@@ -198,7 +216,12 @@ public class AlertListPageResponseTest : TestBase
                     ],
                     ThresholdOverrides =
                     [
-                        new() { GroupValues = ["string"], Thresholds = [new(0)] },
+                        new()
+                        {
+                            GroupValues = ["string"],
+                            Thresholds = [new(0)],
+                            GroupKeys = ["string"],
+                        },
                     ],
                 },
             ],
@@ -244,7 +267,15 @@ public class AlertListPageResponseTest : TestBase
                         Values = ["string"],
                     },
                 ],
-                ThresholdOverrides = [new() { GroupValues = ["string"], Thresholds = [new(0)] }],
+                ThresholdOverrides =
+                [
+                    new()
+                    {
+                        GroupValues = ["string"],
+                        Thresholds = [new(0)],
+                        GroupKeys = ["string"],
+                    },
+                ],
             },
         ];
         PaginationMetadata expectedPaginationMetadata = new()
@@ -300,7 +331,12 @@ public class AlertListPageResponseTest : TestBase
                     ],
                     ThresholdOverrides =
                     [
-                        new() { GroupValues = ["string"], Thresholds = [new(0)] },
+                        new()
+                        {
+                            GroupValues = ["string"],
+                            Thresholds = [new(0)],
+                            GroupKeys = ["string"],
+                        },
                     ],
                 },
             ],
@@ -349,7 +385,12 @@ public class AlertListPageResponseTest : TestBase
                     ],
                     ThresholdOverrides =
                     [
-                        new() { GroupValues = ["string"], Thresholds = [new(0)] },
+                        new()
+                        {
+                            GroupValues = ["string"],
+                            Thresholds = [new(0)],
+                            GroupKeys = ["string"],
+                        },
                     ],
                 },
             ],
