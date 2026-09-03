@@ -9,7 +9,8 @@ using Orb.Core;
 namespace Orb.Models.Items;
 
 /// <summary>
-/// Archive item
+/// This endpoint archives an item, and cascades to archive every price for that item
+/// that is still active. An item that is already archived cannot be archived again.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

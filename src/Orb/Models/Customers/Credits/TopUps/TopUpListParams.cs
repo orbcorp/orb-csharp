@@ -9,7 +9,12 @@ using Orb.Core;
 namespace Orb.Models.Customers.Credits.TopUps;
 
 /// <summary>
-/// List top-ups
+/// This endpoint returns a list of a customer's active top-ups; a top-up that has
+/// been deactivated is not included. While a top-up is active, the customer's balance
+/// is increased by the top-up amount whenever it falls to the top-up's threshold.
+///
+/// <para>The response also includes pagination_metadata, which lets the caller retrieve
+/// the next page of results if they exist.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

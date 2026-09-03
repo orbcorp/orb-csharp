@@ -9,7 +9,9 @@ using Orb.Core;
 namespace Orb.Models.Plans.Migrations;
 
 /// <summary>
-/// Fetch migration
+/// This endpoint returns a migration for a plan, identified by its ID. A migration
+/// moves a plan's subscriptions onto a new version of that plan; the response reports
+/// the effective time it is scheduled for and its current status.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

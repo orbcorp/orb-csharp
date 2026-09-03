@@ -31,7 +31,9 @@ public interface IMigrationService
     IMigrationService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-    /// Fetch migration
+    /// This endpoint returns a migration for a plan, identified by its ID. A migration
+    /// moves a plan's subscriptions onto a new version of that plan; the response
+    /// reports the effective time it is scheduled for and its current status.
     /// </summary>
     Task<MigrationRetrieveResponse> Retrieve(
         MigrationRetrieveParams parameters,
