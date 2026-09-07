@@ -1928,6 +1928,139 @@ public class PriceTest : TestBase
     }
 
     [Fact]
+    public void TieredMatrixWithAllocationValidationWorks()
+    {
+        Price value = new TieredMatrixWithAllocation()
+        {
+            ID = "id",
+            BillableMetric = new("id"),
+            BillingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            BillingMode = TieredMatrixWithAllocationBillingMode.InAdvance,
+            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            CompositePriceFilters =
+            [
+                new()
+                {
+                    Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                    Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            ConversionRate = 0,
+            ConversionRateConfig = new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditAllocation = new()
+            {
+                AllowsRollover = true,
+                Currency = "currency",
+                CustomExpiration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = CustomExpirationDurationUnit.Day,
+                },
+                Filters =
+                [
+                    new()
+                    {
+                        Field = AllocationFilterField.PriceID,
+                        Operator = AllocationFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                LicenseTypeID = "license_type_id",
+            },
+            Currency = "currency",
+            Discount = new PercentageDiscount()
+            {
+                DiscountType = PercentageDiscountDiscountType.Percentage,
+                PercentageDiscountValue = 0.15,
+                AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = PercentageDiscountFilterField.PriceID,
+                        Operator = PercentageDiscountFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                Reason = "reason",
+            },
+            ExternalPriceID = "external_price_id",
+            FixedPriceQuantity = 0,
+            InvoiceGroupingKey = "invoice_grouping_key",
+            InvoicingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            Item = new() { ID = "id", Name = "name" },
+            Maximum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MaximumFilterField.PriceID,
+                        Operator = MaximumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MaximumAmount = "maximum_amount",
+            },
+            MaximumAmount = "maximum_amount",
+            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            Minimum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MinimumFilterField.PriceID,
+                        Operator = MinimumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MinimumAmount = "minimum_amount",
+            },
+            MinimumAmount = "minimum_amount",
+            Name = "name",
+            PlanPhaseOrder = 0,
+            PriceType = TieredMatrixWithAllocationPriceType.UsagePrice,
+            ReplacesPriceID = "replaces_price_id",
+            TieredMatrixWithAllocationConfig = new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            },
+            DimensionalPriceConfiguration = new()
+            {
+                DimensionValues = ["string"],
+                DimensionalPriceGroupID = "dimensional_price_group_id",
+            },
+            LicenseType = new()
+            {
+                ID = "id",
+                GroupingKey = "grouping_key",
+                Name = "name",
+            },
+        };
+        value.Validate();
+    }
+
+    [Fact]
     public void MatrixWithThresholdDiscountsValidationWorks()
     {
         Price value = new MatrixWithThresholdDiscounts()
@@ -6422,6 +6555,142 @@ public class PriceTest : TestBase
             PlanPhaseOrder = 0,
             PriceType = MatrixWithAllocationPriceType.UsagePrice,
             ReplacesPriceID = "replaces_price_id",
+            DimensionalPriceConfiguration = new()
+            {
+                DimensionValues = ["string"],
+                DimensionalPriceGroupID = "dimensional_price_group_id",
+            },
+            LicenseType = new()
+            {
+                ID = "id",
+                GroupingKey = "grouping_key",
+                Name = "name",
+            },
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void TieredMatrixWithAllocationSerializationRoundtripWorks()
+    {
+        Price value = new TieredMatrixWithAllocation()
+        {
+            ID = "id",
+            BillableMetric = new("id"),
+            BillingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            BillingMode = TieredMatrixWithAllocationBillingMode.InAdvance,
+            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            CompositePriceFilters =
+            [
+                new()
+                {
+                    Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                    Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            ConversionRate = 0,
+            ConversionRateConfig = new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditAllocation = new()
+            {
+                AllowsRollover = true,
+                Currency = "currency",
+                CustomExpiration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = CustomExpirationDurationUnit.Day,
+                },
+                Filters =
+                [
+                    new()
+                    {
+                        Field = AllocationFilterField.PriceID,
+                        Operator = AllocationFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                LicenseTypeID = "license_type_id",
+            },
+            Currency = "currency",
+            Discount = new PercentageDiscount()
+            {
+                DiscountType = PercentageDiscountDiscountType.Percentage,
+                PercentageDiscountValue = 0.15,
+                AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = PercentageDiscountFilterField.PriceID,
+                        Operator = PercentageDiscountFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                Reason = "reason",
+            },
+            ExternalPriceID = "external_price_id",
+            FixedPriceQuantity = 0,
+            InvoiceGroupingKey = "invoice_grouping_key",
+            InvoicingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            Item = new() { ID = "id", Name = "name" },
+            Maximum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MaximumFilterField.PriceID,
+                        Operator = MaximumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MaximumAmount = "maximum_amount",
+            },
+            MaximumAmount = "maximum_amount",
+            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            Minimum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MinimumFilterField.PriceID,
+                        Operator = MinimumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MinimumAmount = "minimum_amount",
+            },
+            MinimumAmount = "minimum_amount",
+            Name = "name",
+            PlanPhaseOrder = 0,
+            PriceType = TieredMatrixWithAllocationPriceType.UsagePrice,
+            ReplacesPriceID = "replaces_price_id",
+            TieredMatrixWithAllocationConfig = new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            },
             DimensionalPriceConfiguration = new()
             {
                 DimensionValues = ["string"],
@@ -42253,6 +42522,2423 @@ public class MatrixWithAllocationLicenseTypeTest : TestBase
         };
 
         MatrixWithAllocationLicenseType copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class TieredMatrixWithAllocationTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new TieredMatrixWithAllocation
+        {
+            ID = "id",
+            BillableMetric = new("id"),
+            BillingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            BillingMode = TieredMatrixWithAllocationBillingMode.InAdvance,
+            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            CompositePriceFilters =
+            [
+                new()
+                {
+                    Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                    Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            ConversionRate = 0,
+            ConversionRateConfig = new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditAllocation = new()
+            {
+                AllowsRollover = true,
+                Currency = "currency",
+                CustomExpiration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = CustomExpirationDurationUnit.Day,
+                },
+                Filters =
+                [
+                    new()
+                    {
+                        Field = AllocationFilterField.PriceID,
+                        Operator = AllocationFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                LicenseTypeID = "license_type_id",
+            },
+            Currency = "currency",
+            Discount = new PercentageDiscount()
+            {
+                DiscountType = PercentageDiscountDiscountType.Percentage,
+                PercentageDiscountValue = 0.15,
+                AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = PercentageDiscountFilterField.PriceID,
+                        Operator = PercentageDiscountFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                Reason = "reason",
+            },
+            ExternalPriceID = "external_price_id",
+            FixedPriceQuantity = 0,
+            InvoiceGroupingKey = "invoice_grouping_key",
+            InvoicingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            Item = new() { ID = "id", Name = "name" },
+            Maximum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MaximumFilterField.PriceID,
+                        Operator = MaximumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MaximumAmount = "maximum_amount",
+            },
+            MaximumAmount = "maximum_amount",
+            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            Minimum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MinimumFilterField.PriceID,
+                        Operator = MinimumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MinimumAmount = "minimum_amount",
+            },
+            MinimumAmount = "minimum_amount",
+            Name = "name",
+            PlanPhaseOrder = 0,
+            PriceType = TieredMatrixWithAllocationPriceType.UsagePrice,
+            ReplacesPriceID = "replaces_price_id",
+            TieredMatrixWithAllocationConfig = new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            },
+            DimensionalPriceConfiguration = new()
+            {
+                DimensionValues = ["string"],
+                DimensionalPriceGroupID = "dimensional_price_group_id",
+            },
+            LicenseType = new()
+            {
+                ID = "id",
+                GroupingKey = "grouping_key",
+                Name = "name",
+            },
+        };
+
+        string expectedID = "id";
+        BillableMetricTiny expectedBillableMetric = new("id");
+        BillingCycleConfiguration expectedBillingCycleConfiguration = new()
+        {
+            Duration = 0,
+            DurationUnit = DurationUnit.Day,
+        };
+        ApiEnum<string, TieredMatrixWithAllocationBillingMode> expectedBillingMode =
+            TieredMatrixWithAllocationBillingMode.InAdvance;
+        ApiEnum<string, TieredMatrixWithAllocationCadence> expectedCadence =
+            TieredMatrixWithAllocationCadence.OneTime;
+        List<TieredMatrixWithAllocationCompositePriceFilter> expectedCompositePriceFilters =
+        [
+            new()
+            {
+                Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                Values = ["string"],
+            },
+        ];
+        double expectedConversionRate = 0;
+        TieredMatrixWithAllocationConversionRateConfig expectedConversionRateConfig =
+            new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        Allocation expectedCreditAllocation = new()
+        {
+            AllowsRollover = true,
+            Currency = "currency",
+            CustomExpiration = new()
+            {
+                Duration = 0,
+                DurationUnit = CustomExpirationDurationUnit.Day,
+            },
+            Filters =
+            [
+                new()
+                {
+                    Field = AllocationFilterField.PriceID,
+                    Operator = AllocationFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            LicenseTypeID = "license_type_id",
+        };
+        string expectedCurrency = "currency";
+        SharedDiscount expectedDiscount = new PercentageDiscount()
+        {
+            DiscountType = PercentageDiscountDiscountType.Percentage,
+            PercentageDiscountValue = 0.15,
+            AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+            Filters =
+            [
+                new()
+                {
+                    Field = PercentageDiscountFilterField.PriceID,
+                    Operator = PercentageDiscountFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            Reason = "reason",
+        };
+        string expectedExternalPriceID = "external_price_id";
+        double expectedFixedPriceQuantity = 0;
+        string expectedInvoiceGroupingKey = "invoice_grouping_key";
+        BillingCycleConfiguration expectedInvoicingCycleConfiguration = new()
+        {
+            Duration = 0,
+            DurationUnit = DurationUnit.Day,
+        };
+        ItemSlim expectedItem = new() { ID = "id", Name = "name" };
+        Maximum expectedMaximum = new()
+        {
+            AppliesToPriceIds = ["string"],
+            Filters =
+            [
+                new()
+                {
+                    Field = MaximumFilterField.PriceID,
+                    Operator = MaximumFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            MaximumAmount = "maximum_amount",
+        };
+        string expectedMaximumAmount = "maximum_amount";
+        Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
+        Minimum expectedMinimum = new()
+        {
+            AppliesToPriceIds = ["string"],
+            Filters =
+            [
+                new()
+                {
+                    Field = MinimumFilterField.PriceID,
+                    Operator = MinimumFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            MinimumAmount = "minimum_amount",
+        };
+        string expectedMinimumAmount = "minimum_amount";
+        JsonElement expectedModelType = JsonSerializer.SerializeToElement(
+            "tiered_matrix_with_allocation"
+        );
+        string expectedName = "name";
+        long expectedPlanPhaseOrder = 0;
+        ApiEnum<string, TieredMatrixWithAllocationPriceType> expectedPriceType =
+            TieredMatrixWithAllocationPriceType.UsagePrice;
+        string expectedReplacesPriceID = "replaces_price_id";
+        TieredMatrixWithAllocationConfig expectedTieredMatrixWithAllocationConfig = new()
+        {
+            Allocation = "allocation",
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["x"],
+            Tiers =
+            [
+                new()
+                {
+                    DimensionValues = ["x"],
+                    TierLowerBound = "tier_lower_bound",
+                    UnitAmount = "unit_amount",
+                },
+            ],
+        };
+        DimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
+        {
+            DimensionValues = ["string"],
+            DimensionalPriceGroupID = "dimensional_price_group_id",
+        };
+        TieredMatrixWithAllocationLicenseType expectedLicenseType = new()
+        {
+            ID = "id",
+            GroupingKey = "grouping_key",
+            Name = "name",
+        };
+
+        Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedBillableMetric, model.BillableMetric);
+        Assert.Equal(expectedBillingCycleConfiguration, model.BillingCycleConfiguration);
+        Assert.Equal(expectedBillingMode, model.BillingMode);
+        Assert.Equal(expectedCadence, model.Cadence);
+        Assert.NotNull(model.CompositePriceFilters);
+        Assert.Equal(expectedCompositePriceFilters.Count, model.CompositePriceFilters.Count);
+        for (int i = 0; i < expectedCompositePriceFilters.Count; i++)
+        {
+            Assert.Equal(expectedCompositePriceFilters[i], model.CompositePriceFilters[i]);
+        }
+        Assert.Equal(expectedConversionRate, model.ConversionRate);
+        Assert.Equal(expectedConversionRateConfig, model.ConversionRateConfig);
+        Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedCreditAllocation, model.CreditAllocation);
+        Assert.Equal(expectedCurrency, model.Currency);
+        Assert.Equal(expectedDiscount, model.Discount);
+        Assert.Equal(expectedExternalPriceID, model.ExternalPriceID);
+        Assert.Equal(expectedFixedPriceQuantity, model.FixedPriceQuantity);
+        Assert.Equal(expectedInvoiceGroupingKey, model.InvoiceGroupingKey);
+        Assert.Equal(expectedInvoicingCycleConfiguration, model.InvoicingCycleConfiguration);
+        Assert.Equal(expectedItem, model.Item);
+        Assert.Equal(expectedMaximum, model.Maximum);
+        Assert.Equal(expectedMaximumAmount, model.MaximumAmount);
+        Assert.Equal(expectedMetadata.Count, model.Metadata.Count);
+        foreach (var item in expectedMetadata)
+        {
+            Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, model.Metadata[item.Key]);
+        }
+        Assert.Equal(expectedMinimum, model.Minimum);
+        Assert.Equal(expectedMinimumAmount, model.MinimumAmount);
+        Assert.True(JsonElement.DeepEquals(expectedModelType, model.ModelType));
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedPlanPhaseOrder, model.PlanPhaseOrder);
+        Assert.Equal(expectedPriceType, model.PriceType);
+        Assert.Equal(expectedReplacesPriceID, model.ReplacesPriceID);
+        Assert.Equal(
+            expectedTieredMatrixWithAllocationConfig,
+            model.TieredMatrixWithAllocationConfig
+        );
+        Assert.Equal(expectedDimensionalPriceConfiguration, model.DimensionalPriceConfiguration);
+        Assert.Equal(expectedLicenseType, model.LicenseType);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new TieredMatrixWithAllocation
+        {
+            ID = "id",
+            BillableMetric = new("id"),
+            BillingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            BillingMode = TieredMatrixWithAllocationBillingMode.InAdvance,
+            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            CompositePriceFilters =
+            [
+                new()
+                {
+                    Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                    Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            ConversionRate = 0,
+            ConversionRateConfig = new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditAllocation = new()
+            {
+                AllowsRollover = true,
+                Currency = "currency",
+                CustomExpiration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = CustomExpirationDurationUnit.Day,
+                },
+                Filters =
+                [
+                    new()
+                    {
+                        Field = AllocationFilterField.PriceID,
+                        Operator = AllocationFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                LicenseTypeID = "license_type_id",
+            },
+            Currency = "currency",
+            Discount = new PercentageDiscount()
+            {
+                DiscountType = PercentageDiscountDiscountType.Percentage,
+                PercentageDiscountValue = 0.15,
+                AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = PercentageDiscountFilterField.PriceID,
+                        Operator = PercentageDiscountFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                Reason = "reason",
+            },
+            ExternalPriceID = "external_price_id",
+            FixedPriceQuantity = 0,
+            InvoiceGroupingKey = "invoice_grouping_key",
+            InvoicingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            Item = new() { ID = "id", Name = "name" },
+            Maximum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MaximumFilterField.PriceID,
+                        Operator = MaximumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MaximumAmount = "maximum_amount",
+            },
+            MaximumAmount = "maximum_amount",
+            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            Minimum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MinimumFilterField.PriceID,
+                        Operator = MinimumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MinimumAmount = "minimum_amount",
+            },
+            MinimumAmount = "minimum_amount",
+            Name = "name",
+            PlanPhaseOrder = 0,
+            PriceType = TieredMatrixWithAllocationPriceType.UsagePrice,
+            ReplacesPriceID = "replaces_price_id",
+            TieredMatrixWithAllocationConfig = new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            },
+            DimensionalPriceConfiguration = new()
+            {
+                DimensionValues = ["string"],
+                DimensionalPriceGroupID = "dimensional_price_group_id",
+            },
+            LicenseType = new()
+            {
+                ID = "id",
+                GroupingKey = "grouping_key",
+                Name = "name",
+            },
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocation>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new TieredMatrixWithAllocation
+        {
+            ID = "id",
+            BillableMetric = new("id"),
+            BillingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            BillingMode = TieredMatrixWithAllocationBillingMode.InAdvance,
+            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            CompositePriceFilters =
+            [
+                new()
+                {
+                    Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                    Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            ConversionRate = 0,
+            ConversionRateConfig = new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditAllocation = new()
+            {
+                AllowsRollover = true,
+                Currency = "currency",
+                CustomExpiration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = CustomExpirationDurationUnit.Day,
+                },
+                Filters =
+                [
+                    new()
+                    {
+                        Field = AllocationFilterField.PriceID,
+                        Operator = AllocationFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                LicenseTypeID = "license_type_id",
+            },
+            Currency = "currency",
+            Discount = new PercentageDiscount()
+            {
+                DiscountType = PercentageDiscountDiscountType.Percentage,
+                PercentageDiscountValue = 0.15,
+                AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = PercentageDiscountFilterField.PriceID,
+                        Operator = PercentageDiscountFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                Reason = "reason",
+            },
+            ExternalPriceID = "external_price_id",
+            FixedPriceQuantity = 0,
+            InvoiceGroupingKey = "invoice_grouping_key",
+            InvoicingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            Item = new() { ID = "id", Name = "name" },
+            Maximum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MaximumFilterField.PriceID,
+                        Operator = MaximumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MaximumAmount = "maximum_amount",
+            },
+            MaximumAmount = "maximum_amount",
+            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            Minimum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MinimumFilterField.PriceID,
+                        Operator = MinimumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MinimumAmount = "minimum_amount",
+            },
+            MinimumAmount = "minimum_amount",
+            Name = "name",
+            PlanPhaseOrder = 0,
+            PriceType = TieredMatrixWithAllocationPriceType.UsagePrice,
+            ReplacesPriceID = "replaces_price_id",
+            TieredMatrixWithAllocationConfig = new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            },
+            DimensionalPriceConfiguration = new()
+            {
+                DimensionValues = ["string"],
+                DimensionalPriceGroupID = "dimensional_price_group_id",
+            },
+            LicenseType = new()
+            {
+                ID = "id",
+                GroupingKey = "grouping_key",
+                Name = "name",
+            },
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocation>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedID = "id";
+        BillableMetricTiny expectedBillableMetric = new("id");
+        BillingCycleConfiguration expectedBillingCycleConfiguration = new()
+        {
+            Duration = 0,
+            DurationUnit = DurationUnit.Day,
+        };
+        ApiEnum<string, TieredMatrixWithAllocationBillingMode> expectedBillingMode =
+            TieredMatrixWithAllocationBillingMode.InAdvance;
+        ApiEnum<string, TieredMatrixWithAllocationCadence> expectedCadence =
+            TieredMatrixWithAllocationCadence.OneTime;
+        List<TieredMatrixWithAllocationCompositePriceFilter> expectedCompositePriceFilters =
+        [
+            new()
+            {
+                Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                Values = ["string"],
+            },
+        ];
+        double expectedConversionRate = 0;
+        TieredMatrixWithAllocationConversionRateConfig expectedConversionRateConfig =
+            new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        Allocation expectedCreditAllocation = new()
+        {
+            AllowsRollover = true,
+            Currency = "currency",
+            CustomExpiration = new()
+            {
+                Duration = 0,
+                DurationUnit = CustomExpirationDurationUnit.Day,
+            },
+            Filters =
+            [
+                new()
+                {
+                    Field = AllocationFilterField.PriceID,
+                    Operator = AllocationFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            LicenseTypeID = "license_type_id",
+        };
+        string expectedCurrency = "currency";
+        SharedDiscount expectedDiscount = new PercentageDiscount()
+        {
+            DiscountType = PercentageDiscountDiscountType.Percentage,
+            PercentageDiscountValue = 0.15,
+            AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+            Filters =
+            [
+                new()
+                {
+                    Field = PercentageDiscountFilterField.PriceID,
+                    Operator = PercentageDiscountFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            Reason = "reason",
+        };
+        string expectedExternalPriceID = "external_price_id";
+        double expectedFixedPriceQuantity = 0;
+        string expectedInvoiceGroupingKey = "invoice_grouping_key";
+        BillingCycleConfiguration expectedInvoicingCycleConfiguration = new()
+        {
+            Duration = 0,
+            DurationUnit = DurationUnit.Day,
+        };
+        ItemSlim expectedItem = new() { ID = "id", Name = "name" };
+        Maximum expectedMaximum = new()
+        {
+            AppliesToPriceIds = ["string"],
+            Filters =
+            [
+                new()
+                {
+                    Field = MaximumFilterField.PriceID,
+                    Operator = MaximumFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            MaximumAmount = "maximum_amount",
+        };
+        string expectedMaximumAmount = "maximum_amount";
+        Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
+        Minimum expectedMinimum = new()
+        {
+            AppliesToPriceIds = ["string"],
+            Filters =
+            [
+                new()
+                {
+                    Field = MinimumFilterField.PriceID,
+                    Operator = MinimumFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            MinimumAmount = "minimum_amount",
+        };
+        string expectedMinimumAmount = "minimum_amount";
+        JsonElement expectedModelType = JsonSerializer.SerializeToElement(
+            "tiered_matrix_with_allocation"
+        );
+        string expectedName = "name";
+        long expectedPlanPhaseOrder = 0;
+        ApiEnum<string, TieredMatrixWithAllocationPriceType> expectedPriceType =
+            TieredMatrixWithAllocationPriceType.UsagePrice;
+        string expectedReplacesPriceID = "replaces_price_id";
+        TieredMatrixWithAllocationConfig expectedTieredMatrixWithAllocationConfig = new()
+        {
+            Allocation = "allocation",
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["x"],
+            Tiers =
+            [
+                new()
+                {
+                    DimensionValues = ["x"],
+                    TierLowerBound = "tier_lower_bound",
+                    UnitAmount = "unit_amount",
+                },
+            ],
+        };
+        DimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
+        {
+            DimensionValues = ["string"],
+            DimensionalPriceGroupID = "dimensional_price_group_id",
+        };
+        TieredMatrixWithAllocationLicenseType expectedLicenseType = new()
+        {
+            ID = "id",
+            GroupingKey = "grouping_key",
+            Name = "name",
+        };
+
+        Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedBillableMetric, deserialized.BillableMetric);
+        Assert.Equal(expectedBillingCycleConfiguration, deserialized.BillingCycleConfiguration);
+        Assert.Equal(expectedBillingMode, deserialized.BillingMode);
+        Assert.Equal(expectedCadence, deserialized.Cadence);
+        Assert.NotNull(deserialized.CompositePriceFilters);
+        Assert.Equal(expectedCompositePriceFilters.Count, deserialized.CompositePriceFilters.Count);
+        for (int i = 0; i < expectedCompositePriceFilters.Count; i++)
+        {
+            Assert.Equal(expectedCompositePriceFilters[i], deserialized.CompositePriceFilters[i]);
+        }
+        Assert.Equal(expectedConversionRate, deserialized.ConversionRate);
+        Assert.Equal(expectedConversionRateConfig, deserialized.ConversionRateConfig);
+        Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedCreditAllocation, deserialized.CreditAllocation);
+        Assert.Equal(expectedCurrency, deserialized.Currency);
+        Assert.Equal(expectedDiscount, deserialized.Discount);
+        Assert.Equal(expectedExternalPriceID, deserialized.ExternalPriceID);
+        Assert.Equal(expectedFixedPriceQuantity, deserialized.FixedPriceQuantity);
+        Assert.Equal(expectedInvoiceGroupingKey, deserialized.InvoiceGroupingKey);
+        Assert.Equal(expectedInvoicingCycleConfiguration, deserialized.InvoicingCycleConfiguration);
+        Assert.Equal(expectedItem, deserialized.Item);
+        Assert.Equal(expectedMaximum, deserialized.Maximum);
+        Assert.Equal(expectedMaximumAmount, deserialized.MaximumAmount);
+        Assert.Equal(expectedMetadata.Count, deserialized.Metadata.Count);
+        foreach (var item in expectedMetadata)
+        {
+            Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, deserialized.Metadata[item.Key]);
+        }
+        Assert.Equal(expectedMinimum, deserialized.Minimum);
+        Assert.Equal(expectedMinimumAmount, deserialized.MinimumAmount);
+        Assert.True(JsonElement.DeepEquals(expectedModelType, deserialized.ModelType));
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedPlanPhaseOrder, deserialized.PlanPhaseOrder);
+        Assert.Equal(expectedPriceType, deserialized.PriceType);
+        Assert.Equal(expectedReplacesPriceID, deserialized.ReplacesPriceID);
+        Assert.Equal(
+            expectedTieredMatrixWithAllocationConfig,
+            deserialized.TieredMatrixWithAllocationConfig
+        );
+        Assert.Equal(
+            expectedDimensionalPriceConfiguration,
+            deserialized.DimensionalPriceConfiguration
+        );
+        Assert.Equal(expectedLicenseType, deserialized.LicenseType);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new TieredMatrixWithAllocation
+        {
+            ID = "id",
+            BillableMetric = new("id"),
+            BillingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            BillingMode = TieredMatrixWithAllocationBillingMode.InAdvance,
+            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            CompositePriceFilters =
+            [
+                new()
+                {
+                    Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                    Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            ConversionRate = 0,
+            ConversionRateConfig = new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditAllocation = new()
+            {
+                AllowsRollover = true,
+                Currency = "currency",
+                CustomExpiration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = CustomExpirationDurationUnit.Day,
+                },
+                Filters =
+                [
+                    new()
+                    {
+                        Field = AllocationFilterField.PriceID,
+                        Operator = AllocationFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                LicenseTypeID = "license_type_id",
+            },
+            Currency = "currency",
+            Discount = new PercentageDiscount()
+            {
+                DiscountType = PercentageDiscountDiscountType.Percentage,
+                PercentageDiscountValue = 0.15,
+                AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = PercentageDiscountFilterField.PriceID,
+                        Operator = PercentageDiscountFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                Reason = "reason",
+            },
+            ExternalPriceID = "external_price_id",
+            FixedPriceQuantity = 0,
+            InvoiceGroupingKey = "invoice_grouping_key",
+            InvoicingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            Item = new() { ID = "id", Name = "name" },
+            Maximum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MaximumFilterField.PriceID,
+                        Operator = MaximumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MaximumAmount = "maximum_amount",
+            },
+            MaximumAmount = "maximum_amount",
+            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            Minimum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MinimumFilterField.PriceID,
+                        Operator = MinimumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MinimumAmount = "minimum_amount",
+            },
+            MinimumAmount = "minimum_amount",
+            Name = "name",
+            PlanPhaseOrder = 0,
+            PriceType = TieredMatrixWithAllocationPriceType.UsagePrice,
+            ReplacesPriceID = "replaces_price_id",
+            TieredMatrixWithAllocationConfig = new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            },
+            DimensionalPriceConfiguration = new()
+            {
+                DimensionValues = ["string"],
+                DimensionalPriceGroupID = "dimensional_price_group_id",
+            },
+            LicenseType = new()
+            {
+                ID = "id",
+                GroupingKey = "grouping_key",
+                Name = "name",
+            },
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new TieredMatrixWithAllocation
+        {
+            ID = "id",
+            BillableMetric = new("id"),
+            BillingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            BillingMode = TieredMatrixWithAllocationBillingMode.InAdvance,
+            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            CompositePriceFilters =
+            [
+                new()
+                {
+                    Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                    Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            ConversionRate = 0,
+            ConversionRateConfig = new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditAllocation = new()
+            {
+                AllowsRollover = true,
+                Currency = "currency",
+                CustomExpiration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = CustomExpirationDurationUnit.Day,
+                },
+                Filters =
+                [
+                    new()
+                    {
+                        Field = AllocationFilterField.PriceID,
+                        Operator = AllocationFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                LicenseTypeID = "license_type_id",
+            },
+            Currency = "currency",
+            Discount = new PercentageDiscount()
+            {
+                DiscountType = PercentageDiscountDiscountType.Percentage,
+                PercentageDiscountValue = 0.15,
+                AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = PercentageDiscountFilterField.PriceID,
+                        Operator = PercentageDiscountFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                Reason = "reason",
+            },
+            ExternalPriceID = "external_price_id",
+            FixedPriceQuantity = 0,
+            InvoiceGroupingKey = "invoice_grouping_key",
+            InvoicingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            Item = new() { ID = "id", Name = "name" },
+            Maximum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MaximumFilterField.PriceID,
+                        Operator = MaximumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MaximumAmount = "maximum_amount",
+            },
+            MaximumAmount = "maximum_amount",
+            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            Minimum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MinimumFilterField.PriceID,
+                        Operator = MinimumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MinimumAmount = "minimum_amount",
+            },
+            MinimumAmount = "minimum_amount",
+            Name = "name",
+            PlanPhaseOrder = 0,
+            PriceType = TieredMatrixWithAllocationPriceType.UsagePrice,
+            ReplacesPriceID = "replaces_price_id",
+            TieredMatrixWithAllocationConfig = new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            },
+        };
+
+        Assert.Null(model.DimensionalPriceConfiguration);
+        Assert.False(model.RawData.ContainsKey("dimensional_price_configuration"));
+        Assert.Null(model.LicenseType);
+        Assert.False(model.RawData.ContainsKey("license_type"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new TieredMatrixWithAllocation
+        {
+            ID = "id",
+            BillableMetric = new("id"),
+            BillingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            BillingMode = TieredMatrixWithAllocationBillingMode.InAdvance,
+            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            CompositePriceFilters =
+            [
+                new()
+                {
+                    Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                    Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            ConversionRate = 0,
+            ConversionRateConfig = new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditAllocation = new()
+            {
+                AllowsRollover = true,
+                Currency = "currency",
+                CustomExpiration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = CustomExpirationDurationUnit.Day,
+                },
+                Filters =
+                [
+                    new()
+                    {
+                        Field = AllocationFilterField.PriceID,
+                        Operator = AllocationFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                LicenseTypeID = "license_type_id",
+            },
+            Currency = "currency",
+            Discount = new PercentageDiscount()
+            {
+                DiscountType = PercentageDiscountDiscountType.Percentage,
+                PercentageDiscountValue = 0.15,
+                AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = PercentageDiscountFilterField.PriceID,
+                        Operator = PercentageDiscountFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                Reason = "reason",
+            },
+            ExternalPriceID = "external_price_id",
+            FixedPriceQuantity = 0,
+            InvoiceGroupingKey = "invoice_grouping_key",
+            InvoicingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            Item = new() { ID = "id", Name = "name" },
+            Maximum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MaximumFilterField.PriceID,
+                        Operator = MaximumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MaximumAmount = "maximum_amount",
+            },
+            MaximumAmount = "maximum_amount",
+            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            Minimum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MinimumFilterField.PriceID,
+                        Operator = MinimumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MinimumAmount = "minimum_amount",
+            },
+            MinimumAmount = "minimum_amount",
+            Name = "name",
+            PlanPhaseOrder = 0,
+            PriceType = TieredMatrixWithAllocationPriceType.UsagePrice,
+            ReplacesPriceID = "replaces_price_id",
+            TieredMatrixWithAllocationConfig = new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            },
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new TieredMatrixWithAllocation
+        {
+            ID = "id",
+            BillableMetric = new("id"),
+            BillingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            BillingMode = TieredMatrixWithAllocationBillingMode.InAdvance,
+            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            CompositePriceFilters =
+            [
+                new()
+                {
+                    Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                    Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            ConversionRate = 0,
+            ConversionRateConfig = new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditAllocation = new()
+            {
+                AllowsRollover = true,
+                Currency = "currency",
+                CustomExpiration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = CustomExpirationDurationUnit.Day,
+                },
+                Filters =
+                [
+                    new()
+                    {
+                        Field = AllocationFilterField.PriceID,
+                        Operator = AllocationFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                LicenseTypeID = "license_type_id",
+            },
+            Currency = "currency",
+            Discount = new PercentageDiscount()
+            {
+                DiscountType = PercentageDiscountDiscountType.Percentage,
+                PercentageDiscountValue = 0.15,
+                AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = PercentageDiscountFilterField.PriceID,
+                        Operator = PercentageDiscountFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                Reason = "reason",
+            },
+            ExternalPriceID = "external_price_id",
+            FixedPriceQuantity = 0,
+            InvoiceGroupingKey = "invoice_grouping_key",
+            InvoicingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            Item = new() { ID = "id", Name = "name" },
+            Maximum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MaximumFilterField.PriceID,
+                        Operator = MaximumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MaximumAmount = "maximum_amount",
+            },
+            MaximumAmount = "maximum_amount",
+            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            Minimum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MinimumFilterField.PriceID,
+                        Operator = MinimumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MinimumAmount = "minimum_amount",
+            },
+            MinimumAmount = "minimum_amount",
+            Name = "name",
+            PlanPhaseOrder = 0,
+            PriceType = TieredMatrixWithAllocationPriceType.UsagePrice,
+            ReplacesPriceID = "replaces_price_id",
+            TieredMatrixWithAllocationConfig = new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            },
+
+            DimensionalPriceConfiguration = null,
+            LicenseType = null,
+        };
+
+        Assert.Null(model.DimensionalPriceConfiguration);
+        Assert.True(model.RawData.ContainsKey("dimensional_price_configuration"));
+        Assert.Null(model.LicenseType);
+        Assert.True(model.RawData.ContainsKey("license_type"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new TieredMatrixWithAllocation
+        {
+            ID = "id",
+            BillableMetric = new("id"),
+            BillingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            BillingMode = TieredMatrixWithAllocationBillingMode.InAdvance,
+            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            CompositePriceFilters =
+            [
+                new()
+                {
+                    Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                    Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            ConversionRate = 0,
+            ConversionRateConfig = new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditAllocation = new()
+            {
+                AllowsRollover = true,
+                Currency = "currency",
+                CustomExpiration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = CustomExpirationDurationUnit.Day,
+                },
+                Filters =
+                [
+                    new()
+                    {
+                        Field = AllocationFilterField.PriceID,
+                        Operator = AllocationFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                LicenseTypeID = "license_type_id",
+            },
+            Currency = "currency",
+            Discount = new PercentageDiscount()
+            {
+                DiscountType = PercentageDiscountDiscountType.Percentage,
+                PercentageDiscountValue = 0.15,
+                AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = PercentageDiscountFilterField.PriceID,
+                        Operator = PercentageDiscountFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                Reason = "reason",
+            },
+            ExternalPriceID = "external_price_id",
+            FixedPriceQuantity = 0,
+            InvoiceGroupingKey = "invoice_grouping_key",
+            InvoicingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            Item = new() { ID = "id", Name = "name" },
+            Maximum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MaximumFilterField.PriceID,
+                        Operator = MaximumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MaximumAmount = "maximum_amount",
+            },
+            MaximumAmount = "maximum_amount",
+            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            Minimum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MinimumFilterField.PriceID,
+                        Operator = MinimumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MinimumAmount = "minimum_amount",
+            },
+            MinimumAmount = "minimum_amount",
+            Name = "name",
+            PlanPhaseOrder = 0,
+            PriceType = TieredMatrixWithAllocationPriceType.UsagePrice,
+            ReplacesPriceID = "replaces_price_id",
+            TieredMatrixWithAllocationConfig = new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            },
+
+            DimensionalPriceConfiguration = null,
+            LicenseType = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new TieredMatrixWithAllocation
+        {
+            ID = "id",
+            BillableMetric = new("id"),
+            BillingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            BillingMode = TieredMatrixWithAllocationBillingMode.InAdvance,
+            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            CompositePriceFilters =
+            [
+                new()
+                {
+                    Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+                    Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            ConversionRate = 0,
+            ConversionRateConfig = new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            },
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditAllocation = new()
+            {
+                AllowsRollover = true,
+                Currency = "currency",
+                CustomExpiration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = CustomExpirationDurationUnit.Day,
+                },
+                Filters =
+                [
+                    new()
+                    {
+                        Field = AllocationFilterField.PriceID,
+                        Operator = AllocationFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                LicenseTypeID = "license_type_id",
+            },
+            Currency = "currency",
+            Discount = new PercentageDiscount()
+            {
+                DiscountType = PercentageDiscountDiscountType.Percentage,
+                PercentageDiscountValue = 0.15,
+                AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = PercentageDiscountFilterField.PriceID,
+                        Operator = PercentageDiscountFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                Reason = "reason",
+            },
+            ExternalPriceID = "external_price_id",
+            FixedPriceQuantity = 0,
+            InvoiceGroupingKey = "invoice_grouping_key",
+            InvoicingCycleConfiguration = new() { Duration = 0, DurationUnit = DurationUnit.Day },
+            Item = new() { ID = "id", Name = "name" },
+            Maximum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MaximumFilterField.PriceID,
+                        Operator = MaximumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MaximumAmount = "maximum_amount",
+            },
+            MaximumAmount = "maximum_amount",
+            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            Minimum = new()
+            {
+                AppliesToPriceIds = ["string"],
+                Filters =
+                [
+                    new()
+                    {
+                        Field = MinimumFilterField.PriceID,
+                        Operator = MinimumFilterOperator.Includes,
+                        Values = ["string"],
+                    },
+                ],
+                MinimumAmount = "minimum_amount",
+            },
+            MinimumAmount = "minimum_amount",
+            Name = "name",
+            PlanPhaseOrder = 0,
+            PriceType = TieredMatrixWithAllocationPriceType.UsagePrice,
+            ReplacesPriceID = "replaces_price_id",
+            TieredMatrixWithAllocationConfig = new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            },
+            DimensionalPriceConfiguration = new()
+            {
+                DimensionValues = ["string"],
+                DimensionalPriceGroupID = "dimensional_price_group_id",
+            },
+            LicenseType = new()
+            {
+                ID = "id",
+                GroupingKey = "grouping_key",
+                Name = "name",
+            },
+        };
+
+        TieredMatrixWithAllocation copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class TieredMatrixWithAllocationBillingModeTest : TestBase
+{
+    [Theory]
+    [InlineData(TieredMatrixWithAllocationBillingMode.InAdvance)]
+    [InlineData(TieredMatrixWithAllocationBillingMode.InArrear)]
+    public void Validation_Works(TieredMatrixWithAllocationBillingMode rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, TieredMatrixWithAllocationBillingMode> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationBillingMode>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(TieredMatrixWithAllocationBillingMode.InAdvance)]
+    [InlineData(TieredMatrixWithAllocationBillingMode.InArrear)]
+    public void SerializationRoundtrip_Works(TieredMatrixWithAllocationBillingMode rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, TieredMatrixWithAllocationBillingMode> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationBillingMode>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationBillingMode>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationBillingMode>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class TieredMatrixWithAllocationCadenceTest : TestBase
+{
+    [Theory]
+    [InlineData(TieredMatrixWithAllocationCadence.OneTime)]
+    [InlineData(TieredMatrixWithAllocationCadence.Monthly)]
+    [InlineData(TieredMatrixWithAllocationCadence.Quarterly)]
+    [InlineData(TieredMatrixWithAllocationCadence.SemiAnnual)]
+    [InlineData(TieredMatrixWithAllocationCadence.Annual)]
+    [InlineData(TieredMatrixWithAllocationCadence.Custom)]
+    public void Validation_Works(TieredMatrixWithAllocationCadence rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, TieredMatrixWithAllocationCadence> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, TieredMatrixWithAllocationCadence>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(TieredMatrixWithAllocationCadence.OneTime)]
+    [InlineData(TieredMatrixWithAllocationCadence.Monthly)]
+    [InlineData(TieredMatrixWithAllocationCadence.Quarterly)]
+    [InlineData(TieredMatrixWithAllocationCadence.SemiAnnual)]
+    [InlineData(TieredMatrixWithAllocationCadence.Annual)]
+    [InlineData(TieredMatrixWithAllocationCadence.Custom)]
+    public void SerializationRoundtrip_Works(TieredMatrixWithAllocationCadence rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, TieredMatrixWithAllocationCadence> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationCadence>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, TieredMatrixWithAllocationCadence>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationCadence>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class TieredMatrixWithAllocationCompositePriceFilterTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new TieredMatrixWithAllocationCompositePriceFilter
+        {
+            Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+            Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+            Values = ["string"],
+        };
+
+        ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterField> expectedField =
+            TieredMatrixWithAllocationCompositePriceFilterField.PriceID;
+        ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterOperator> expectedOperator =
+            TieredMatrixWithAllocationCompositePriceFilterOperator.Includes;
+        List<string> expectedValues = ["string"];
+
+        Assert.Equal(expectedField, model.Field);
+        Assert.Equal(expectedOperator, model.Operator);
+        Assert.Equal(expectedValues.Count, model.Values.Count);
+        for (int i = 0; i < expectedValues.Count; i++)
+        {
+            Assert.Equal(expectedValues[i], model.Values[i]);
+        }
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new TieredMatrixWithAllocationCompositePriceFilter
+        {
+            Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+            Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+            Values = ["string"],
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<TieredMatrixWithAllocationCompositePriceFilter>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new TieredMatrixWithAllocationCompositePriceFilter
+        {
+            Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+            Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+            Values = ["string"],
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<TieredMatrixWithAllocationCompositePriceFilter>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterField> expectedField =
+            TieredMatrixWithAllocationCompositePriceFilterField.PriceID;
+        ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterOperator> expectedOperator =
+            TieredMatrixWithAllocationCompositePriceFilterOperator.Includes;
+        List<string> expectedValues = ["string"];
+
+        Assert.Equal(expectedField, deserialized.Field);
+        Assert.Equal(expectedOperator, deserialized.Operator);
+        Assert.Equal(expectedValues.Count, deserialized.Values.Count);
+        for (int i = 0; i < expectedValues.Count; i++)
+        {
+            Assert.Equal(expectedValues[i], deserialized.Values[i]);
+        }
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new TieredMatrixWithAllocationCompositePriceFilter
+        {
+            Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+            Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+            Values = ["string"],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new TieredMatrixWithAllocationCompositePriceFilter
+        {
+            Field = TieredMatrixWithAllocationCompositePriceFilterField.PriceID,
+            Operator = TieredMatrixWithAllocationCompositePriceFilterOperator.Includes,
+            Values = ["string"],
+        };
+
+        TieredMatrixWithAllocationCompositePriceFilter copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class TieredMatrixWithAllocationCompositePriceFilterFieldTest : TestBase
+{
+    [Theory]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterField.PriceID)]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterField.ItemID)]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterField.PriceType)]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterField.Currency)]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterField.PricingUnitID)]
+    public void Validation_Works(TieredMatrixWithAllocationCompositePriceFilterField rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterField> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterField>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterField.PriceID)]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterField.ItemID)]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterField.PriceType)]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterField.Currency)]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterField.PricingUnitID)]
+    public void SerializationRoundtrip_Works(
+        TieredMatrixWithAllocationCompositePriceFilterField rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterField> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterField>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterField>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterField>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class TieredMatrixWithAllocationCompositePriceFilterOperatorTest : TestBase
+{
+    [Theory]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterOperator.Includes)]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterOperator.Excludes)]
+    public void Validation_Works(TieredMatrixWithAllocationCompositePriceFilterOperator rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterOperator> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterOperator>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterOperator.Includes)]
+    [InlineData(TieredMatrixWithAllocationCompositePriceFilterOperator.Excludes)]
+    public void SerializationRoundtrip_Works(
+        TieredMatrixWithAllocationCompositePriceFilterOperator rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterOperator> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterOperator>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterOperator>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationCompositePriceFilterOperator>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class TieredMatrixWithAllocationConversionRateConfigTest : TestBase
+{
+    [Fact]
+    public void UnitValidationWorks()
+    {
+        TieredMatrixWithAllocationConversionRateConfig value = new SharedUnitConversionRateConfig()
+        {
+            ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+            UnitConfig = new("unit_amount"),
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void TieredValidationWorks()
+    {
+        TieredMatrixWithAllocationConversionRateConfig value =
+            new SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
+        value.Validate();
+    }
+
+    [Fact]
+    public void UnitSerializationRoundtripWorks()
+    {
+        TieredMatrixWithAllocationConversionRateConfig value = new SharedUnitConversionRateConfig()
+        {
+            ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+            UnitConfig = new("unit_amount"),
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<TieredMatrixWithAllocationConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void TieredSerializationRoundtripWorks()
+    {
+        TieredMatrixWithAllocationConversionRateConfig value =
+            new SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<TieredMatrixWithAllocationConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class TieredMatrixWithAllocationPriceTypeTest : TestBase
+{
+    [Theory]
+    [InlineData(TieredMatrixWithAllocationPriceType.UsagePrice)]
+    [InlineData(TieredMatrixWithAllocationPriceType.FixedPrice)]
+    [InlineData(TieredMatrixWithAllocationPriceType.CompositePrice)]
+    public void Validation_Works(TieredMatrixWithAllocationPriceType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, TieredMatrixWithAllocationPriceType> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationPriceType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(TieredMatrixWithAllocationPriceType.UsagePrice)]
+    [InlineData(TieredMatrixWithAllocationPriceType.FixedPrice)]
+    [InlineData(TieredMatrixWithAllocationPriceType.CompositePrice)]
+    public void SerializationRoundtrip_Works(TieredMatrixWithAllocationPriceType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, TieredMatrixWithAllocationPriceType> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationPriceType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationPriceType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, TieredMatrixWithAllocationPriceType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class TieredMatrixWithAllocationConfigTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new TieredMatrixWithAllocationConfig
+        {
+            Allocation = "allocation",
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["x"],
+            Tiers =
+            [
+                new()
+                {
+                    DimensionValues = ["x"],
+                    TierLowerBound = "tier_lower_bound",
+                    UnitAmount = "unit_amount",
+                },
+            ],
+        };
+
+        string expectedAllocation = "allocation";
+        string expectedDefaultUnitAmount = "default_unit_amount";
+        List<string> expectedDimensions = ["x"];
+        List<TieredMatrixWithAllocationConfigTier> expectedTiers =
+        [
+            new()
+            {
+                DimensionValues = ["x"],
+                TierLowerBound = "tier_lower_bound",
+                UnitAmount = "unit_amount",
+            },
+        ];
+
+        Assert.Equal(expectedAllocation, model.Allocation);
+        Assert.Equal(expectedDefaultUnitAmount, model.DefaultUnitAmount);
+        Assert.Equal(expectedDimensions.Count, model.Dimensions.Count);
+        for (int i = 0; i < expectedDimensions.Count; i++)
+        {
+            Assert.Equal(expectedDimensions[i], model.Dimensions[i]);
+        }
+        Assert.Equal(expectedTiers.Count, model.Tiers.Count);
+        for (int i = 0; i < expectedTiers.Count; i++)
+        {
+            Assert.Equal(expectedTiers[i], model.Tiers[i]);
+        }
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new TieredMatrixWithAllocationConfig
+        {
+            Allocation = "allocation",
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["x"],
+            Tiers =
+            [
+                new()
+                {
+                    DimensionValues = ["x"],
+                    TierLowerBound = "tier_lower_bound",
+                    UnitAmount = "unit_amount",
+                },
+            ],
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocationConfig>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new TieredMatrixWithAllocationConfig
+        {
+            Allocation = "allocation",
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["x"],
+            Tiers =
+            [
+                new()
+                {
+                    DimensionValues = ["x"],
+                    TierLowerBound = "tier_lower_bound",
+                    UnitAmount = "unit_amount",
+                },
+            ],
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocationConfig>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedAllocation = "allocation";
+        string expectedDefaultUnitAmount = "default_unit_amount";
+        List<string> expectedDimensions = ["x"];
+        List<TieredMatrixWithAllocationConfigTier> expectedTiers =
+        [
+            new()
+            {
+                DimensionValues = ["x"],
+                TierLowerBound = "tier_lower_bound",
+                UnitAmount = "unit_amount",
+            },
+        ];
+
+        Assert.Equal(expectedAllocation, deserialized.Allocation);
+        Assert.Equal(expectedDefaultUnitAmount, deserialized.DefaultUnitAmount);
+        Assert.Equal(expectedDimensions.Count, deserialized.Dimensions.Count);
+        for (int i = 0; i < expectedDimensions.Count; i++)
+        {
+            Assert.Equal(expectedDimensions[i], deserialized.Dimensions[i]);
+        }
+        Assert.Equal(expectedTiers.Count, deserialized.Tiers.Count);
+        for (int i = 0; i < expectedTiers.Count; i++)
+        {
+            Assert.Equal(expectedTiers[i], deserialized.Tiers[i]);
+        }
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new TieredMatrixWithAllocationConfig
+        {
+            Allocation = "allocation",
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["x"],
+            Tiers =
+            [
+                new()
+                {
+                    DimensionValues = ["x"],
+                    TierLowerBound = "tier_lower_bound",
+                    UnitAmount = "unit_amount",
+                },
+            ],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new TieredMatrixWithAllocationConfig
+        {
+            Allocation = "allocation",
+            DefaultUnitAmount = "default_unit_amount",
+            Dimensions = ["x"],
+            Tiers =
+            [
+                new()
+                {
+                    DimensionValues = ["x"],
+                    TierLowerBound = "tier_lower_bound",
+                    UnitAmount = "unit_amount",
+                },
+            ],
+        };
+
+        TieredMatrixWithAllocationConfig copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class TieredMatrixWithAllocationConfigTierTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new TieredMatrixWithAllocationConfigTier
+        {
+            DimensionValues = ["x"],
+            TierLowerBound = "tier_lower_bound",
+            UnitAmount = "unit_amount",
+        };
+
+        List<string> expectedDimensionValues = ["x"];
+        string expectedTierLowerBound = "tier_lower_bound";
+        string expectedUnitAmount = "unit_amount";
+
+        Assert.Equal(expectedDimensionValues.Count, model.DimensionValues.Count);
+        for (int i = 0; i < expectedDimensionValues.Count; i++)
+        {
+            Assert.Equal(expectedDimensionValues[i], model.DimensionValues[i]);
+        }
+        Assert.Equal(expectedTierLowerBound, model.TierLowerBound);
+        Assert.Equal(expectedUnitAmount, model.UnitAmount);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new TieredMatrixWithAllocationConfigTier
+        {
+            DimensionValues = ["x"],
+            TierLowerBound = "tier_lower_bound",
+            UnitAmount = "unit_amount",
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocationConfigTier>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new TieredMatrixWithAllocationConfigTier
+        {
+            DimensionValues = ["x"],
+            TierLowerBound = "tier_lower_bound",
+            UnitAmount = "unit_amount",
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocationConfigTier>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        List<string> expectedDimensionValues = ["x"];
+        string expectedTierLowerBound = "tier_lower_bound";
+        string expectedUnitAmount = "unit_amount";
+
+        Assert.Equal(expectedDimensionValues.Count, deserialized.DimensionValues.Count);
+        for (int i = 0; i < expectedDimensionValues.Count; i++)
+        {
+            Assert.Equal(expectedDimensionValues[i], deserialized.DimensionValues[i]);
+        }
+        Assert.Equal(expectedTierLowerBound, deserialized.TierLowerBound);
+        Assert.Equal(expectedUnitAmount, deserialized.UnitAmount);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new TieredMatrixWithAllocationConfigTier
+        {
+            DimensionValues = ["x"],
+            TierLowerBound = "tier_lower_bound",
+            UnitAmount = "unit_amount",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new TieredMatrixWithAllocationConfigTier
+        {
+            DimensionValues = ["x"],
+            TierLowerBound = "tier_lower_bound",
+            UnitAmount = "unit_amount",
+        };
+
+        TieredMatrixWithAllocationConfigTier copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class TieredMatrixWithAllocationLicenseTypeTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new TieredMatrixWithAllocationLicenseType
+        {
+            ID = "id",
+            GroupingKey = "grouping_key",
+            Name = "name",
+        };
+
+        string expectedID = "id";
+        string expectedGroupingKey = "grouping_key";
+        string expectedName = "name";
+
+        Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedGroupingKey, model.GroupingKey);
+        Assert.Equal(expectedName, model.Name);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new TieredMatrixWithAllocationLicenseType
+        {
+            ID = "id",
+            GroupingKey = "grouping_key",
+            Name = "name",
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocationLicenseType>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new TieredMatrixWithAllocationLicenseType
+        {
+            ID = "id",
+            GroupingKey = "grouping_key",
+            Name = "name",
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocationLicenseType>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedID = "id";
+        string expectedGroupingKey = "grouping_key";
+        string expectedName = "name";
+
+        Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedGroupingKey, deserialized.GroupingKey);
+        Assert.Equal(expectedName, deserialized.Name);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new TieredMatrixWithAllocationLicenseType
+        {
+            ID = "id",
+            GroupingKey = "grouping_key",
+            Name = "name",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new TieredMatrixWithAllocationLicenseType
+        {
+            ID = "id",
+            GroupingKey = "grouping_key",
+            Name = "name",
+        };
+
+        TieredMatrixWithAllocationLicenseType copied = new(model);
 
         Assert.Equal(model, copied);
     }

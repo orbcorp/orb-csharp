@@ -1864,6 +1864,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.Currency,
                 newFloatingUnitWithPercent: (x) => x.Currency,
                 newFloatingMatrixWithAllocation: (x) => x.Currency,
+                tieredMatrixWithAllocation: (x) => x.Currency,
                 matrixWithThresholdDiscounts: (x) => x.Currency,
                 newFloatingTieredWithProration: (x) => x.Currency,
                 newFloatingUnitWithProration: (x) => x.Currency,
@@ -1908,6 +1909,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.ItemID,
                 newFloatingUnitWithPercent: (x) => x.ItemID,
                 newFloatingMatrixWithAllocation: (x) => x.ItemID,
+                tieredMatrixWithAllocation: (x) => x.ItemID,
                 matrixWithThresholdDiscounts: (x) => x.ItemID,
                 newFloatingTieredWithProration: (x) => x.ItemID,
                 newFloatingUnitWithProration: (x) => x.ItemID,
@@ -1952,6 +1954,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.Name,
                 newFloatingUnitWithPercent: (x) => x.Name,
                 newFloatingMatrixWithAllocation: (x) => x.Name,
+                tieredMatrixWithAllocation: (x) => x.Name,
                 matrixWithThresholdDiscounts: (x) => x.Name,
                 newFloatingTieredWithProration: (x) => x.Name,
                 newFloatingUnitWithProration: (x) => x.Name,
@@ -1996,6 +1999,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.BillableMetricID,
                 newFloatingUnitWithPercent: (x) => x.BillableMetricID,
                 newFloatingMatrixWithAllocation: (x) => x.BillableMetricID,
+                tieredMatrixWithAllocation: (x) => x.BillableMetricID,
                 matrixWithThresholdDiscounts: (x) => x.BillableMetricID,
                 newFloatingTieredWithProration: (x) => x.BillableMetricID,
                 newFloatingUnitWithProration: (x) => x.BillableMetricID,
@@ -2040,6 +2044,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.BilledInAdvance,
                 newFloatingUnitWithPercent: (x) => x.BilledInAdvance,
                 newFloatingMatrixWithAllocation: (x) => x.BilledInAdvance,
+                tieredMatrixWithAllocation: (x) => x.BilledInAdvance,
                 matrixWithThresholdDiscounts: (x) => x.BilledInAdvance,
                 newFloatingTieredWithProration: (x) => x.BilledInAdvance,
                 newFloatingUnitWithProration: (x) => x.BilledInAdvance,
@@ -2084,6 +2089,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.BillingCycleConfiguration,
                 newFloatingUnitWithPercent: (x) => x.BillingCycleConfiguration,
                 newFloatingMatrixWithAllocation: (x) => x.BillingCycleConfiguration,
+                tieredMatrixWithAllocation: (x) => x.BillingCycleConfiguration,
                 matrixWithThresholdDiscounts: (x) => x.BillingCycleConfiguration,
                 newFloatingTieredWithProration: (x) => x.BillingCycleConfiguration,
                 newFloatingUnitWithProration: (x) => x.BillingCycleConfiguration,
@@ -2128,6 +2134,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.ConversionRate,
                 newFloatingUnitWithPercent: (x) => x.ConversionRate,
                 newFloatingMatrixWithAllocation: (x) => x.ConversionRate,
+                tieredMatrixWithAllocation: (x) => x.ConversionRate,
                 matrixWithThresholdDiscounts: (x) => x.ConversionRate,
                 newFloatingTieredWithProration: (x) => x.ConversionRate,
                 newFloatingUnitWithProration: (x) => x.ConversionRate,
@@ -2172,6 +2179,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.DimensionalPriceConfiguration,
                 newFloatingUnitWithPercent: (x) => x.DimensionalPriceConfiguration,
                 newFloatingMatrixWithAllocation: (x) => x.DimensionalPriceConfiguration,
+                tieredMatrixWithAllocation: (x) => x.DimensionalPriceConfiguration,
                 matrixWithThresholdDiscounts: (x) => x.DimensionalPriceConfiguration,
                 newFloatingTieredWithProration: (x) => x.DimensionalPriceConfiguration,
                 newFloatingUnitWithProration: (x) => x.DimensionalPriceConfiguration,
@@ -2216,6 +2224,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.ExternalPriceID,
                 newFloatingUnitWithPercent: (x) => x.ExternalPriceID,
                 newFloatingMatrixWithAllocation: (x) => x.ExternalPriceID,
+                tieredMatrixWithAllocation: (x) => x.ExternalPriceID,
                 matrixWithThresholdDiscounts: (x) => x.ExternalPriceID,
                 newFloatingTieredWithProration: (x) => x.ExternalPriceID,
                 newFloatingUnitWithProration: (x) => x.ExternalPriceID,
@@ -2260,6 +2269,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.FixedPriceQuantity,
                 newFloatingUnitWithPercent: (x) => x.FixedPriceQuantity,
                 newFloatingMatrixWithAllocation: (x) => x.FixedPriceQuantity,
+                tieredMatrixWithAllocation: (x) => x.FixedPriceQuantity,
                 matrixWithThresholdDiscounts: (x) => x.FixedPriceQuantity,
                 newFloatingTieredWithProration: (x) => x.FixedPriceQuantity,
                 newFloatingUnitWithProration: (x) => x.FixedPriceQuantity,
@@ -2304,6 +2314,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.InvoiceGroupingKey,
                 newFloatingUnitWithPercent: (x) => x.InvoiceGroupingKey,
                 newFloatingMatrixWithAllocation: (x) => x.InvoiceGroupingKey,
+                tieredMatrixWithAllocation: (x) => x.InvoiceGroupingKey,
                 matrixWithThresholdDiscounts: (x) => x.InvoiceGroupingKey,
                 newFloatingTieredWithProration: (x) => x.InvoiceGroupingKey,
                 newFloatingUnitWithProration: (x) => x.InvoiceGroupingKey,
@@ -2348,6 +2359,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.InvoicingCycleConfiguration,
                 newFloatingUnitWithPercent: (x) => x.InvoicingCycleConfiguration,
                 newFloatingMatrixWithAllocation: (x) => x.InvoicingCycleConfiguration,
+                tieredMatrixWithAllocation: (x) => x.InvoicingCycleConfiguration,
                 matrixWithThresholdDiscounts: (x) => x.InvoicingCycleConfiguration,
                 newFloatingTieredWithProration: (x) => x.InvoicingCycleConfiguration,
                 newFloatingUnitWithProration: (x) => x.InvoicingCycleConfiguration,
@@ -2392,6 +2404,7 @@ public record class PriceModel : ModelBase
                 newFloatingPackageWithAllocation: (x) => x.LicenseTypeID,
                 newFloatingUnitWithPercent: (x) => x.LicenseTypeID,
                 newFloatingMatrixWithAllocation: (x) => x.LicenseTypeID,
+                tieredMatrixWithAllocation: (x) => x.LicenseTypeID,
                 matrixWithThresholdDiscounts: (x) => x.LicenseTypeID,
                 newFloatingTieredWithProration: (x) => x.LicenseTypeID,
                 newFloatingUnitWithProration: (x) => x.LicenseTypeID,
@@ -2501,6 +2514,12 @@ public record class PriceModel : ModelBase
     }
 
     public PriceModel(NewFloatingMatrixWithAllocationPrice value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public PriceModel(PriceModelTieredMatrixWithAllocation value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -2967,6 +2986,29 @@ public record class PriceModel : ModelBase
     )
     {
         value = this.Value as NewFloatingMatrixWithAllocationPrice;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="PriceModelTieredMatrixWithAllocation"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickTieredMatrixWithAllocation(out var value)) {
+    ///     // `value` is of type `PriceModelTieredMatrixWithAllocation`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickTieredMatrixWithAllocation(
+        [NotNullWhen(true)] out PriceModelTieredMatrixWithAllocation? value
+    )
+    {
+        value = this.Value as PriceModelTieredMatrixWithAllocation;
         return value != null;
     }
 
@@ -3453,6 +3495,7 @@ public record class PriceModel : ModelBase
     ///     (NewFloatingPackageWithAllocationPrice value) =&gt; {...},
     ///     (NewFloatingUnitWithPercentPrice value) =&gt; {...},
     ///     (NewFloatingMatrixWithAllocationPrice value) =&gt; {...},
+    ///     (PriceModelTieredMatrixWithAllocation value) =&gt; {...},
     ///     (PriceModelMatrixWithThresholdDiscounts value) =&gt; {...},
     ///     (NewFloatingTieredWithProrationPrice value) =&gt; {...},
     ///     (NewFloatingUnitWithProrationPrice value) =&gt; {...},
@@ -3493,6 +3536,7 @@ public record class PriceModel : ModelBase
         System::Action<NewFloatingPackageWithAllocationPrice> newFloatingPackageWithAllocation,
         System::Action<NewFloatingUnitWithPercentPrice> newFloatingUnitWithPercent,
         System::Action<NewFloatingMatrixWithAllocationPrice> newFloatingMatrixWithAllocation,
+        System::Action<PriceModelTieredMatrixWithAllocation> tieredMatrixWithAllocation,
         System::Action<PriceModelMatrixWithThresholdDiscounts> matrixWithThresholdDiscounts,
         System::Action<NewFloatingTieredWithProrationPrice> newFloatingTieredWithProration,
         System::Action<NewFloatingUnitWithProrationPrice> newFloatingUnitWithProration,
@@ -3561,6 +3605,9 @@ public record class PriceModel : ModelBase
                 break;
             case NewFloatingMatrixWithAllocationPrice value:
                 newFloatingMatrixWithAllocation(value);
+                break;
+            case PriceModelTieredMatrixWithAllocation value:
+                tieredMatrixWithAllocation(value);
                 break;
             case PriceModelMatrixWithThresholdDiscounts value:
                 matrixWithThresholdDiscounts(value);
@@ -3657,6 +3704,7 @@ public record class PriceModel : ModelBase
     ///     (NewFloatingPackageWithAllocationPrice value) =&gt; {...},
     ///     (NewFloatingUnitWithPercentPrice value) =&gt; {...},
     ///     (NewFloatingMatrixWithAllocationPrice value) =&gt; {...},
+    ///     (PriceModelTieredMatrixWithAllocation value) =&gt; {...},
     ///     (PriceModelMatrixWithThresholdDiscounts value) =&gt; {...},
     ///     (NewFloatingTieredWithProrationPrice value) =&gt; {...},
     ///     (NewFloatingUnitWithProrationPrice value) =&gt; {...},
@@ -3700,6 +3748,7 @@ public record class PriceModel : ModelBase
         System::Func<NewFloatingPackageWithAllocationPrice, T> newFloatingPackageWithAllocation,
         System::Func<NewFloatingUnitWithPercentPrice, T> newFloatingUnitWithPercent,
         System::Func<NewFloatingMatrixWithAllocationPrice, T> newFloatingMatrixWithAllocation,
+        System::Func<PriceModelTieredMatrixWithAllocation, T> tieredMatrixWithAllocation,
         System::Func<PriceModelMatrixWithThresholdDiscounts, T> matrixWithThresholdDiscounts,
         System::Func<NewFloatingTieredWithProrationPrice, T> newFloatingTieredWithProration,
         System::Func<NewFloatingUnitWithProrationPrice, T> newFloatingUnitWithProration,
@@ -3753,6 +3802,7 @@ public record class PriceModel : ModelBase
             NewFloatingPackageWithAllocationPrice value => newFloatingPackageWithAllocation(value),
             NewFloatingUnitWithPercentPrice value => newFloatingUnitWithPercent(value),
             NewFloatingMatrixWithAllocationPrice value => newFloatingMatrixWithAllocation(value),
+            PriceModelTieredMatrixWithAllocation value => tieredMatrixWithAllocation(value),
             PriceModelMatrixWithThresholdDiscounts value => matrixWithThresholdDiscounts(value),
             NewFloatingTieredWithProrationPrice value => newFloatingTieredWithProration(value),
             NewFloatingUnitWithProrationPrice value => newFloatingUnitWithProration(value),
@@ -3815,6 +3865,9 @@ public record class PriceModel : ModelBase
     public static implicit operator PriceModel(NewFloatingUnitWithPercentPrice value) => new(value);
 
     public static implicit operator PriceModel(NewFloatingMatrixWithAllocationPrice value) =>
+        new(value);
+
+    public static implicit operator PriceModel(PriceModelTieredMatrixWithAllocation value) =>
         new(value);
 
     public static implicit operator PriceModel(PriceModelMatrixWithThresholdDiscounts value) =>
@@ -3907,6 +3960,7 @@ public record class PriceModel : ModelBase
             (newFloatingPackageWithAllocation) => newFloatingPackageWithAllocation.Validate(),
             (newFloatingUnitWithPercent) => newFloatingUnitWithPercent.Validate(),
             (newFloatingMatrixWithAllocation) => newFloatingMatrixWithAllocation.Validate(),
+            (tieredMatrixWithAllocation) => tieredMatrixWithAllocation.Validate(),
             (matrixWithThresholdDiscounts) => matrixWithThresholdDiscounts.Validate(),
             (newFloatingTieredWithProration) => newFloatingTieredWithProration.Validate(),
             (newFloatingUnitWithProration) => newFloatingUnitWithProration.Validate(),
@@ -3969,26 +4023,27 @@ public record class PriceModel : ModelBase
             NewFloatingPackageWithAllocationPrice _ => 12,
             NewFloatingUnitWithPercentPrice _ => 13,
             NewFloatingMatrixWithAllocationPrice _ => 14,
-            PriceModelMatrixWithThresholdDiscounts _ => 15,
-            NewFloatingTieredWithProrationPrice _ => 16,
-            NewFloatingUnitWithProrationPrice _ => 17,
-            NewFloatingGroupedAllocationPrice _ => 18,
-            NewFloatingBulkWithProrationPrice _ => 19,
-            NewFloatingGroupedWithProratedMinimumPrice _ => 20,
-            NewFloatingGroupedWithMeteredMinimumPrice _ => 21,
-            PriceModelGroupedWithMinMaxThresholds _ => 22,
-            NewFloatingMatrixWithDisplayNamePrice _ => 23,
-            NewFloatingGroupedTieredPackagePrice _ => 24,
-            NewFloatingMaxGroupTieredPackagePrice _ => 25,
-            NewFloatingScalableMatrixWithUnitPricingPrice _ => 26,
-            NewFloatingScalableMatrixWithTieredPricingPrice _ => 27,
-            NewFloatingCumulativeGroupedBulkPrice _ => 28,
-            PriceModelCumulativeGroupedAllocation _ => 29,
-            PriceModelDailyCreditAllowance _ => 30,
-            PriceModelMeteredAllowance _ => 31,
-            NewFloatingMinimumCompositePrice _ => 32,
-            PriceModelPercent _ => 33,
-            PriceModelEventOutput _ => 34,
+            PriceModelTieredMatrixWithAllocation _ => 15,
+            PriceModelMatrixWithThresholdDiscounts _ => 16,
+            NewFloatingTieredWithProrationPrice _ => 17,
+            NewFloatingUnitWithProrationPrice _ => 18,
+            NewFloatingGroupedAllocationPrice _ => 19,
+            NewFloatingBulkWithProrationPrice _ => 20,
+            NewFloatingGroupedWithProratedMinimumPrice _ => 21,
+            NewFloatingGroupedWithMeteredMinimumPrice _ => 22,
+            PriceModelGroupedWithMinMaxThresholds _ => 23,
+            NewFloatingMatrixWithDisplayNamePrice _ => 24,
+            NewFloatingGroupedTieredPackagePrice _ => 25,
+            NewFloatingMaxGroupTieredPackagePrice _ => 26,
+            NewFloatingScalableMatrixWithUnitPricingPrice _ => 27,
+            NewFloatingScalableMatrixWithTieredPricingPrice _ => 28,
+            NewFloatingCumulativeGroupedBulkPrice _ => 29,
+            PriceModelCumulativeGroupedAllocation _ => 30,
+            PriceModelDailyCreditAllowance _ => 31,
+            PriceModelMeteredAllowance _ => 32,
+            NewFloatingMinimumCompositePrice _ => 33,
+            PriceModelPercent _ => 34,
+            PriceModelEventOutput _ => 35,
             _ => -1,
         };
     }
@@ -4305,6 +4360,27 @@ sealed class PriceModelConverter : JsonConverter<PriceModel?>
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<NewFloatingMatrixWithAllocationPrice>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "tiered_matrix_with_allocation":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<PriceModelTieredMatrixWithAllocation>(
                             element,
                             options
                         );
@@ -6643,6 +6719,958 @@ sealed class PriceModelGroupedTieredMatrixConversionRateConfigConverter
     public override void Write(
         Utf8JsonWriter writer,
         PriceModelGroupedTieredMatrixConversionRateConfig value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(writer, value.Json, options);
+    }
+}
+
+[JsonConverter(
+    typeof(JsonModelConverter<
+        PriceModelTieredMatrixWithAllocation,
+        PriceModelTieredMatrixWithAllocationFromRaw
+    >)
+)]
+public sealed record class PriceModelTieredMatrixWithAllocation : JsonModel
+{
+    /// <summary>
+    /// The cadence to bill for this price on.
+    /// </summary>
+    public required ApiEnum<string, PriceModelTieredMatrixWithAllocationCadence> Cadence
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, PriceModelTieredMatrixWithAllocationCadence>
+            >("cadence");
+        }
+        init { this._rawData.Set("cadence", value); }
+    }
+
+    /// <summary>
+    /// An ISO 4217 currency string for which this price is billed in.
+    /// </summary>
+    public required string Currency
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("currency");
+        }
+        init { this._rawData.Set("currency", value); }
+    }
+
+    /// <summary>
+    /// The id of the item the price will be associated with.
+    /// </summary>
+    public required string ItemID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("item_id");
+        }
+        init { this._rawData.Set("item_id", value); }
+    }
+
+    /// <summary>
+    /// The pricing model type
+    /// </summary>
+    public JsonElement ModelType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("model_type");
+        }
+        init { this._rawData.Set("model_type", value); }
+    }
+
+    /// <summary>
+    /// The name of the price.
+    /// </summary>
+    public required string Name
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("name");
+        }
+        init { this._rawData.Set("name", value); }
+    }
+
+    /// <summary>
+    /// Configuration for tiered_matrix_with_allocation pricing
+    /// </summary>
+    public required PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig TieredMatrixWithAllocationConfig
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig>(
+                "tiered_matrix_with_allocation_config"
+            );
+        }
+        init { this._rawData.Set("tiered_matrix_with_allocation_config", value); }
+    }
+
+    /// <summary>
+    /// The id of the billable metric for the price. Only needed if the price is usage-based.
+    /// </summary>
+    public string? BillableMetricID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billable_metric_id");
+        }
+        init { this._rawData.Set("billable_metric_id", value); }
+    }
+
+    /// <summary>
+    /// If the Price represents a fixed cost, the price will be billed in-advance
+    /// if this is true, and in-arrears if this is false.
+    /// </summary>
+    public bool? BilledInAdvance
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("billed_in_advance");
+        }
+        init { this._rawData.Set("billed_in_advance", value); }
+    }
+
+    /// <summary>
+    /// For custom cadence: specifies the duration of the billing period in days
+    /// or months.
+    /// </summary>
+    public NewBillingCycleConfiguration? BillingCycleConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewBillingCycleConfiguration>(
+                "billing_cycle_configuration"
+            );
+        }
+        init { this._rawData.Set("billing_cycle_configuration", value); }
+    }
+
+    /// <summary>
+    /// The per unit conversion rate of the price currency to the invoicing currency.
+    /// </summary>
+    public double? ConversionRate
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("conversion_rate");
+        }
+        init { this._rawData.Set("conversion_rate", value); }
+    }
+
+    /// <summary>
+    /// The configuration for the rate of the price currency to the invoicing currency.
+    /// </summary>
+    public PriceModelTieredMatrixWithAllocationConversionRateConfig? ConversionRateConfig
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<PriceModelTieredMatrixWithAllocationConversionRateConfig>(
+                "conversion_rate_config"
+            );
+        }
+        init { this._rawData.Set("conversion_rate_config", value); }
+    }
+
+    /// <summary>
+    /// For dimensional price: specifies a price group and dimension values
+    /// </summary>
+    public NewDimensionalPriceConfiguration? DimensionalPriceConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewDimensionalPriceConfiguration>(
+                "dimensional_price_configuration"
+            );
+        }
+        init { this._rawData.Set("dimensional_price_configuration", value); }
+    }
+
+    /// <summary>
+    /// An alias for the price.
+    /// </summary>
+    public string? ExternalPriceID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("external_price_id");
+        }
+        init { this._rawData.Set("external_price_id", value); }
+    }
+
+    /// <summary>
+    /// If the Price represents a fixed cost, this represents the quantity of units applied.
+    /// </summary>
+    public double? FixedPriceQuantity
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("fixed_price_quantity");
+        }
+        init { this._rawData.Set("fixed_price_quantity", value); }
+    }
+
+    /// <summary>
+    /// The property used to group this price on an invoice
+    /// </summary>
+    public string? InvoiceGroupingKey
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("invoice_grouping_key");
+        }
+        init { this._rawData.Set("invoice_grouping_key", value); }
+    }
+
+    /// <summary>
+    /// Within each billing cycle, specifies the cadence at which invoices are produced.
+    /// If unspecified, a single invoice is produced per billing cycle.
+    /// </summary>
+    public NewBillingCycleConfiguration? InvoicingCycleConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewBillingCycleConfiguration>(
+                "invoicing_cycle_configuration"
+            );
+        }
+        init { this._rawData.Set("invoicing_cycle_configuration", value); }
+    }
+
+    /// <summary>
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
+    /// </summary>
+    public string? LicenseTypeID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("license_type_id");
+        }
+        init { this._rawData.Set("license_type_id", value); }
+    }
+
+    /// <summary>
+    /// User-specified key/value pairs for the resource. Individual keys can be removed
+    /// by setting the value to `null`, and the entire metadata mapping can be cleared
+    /// by setting `metadata` to `null`.
+    /// </summary>
+    public IReadOnlyDictionary<string, string?>? Metadata
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FrozenDictionary<string, string?>>("metadata");
+        }
+        init
+        {
+            this._rawData.Set<FrozenDictionary<string, string?>?>(
+                "metadata",
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        this.Cadence.Validate();
+        _ = this.Currency;
+        _ = this.ItemID;
+        if (
+            !JsonElement.DeepEquals(
+                this.ModelType,
+                JsonSerializer.SerializeToElement("tiered_matrix_with_allocation")
+            )
+        )
+        {
+            throw new OrbInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.Name;
+        this.TieredMatrixWithAllocationConfig.Validate();
+        _ = this.BillableMetricID;
+        _ = this.BilledInAdvance;
+        this.BillingCycleConfiguration?.Validate();
+        _ = this.ConversionRate;
+        this.ConversionRateConfig?.Validate();
+        this.DimensionalPriceConfiguration?.Validate();
+        _ = this.ExternalPriceID;
+        _ = this.FixedPriceQuantity;
+        _ = this.InvoiceGroupingKey;
+        this.InvoicingCycleConfiguration?.Validate();
+        _ = this.LicenseTypeID;
+        _ = this.Metadata;
+    }
+
+    public PriceModelTieredMatrixWithAllocation()
+    {
+        this.ModelType = JsonSerializer.SerializeToElement("tiered_matrix_with_allocation");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public PriceModelTieredMatrixWithAllocation(
+        PriceModelTieredMatrixWithAllocation priceModelTieredMatrixWithAllocation
+    )
+        : base(priceModelTieredMatrixWithAllocation) { }
+#pragma warning restore CS8618
+
+    public PriceModelTieredMatrixWithAllocation(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.ModelType = JsonSerializer.SerializeToElement("tiered_matrix_with_allocation");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    PriceModelTieredMatrixWithAllocation(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="PriceModelTieredMatrixWithAllocationFromRaw.FromRawUnchecked"/>
+    public static PriceModelTieredMatrixWithAllocation FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class PriceModelTieredMatrixWithAllocationFromRaw
+    : IFromRawJson<PriceModelTieredMatrixWithAllocation>
+{
+    /// <inheritdoc/>
+    public PriceModelTieredMatrixWithAllocation FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => PriceModelTieredMatrixWithAllocation.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The cadence to bill for this price on.
+/// </summary>
+[JsonConverter(typeof(PriceModelTieredMatrixWithAllocationCadenceConverter))]
+public enum PriceModelTieredMatrixWithAllocationCadence
+{
+    Annual,
+    SemiAnnual,
+    Monthly,
+    Quarterly,
+    OneTime,
+    Custom,
+}
+
+sealed class PriceModelTieredMatrixWithAllocationCadenceConverter
+    : JsonConverter<PriceModelTieredMatrixWithAllocationCadence>
+{
+    public override PriceModelTieredMatrixWithAllocationCadence Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "annual" => PriceModelTieredMatrixWithAllocationCadence.Annual,
+            "semi_annual" => PriceModelTieredMatrixWithAllocationCadence.SemiAnnual,
+            "monthly" => PriceModelTieredMatrixWithAllocationCadence.Monthly,
+            "quarterly" => PriceModelTieredMatrixWithAllocationCadence.Quarterly,
+            "one_time" => PriceModelTieredMatrixWithAllocationCadence.OneTime,
+            "custom" => PriceModelTieredMatrixWithAllocationCadence.Custom,
+            _ => (PriceModelTieredMatrixWithAllocationCadence)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        PriceModelTieredMatrixWithAllocationCadence value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                PriceModelTieredMatrixWithAllocationCadence.Annual => "annual",
+                PriceModelTieredMatrixWithAllocationCadence.SemiAnnual => "semi_annual",
+                PriceModelTieredMatrixWithAllocationCadence.Monthly => "monthly",
+                PriceModelTieredMatrixWithAllocationCadence.Quarterly => "quarterly",
+                PriceModelTieredMatrixWithAllocationCadence.OneTime => "one_time",
+                PriceModelTieredMatrixWithAllocationCadence.Custom => "custom",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// Configuration for tiered_matrix_with_allocation pricing
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<
+        PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig,
+        PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigFromRaw
+    >)
+)]
+public sealed record class PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig
+    : JsonModel
+{
+    /// <summary>
+    /// Usage allocation, pooled across all matrix cells
+    /// </summary>
+    public required string Allocation
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("allocation");
+        }
+        init { this._rawData.Set("allocation", value); }
+    }
+
+    /// <summary>
+    /// Per unit rate for usage whose matrix cell has no configured tiers
+    /// </summary>
+    public required string DefaultUnitAmount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("default_unit_amount");
+        }
+        init { this._rawData.Set("default_unit_amount", value); }
+    }
+
+    /// <summary>
+    /// One or two event property values to evaluate matrix cells by
+    /// </summary>
+    public required IReadOnlyList<string> Dimensions
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<string>>("dimensions");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>>(
+                "dimensions",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Graduated tiers keyed by matrix cell; usage in a cell is tiered only against
+    /// its own rows
+    /// </summary>
+    public required IReadOnlyList<PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier> Tiers
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier>
+            >("tiers");
+        }
+        init
+        {
+            this._rawData.Set<
+                ImmutableArray<PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier>
+            >("tiers", ImmutableArray.ToImmutableArray(value));
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.Allocation;
+        _ = this.DefaultUnitAmount;
+        _ = this.Dimensions;
+        foreach (var item in this.Tiers)
+        {
+            item.Validate();
+        }
+    }
+
+    public PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig(
+        PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig priceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig
+    )
+        : base(priceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig) { }
+#pragma warning restore CS8618
+
+    public PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig(
+        FrozenDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigFromRaw.FromRawUnchecked"/>
+    public static PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigFromRaw
+    : IFromRawJson<PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig>
+{
+    /// <inheritdoc/>
+    public PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) =>
+        PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfig.FromRawUnchecked(
+            rawData
+        );
+}
+
+/// <summary>
+/// Configuration for a single tier scoped to one matrix cell
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<
+        PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier,
+        PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTierFromRaw
+    >)
+)]
+public sealed record class PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier
+    : JsonModel
+{
+    /// <summary>
+    /// The matrix cell this tier applies to, as one or two dimension values
+    /// </summary>
+    public required IReadOnlyList<string> DimensionValues
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<string>>("dimension_values");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>>(
+                "dimension_values",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Exclusive tier starting value. The tier runs up to and including the next
+    /// bound configured for the same matrix cell.
+    /// </summary>
+    public required string TierLowerBound
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("tier_lower_bound");
+        }
+        init { this._rawData.Set("tier_lower_bound", value); }
+    }
+
+    /// <summary>
+    /// Per unit amount
+    /// </summary>
+    public required string UnitAmount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("unit_amount");
+        }
+        init { this._rawData.Set("unit_amount", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.DimensionValues;
+        _ = this.TierLowerBound;
+        _ = this.UnitAmount;
+    }
+
+    public PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier(
+        PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier priceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier
+    )
+        : base(priceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier) { }
+#pragma warning restore CS8618
+
+    public PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier(
+        FrozenDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTierFromRaw.FromRawUnchecked"/>
+    public static PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTierFromRaw
+    : IFromRawJson<PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier>
+{
+    /// <inheritdoc/>
+    public PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) =>
+        PriceModelTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier.FromRawUnchecked(
+            rawData
+        );
+}
+
+[JsonConverter(typeof(PriceModelTieredMatrixWithAllocationConversionRateConfigConverter))]
+public record class PriceModelTieredMatrixWithAllocationConversionRateConfig : ModelBase
+{
+    public object? Value { get; } = null;
+
+    JsonElement? _element = null;
+
+    public JsonElement Json
+    {
+        get
+        {
+            return this._element ??= JsonSerializer.SerializeToElement(
+                this.Value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public PriceModelTieredMatrixWithAllocationConversionRateConfig(
+        SharedUnitConversionRateConfig value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public PriceModelTieredMatrixWithAllocationConversionRateConfig(
+        SharedTieredConversionRateConfig value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public PriceModelTieredMatrixWithAllocationConversionRateConfig(JsonElement element)
+    {
+        this._element = element;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="SharedUnitConversionRateConfig"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickUnit(out var value)) {
+    ///     // `value` is of type `SharedUnitConversionRateConfig`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickUnit([NotNullWhen(true)] out SharedUnitConversionRateConfig? value)
+    {
+        value = this.Value as SharedUnitConversionRateConfig;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="SharedTieredConversionRateConfig"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickTiered(out var value)) {
+    ///     // `value` is of type `SharedTieredConversionRateConfig`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickTiered([NotNullWhen(true)] out SharedTieredConversionRateConfig? value)
+    {
+        value = this.Value as SharedTieredConversionRateConfig;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
+    /// if you need your function parameters to return something.</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// instance.Switch(
+    ///     (SharedUnitConversionRateConfig value) =&gt; {...},
+    ///     (SharedTieredConversionRateConfig value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public void Switch(
+        System::Action<SharedUnitConversionRateConfig> unit,
+        System::Action<SharedTieredConversionRateConfig> tiered
+    )
+    {
+        switch (this.Value)
+        {
+            case SharedUnitConversionRateConfig value:
+                unit(value);
+                break;
+            case SharedTieredConversionRateConfig value:
+                tiered(value);
+                break;
+            default:
+                throw new OrbInvalidDataException(
+                    "Data did not match any variant of PriceModelTieredMatrixWithAllocationConversionRateConfig"
+                );
+        }
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with and
+    /// returns its result.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
+    /// if you don't need your function parameters to return a value.</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// var result = instance.Match(
+    ///     (SharedUnitConversionRateConfig value) =&gt; {...},
+    ///     (SharedTieredConversionRateConfig value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public T Match<T>(
+        System::Func<SharedUnitConversionRateConfig, T> unit,
+        System::Func<SharedTieredConversionRateConfig, T> tiered
+    )
+    {
+        return this.Value switch
+        {
+            SharedUnitConversionRateConfig value => unit(value),
+            SharedTieredConversionRateConfig value => tiered(value),
+            _ => throw new OrbInvalidDataException(
+                "Data did not match any variant of PriceModelTieredMatrixWithAllocationConversionRateConfig"
+            ),
+        };
+    }
+
+    public static implicit operator PriceModelTieredMatrixWithAllocationConversionRateConfig(
+        SharedUnitConversionRateConfig value
+    ) => new(value);
+
+    public static implicit operator PriceModelTieredMatrixWithAllocationConversionRateConfig(
+        SharedTieredConversionRateConfig value
+    ) => new(value);
+
+    /// <summary>
+    /// Validates that the instance was constructed with a known variant and that this variant is valid
+    /// (based on its own <c>Validate</c> method).
+    ///
+    /// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance does not pass validation.
+    /// </exception>
+    /// </summary>
+    public override void Validate()
+    {
+        if (this.Value == null)
+        {
+            throw new OrbInvalidDataException(
+                "Data did not match any variant of PriceModelTieredMatrixWithAllocationConversionRateConfig"
+            );
+        }
+        this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
+    }
+
+    public virtual bool Equals(PriceModelTieredMatrixWithAllocationConversionRateConfig? other) =>
+        other != null
+        && this.VariantIndex() == other.VariantIndex()
+        && JsonElement.DeepEquals(this.Json, other.Json);
+
+    public override int GetHashCode()
+    {
+        return 0;
+    }
+
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(this.Json),
+            ModelBase.ToStringSerializerOptions
+        );
+
+    int VariantIndex()
+    {
+        return this.Value switch
+        {
+            SharedUnitConversionRateConfig _ => 0,
+            SharedTieredConversionRateConfig _ => 1,
+            _ => -1,
+        };
+    }
+}
+
+sealed class PriceModelTieredMatrixWithAllocationConversionRateConfigConverter
+    : JsonConverter<PriceModelTieredMatrixWithAllocationConversionRateConfig>
+{
+    public override PriceModelTieredMatrixWithAllocationConversionRateConfig? Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        string? conversionRateType;
+        try
+        {
+            conversionRateType = element.GetProperty("conversion_rate_type").GetString();
+        }
+        catch
+        {
+            conversionRateType = null;
+        }
+
+        switch (conversionRateType)
+        {
+            case "unit":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<SharedUnitConversionRateConfig>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "tiered":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<SharedTieredConversionRateConfig>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            default:
+            {
+                return new PriceModelTieredMatrixWithAllocationConversionRateConfig(element);
+            }
+        }
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        PriceModelTieredMatrixWithAllocationConversionRateConfig value,
         JsonSerializerOptions options
     )
     {

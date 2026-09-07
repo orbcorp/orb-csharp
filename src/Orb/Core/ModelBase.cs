@@ -345,6 +345,11 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, MatrixWithAllocationCompositePriceFilterField>(),
             new ApiEnumConverter<string, MatrixWithAllocationCompositePriceFilterOperator>(),
             new ApiEnumConverter<string, MatrixWithAllocationPriceType>(),
+            new ApiEnumConverter<string, TieredMatrixWithAllocationBillingMode>(),
+            new ApiEnumConverter<string, TieredMatrixWithAllocationCadence>(),
+            new ApiEnumConverter<string, TieredMatrixWithAllocationCompositePriceFilterField>(),
+            new ApiEnumConverter<string, TieredMatrixWithAllocationCompositePriceFilterOperator>(),
+            new ApiEnumConverter<string, TieredMatrixWithAllocationPriceType>(),
             new ApiEnumConverter<string, MatrixWithThresholdDiscountsBillingMode>(),
             new ApiEnumConverter<string, MatrixWithThresholdDiscountsCadence>(),
             new ApiEnumConverter<string, MatrixWithThresholdDiscountsCompositePriceFilterField>(),
@@ -486,6 +491,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Beta::ModelType>(),
             new ApiEnumConverter<string, Beta::BulkWithFiltersCadence>(),
             new ApiEnumConverter<string, Beta::GroupedTieredMatrixCadence>(),
+            new ApiEnumConverter<string, Beta::TieredMatrixWithAllocationCadence>(),
             new ApiEnumConverter<string, Beta::MatrixWithThresholdDiscountsCadence>(),
             new ApiEnumConverter<string, Beta::TieredWithProrationCadence>(),
             new ApiEnumConverter<string, Beta::GroupedWithMinMaxThresholdsCadence>(),
@@ -516,6 +522,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Beta::ReplacePricePriceGroupedTieredMatrixCadence>(),
             new ApiEnumConverter<
                 string,
+                Beta::ReplacePricePriceTieredMatrixWithAllocationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
                 Beta::ReplacePricePriceMatrixWithThresholdDiscountsCadence
             >(),
             new ApiEnumConverter<string, Beta::ReplacePricePriceTieredWithProrationCadence>(),
@@ -539,6 +549,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, ExternalPlanID::ModelType>(),
             new ApiEnumConverter<string, ExternalPlanID::BulkWithFiltersCadence>(),
             new ApiEnumConverter<string, ExternalPlanID::GroupedTieredMatrixCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::TieredMatrixWithAllocationCadence>(),
             new ApiEnumConverter<string, ExternalPlanID::MatrixWithThresholdDiscountsCadence>(),
             new ApiEnumConverter<string, ExternalPlanID::TieredWithProrationCadence>(),
             new ApiEnumConverter<string, ExternalPlanID::GroupedWithMinMaxThresholdsCadence>(),
@@ -575,6 +586,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<
                 string,
                 ExternalPlanID::ReplacePricePriceGroupedTieredMatrixCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePricePriceTieredMatrixWithAllocationCadence
             >(),
             new ApiEnumConverter<
                 string,
@@ -769,6 +784,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Plans::ModelType>(),
             new ApiEnumConverter<string, Plans::BulkWithFiltersCadence>(),
             new ApiEnumConverter<string, Plans::GroupedTieredMatrixCadence>(),
+            new ApiEnumConverter<string, Plans::TieredMatrixWithAllocationCadence>(),
             new ApiEnumConverter<string, Plans::MatrixWithThresholdDiscountsCadence>(),
             new ApiEnumConverter<string, Plans::TieredWithProrationCadence>(),
             new ApiEnumConverter<string, Plans::GroupedWithMinMaxThresholdsCadence>(),
@@ -798,6 +814,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Migrations::MigrationCancelResponseStatus>(),
             new ApiEnumConverter<string, Prices::Cadence>(),
             new ApiEnumConverter<string, Prices::GroupedTieredMatrixCadence>(),
+            new ApiEnumConverter<string, Prices::TieredMatrixWithAllocationCadence>(),
             new ApiEnumConverter<string, Prices::MatrixWithThresholdDiscountsCadence>(),
             new ApiEnumConverter<string, Prices::GroupedWithMinMaxThresholdsCadence>(),
             new ApiEnumConverter<string, Prices::CumulativeGroupedAllocationCadence>(),
@@ -807,6 +824,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Prices::EventOutputCadence>(),
             new ApiEnumConverter<string, Prices::PriceBulkWithFiltersCadence>(),
             new ApiEnumConverter<string, Prices::PriceGroupedTieredMatrixCadence>(),
+            new ApiEnumConverter<string, Prices::PriceTieredMatrixWithAllocationCadence>(),
             new ApiEnumConverter<string, Prices::PriceMatrixWithThresholdDiscountsCadence>(),
             new ApiEnumConverter<string, Prices::PriceGroupedWithMinMaxThresholdsCadence>(),
             new ApiEnumConverter<string, Prices::PriceCumulativeGroupedAllocationCadence>(),
@@ -821,6 +839,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<
                 string,
                 Prices::PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                Prices::PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence
             >(),
             new ApiEnumConverter<
                 string,
@@ -1026,6 +1048,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Subscriptions::PriceType>(),
             new ApiEnumConverter<string, Subscriptions::Cadence>(),
             new ApiEnumConverter<string, Subscriptions::GroupedTieredMatrixCadence>(),
+            new ApiEnumConverter<string, Subscriptions::TieredMatrixWithAllocationCadence>(),
             new ApiEnumConverter<string, Subscriptions::MatrixWithThresholdDiscountsCadence>(),
             new ApiEnumConverter<string, Subscriptions::TieredWithProrationCadence>(),
             new ApiEnumConverter<string, Subscriptions::GroupedWithMinMaxThresholdsCadence>(),
@@ -1058,6 +1081,10 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<
                 string,
+                Subscriptions::ReplacePricePriceTieredMatrixWithAllocationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
                 Subscriptions::ReplacePricePriceMatrixWithThresholdDiscountsCadence
             >(),
             new ApiEnumConverter<
@@ -1086,6 +1113,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Subscriptions::SubscriptionFetchUsageParamsViewMode>(),
             new ApiEnumConverter<string, Subscriptions::PriceModelBulkWithFiltersCadence>(),
             new ApiEnumConverter<string, Subscriptions::PriceModelGroupedTieredMatrixCadence>(),
+            new ApiEnumConverter<
+                string,
+                Subscriptions::PriceModelTieredMatrixWithAllocationCadence
+            >(),
             new ApiEnumConverter<
                 string,
                 Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence
@@ -1149,6 +1180,10 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<
                 string,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
                 Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence
             >(),
             new ApiEnumConverter<
@@ -1203,6 +1238,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<
                 string,
                 Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence
             >(),
             new ApiEnumConverter<
                 string,
