@@ -1213,6 +1213,7 @@ public enum Action
     OverpaymentRefund,
     ExternalPayment,
     SmallInvoiceCarryover,
+    PrepaidCommitCancel,
 }
 
 sealed class ActionConverter : JsonConverter<Action>
@@ -1235,6 +1236,7 @@ sealed class ActionConverter : JsonConverter<Action>
             "overpayment_refund" => Action.OverpaymentRefund,
             "external_payment" => Action.ExternalPayment,
             "small_invoice_carryover" => Action.SmallInvoiceCarryover,
+            "prepaid_commit_cancel" => Action.PrepaidCommitCancel,
             _ => (Action)(-1),
         };
     }
@@ -1255,6 +1257,7 @@ sealed class ActionConverter : JsonConverter<Action>
                 Action.OverpaymentRefund => "overpayment_refund",
                 Action.ExternalPayment => "external_payment",
                 Action.SmallInvoiceCarryover => "small_invoice_carryover",
+                Action.PrepaidCommitCancel => "prepaid_commit_cancel",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

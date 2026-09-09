@@ -208,6 +208,7 @@ public enum BalanceTransactionListResponseAction
     OverpaymentRefund,
     ExternalPayment,
     SmallInvoiceCarryover,
+    PrepaidCommitCancel,
 }
 
 sealed class BalanceTransactionListResponseActionConverter
@@ -231,6 +232,7 @@ sealed class BalanceTransactionListResponseActionConverter
             "overpayment_refund" => BalanceTransactionListResponseAction.OverpaymentRefund,
             "external_payment" => BalanceTransactionListResponseAction.ExternalPayment,
             "small_invoice_carryover" => BalanceTransactionListResponseAction.SmallInvoiceCarryover,
+            "prepaid_commit_cancel" => BalanceTransactionListResponseAction.PrepaidCommitCancel,
             _ => (BalanceTransactionListResponseAction)(-1),
         };
     }
@@ -257,6 +259,7 @@ sealed class BalanceTransactionListResponseActionConverter
                 BalanceTransactionListResponseAction.ExternalPayment => "external_payment",
                 BalanceTransactionListResponseAction.SmallInvoiceCarryover =>
                     "small_invoice_carryover",
+                BalanceTransactionListResponseAction.PrepaidCommitCancel => "prepaid_commit_cancel",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

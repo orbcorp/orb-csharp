@@ -3046,6 +3046,7 @@ public class InvoiceCustomerBalanceTransactionActionTest : TestBase
     [InlineData(InvoiceCustomerBalanceTransactionAction.OverpaymentRefund)]
     [InlineData(InvoiceCustomerBalanceTransactionAction.ExternalPayment)]
     [InlineData(InvoiceCustomerBalanceTransactionAction.SmallInvoiceCarryover)]
+    [InlineData(InvoiceCustomerBalanceTransactionAction.PrepaidCommitCancel)]
     public void Validation_Works(InvoiceCustomerBalanceTransactionAction rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -3075,6 +3076,7 @@ public class InvoiceCustomerBalanceTransactionActionTest : TestBase
     [InlineData(InvoiceCustomerBalanceTransactionAction.OverpaymentRefund)]
     [InlineData(InvoiceCustomerBalanceTransactionAction.ExternalPayment)]
     [InlineData(InvoiceCustomerBalanceTransactionAction.SmallInvoiceCarryover)]
+    [InlineData(InvoiceCustomerBalanceTransactionAction.PrepaidCommitCancel)]
     public void SerializationRoundtrip_Works(InvoiceCustomerBalanceTransactionAction rawValue)
     {
         // force implicit conversion because Theory can't do that for us

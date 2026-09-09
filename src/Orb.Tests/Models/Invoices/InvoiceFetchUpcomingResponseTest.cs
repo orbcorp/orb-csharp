@@ -3048,6 +3048,7 @@ public class ActionTest : TestBase
     [InlineData(Invoices::Action.OverpaymentRefund)]
     [InlineData(Invoices::Action.ExternalPayment)]
     [InlineData(Invoices::Action.SmallInvoiceCarryover)]
+    [InlineData(Invoices::Action.PrepaidCommitCancel)]
     public void Validation_Works(Invoices::Action rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -3078,6 +3079,7 @@ public class ActionTest : TestBase
     [InlineData(Invoices::Action.OverpaymentRefund)]
     [InlineData(Invoices::Action.ExternalPayment)]
     [InlineData(Invoices::Action.SmallInvoiceCarryover)]
+    [InlineData(Invoices::Action.PrepaidCommitCancel)]
     public void SerializationRoundtrip_Works(Invoices::Action rawValue)
     {
         // force implicit conversion because Theory can't do that for us

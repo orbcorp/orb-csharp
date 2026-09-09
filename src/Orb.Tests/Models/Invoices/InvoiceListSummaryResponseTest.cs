@@ -1330,6 +1330,7 @@ public class InvoiceListSummaryResponseCustomerBalanceTransactionActionTest : Te
     [InlineData(InvoiceListSummaryResponseCustomerBalanceTransactionAction.OverpaymentRefund)]
     [InlineData(InvoiceListSummaryResponseCustomerBalanceTransactionAction.ExternalPayment)]
     [InlineData(InvoiceListSummaryResponseCustomerBalanceTransactionAction.SmallInvoiceCarryover)]
+    [InlineData(InvoiceListSummaryResponseCustomerBalanceTransactionAction.PrepaidCommitCancel)]
     public void Validation_Works(
         InvoiceListSummaryResponseCustomerBalanceTransactionAction rawValue
     )
@@ -1362,6 +1363,7 @@ public class InvoiceListSummaryResponseCustomerBalanceTransactionActionTest : Te
     [InlineData(InvoiceListSummaryResponseCustomerBalanceTransactionAction.OverpaymentRefund)]
     [InlineData(InvoiceListSummaryResponseCustomerBalanceTransactionAction.ExternalPayment)]
     [InlineData(InvoiceListSummaryResponseCustomerBalanceTransactionAction.SmallInvoiceCarryover)]
+    [InlineData(InvoiceListSummaryResponseCustomerBalanceTransactionAction.PrepaidCommitCancel)]
     public void SerializationRoundtrip_Works(
         InvoiceListSummaryResponseCustomerBalanceTransactionAction rawValue
     )
