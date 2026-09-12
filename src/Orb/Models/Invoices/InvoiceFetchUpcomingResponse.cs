@@ -315,6 +315,22 @@ public sealed record class InvoiceFetchUpcomingResponse : JsonModel
     }
 
     /// <summary>
+    /// The number of line items omitted from `line_items` because they have zero
+    /// quantity. Amounts such as `subtotal` and `total` are computed over every line
+    /// item on the invoice, including the omitted ones. In rare circumstances, hidden
+    /// line items may still contribute to these amounts.
+    /// </summary>
+    public required long HiddenLineItemCount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<long>("hidden_line_item_count");
+        }
+        init { this._rawData.Set("hidden_line_item_count", value); }
+    }
+
+    /// <summary>
     /// A URL for the customer-facing invoice portal. This URL expires 60 days after
     /// the link is generated, or 30 days after the invoice's due date — whichever
     /// is later.
@@ -709,6 +725,7 @@ public sealed record class InvoiceFetchUpcomingResponse : JsonModel
         }
         _ = this.DueDate;
         _ = this.EligibleToIssueAt;
+        _ = this.HiddenLineItemCount;
         _ = this.HostedInvoiceUrl;
         _ = this.InvoiceNumber;
         _ = this.InvoicePdf;

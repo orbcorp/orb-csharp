@@ -25,6 +25,7 @@ public class InvoiceListParamsTest : TestBase
             DueDateGt = "2019-12-27",
             DueDateLt = "2019-12-27",
             ExternalCustomerID = "external_customer_id",
+            IncludeZeroQuantityLineItems = true,
             InvoiceDateGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             InvoiceDateGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             InvoiceDateLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -46,6 +47,7 @@ public class InvoiceListParamsTest : TestBase
         string expectedDueDateGt = "2019-12-27";
         string expectedDueDateLt = "2019-12-27";
         string expectedExternalCustomerID = "external_customer_id";
+        bool expectedIncludeZeroQuantityLineItems = true;
         DateTimeOffset expectedInvoiceDateGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedInvoiceDateGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedInvoiceDateLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -66,6 +68,7 @@ public class InvoiceListParamsTest : TestBase
         Assert.Equal(expectedDueDateGt, parameters.DueDateGt);
         Assert.Equal(expectedDueDateLt, parameters.DueDateLt);
         Assert.Equal(expectedExternalCustomerID, parameters.ExternalCustomerID);
+        Assert.Equal(expectedIncludeZeroQuantityLineItems, parameters.IncludeZeroQuantityLineItems);
         Assert.Equal(expectedInvoiceDateGt, parameters.InvoiceDateGt);
         Assert.Equal(expectedInvoiceDateGte, parameters.InvoiceDateGte);
         Assert.Equal(expectedInvoiceDateLt, parameters.InvoiceDateLt);
@@ -97,6 +100,7 @@ public class InvoiceListParamsTest : TestBase
             DueDateGt = "2019-12-27",
             DueDateLt = "2019-12-27",
             ExternalCustomerID = "external_customer_id",
+            IncludeZeroQuantityLineItems = true,
             InvoiceDateGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             InvoiceDateGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             InvoiceDateLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -126,6 +130,7 @@ public class InvoiceListParamsTest : TestBase
             DueDateGt = "2019-12-27",
             DueDateLt = "2019-12-27",
             ExternalCustomerID = "external_customer_id",
+            IncludeZeroQuantityLineItems = true,
             InvoiceDateGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             InvoiceDateGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             InvoiceDateLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -169,6 +174,8 @@ public class InvoiceListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("due_date[lt]"));
         Assert.Null(parameters.ExternalCustomerID);
         Assert.False(parameters.RawQueryData.ContainsKey("external_customer_id"));
+        Assert.Null(parameters.IncludeZeroQuantityLineItems);
+        Assert.False(parameters.RawQueryData.ContainsKey("include_zero_quantity_line_items"));
         Assert.Null(parameters.InvoiceDateGt);
         Assert.False(parameters.RawQueryData.ContainsKey("invoice_date[gt]"));
         Assert.Null(parameters.InvoiceDateGte);
@@ -203,6 +210,7 @@ public class InvoiceListParamsTest : TestBase
             DueDateGt = null,
             DueDateLt = null,
             ExternalCustomerID = null,
+            IncludeZeroQuantityLineItems = null,
             InvoiceDateGt = null,
             InvoiceDateGte = null,
             InvoiceDateLt = null,
@@ -234,6 +242,8 @@ public class InvoiceListParamsTest : TestBase
         Assert.True(parameters.RawQueryData.ContainsKey("due_date[lt]"));
         Assert.Null(parameters.ExternalCustomerID);
         Assert.True(parameters.RawQueryData.ContainsKey("external_customer_id"));
+        Assert.Null(parameters.IncludeZeroQuantityLineItems);
+        Assert.True(parameters.RawQueryData.ContainsKey("include_zero_quantity_line_items"));
         Assert.Null(parameters.InvoiceDateGt);
         Assert.True(parameters.RawQueryData.ContainsKey("invoice_date[gt]"));
         Assert.Null(parameters.InvoiceDateGte);
@@ -266,6 +276,7 @@ public class InvoiceListParamsTest : TestBase
             DueDateGt = "2019-12-27",
             DueDateLt = "2019-12-27",
             ExternalCustomerID = "external_customer_id",
+            IncludeZeroQuantityLineItems = true,
             InvoiceDateGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             InvoiceDateGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             InvoiceDateLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
@@ -281,7 +292,7 @@ public class InvoiceListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.withorb.com/v1/invoices?amount=amount&amount%5bgt%5d=amount%5bgt%5d&amount%5blt%5d=amount%5blt%5d&cursor=cursor&customer_id=customer_id&date_type=due_date&due_date=2019-12-27&due_date_window=due_date_window&due_date%5bgt%5d=2019-12-27&due_date%5blt%5d=2019-12-27&external_customer_id=external_customer_id&invoice_date%5bgt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&invoice_date%5bgte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&invoice_date%5blt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&invoice_date%5blte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&is_recurring=true&limit=1&status%5b%5d=draft&subscription_id=subscription_id"
+                    "https://api.withorb.com/v1/invoices?amount=amount&amount%5bgt%5d=amount%5bgt%5d&amount%5blt%5d=amount%5blt%5d&cursor=cursor&customer_id=customer_id&date_type=due_date&due_date=2019-12-27&due_date_window=due_date_window&due_date%5bgt%5d=2019-12-27&due_date%5blt%5d=2019-12-27&external_customer_id=external_customer_id&include_zero_quantity_line_items=true&invoice_date%5bgt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&invoice_date%5bgte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&invoice_date%5blt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&invoice_date%5blte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&is_recurring=true&limit=1&status%5b%5d=draft&subscription_id=subscription_id"
                 ),
                 url
             )
@@ -304,6 +315,7 @@ public class InvoiceListParamsTest : TestBase
             DueDateGt = "2019-12-27",
             DueDateLt = "2019-12-27",
             ExternalCustomerID = "external_customer_id",
+            IncludeZeroQuantityLineItems = true,
             InvoiceDateGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             InvoiceDateGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             InvoiceDateLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),

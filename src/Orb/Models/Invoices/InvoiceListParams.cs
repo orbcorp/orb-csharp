@@ -155,6 +155,21 @@ public record class InvoiceListParams : ParamsBase
         init { this._rawQueryData.Set("external_customer_id", value); }
     }
 
+    /// <summary>
+    /// Whether to return line items with a quantity of zero. When omitted, Orb returns
+    /// every line item. A line item that is grouped as part of a line item minimum
+    /// is always returned; an invoice-level minimum does not exempt it.
+    /// </summary>
+    public bool? IncludeZeroQuantityLineItems
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableStruct<bool>("include_zero_quantity_line_items");
+        }
+        init { this._rawQueryData.Set("include_zero_quantity_line_items", value); }
+    }
+
     public System::DateTimeOffset? InvoiceDateGt
     {
         get

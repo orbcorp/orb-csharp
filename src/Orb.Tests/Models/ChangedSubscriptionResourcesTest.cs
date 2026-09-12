@@ -170,6 +170,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                     ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    HiddenLineItemCount = 0,
                     HostedInvoiceUrl = "hosted_invoice_url",
                     InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     InvoiceNumber = "JYEFHK-00001",
@@ -600,6 +601,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                     ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    HiddenLineItemCount = 0,
                     HostedInvoiceUrl = "hosted_invoice_url",
                     InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     InvoiceNumber = "JYEFHK-00001",
@@ -1030,6 +1032,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                 ],
                 DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                 EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                HiddenLineItemCount = 0,
                 HostedInvoiceUrl = "hosted_invoice_url",
                 InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                 InvoiceNumber = "JYEFHK-00001",
@@ -1457,6 +1460,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                 ],
                 DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                 EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                HiddenLineItemCount = 0,
                 HostedInvoiceUrl = "hosted_invoice_url",
                 InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                 InvoiceNumber = "JYEFHK-00001",
@@ -1911,6 +1915,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                     ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    HiddenLineItemCount = 0,
                     HostedInvoiceUrl = "hosted_invoice_url",
                     InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     InvoiceNumber = "JYEFHK-00001",
@@ -2341,6 +2346,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                     ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    HiddenLineItemCount = 0,
                     HostedInvoiceUrl = "hosted_invoice_url",
                     InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     InvoiceNumber = "JYEFHK-00001",
@@ -2785,6 +2791,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                     ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    HiddenLineItemCount = 0,
                     HostedInvoiceUrl = "hosted_invoice_url",
                     InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     InvoiceNumber = "JYEFHK-00001",
@@ -3215,6 +3222,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                     ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    HiddenLineItemCount = 0,
                     HostedInvoiceUrl = "hosted_invoice_url",
                     InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     InvoiceNumber = "JYEFHK-00001",
@@ -3652,6 +3660,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                 ],
                 DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                 EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                HiddenLineItemCount = 0,
                 HostedInvoiceUrl = "hosted_invoice_url",
                 InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                 InvoiceNumber = "JYEFHK-00001",
@@ -4079,6 +4088,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                 ],
                 DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                 EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                HiddenLineItemCount = 0,
                 HostedInvoiceUrl = "hosted_invoice_url",
                 InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                 InvoiceNumber = "JYEFHK-00001",
@@ -4533,6 +4543,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                     ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    HiddenLineItemCount = 0,
                     HostedInvoiceUrl = "hosted_invoice_url",
                     InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     InvoiceNumber = "JYEFHK-00001",
@@ -4963,6 +4974,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                     ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    HiddenLineItemCount = 0,
                     HostedInvoiceUrl = "hosted_invoice_url",
                     InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     InvoiceNumber = "JYEFHK-00001",
@@ -5401,6 +5413,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                     ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    HiddenLineItemCount = 0,
                     HostedInvoiceUrl = "hosted_invoice_url",
                     InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     InvoiceNumber = "JYEFHK-00001",
@@ -5831,6 +5844,7 @@ public class ChangedSubscriptionResourcesTest : TestBase
                     ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    HiddenLineItemCount = 0,
                     HostedInvoiceUrl = "hosted_invoice_url",
                     InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     InvoiceNumber = "JYEFHK-00001",
@@ -6196,6 +6210,7 @@ public class CreatedInvoiceTest : TestBase
             ],
             DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
             EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            HiddenLineItemCount = 0,
             HostedInvoiceUrl = "hosted_invoice_url",
             InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
             InvoiceNumber = "JYEFHK-00001",
@@ -6548,6 +6563,7 @@ public class CreatedInvoiceTest : TestBase
         ];
         DateTimeOffset expectedDueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00");
         DateTimeOffset expectedEligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        long expectedHiddenLineItemCount = 0;
         string expectedHostedInvoiceUrl = "hosted_invoice_url";
         DateTimeOffset expectedInvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00");
         string expectedInvoiceNumber = "JYEFHK-00001";
@@ -6849,6 +6865,7 @@ public class CreatedInvoiceTest : TestBase
         }
         Assert.Equal(expectedDueDate, model.DueDate);
         Assert.Equal(expectedEligibleToIssueAt, model.EligibleToIssueAt);
+        Assert.Equal(expectedHiddenLineItemCount, model.HiddenLineItemCount);
         Assert.Equal(expectedHostedInvoiceUrl, model.HostedInvoiceUrl);
         Assert.Equal(expectedInvoiceDate, model.InvoiceDate);
         Assert.Equal(expectedInvoiceNumber, model.InvoiceNumber);
@@ -6976,6 +6993,7 @@ public class CreatedInvoiceTest : TestBase
             ],
             DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
             EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            HiddenLineItemCount = 0,
             HostedInvoiceUrl = "hosted_invoice_url",
             InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
             InvoiceNumber = "JYEFHK-00001",
@@ -7338,6 +7356,7 @@ public class CreatedInvoiceTest : TestBase
             ],
             DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
             EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            HiddenLineItemCount = 0,
             HostedInvoiceUrl = "hosted_invoice_url",
             InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
             InvoiceNumber = "JYEFHK-00001",
@@ -7697,6 +7716,7 @@ public class CreatedInvoiceTest : TestBase
         ];
         DateTimeOffset expectedDueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00");
         DateTimeOffset expectedEligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        long expectedHiddenLineItemCount = 0;
         string expectedHostedInvoiceUrl = "hosted_invoice_url";
         DateTimeOffset expectedInvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00");
         string expectedInvoiceNumber = "JYEFHK-00001";
@@ -7998,6 +8018,7 @@ public class CreatedInvoiceTest : TestBase
         }
         Assert.Equal(expectedDueDate, deserialized.DueDate);
         Assert.Equal(expectedEligibleToIssueAt, deserialized.EligibleToIssueAt);
+        Assert.Equal(expectedHiddenLineItemCount, deserialized.HiddenLineItemCount);
         Assert.Equal(expectedHostedInvoiceUrl, deserialized.HostedInvoiceUrl);
         Assert.Equal(expectedInvoiceDate, deserialized.InvoiceDate);
         Assert.Equal(expectedInvoiceNumber, deserialized.InvoiceNumber);
@@ -8125,6 +8146,7 @@ public class CreatedInvoiceTest : TestBase
             ],
             DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
             EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            HiddenLineItemCount = 0,
             HostedInvoiceUrl = "hosted_invoice_url",
             InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
             InvoiceNumber = "JYEFHK-00001",
@@ -8481,6 +8503,7 @@ public class CreatedInvoiceTest : TestBase
             ],
             DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
             EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            HiddenLineItemCount = 0,
             HostedInvoiceUrl = "hosted_invoice_url",
             InvoiceDate = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
             InvoiceNumber = "JYEFHK-00001",
