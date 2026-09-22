@@ -79,6 +79,12 @@ public sealed class OrbClient : IOrbClient
         return new OrbClient(modifier(this._options));
     }
 
+    readonly Lazy<IWebhookService> _webhooks;
+    public IWebhookService Webhooks
+    {
+        get { return _webhooks.Value; }
+    }
+
     readonly Lazy<ITopLevelService> _topLevel;
     public ITopLevelService TopLevel
     {
@@ -200,6 +206,7 @@ public sealed class OrbClient : IOrbClient
         _options = new();
 
         _withRawResponse = new(() => new OrbClientWithRawResponse(this._options));
+        _webhooks = new(() => new WebhookService(this));
         _topLevel = new(() => new TopLevelService(this));
         _beta = new(() => new BetaService(this));
         _coupons = new(() => new CouponService(this));
@@ -297,6 +304,12 @@ public sealed class OrbClientWithRawResponse : IOrbClientWithRawResponse
     public IOrbClientWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
         return new OrbClientWithRawResponse(modifier(this._options));
+    }
+
+    readonly Lazy<IWebhookServiceWithRawResponse> _webhooks;
+    public IWebhookServiceWithRawResponse Webhooks
+    {
+        get { return _webhooks.Value; }
     }
 
     readonly Lazy<ITopLevelServiceWithRawResponse> _topLevel;
@@ -622,6 +635,7 @@ public sealed class OrbClientWithRawResponse : IOrbClientWithRawResponse
     {
         _options = new();
 
+        _webhooks = new(() => new WebhookServiceWithRawResponse(this));
         _topLevel = new(() => new TopLevelServiceWithRawResponse(this));
         _beta = new(() => new BetaServiceWithRawResponse(this));
         _coupons = new(() => new CouponServiceWithRawResponse(this));

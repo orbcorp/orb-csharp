@@ -53,6 +53,8 @@ public interface IOrbClient : IDisposable
     /// </summary>
     IOrbClient WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
+    IWebhookService Webhooks { get; }
+
     ITopLevelService TopLevel { get; }
 
     IBetaService Beta { get; }
@@ -122,6 +124,8 @@ public interface IOrbClientWithRawResponse : IDisposable
     /// <para>The original service is not modified.</para>
     /// </summary>
     IOrbClientWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
+
+    IWebhookServiceWithRawResponse Webhooks { get; }
 
     ITopLevelServiceWithRawResponse TopLevel { get; }
 
