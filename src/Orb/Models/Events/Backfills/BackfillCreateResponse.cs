@@ -108,12 +108,14 @@ public sealed record class BackfillCreateResponse : JsonModel
     /// <summary>
     /// The status of the backfill.
     /// </summary>
-    public required ApiEnum<string, Status> Status
+    public required ApiEnum<string, BackfillCreateResponseStatus> Status
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, Status>>("status");
+            return this._rawData.GetNotNullClass<ApiEnum<string, BackfillCreateResponseStatus>>(
+                "status"
+            );
         }
         init { this._rawData.Set("status", value); }
     }
@@ -209,8 +211,8 @@ class BackfillCreateResponseFromRaw : IFromRawJson<BackfillCreateResponse>
 /// <summary>
 /// The status of the backfill.
 /// </summary>
-[JsonConverter(typeof(StatusConverter))]
-public enum Status
+[JsonConverter(typeof(BackfillCreateResponseStatusConverter))]
+public enum BackfillCreateResponseStatus
 {
     Pending,
     Reflected,
@@ -218,9 +220,9 @@ public enum Status
     Reverted,
 }
 
-sealed class StatusConverter : JsonConverter<Status>
+sealed class BackfillCreateResponseStatusConverter : JsonConverter<BackfillCreateResponseStatus>
 {
-    public override Status Read(
+    public override BackfillCreateResponseStatus Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -228,24 +230,28 @@ sealed class StatusConverter : JsonConverter<Status>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "pending" => Status.Pending,
-            "reflected" => Status.Reflected,
-            "pending_revert" => Status.PendingRevert,
-            "reverted" => Status.Reverted,
-            _ => (Status)(-1),
+            "pending" => BackfillCreateResponseStatus.Pending,
+            "reflected" => BackfillCreateResponseStatus.Reflected,
+            "pending_revert" => BackfillCreateResponseStatus.PendingRevert,
+            "reverted" => BackfillCreateResponseStatus.Reverted,
+            _ => (BackfillCreateResponseStatus)(-1),
         };
     }
 
-    public override void Write(Utf8JsonWriter writer, Status value, JsonSerializerOptions options)
+    public override void Write(
+        Utf8JsonWriter writer,
+        BackfillCreateResponseStatus value,
+        JsonSerializerOptions options
+    )
     {
         JsonSerializer.Serialize(
             writer,
             value switch
             {
-                Status.Pending => "pending",
-                Status.Reflected => "reflected",
-                Status.PendingRevert => "pending_revert",
-                Status.Reverted => "reverted",
+                BackfillCreateResponseStatus.Pending => "pending",
+                BackfillCreateResponseStatus.Reflected => "reflected",
+                BackfillCreateResponseStatus.PendingRevert => "pending_revert",
+                BackfillCreateResponseStatus.Reverted => "reverted",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

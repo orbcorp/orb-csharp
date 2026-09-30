@@ -1,10 +1,12 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Orb.Core;
+using Orb.Exceptions;
+using System = System;
 
 namespace Orb.Models.Events.Backfills;
 
@@ -14,6 +16,8 @@ namespace Orb.Models.Events.Backfills;
 /// <para>The list of backfills is ordered starting from the most recently created
 /// backfill. The response also includes [`pagination_metadata`](/api-reference/pagination),
 /// which lets the caller retrieve the next page of results if they exist.</para>
+///
+/// <para>Use `customer_id` and `status` to filter the results.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -35,6 +39,16 @@ public record class BackfillListParams : ParamsBase
         init { this._rawQueryData.Set("cursor", value); }
     }
 
+    public string? CustomerID
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<string>("customer_id");
+        }
+        init { this._rawQueryData.Set("customer_id", value); }
+    }
+
     /// <summary>
     /// The number of items to fetch. Defaults to 20.
     /// </summary>
@@ -54,6 +68,19 @@ public record class BackfillListParams : ParamsBase
 
             this._rawQueryData.Set("limit", value);
         }
+    }
+
+    /// <summary>
+    /// The status of the backfill.
+    /// </summary>
+    public ApiEnum<string, Status>? Status
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<ApiEnum<string, Status>>("status");
+        }
+        init { this._rawQueryData.Set("status", value); }
     }
 
     public BackfillListParams() { }
@@ -123,9 +150,9 @@ public record class BackfillListParams : ParamsBase
             && this._rawQueryData.Equals(other._rawQueryData);
     }
 
-    public override Uri Url(ClientOptions options)
+    public override System::Uri Url(ClientOptions options)
     {
-        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/events/backfills")
+        return new System::UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/events/backfills")
         {
             Query = this.QueryString(options),
         }.Uri;
@@ -143,5 +170,54 @@ public record class BackfillListParams : ParamsBase
     public override int GetHashCode()
     {
         return 0;
+    }
+}
+
+/// <summary>
+/// The status of the backfill.
+/// </summary>
+[JsonConverter(typeof(StatusConverter))]
+public enum Status
+{
+    Pending,
+    Reflected,
+    PendingRevert,
+    Reverted,
+}
+
+sealed class StatusConverter : JsonConverter<Status>
+{
+    public override Status Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "pending" => Status.Pending,
+            "reflected" => Status.Reflected,
+            "pending_revert" => Status.PendingRevert,
+            "reverted" => Status.Reverted,
+            _ => (Status)(-1),
+        };
+    }
+
+    public override void Write(Utf8JsonWriter writer, Status value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                Status.Pending => "pending",
+                Status.Reflected => "reflected",
+                Status.PendingRevert => "pending_revert",
+                Status.Reverted => "reverted",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
     }
 }

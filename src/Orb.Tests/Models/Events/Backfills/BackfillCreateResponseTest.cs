@@ -20,7 +20,7 @@ public class BackfillCreateResponseTest : TestBase
             EventsIngested = 0,
             ReplaceExistingEvents = true,
             RevertedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = Status.Pending,
+            Status = BackfillCreateResponseStatus.Pending,
             TimeframeEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TimeframeStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
@@ -33,7 +33,8 @@ public class BackfillCreateResponseTest : TestBase
         long expectedEventsIngested = 0;
         bool expectedReplaceExistingEvents = true;
         DateTimeOffset expectedRevertedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        ApiEnum<string, Status> expectedStatus = Status.Pending;
+        ApiEnum<string, BackfillCreateResponseStatus> expectedStatus =
+            BackfillCreateResponseStatus.Pending;
         DateTimeOffset expectedTimeframeEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedTimeframeStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedDeprecationFilter =
@@ -64,7 +65,7 @@ public class BackfillCreateResponseTest : TestBase
             EventsIngested = 0,
             ReplaceExistingEvents = true,
             RevertedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = Status.Pending,
+            Status = BackfillCreateResponseStatus.Pending,
             TimeframeEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TimeframeStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
@@ -91,7 +92,7 @@ public class BackfillCreateResponseTest : TestBase
             EventsIngested = 0,
             ReplaceExistingEvents = true,
             RevertedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = Status.Pending,
+            Status = BackfillCreateResponseStatus.Pending,
             TimeframeEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TimeframeStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
@@ -111,7 +112,8 @@ public class BackfillCreateResponseTest : TestBase
         long expectedEventsIngested = 0;
         bool expectedReplaceExistingEvents = true;
         DateTimeOffset expectedRevertedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        ApiEnum<string, Status> expectedStatus = Status.Pending;
+        ApiEnum<string, BackfillCreateResponseStatus> expectedStatus =
+            BackfillCreateResponseStatus.Pending;
         DateTimeOffset expectedTimeframeEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedTimeframeStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedDeprecationFilter =
@@ -142,7 +144,7 @@ public class BackfillCreateResponseTest : TestBase
             EventsIngested = 0,
             ReplaceExistingEvents = true,
             RevertedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = Status.Pending,
+            Status = BackfillCreateResponseStatus.Pending,
             TimeframeEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TimeframeStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
@@ -163,7 +165,7 @@ public class BackfillCreateResponseTest : TestBase
             EventsIngested = 0,
             ReplaceExistingEvents = true,
             RevertedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = Status.Pending,
+            Status = BackfillCreateResponseStatus.Pending,
             TimeframeEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TimeframeStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -184,7 +186,7 @@ public class BackfillCreateResponseTest : TestBase
             EventsIngested = 0,
             ReplaceExistingEvents = true,
             RevertedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = Status.Pending,
+            Status = BackfillCreateResponseStatus.Pending,
             TimeframeEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TimeframeStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -204,7 +206,7 @@ public class BackfillCreateResponseTest : TestBase
             EventsIngested = 0,
             ReplaceExistingEvents = true,
             RevertedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = Status.Pending,
+            Status = BackfillCreateResponseStatus.Pending,
             TimeframeEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TimeframeStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
@@ -227,7 +229,7 @@ public class BackfillCreateResponseTest : TestBase
             EventsIngested = 0,
             ReplaceExistingEvents = true,
             RevertedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = Status.Pending,
+            Status = BackfillCreateResponseStatus.Pending,
             TimeframeEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TimeframeStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
@@ -249,7 +251,7 @@ public class BackfillCreateResponseTest : TestBase
             EventsIngested = 0,
             ReplaceExistingEvents = true,
             RevertedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Status = Status.Pending,
+            Status = BackfillCreateResponseStatus.Pending,
             TimeframeEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TimeframeStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
@@ -261,24 +263,24 @@ public class BackfillCreateResponseTest : TestBase
     }
 }
 
-public class StatusTest : TestBase
+public class BackfillCreateResponseStatusTest : TestBase
 {
     [Theory]
-    [InlineData(Status.Pending)]
-    [InlineData(Status.Reflected)]
-    [InlineData(Status.PendingRevert)]
-    [InlineData(Status.Reverted)]
-    public void Validation_Works(Status rawValue)
+    [InlineData(BackfillCreateResponseStatus.Pending)]
+    [InlineData(BackfillCreateResponseStatus.Reflected)]
+    [InlineData(BackfillCreateResponseStatus.PendingRevert)]
+    [InlineData(BackfillCreateResponseStatus.Reverted)]
+    public void Validation_Works(BackfillCreateResponseStatus rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Status> value = rawValue;
+        ApiEnum<string, BackfillCreateResponseStatus> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+        var value = JsonSerializer.Deserialize<ApiEnum<string, BackfillCreateResponseStatus>>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
@@ -288,20 +290,19 @@ public class StatusTest : TestBase
     }
 
     [Theory]
-    [InlineData(Status.Pending)]
-    [InlineData(Status.Reflected)]
-    [InlineData(Status.PendingRevert)]
-    [InlineData(Status.Reverted)]
-    public void SerializationRoundtrip_Works(Status rawValue)
+    [InlineData(BackfillCreateResponseStatus.Pending)]
+    [InlineData(BackfillCreateResponseStatus.Reflected)]
+    [InlineData(BackfillCreateResponseStatus.PendingRevert)]
+    [InlineData(BackfillCreateResponseStatus.Reverted)]
+    public void SerializationRoundtrip_Works(BackfillCreateResponseStatus rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Status> value = rawValue;
+        ApiEnum<string, BackfillCreateResponseStatus> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, BackfillCreateResponseStatus>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -309,15 +310,14 @@ public class StatusTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+        var value = JsonSerializer.Deserialize<ApiEnum<string, BackfillCreateResponseStatus>>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, BackfillCreateResponseStatus>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
