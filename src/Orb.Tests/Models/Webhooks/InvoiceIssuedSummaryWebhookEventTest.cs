@@ -102,6 +102,7 @@ public class InvoiceIssuedSummaryWebhookEventTest : TestBase
                     },
                 ],
                 PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ShippingAddress = new()
@@ -211,6 +212,7 @@ public class InvoiceIssuedSummaryWebhookEventTest : TestBase
                 },
             ],
             PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ShippingAddress = new()
@@ -332,6 +334,7 @@ public class InvoiceIssuedSummaryWebhookEventTest : TestBase
                     },
                 ],
                 PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ShippingAddress = new()
@@ -455,6 +458,7 @@ public class InvoiceIssuedSummaryWebhookEventTest : TestBase
                     },
                 ],
                 PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ShippingAddress = new()
@@ -571,6 +575,7 @@ public class InvoiceIssuedSummaryWebhookEventTest : TestBase
                 },
             ],
             PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ShippingAddress = new()
@@ -692,6 +697,7 @@ public class InvoiceIssuedSummaryWebhookEventTest : TestBase
                     },
                 ],
                 PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ShippingAddress = new()
@@ -809,6 +815,7 @@ public class InvoiceIssuedSummaryWebhookEventTest : TestBase
                     },
                 ],
                 PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ShippingAddress = new()
@@ -927,6 +934,7 @@ public class InvoiceIssuedSummaryWebhookEventInvoiceTest : TestBase
                 },
             ],
             PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ShippingAddress = new()
@@ -1033,6 +1041,7 @@ public class InvoiceIssuedSummaryWebhookEventInvoiceTest : TestBase
             },
         ];
         DateTimeOffset expectedPaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedPaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedPaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Models::Address expectedShippingAddress = new()
@@ -1100,6 +1109,7 @@ public class InvoiceIssuedSummaryWebhookEventInvoiceTest : TestBase
             Assert.Equal(expectedPaymentAttempts[i], model.PaymentAttempts[i]);
         }
         Assert.Equal(expectedPaymentFailedAt, model.PaymentFailedAt);
+        Assert.Equal(expectedPaymentReceivedAt, model.PaymentReceivedAt);
         Assert.Equal(expectedPaymentStartedAt, model.PaymentStartedAt);
         Assert.Equal(expectedScheduledIssueAt, model.ScheduledIssueAt);
         Assert.Equal(expectedShippingAddress, model.ShippingAddress);
@@ -1199,6 +1209,7 @@ public class InvoiceIssuedSummaryWebhookEventInvoiceTest : TestBase
                 },
             ],
             PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ShippingAddress = new()
@@ -1315,6 +1326,7 @@ public class InvoiceIssuedSummaryWebhookEventInvoiceTest : TestBase
                 },
             ],
             PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ShippingAddress = new()
@@ -1428,6 +1440,7 @@ public class InvoiceIssuedSummaryWebhookEventInvoiceTest : TestBase
             },
         ];
         DateTimeOffset expectedPaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedPaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedPaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Models::Address expectedShippingAddress = new()
@@ -1495,6 +1508,7 @@ public class InvoiceIssuedSummaryWebhookEventInvoiceTest : TestBase
             Assert.Equal(expectedPaymentAttempts[i], deserialized.PaymentAttempts[i]);
         }
         Assert.Equal(expectedPaymentFailedAt, deserialized.PaymentFailedAt);
+        Assert.Equal(expectedPaymentReceivedAt, deserialized.PaymentReceivedAt);
         Assert.Equal(expectedPaymentStartedAt, deserialized.PaymentStartedAt);
         Assert.Equal(expectedScheduledIssueAt, deserialized.ScheduledIssueAt);
         Assert.Equal(expectedShippingAddress, deserialized.ShippingAddress);
@@ -1594,6 +1608,7 @@ public class InvoiceIssuedSummaryWebhookEventInvoiceTest : TestBase
                 },
             ],
             PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ShippingAddress = new()
@@ -1704,6 +1719,7 @@ public class InvoiceIssuedSummaryWebhookEventInvoiceTest : TestBase
                 },
             ],
             PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ShippingAddress = new()

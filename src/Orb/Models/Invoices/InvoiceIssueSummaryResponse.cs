@@ -467,6 +467,24 @@ public sealed record class InvoiceIssueSummaryResponse : JsonModel
     }
 
     /// <summary>
+    /// When payment for this invoice was received. For an invoice manually marked
+    /// as paid, this is the `payment_received_date` that was supplied. For an invoice
+    /// paid through a payment provider, this is the settlement time reported by
+    /// that provider. It is `null` for an invoice that became `paid` without a payment,
+    /// such as a $0 invoice or one fully covered by credit notes. By contrast, `paid_at`
+    /// is when the invoice reached the `paid` status in Orb.
+    /// </summary>
+    public required System::DateTimeOffset? PaymentReceivedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<System::DateTimeOffset>("payment_received_at");
+        }
+        init { this._rawData.Set("payment_received_at", value); }
+    }
+
+    /// <summary>
     /// If payment was attempted on this invoice, this will be the start time of
     /// the most recent attempt. This field is especially useful for delayed-notification
     /// payment mechanisms (like bank transfers), where payment can take 3 days or more.
@@ -619,6 +637,7 @@ public sealed record class InvoiceIssueSummaryResponse : JsonModel
             item.Validate();
         }
         _ = this.PaymentFailedAt;
+        _ = this.PaymentReceivedAt;
         _ = this.PaymentStartedAt;
         _ = this.ScheduledIssueAt;
         this.ShippingAddress?.Validate();

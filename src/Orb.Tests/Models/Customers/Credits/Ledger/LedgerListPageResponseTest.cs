@@ -396,6 +396,7 @@ public class LedgerListPageResponseTest : TestBase
                                 },
                             ],
                             PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             ShippingAddress = new()
@@ -795,6 +796,7 @@ public class LedgerListPageResponseTest : TestBase
                             },
                         ],
                         PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         ShippingAddress = new()
@@ -1218,6 +1220,7 @@ public class LedgerListPageResponseTest : TestBase
                                 },
                             ],
                             PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             ShippingAddress = new()
@@ -1639,6 +1642,7 @@ public class LedgerListPageResponseTest : TestBase
                                 },
                             ],
                             PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             ShippingAddress = new()
@@ -2045,6 +2049,7 @@ public class LedgerListPageResponseTest : TestBase
                             },
                         ],
                         PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         ShippingAddress = new()
@@ -2468,6 +2473,7 @@ public class LedgerListPageResponseTest : TestBase
                                 },
                             ],
                             PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             ShippingAddress = new()
@@ -2883,6 +2889,7 @@ public class LedgerListPageResponseTest : TestBase
                                 },
                             ],
                             PaymentFailedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             ShippingAddress = new()
