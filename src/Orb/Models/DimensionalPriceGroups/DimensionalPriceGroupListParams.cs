@@ -14,6 +14,9 @@ namespace Orb.Models.DimensionalPriceGroups;
 /// dimensions, and the prices in the group specify which partition their usage is
 /// derived from.
 ///
+/// <para>Filter with `billable_metric_id`. Each group includes `price_count`: non-archived
+/// prices in the group. Subscription overrides are not counted.</para>
+///
 /// <para>The response also includes pagination_metadata, which lets the caller retrieve
 /// the next page of results if they exist.</para>
 ///
@@ -23,6 +26,19 @@ namespace Orb.Models.DimensionalPriceGroups;
 /// </summary>
 public record class DimensionalPriceGroupListParams : ParamsBase
 {
+    /// <summary>
+    /// Filter to groups that use this billable metric.
+    /// </summary>
+    public string? BillableMetricID
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<string>("billable_metric_id");
+        }
+        init { this._rawQueryData.Set("billable_metric_id", value); }
+    }
+
     /// <summary>
     /// Cursor for pagination. This can be populated by the `next_cursor` value returned
     /// from the initial request.

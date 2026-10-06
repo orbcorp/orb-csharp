@@ -85,6 +85,9 @@ public interface IDimensionalPriceGroupService
     /// dimensions, and the prices in the group specify which partition their usage is
     /// derived from.
     ///
+    /// <para>Filter with `billable_metric_id`. Each group includes `price_count`:
+    /// non-archived prices in the group. Subscription overrides are not counted.</para>
+    ///
     /// <para>The response also includes pagination_metadata, which lets the caller
     /// retrieve the next page of results if they exist.</para>
     /// </summary>

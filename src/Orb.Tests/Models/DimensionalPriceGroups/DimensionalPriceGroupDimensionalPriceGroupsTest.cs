@@ -23,6 +23,7 @@ public class DimensionalPriceGroupDimensionalPriceGroupsTest : TestBase
                     ExternalDimensionalPriceGroupID = "my_dimensional_price_group_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    PriceCount = 0,
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -38,6 +39,7 @@ public class DimensionalPriceGroupDimensionalPriceGroupsTest : TestBase
                 ExternalDimensionalPriceGroupID = "my_dimensional_price_group_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
+                PriceCount = 0,
             },
         ];
         PaginationMetadata expectedPaginationMetadata = new()
@@ -69,6 +71,7 @@ public class DimensionalPriceGroupDimensionalPriceGroupsTest : TestBase
                     ExternalDimensionalPriceGroupID = "my_dimensional_price_group_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    PriceCount = 0,
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -98,6 +101,7 @@ public class DimensionalPriceGroupDimensionalPriceGroupsTest : TestBase
                     ExternalDimensionalPriceGroupID = "my_dimensional_price_group_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    PriceCount = 0,
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -120,6 +124,7 @@ public class DimensionalPriceGroupDimensionalPriceGroupsTest : TestBase
                 ExternalDimensionalPriceGroupID = "my_dimensional_price_group_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
+                PriceCount = 0,
             },
         ];
         PaginationMetadata expectedPaginationMetadata = new()
@@ -151,6 +156,7 @@ public class DimensionalPriceGroupDimensionalPriceGroupsTest : TestBase
                     ExternalDimensionalPriceGroupID = "my_dimensional_price_group_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    PriceCount = 0,
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -174,6 +180,7 @@ public class DimensionalPriceGroupDimensionalPriceGroupsTest : TestBase
                     ExternalDimensionalPriceGroupID = "my_dimensional_price_group_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    PriceCount = 0,
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },

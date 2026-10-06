@@ -108,6 +108,20 @@ public sealed record class DimensionalPriceGroup : JsonModel
         init { this._rawData.Set("name", value); }
     }
 
+    /// <summary>
+    /// The number of prices in this group. Archived prices and subscription overrides
+    /// are excluded.
+    /// </summary>
+    public required long PriceCount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<long>("price_count");
+        }
+        init { this._rawData.Set("price_count", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -117,6 +131,7 @@ public sealed record class DimensionalPriceGroup : JsonModel
         _ = this.ExternalDimensionalPriceGroupID;
         _ = this.Metadata;
         _ = this.Name;
+        _ = this.PriceCount;
     }
 
     public DimensionalPriceGroup() { }

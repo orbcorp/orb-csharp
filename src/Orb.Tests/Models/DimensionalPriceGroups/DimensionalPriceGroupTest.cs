@@ -18,6 +18,7 @@ public class DimensionalPriceGroupTest : TestBase
             ExternalDimensionalPriceGroupID = "my_dimensional_price_group_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            PriceCount = 0,
         };
 
         string expectedID = "id";
@@ -26,6 +27,7 @@ public class DimensionalPriceGroupTest : TestBase
         string expectedExternalDimensionalPriceGroupID = "my_dimensional_price_group_id";
         Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
         string expectedName = "name";
+        long expectedPriceCount = 0;
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedBillableMetricID, model.BillableMetricID);
@@ -46,6 +48,7 @@ public class DimensionalPriceGroupTest : TestBase
             Assert.Equal(value, model.Metadata[item.Key]);
         }
         Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedPriceCount, model.PriceCount);
     }
 
     [Fact]
@@ -59,6 +62,7 @@ public class DimensionalPriceGroupTest : TestBase
             ExternalDimensionalPriceGroupID = "my_dimensional_price_group_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            PriceCount = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -81,6 +85,7 @@ public class DimensionalPriceGroupTest : TestBase
             ExternalDimensionalPriceGroupID = "my_dimensional_price_group_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            PriceCount = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -96,6 +101,7 @@ public class DimensionalPriceGroupTest : TestBase
         string expectedExternalDimensionalPriceGroupID = "my_dimensional_price_group_id";
         Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
         string expectedName = "name";
+        long expectedPriceCount = 0;
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedBillableMetricID, deserialized.BillableMetricID);
@@ -116,6 +122,7 @@ public class DimensionalPriceGroupTest : TestBase
             Assert.Equal(value, deserialized.Metadata[item.Key]);
         }
         Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedPriceCount, deserialized.PriceCount);
     }
 
     [Fact]
@@ -129,6 +136,7 @@ public class DimensionalPriceGroupTest : TestBase
             ExternalDimensionalPriceGroupID = "my_dimensional_price_group_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            PriceCount = 0,
         };
 
         model.Validate();
@@ -145,6 +153,7 @@ public class DimensionalPriceGroupTest : TestBase
             ExternalDimensionalPriceGroupID = "my_dimensional_price_group_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            PriceCount = 0,
         };
 
         DimensionalPriceGroup copied = new(model);
