@@ -349,11 +349,11 @@ class NewFloatingGroupedAllocationPriceFromRaw : IFromRawJson<NewFloatingGrouped
 [JsonConverter(typeof(NewFloatingGroupedAllocationPriceCadenceConverter))]
 public enum NewFloatingGroupedAllocationPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -368,11 +368,11 @@ sealed class NewFloatingGroupedAllocationPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewFloatingGroupedAllocationPriceCadence.Annual,
-            "semi_annual" => NewFloatingGroupedAllocationPriceCadence.SemiAnnual,
+            "one_time" => NewFloatingGroupedAllocationPriceCadence.OneTime,
             "monthly" => NewFloatingGroupedAllocationPriceCadence.Monthly,
             "quarterly" => NewFloatingGroupedAllocationPriceCadence.Quarterly,
-            "one_time" => NewFloatingGroupedAllocationPriceCadence.OneTime,
+            "semi_annual" => NewFloatingGroupedAllocationPriceCadence.SemiAnnual,
+            "annual" => NewFloatingGroupedAllocationPriceCadence.Annual,
             "custom" => NewFloatingGroupedAllocationPriceCadence.Custom,
             _ => (NewFloatingGroupedAllocationPriceCadence)(-1),
         };
@@ -388,11 +388,11 @@ sealed class NewFloatingGroupedAllocationPriceCadenceConverter
             writer,
             value switch
             {
-                NewFloatingGroupedAllocationPriceCadence.Annual => "annual",
-                NewFloatingGroupedAllocationPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingGroupedAllocationPriceCadence.OneTime => "one_time",
                 NewFloatingGroupedAllocationPriceCadence.Monthly => "monthly",
                 NewFloatingGroupedAllocationPriceCadence.Quarterly => "quarterly",
-                NewFloatingGroupedAllocationPriceCadence.OneTime => "one_time",
+                NewFloatingGroupedAllocationPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingGroupedAllocationPriceCadence.Annual => "annual",
                 NewFloatingGroupedAllocationPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

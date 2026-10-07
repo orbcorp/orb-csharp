@@ -366,11 +366,11 @@ class NewPlanCumulativeGroupedBulkPriceFromRaw : IFromRawJson<NewPlanCumulativeG
 [JsonConverter(typeof(NewPlanCumulativeGroupedBulkPriceCadenceConverter))]
 public enum NewPlanCumulativeGroupedBulkPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -385,11 +385,11 @@ sealed class NewPlanCumulativeGroupedBulkPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewPlanCumulativeGroupedBulkPriceCadence.Annual,
-            "semi_annual" => NewPlanCumulativeGroupedBulkPriceCadence.SemiAnnual,
+            "one_time" => NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
             "monthly" => NewPlanCumulativeGroupedBulkPriceCadence.Monthly,
             "quarterly" => NewPlanCumulativeGroupedBulkPriceCadence.Quarterly,
-            "one_time" => NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
+            "semi_annual" => NewPlanCumulativeGroupedBulkPriceCadence.SemiAnnual,
+            "annual" => NewPlanCumulativeGroupedBulkPriceCadence.Annual,
             "custom" => NewPlanCumulativeGroupedBulkPriceCadence.Custom,
             _ => (NewPlanCumulativeGroupedBulkPriceCadence)(-1),
         };
@@ -405,11 +405,11 @@ sealed class NewPlanCumulativeGroupedBulkPriceCadenceConverter
             writer,
             value switch
             {
-                NewPlanCumulativeGroupedBulkPriceCadence.Annual => "annual",
-                NewPlanCumulativeGroupedBulkPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanCumulativeGroupedBulkPriceCadence.OneTime => "one_time",
                 NewPlanCumulativeGroupedBulkPriceCadence.Monthly => "monthly",
                 NewPlanCumulativeGroupedBulkPriceCadence.Quarterly => "quarterly",
-                NewPlanCumulativeGroupedBulkPriceCadence.OneTime => "one_time",
+                NewPlanCumulativeGroupedBulkPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanCumulativeGroupedBulkPriceCadence.Annual => "annual",
                 NewPlanCumulativeGroupedBulkPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

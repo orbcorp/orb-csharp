@@ -97,7 +97,7 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                     PlanPhaseOrder = 0,
                     Price = new Subscriptions::NewSubscriptionUnitPrice()
                     {
-                        Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                        Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                         ItemID = "item_id",
                         ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                         Name = "Annual fee",
@@ -249,7 +249,7 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                     MinimumAmount = "1.23",
                     Price = new Subscriptions::NewSubscriptionUnitPrice()
                     {
-                        Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                        Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                         ItemID = "item_id",
                         ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                         Name = "Annual fee",
@@ -384,7 +384,7 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                 PlanPhaseOrder = 0,
                 Price = new Subscriptions::NewSubscriptionUnitPrice()
                 {
-                    Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                    Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                     ItemID = "item_id",
                     ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                     Name = "Annual fee",
@@ -539,7 +539,7 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                 MinimumAmount = "1.23",
                 Price = new Subscriptions::NewSubscriptionUnitPrice()
                 {
-                    Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                    Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                     ItemID = "item_id",
                     ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                     Name = "Annual fee",
@@ -929,7 +929,7 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                     PlanPhaseOrder = 0,
                     Price = new Subscriptions::NewSubscriptionUnitPrice()
                     {
-                        Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                        Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                         ItemID = "item_id",
                         ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                         Name = "Annual fee",
@@ -1081,7 +1081,7 @@ public class SubscriptionSchedulePlanChangeParamsTest : TestBase
                     MinimumAmount = "1.23",
                     Price = new Subscriptions::NewSubscriptionUnitPrice()
                     {
-                        Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                        Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                         ItemID = "item_id",
                         ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                         Name = "Annual fee",
@@ -3427,7 +3427,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
             PlanPhaseOrder = 0,
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -3520,7 +3520,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice expectedPrice =
             new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -3641,7 +3641,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
             PlanPhaseOrder = 0,
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -3748,7 +3748,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
             PlanPhaseOrder = 0,
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -3849,7 +3849,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice expectedPrice =
             new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -3975,7 +3975,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
             PlanPhaseOrder = 0,
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -4175,7 +4175,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPriceTest : TestBase
             PlanPhaseOrder = 0,
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -4235,7 +4235,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -4286,7 +4286,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionTieredPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionTieredPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionTieredPriceModelType.Tiered,
                 Name = "Annual fee",
@@ -4345,7 +4345,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::NewSubscriptionBulkPrice()
             {
                 BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-                Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::ModelType.Bulk,
                 Name = "Annual fee",
@@ -4400,7 +4400,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -4444,7 +4444,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionPackagePriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionPackagePriceModelType.Package,
                 Name = "Annual fee",
@@ -4490,7 +4490,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionMatrixPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMatrixPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMatrixPriceCadence.OneTime,
                 ItemID = "item_id",
                 MatrixConfig = new()
                 {
@@ -4550,7 +4550,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionThresholdTotalAmountPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -4605,7 +4605,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionTieredPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
                 Name = "Annual fee",
@@ -4659,7 +4659,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionTieredWithMinimumPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -4725,7 +4725,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionGroupedTieredPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
                 GroupedTieredConfig = new()
                 {
                     GroupingKey = "x",
@@ -4780,7 +4780,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrix()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -4838,7 +4838,8 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionTieredPackageWithMinimumPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceCadence.Annual,
+                Cadence =
+                    Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -4903,7 +4904,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionPackageWithAllocationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -4955,7 +4956,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionUnitWithPercentPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
@@ -5002,7 +5003,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionMatrixWithAllocationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithAllocationConfig = new()
                 {
@@ -5065,7 +5066,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocation()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -5125,7 +5126,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscounts()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -5198,7 +5199,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProration()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -5245,7 +5246,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionUnitWithProrationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -5292,7 +5293,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionGroupedAllocationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
                 GroupedAllocationConfig = new()
                 {
                     Allocation = "allocation",
@@ -5350,7 +5351,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                         new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                     ]
                 ),
-                Cadence = Subscriptions::NewSubscriptionBulkWithProrationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionBulkWithProrationPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionBulkWithProrationPriceModelType.BulkWithProration,
@@ -5397,7 +5398,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
                 GroupedWithProratedMinimumConfig = new()
                 {
                     GroupingKey = "x",
@@ -5450,7 +5451,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPriceCadence.OneTime,
                 GroupedWithMeteredMinimumConfig = new()
                 {
                     GroupingKey = "x",
@@ -5516,7 +5517,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholds()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -5567,7 +5568,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithDisplayNameConfig = new()
                 {
@@ -5626,7 +5627,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionGroupedTieredPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionGroupedTieredPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionGroupedTieredPackagePriceCadence.OneTime,
                 GroupedTieredPackageConfig = new()
                 {
                     GroupingKey = "x",
@@ -5682,7 +5683,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
                 ItemID = "item_id",
                 MaxGroupTieredPackageConfig = new()
                 {
@@ -5739,7 +5740,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -5803,7 +5804,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceModelType.ScalableMatrixWithTieredPricing,
@@ -5868,7 +5869,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
                 CumulativeGroupedBulkConfig = new()
                 {
                     DimensionValues =
@@ -5928,7 +5929,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocation()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -5980,7 +5981,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowance()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -6036,7 +6037,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowance()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -6089,7 +6090,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionMinimumCompositePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
                 ItemID = "item_id",
                 MinimumCompositeConfig = new()
                 {
@@ -6141,7 +6142,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercent()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 PercentConfig = new()
@@ -6193,7 +6194,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutput()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -6243,7 +6244,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -6301,7 +6302,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionTieredPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionTieredPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionTieredPriceModelType.Tiered,
                 Name = "Annual fee",
@@ -6367,7 +6368,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::NewSubscriptionBulkPrice()
             {
                 BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-                Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::ModelType.Bulk,
                 Name = "Annual fee",
@@ -6429,7 +6430,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -6480,7 +6481,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionPackagePriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionPackagePriceModelType.Package,
                 Name = "Annual fee",
@@ -6533,7 +6534,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionMatrixPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMatrixPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMatrixPriceCadence.OneTime,
                 ItemID = "item_id",
                 MatrixConfig = new()
                 {
@@ -6600,7 +6601,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionThresholdTotalAmountPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -6662,7 +6663,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionTieredPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
                 Name = "Annual fee",
@@ -6723,7 +6724,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionTieredWithMinimumPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -6796,7 +6797,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionGroupedTieredPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
                 GroupedTieredConfig = new()
                 {
                     GroupingKey = "x",
@@ -6858,7 +6859,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrix()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -6923,7 +6924,8 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionTieredPackageWithMinimumPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceCadence.Annual,
+                Cadence =
+                    Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -6995,7 +6997,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionPackageWithAllocationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -7054,7 +7056,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionUnitWithPercentPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
@@ -7108,7 +7110,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionMatrixWithAllocationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithAllocationConfig = new()
                 {
@@ -7178,7 +7180,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocation()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -7245,7 +7247,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscounts()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -7325,7 +7327,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProration()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -7379,7 +7381,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionUnitWithProrationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -7433,7 +7435,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionGroupedAllocationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
                 GroupedAllocationConfig = new()
                 {
                     Allocation = "allocation",
@@ -7498,7 +7500,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                         new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                     ]
                 ),
-                Cadence = Subscriptions::NewSubscriptionBulkWithProrationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionBulkWithProrationPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionBulkWithProrationPriceModelType.BulkWithProration,
@@ -7552,7 +7554,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
                 GroupedWithProratedMinimumConfig = new()
                 {
                     GroupingKey = "x",
@@ -7612,7 +7614,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPriceCadence.OneTime,
                 GroupedWithMeteredMinimumConfig = new()
                 {
                     GroupingKey = "x",
@@ -7685,7 +7687,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholds()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -7743,7 +7745,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithDisplayNameConfig = new()
                 {
@@ -7809,7 +7811,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionGroupedTieredPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionGroupedTieredPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionGroupedTieredPackagePriceCadence.OneTime,
                 GroupedTieredPackageConfig = new()
                 {
                     GroupingKey = "x",
@@ -7872,7 +7874,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
                 ItemID = "item_id",
                 MaxGroupTieredPackageConfig = new()
                 {
@@ -7936,7 +7938,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -8007,7 +8009,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceModelType.ScalableMatrixWithTieredPricing,
@@ -8079,7 +8081,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
                 CumulativeGroupedBulkConfig = new()
                 {
                     DimensionValues =
@@ -8146,7 +8148,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocation()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -8205,7 +8207,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowance()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -8268,7 +8270,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowance()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -8328,7 +8330,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
             new Subscriptions::NewSubscriptionMinimumCompositePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
                 ItemID = "item_id",
                 MinimumCompositeConfig = new()
                 {
@@ -8387,7 +8389,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercent()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 PercentConfig = new()
@@ -8446,7 +8448,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutput()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -8516,7 +8518,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -8566,7 +8568,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("bulk_with_filters");
         string expectedName = "Annual fee";
@@ -8647,7 +8649,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -8709,7 +8711,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -8767,7 +8769,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("bulk_with_filters");
         string expectedName = "Annual fee";
@@ -8851,7 +8853,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -8906,7 +8908,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
             };
@@ -8957,7 +8959,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
             };
@@ -8981,7 +8983,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
 
@@ -9047,7 +9049,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
 
@@ -9086,7 +9088,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersTes
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -9522,10 +9524,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCad
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Monthly
@@ -9534,7 +9533,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCad
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Custom
@@ -9567,10 +9569,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCad
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Monthly
@@ -9579,7 +9578,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCad
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Custom
@@ -9719,7 +9721,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -9773,7 +9775,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig expectedGroupedTieredMatrixConfig =
             new()
             {
@@ -9860,7 +9862,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -9927,7 +9929,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -9989,7 +9991,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig expectedGroupedTieredMatrixConfig =
             new()
             {
@@ -10079,7 +10081,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -10139,7 +10141,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -10195,7 +10197,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -10224,7 +10226,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -10295,7 +10297,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -10339,7 +10341,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -10401,10 +10403,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Monthly
@@ -10413,7 +10412,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Custom
@@ -10446,10 +10448,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Monthly
@@ -10458,7 +10457,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Custom
@@ -10871,7 +10873,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -10926,7 +10928,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
             "tiered_matrix_with_allocation"
@@ -11019,7 +11021,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -11087,7 +11089,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -11150,7 +11152,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
             "tiered_matrix_with_allocation"
@@ -11246,7 +11248,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -11307,7 +11309,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -11364,7 +11366,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -11394,7 +11396,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -11466,7 +11468,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -11511,7 +11513,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -11574,10 +11576,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Monthly
@@ -11586,7 +11585,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Custom
@@ -11619,10 +11621,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Monthly
@@ -11631,7 +11630,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Custom
@@ -12069,7 +12071,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -12137,7 +12139,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig expectedMatrixWithThresholdDiscountsConfig =
             new()
@@ -12241,7 +12243,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -12322,7 +12324,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -12398,7 +12400,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig expectedMatrixWithThresholdDiscountsConfig =
             new()
@@ -12505,7 +12507,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -12579,7 +12581,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -12649,7 +12651,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -12692,7 +12694,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -12777,7 +12779,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -12835,7 +12837,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -12911,10 +12913,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Monthly
@@ -12923,7 +12922,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Custom
@@ -12956,10 +12958,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Monthly
@@ -12968,7 +12967,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Custom
@@ -13980,7 +13982,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -14023,7 +14025,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("tiered_with_proration");
         string expectedName = "Annual fee";
@@ -14097,7 +14099,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -14153,7 +14155,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -14204,7 +14206,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("tiered_with_proration");
         string expectedName = "Annual fee";
@@ -14281,7 +14283,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -14330,7 +14332,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -14375,7 +14377,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -14393,7 +14395,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -14453,7 +14455,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -14486,7 +14488,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -14537,10 +14539,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Monthly
@@ -14549,7 +14548,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Custom
@@ -14582,10 +14584,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Monthly
@@ -14594,7 +14593,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Custom
@@ -14930,7 +14932,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -14977,7 +14979,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig expectedGroupedWithMinMaxThresholdsConfig =
             new()
             {
@@ -15062,7 +15064,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -15122,7 +15124,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -15177,7 +15179,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig expectedGroupedWithMinMaxThresholdsConfig =
             new()
             {
@@ -15265,7 +15267,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -15318,7 +15320,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -15367,7 +15369,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -15389,7 +15391,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -15453,7 +15455,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -15490,7 +15492,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -15545,10 +15547,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Monthly
@@ -15557,7 +15556,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Custom
@@ -15590,10 +15592,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Monthly
@@ -15602,7 +15601,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Custom
@@ -15856,7 +15858,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -15903,7 +15905,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig expectedCumulativeGroupedAllocationConfig =
             new()
             {
@@ -15988,7 +15990,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -16048,7 +16050,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -16103,7 +16105,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig expectedCumulativeGroupedAllocationConfig =
             new()
             {
@@ -16191,7 +16193,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -16244,7 +16246,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -16293,7 +16295,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -16315,7 +16317,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -16379,7 +16381,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -16416,7 +16418,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -16471,10 +16473,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Monthly
@@ -16483,7 +16482,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Custom
@@ -16516,10 +16518,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Monthly
@@ -16528,7 +16527,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Custom
@@ -16781,7 +16783,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -16832,7 +16834,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig expectedDailyCreditAllowanceConfig =
             new()
             {
@@ -16913,7 +16915,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -16977,7 +16979,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -17036,7 +17038,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig expectedDailyCreditAllowanceConfig =
             new()
             {
@@ -17120,7 +17122,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -17177,7 +17179,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -17230,7 +17232,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -17256,7 +17258,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -17324,7 +17326,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -17365,7 +17367,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -17424,10 +17426,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Monthly
@@ -17436,7 +17435,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Custom
@@ -17469,10 +17471,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Monthly
@@ -17481,7 +17480,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Custom
@@ -17868,7 +17870,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -17917,7 +17919,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceMeteredAllowanceConfig expectedMeteredAllowanceConfig =
             new()
@@ -17999,7 +18001,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -18061,7 +18063,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -18118,7 +18120,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceMeteredAllowanceConfig expectedMeteredAllowanceConfig =
             new()
@@ -18203,7 +18205,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -18258,7 +18260,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -18309,7 +18311,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -18333,7 +18335,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -18399,7 +18401,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -18438,7 +18440,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceTe
             new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -18494,10 +18496,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCa
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Monthly
@@ -18506,7 +18505,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCa
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Custom
@@ -18539,10 +18541,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCa
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Monthly
@@ -18551,7 +18550,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCa
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Custom
@@ -18895,7 +18897,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -18942,7 +18944,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("percent");
         string expectedName = "Annual fee";
@@ -19021,7 +19023,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -19080,7 +19082,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -19135,7 +19137,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("percent");
         string expectedName = "Annual fee";
@@ -19217,7 +19219,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -19269,7 +19271,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -19317,7 +19319,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -19338,7 +19340,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -19401,7 +19403,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -19437,7 +19439,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentTest : Test
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -19490,10 +19492,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadenceTest
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Monthly
@@ -19502,7 +19501,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadenceTest
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Custom
@@ -19535,10 +19537,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadenceTest
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Monthly
@@ -19547,7 +19546,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadenceTest
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Custom
@@ -19926,7 +19928,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutput
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -19972,7 +19974,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputEventOutputConfig expectedEventOutputConfig =
             new()
             {
@@ -20050,7 +20052,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutput
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -20108,7 +20110,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutput
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -20162,7 +20164,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputEventOutputConfig expectedEventOutputConfig =
             new()
             {
@@ -20243,7 +20245,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutput
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -20294,7 +20296,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutput
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -20341,7 +20343,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutput
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -20361,7 +20363,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutput
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -20423,7 +20425,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutput
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -20458,7 +20460,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutput
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -20512,10 +20514,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Monthly
@@ -20524,7 +20523,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Custom
@@ -20557,10 +20559,7 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Monthly
@@ -20569,7 +20568,10 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Custom
@@ -23201,7 +23203,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
             MinimumAmount = "1.23",
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -23293,7 +23295,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice expectedPrice =
             new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -23412,7 +23414,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
             MinimumAmount = "1.23",
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -23518,7 +23520,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
             MinimumAmount = "1.23",
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -23618,7 +23620,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice expectedPrice =
             new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -23742,7 +23744,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
             MinimumAmount = "1.23",
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -23939,7 +23941,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePriceTest : TestBase
             MinimumAmount = "1.23",
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -23998,7 +24000,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -24049,7 +24051,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionTieredPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionTieredPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionTieredPriceModelType.Tiered,
                 Name = "Annual fee",
@@ -24108,7 +24110,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::NewSubscriptionBulkPrice()
             {
                 BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-                Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::ModelType.Bulk,
                 Name = "Annual fee",
@@ -24163,7 +24165,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -24207,7 +24209,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionPackagePriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionPackagePriceModelType.Package,
                 Name = "Annual fee",
@@ -24253,7 +24255,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionMatrixPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMatrixPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMatrixPriceCadence.OneTime,
                 ItemID = "item_id",
                 MatrixConfig = new()
                 {
@@ -24313,7 +24315,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionThresholdTotalAmountPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -24368,7 +24370,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionTieredPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
                 Name = "Annual fee",
@@ -24422,7 +24424,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionTieredWithMinimumPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -24488,7 +24490,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionGroupedTieredPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
                 GroupedTieredConfig = new()
                 {
                     GroupingKey = "x",
@@ -24543,7 +24545,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrix()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -24601,7 +24603,8 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionTieredPackageWithMinimumPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceCadence.Annual,
+                Cadence =
+                    Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -24666,7 +24669,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionPackageWithAllocationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -24718,7 +24721,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionUnitWithPercentPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
@@ -24765,7 +24768,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionMatrixWithAllocationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithAllocationConfig = new()
                 {
@@ -24828,7 +24831,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocation()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -24888,7 +24891,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscounts()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -24961,7 +24964,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProration()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -25008,7 +25011,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionUnitWithProrationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -25055,7 +25058,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionGroupedAllocationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
                 GroupedAllocationConfig = new()
                 {
                     Allocation = "allocation",
@@ -25113,7 +25116,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                         new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                     ]
                 ),
-                Cadence = Subscriptions::NewSubscriptionBulkWithProrationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionBulkWithProrationPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionBulkWithProrationPriceModelType.BulkWithProration,
@@ -25160,7 +25163,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
                 GroupedWithProratedMinimumConfig = new()
                 {
                     GroupingKey = "x",
@@ -25213,7 +25216,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPriceCadence.OneTime,
                 GroupedWithMeteredMinimumConfig = new()
                 {
                     GroupingKey = "x",
@@ -25279,7 +25282,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholds()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -25330,7 +25333,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithDisplayNameConfig = new()
                 {
@@ -25389,7 +25392,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionGroupedTieredPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionGroupedTieredPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionGroupedTieredPackagePriceCadence.OneTime,
                 GroupedTieredPackageConfig = new()
                 {
                     GroupingKey = "x",
@@ -25445,7 +25448,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
                 ItemID = "item_id",
                 MaxGroupTieredPackageConfig = new()
                 {
@@ -25502,7 +25505,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -25566,7 +25569,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceModelType.ScalableMatrixWithTieredPricing,
@@ -25631,7 +25634,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
                 CumulativeGroupedBulkConfig = new()
                 {
                     DimensionValues =
@@ -25691,7 +25694,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocation()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -25743,7 +25746,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowance()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -25799,7 +25802,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowance()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -25852,7 +25855,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionMinimumCompositePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
                 ItemID = "item_id",
                 MinimumCompositeConfig = new()
                 {
@@ -25904,7 +25907,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercent()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 PercentConfig = new()
@@ -25956,7 +25959,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutput()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -26006,7 +26009,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionUnitPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionUnitPriceModelType.Unit,
                 Name = "Annual fee",
@@ -26064,7 +26067,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionTieredPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionTieredPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionTieredPriceModelType.Tiered,
                 Name = "Annual fee",
@@ -26130,7 +26133,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::NewSubscriptionBulkPrice()
             {
                 BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-                Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::ModelType.Bulk,
                 Name = "Annual fee",
@@ -26192,7 +26195,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -26243,7 +26246,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionPackagePriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionPackagePriceModelType.Package,
                 Name = "Annual fee",
@@ -26296,7 +26299,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionMatrixPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMatrixPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMatrixPriceCadence.OneTime,
                 ItemID = "item_id",
                 MatrixConfig = new()
                 {
@@ -26363,7 +26366,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionThresholdTotalAmountPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -26425,7 +26428,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionTieredPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
                 Name = "Annual fee",
@@ -26486,7 +26489,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionTieredWithMinimumPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -26559,7 +26562,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionGroupedTieredPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
                 GroupedTieredConfig = new()
                 {
                     GroupingKey = "x",
@@ -26621,7 +26624,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrix()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -26686,7 +26689,8 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionTieredPackageWithMinimumPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceCadence.Annual,
+                Cadence =
+                    Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -26758,7 +26762,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionPackageWithAllocationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -26817,7 +26821,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionUnitWithPercentPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
@@ -26871,7 +26875,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionMatrixWithAllocationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithAllocationConfig = new()
                 {
@@ -26941,7 +26945,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocation()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -27008,7 +27012,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscounts()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -27088,7 +27092,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProration()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -27142,7 +27146,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionUnitWithProrationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -27196,7 +27200,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionGroupedAllocationPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
                 GroupedAllocationConfig = new()
                 {
                     Allocation = "allocation",
@@ -27261,7 +27265,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                         new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                     ]
                 ),
-                Cadence = Subscriptions::NewSubscriptionBulkWithProrationPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionBulkWithProrationPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionBulkWithProrationPriceModelType.BulkWithProration,
@@ -27315,7 +27319,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
                 GroupedWithProratedMinimumConfig = new()
                 {
                     GroupingKey = "x",
@@ -27375,7 +27379,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPriceCadence.OneTime,
                 GroupedWithMeteredMinimumConfig = new()
                 {
                     GroupingKey = "x",
@@ -27448,7 +27452,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholds()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -27506,7 +27510,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithDisplayNameConfig = new()
                 {
@@ -27572,7 +27576,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionGroupedTieredPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionGroupedTieredPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionGroupedTieredPackagePriceCadence.OneTime,
                 GroupedTieredPackageConfig = new()
                 {
                     GroupingKey = "x",
@@ -27635,7 +27639,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
                 ItemID = "item_id",
                 MaxGroupTieredPackageConfig = new()
                 {
@@ -27699,7 +27703,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -27770,7 +27774,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPrice()
             {
                 Cadence =
-                    Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceCadence.Annual,
+                    Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceCadence.OneTime,
                 ItemID = "item_id",
                 ModelType =
                     Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceModelType.ScalableMatrixWithTieredPricing,
@@ -27842,7 +27846,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice()
             {
-                Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
                 CumulativeGroupedBulkConfig = new()
                 {
                     DimensionValues =
@@ -27909,7 +27913,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocation()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -27968,7 +27972,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowance()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -28031,7 +28035,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowance()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -28091,7 +28095,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
             new Subscriptions::NewSubscriptionMinimumCompositePrice()
             {
-                Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+                Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
                 ItemID = "item_id",
                 MinimumCompositeConfig = new()
                 {
@@ -28150,7 +28154,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercent()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 PercentConfig = new()
@@ -28209,7 +28213,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutput()
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -28279,7 +28283,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -28329,7 +28333,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("bulk_with_filters");
         string expectedName = "Annual fee";
@@ -28410,7 +28414,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -28472,7 +28476,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -28530,7 +28534,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("bulk_with_filters");
         string expectedName = "Annual fee";
@@ -28614,7 +28618,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -28669,7 +28673,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
             };
@@ -28720,7 +28724,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
             };
@@ -28744,7 +28748,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
 
@@ -28810,7 +28814,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
 
@@ -28849,7 +28853,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
                     ],
                 },
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 BillableMetricID = "billable_metric_id",
@@ -29286,10 +29290,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Monthly
@@ -29298,7 +29299,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Custom
@@ -29331,10 +29335,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Monthly
@@ -29343,7 +29344,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Custom
@@ -29483,7 +29487,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -29537,7 +29541,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig expectedGroupedTieredMatrixConfig =
             new()
             {
@@ -29624,7 +29628,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -29691,7 +29695,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -29753,7 +29757,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixGroupedTieredMatrixConfig expectedGroupedTieredMatrixConfig =
             new()
             {
@@ -29843,7 +29847,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -29903,7 +29907,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -29959,7 +29963,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -29988,7 +29992,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -30059,7 +30063,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -30103,7 +30107,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrix
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
                 GroupedTieredMatrixConfig = new()
                 {
                     DefaultUnitAmount = "default_unit_amount",
@@ -30165,10 +30169,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Monthly
@@ -30177,7 +30178,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Custom
@@ -30210,10 +30214,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Monthly
@@ -30222,7 +30223,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Custom
@@ -30635,7 +30639,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -30690,7 +30694,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
             "tiered_matrix_with_allocation"
@@ -30783,7 +30787,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -30851,7 +30855,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -30914,7 +30918,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
             "tiered_matrix_with_allocation"
@@ -31010,7 +31014,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -31071,7 +31075,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -31128,7 +31132,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -31158,7 +31162,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -31230,7 +31234,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -31275,7 +31279,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredMatrixWithAllocationConfig = new()
@@ -31338,10 +31342,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Monthly
@@ -31350,7 +31351,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Custom
@@ -31383,10 +31387,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Monthly
@@ -31395,7 +31396,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Custom
@@ -31833,7 +31837,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -31901,7 +31905,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig expectedMatrixWithThresholdDiscountsConfig =
             new()
@@ -32005,7 +32009,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -32086,7 +32090,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -32162,7 +32166,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig expectedMatrixWithThresholdDiscountsConfig =
             new()
@@ -32269,7 +32273,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -32343,7 +32347,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -32413,7 +32417,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -32456,7 +32460,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -32541,7 +32545,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -32599,7 +32603,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
                 {
@@ -32675,10 +32679,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Monthly
@@ -32687,7 +32688,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Custom
@@ -32720,10 +32724,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Monthly
@@ -32732,7 +32733,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Custom
@@ -33744,7 +33748,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -33787,7 +33791,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("tiered_with_proration");
         string expectedName = "Annual fee";
@@ -33861,7 +33865,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -33917,7 +33921,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -33968,7 +33972,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("tiered_with_proration");
         string expectedName = "Annual fee";
@@ -34045,7 +34049,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -34094,7 +34098,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -34139,7 +34143,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -34157,7 +34161,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -34217,7 +34221,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -34250,7 +34254,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProration
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
                 ItemID = "item_id",
                 Name = "Annual fee",
                 TieredWithProrationConfig = new(
@@ -34301,10 +34305,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Monthly
@@ -34313,7 +34314,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Custom
@@ -34346,10 +34350,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Monthly
@@ -34358,7 +34359,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Custom
@@ -34694,7 +34698,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -34741,7 +34745,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig expectedGroupedWithMinMaxThresholdsConfig =
             new()
             {
@@ -34826,7 +34830,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -34886,7 +34890,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -34941,7 +34945,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig expectedGroupedWithMinMaxThresholdsConfig =
             new()
             {
@@ -35029,7 +35033,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -35082,7 +35086,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -35131,7 +35135,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -35153,7 +35157,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -35217,7 +35221,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -35254,7 +35258,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
                     GroupingKey = "x",
@@ -35309,10 +35313,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Monthly
@@ -35321,7 +35322,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Custom
@@ -35354,10 +35358,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Monthly
@@ -35366,7 +35367,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Custom
@@ -35620,7 +35624,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -35667,7 +35671,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig expectedCumulativeGroupedAllocationConfig =
             new()
             {
@@ -35752,7 +35756,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -35812,7 +35816,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -35867,7 +35871,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig expectedCumulativeGroupedAllocationConfig =
             new()
             {
@@ -35955,7 +35959,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -36008,7 +36012,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -36057,7 +36061,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -36079,7 +36083,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -36143,7 +36147,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -36180,7 +36184,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -36235,10 +36239,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Monthly
@@ -36247,7 +36248,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Custom
@@ -36280,10 +36284,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Monthly
@@ -36292,7 +36293,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Custom
@@ -36546,7 +36550,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -36597,7 +36601,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceDailyCreditAllowanceConfig expectedDailyCreditAllowanceConfig =
             new()
             {
@@ -36678,7 +36682,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -36742,7 +36746,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -36801,7 +36805,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceDailyCreditAllowanceConfig expectedDailyCreditAllowanceConfig =
             new()
             {
@@ -36885,7 +36889,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -36942,7 +36946,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -36995,7 +36999,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -37021,7 +37025,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -37089,7 +37093,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -37130,7 +37134,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
                 DailyCreditAllowanceConfig = new()
                 {
                     DailyAllowance = "daily_allowance",
@@ -37189,10 +37193,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Monthly
@@ -37201,7 +37202,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Custom
@@ -37234,10 +37238,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Monthly
@@ -37246,7 +37247,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Custom
@@ -37633,7 +37637,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -37682,7 +37686,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceMeteredAllowanceConfig expectedMeteredAllowanceConfig =
             new()
@@ -37764,7 +37768,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -37826,7 +37830,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -37883,7 +37887,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceMeteredAllowanceConfig expectedMeteredAllowanceConfig =
             new()
@@ -37968,7 +37972,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -38023,7 +38027,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -38074,7 +38078,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -38098,7 +38102,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -38164,7 +38168,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -38203,7 +38207,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowance
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
                 {
@@ -38260,10 +38264,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Monthly
@@ -38272,7 +38273,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Custom
@@ -38305,10 +38309,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Monthly
@@ -38317,7 +38318,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Custom
@@ -38661,7 +38665,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -38708,7 +38712,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("percent");
         string expectedName = "Annual fee";
@@ -38787,7 +38791,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -38846,7 +38850,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -38901,7 +38905,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("percent");
         string expectedName = "Annual fee";
@@ -38983,7 +38987,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -39035,7 +39039,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -39083,7 +39087,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -39104,7 +39108,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -39167,7 +39171,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -39203,7 +39207,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentTest : 
         var model = new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercent
         {
             Cadence =
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -39258,10 +39262,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Monthly
@@ -39270,7 +39271,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Custom
@@ -39303,10 +39307,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Monthly
@@ -39315,7 +39316,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Custom
@@ -39696,7 +39700,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutput
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -39742,7 +39746,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputEventOutputConfig expectedEventOutputConfig =
             new()
             {
@@ -39821,7 +39825,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutput
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -39880,7 +39884,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutput
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -39934,7 +39938,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
             string,
             Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence
         > expectedCadence =
-            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual;
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime;
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputEventOutputConfig expectedEventOutputConfig =
             new()
             {
@@ -40016,7 +40020,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutput
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -40068,7 +40072,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutput
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -40116,7 +40120,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutput
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -40137,7 +40141,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutput
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -40200,7 +40204,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutput
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -40236,7 +40240,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputTes
             new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutput
             {
                 Cadence =
-                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
                 EventOutputConfig = new()
                 {
                     UnitRatingKey = "x",
@@ -40289,10 +40293,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCad
 {
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Monthly
@@ -40301,7 +40302,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCad
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Custom
@@ -40334,10 +40338,7 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCad
 
     [Theory]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual
-    )]
-    [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.SemiAnnual
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Monthly
@@ -40346,7 +40347,10 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCad
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Quarterly
     )]
     [InlineData(
-        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual
     )]
     [InlineData(
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Custom

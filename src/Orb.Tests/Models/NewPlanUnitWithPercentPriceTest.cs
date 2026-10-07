@@ -13,7 +13,7 @@ public class NewPlanUnitWithPercentPriceTest : TestBase
     {
         var model = new NewPlanUnitWithPercentPrice
         {
-            Cadence = NewPlanUnitWithPercentPriceCadence.Annual,
+            Cadence = NewPlanUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -52,7 +52,7 @@ public class NewPlanUnitWithPercentPriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanUnitWithPercentPriceCadence> expectedCadence =
-            NewPlanUnitWithPercentPriceCadence.Annual;
+            NewPlanUnitWithPercentPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanUnitWithPercentPriceModelType> expectedModelType =
             NewPlanUnitWithPercentPriceModelType.UnitWithPercent;
@@ -128,7 +128,7 @@ public class NewPlanUnitWithPercentPriceTest : TestBase
     {
         var model = new NewPlanUnitWithPercentPrice
         {
-            Cadence = NewPlanUnitWithPercentPriceCadence.Annual,
+            Cadence = NewPlanUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -180,7 +180,7 @@ public class NewPlanUnitWithPercentPriceTest : TestBase
     {
         var model = new NewPlanUnitWithPercentPrice
         {
-            Cadence = NewPlanUnitWithPercentPriceCadence.Annual,
+            Cadence = NewPlanUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -226,7 +226,7 @@ public class NewPlanUnitWithPercentPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanUnitWithPercentPriceCadence> expectedCadence =
-            NewPlanUnitWithPercentPriceCadence.Annual;
+            NewPlanUnitWithPercentPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanUnitWithPercentPriceModelType> expectedModelType =
             NewPlanUnitWithPercentPriceModelType.UnitWithPercent;
@@ -305,7 +305,7 @@ public class NewPlanUnitWithPercentPriceTest : TestBase
     {
         var model = new NewPlanUnitWithPercentPrice
         {
-            Cadence = NewPlanUnitWithPercentPriceCadence.Annual,
+            Cadence = NewPlanUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -351,7 +351,7 @@ public class NewPlanUnitWithPercentPriceTest : TestBase
     {
         var model = new NewPlanUnitWithPercentPrice
         {
-            Cadence = NewPlanUnitWithPercentPriceCadence.Annual,
+            Cadence = NewPlanUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -393,7 +393,7 @@ public class NewPlanUnitWithPercentPriceTest : TestBase
     {
         var model = new NewPlanUnitWithPercentPrice
         {
-            Cadence = NewPlanUnitWithPercentPriceCadence.Annual,
+            Cadence = NewPlanUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -408,7 +408,7 @@ public class NewPlanUnitWithPercentPriceTest : TestBase
     {
         var model = new NewPlanUnitWithPercentPrice
         {
-            Cadence = NewPlanUnitWithPercentPriceCadence.Annual,
+            Cadence = NewPlanUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -465,7 +465,7 @@ public class NewPlanUnitWithPercentPriceTest : TestBase
     {
         var model = new NewPlanUnitWithPercentPrice
         {
-            Cadence = NewPlanUnitWithPercentPriceCadence.Annual,
+            Cadence = NewPlanUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -495,7 +495,7 @@ public class NewPlanUnitWithPercentPriceTest : TestBase
     {
         var model = new NewPlanUnitWithPercentPrice
         {
-            Cadence = NewPlanUnitWithPercentPriceCadence.Annual,
+            Cadence = NewPlanUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -542,11 +542,11 @@ public class NewPlanUnitWithPercentPriceTest : TestBase
 public class NewPlanUnitWithPercentPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanUnitWithPercentPriceCadence.Annual)]
-    [InlineData(NewPlanUnitWithPercentPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanUnitWithPercentPriceCadence.OneTime)]
     [InlineData(NewPlanUnitWithPercentPriceCadence.Monthly)]
     [InlineData(NewPlanUnitWithPercentPriceCadence.Quarterly)]
-    [InlineData(NewPlanUnitWithPercentPriceCadence.OneTime)]
+    [InlineData(NewPlanUnitWithPercentPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanUnitWithPercentPriceCadence.Annual)]
     [InlineData(NewPlanUnitWithPercentPriceCadence.Custom)]
     public void Validation_Works(NewPlanUnitWithPercentPriceCadence rawValue)
     {
@@ -568,11 +568,11 @@ public class NewPlanUnitWithPercentPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanUnitWithPercentPriceCadence.Annual)]
-    [InlineData(NewPlanUnitWithPercentPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanUnitWithPercentPriceCadence.OneTime)]
     [InlineData(NewPlanUnitWithPercentPriceCadence.Monthly)]
     [InlineData(NewPlanUnitWithPercentPriceCadence.Quarterly)]
-    [InlineData(NewPlanUnitWithPercentPriceCadence.OneTime)]
+    [InlineData(NewPlanUnitWithPercentPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanUnitWithPercentPriceCadence.Annual)]
     [InlineData(NewPlanUnitWithPercentPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanUnitWithPercentPriceCadence rawValue)
     {

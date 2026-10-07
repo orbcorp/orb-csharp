@@ -360,11 +360,11 @@ class NewPlanUnitWithPercentPriceFromRaw : IFromRawJson<NewPlanUnitWithPercentPr
 [JsonConverter(typeof(NewPlanUnitWithPercentPriceCadenceConverter))]
 public enum NewPlanUnitWithPercentPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -379,11 +379,11 @@ sealed class NewPlanUnitWithPercentPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewPlanUnitWithPercentPriceCadence.Annual,
-            "semi_annual" => NewPlanUnitWithPercentPriceCadence.SemiAnnual,
+            "one_time" => NewPlanUnitWithPercentPriceCadence.OneTime,
             "monthly" => NewPlanUnitWithPercentPriceCadence.Monthly,
             "quarterly" => NewPlanUnitWithPercentPriceCadence.Quarterly,
-            "one_time" => NewPlanUnitWithPercentPriceCadence.OneTime,
+            "semi_annual" => NewPlanUnitWithPercentPriceCadence.SemiAnnual,
+            "annual" => NewPlanUnitWithPercentPriceCadence.Annual,
             "custom" => NewPlanUnitWithPercentPriceCadence.Custom,
             _ => (NewPlanUnitWithPercentPriceCadence)(-1),
         };
@@ -399,11 +399,11 @@ sealed class NewPlanUnitWithPercentPriceCadenceConverter
             writer,
             value switch
             {
-                NewPlanUnitWithPercentPriceCadence.Annual => "annual",
-                NewPlanUnitWithPercentPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanUnitWithPercentPriceCadence.OneTime => "one_time",
                 NewPlanUnitWithPercentPriceCadence.Monthly => "monthly",
                 NewPlanUnitWithPercentPriceCadence.Quarterly => "quarterly",
-                NewPlanUnitWithPercentPriceCadence.OneTime => "one_time",
+                NewPlanUnitWithPercentPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanUnitWithPercentPriceCadence.Annual => "annual",
                 NewPlanUnitWithPercentPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

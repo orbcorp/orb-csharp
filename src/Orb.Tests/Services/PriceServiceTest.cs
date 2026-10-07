@@ -15,7 +15,7 @@ public class PriceServiceTest : TestBase
             {
                 Body = new NewFloatingUnitPrice()
                 {
-                    Cadence = NewFloatingUnitPriceCadence.Annual,
+                    Cadence = NewFloatingUnitPriceCadence.OneTime,
                     Currency = "currency",
                     ItemID = "item_id",
                     ModelType = NewFloatingUnitPriceModelType.Unit,

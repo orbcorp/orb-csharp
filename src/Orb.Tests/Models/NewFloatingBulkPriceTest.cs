@@ -14,7 +14,7 @@ public class NewFloatingBulkPriceTest : TestBase
         var model = new NewFloatingBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -54,7 +54,7 @@ public class NewFloatingBulkPriceTest : TestBase
             [new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]
         );
         ApiEnum<string, NewFloatingBulkPriceCadence> expectedCadence =
-            NewFloatingBulkPriceCadence.Annual;
+            NewFloatingBulkPriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         ApiEnum<string, ModelType> expectedModelType = ModelType.Bulk;
@@ -122,7 +122,7 @@ public class NewFloatingBulkPriceTest : TestBase
         var model = new NewFloatingBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -173,7 +173,7 @@ public class NewFloatingBulkPriceTest : TestBase
         var model = new NewFloatingBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -220,7 +220,7 @@ public class NewFloatingBulkPriceTest : TestBase
             [new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]
         );
         ApiEnum<string, NewFloatingBulkPriceCadence> expectedCadence =
-            NewFloatingBulkPriceCadence.Annual;
+            NewFloatingBulkPriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         ApiEnum<string, ModelType> expectedModelType = ModelType.Bulk;
@@ -291,7 +291,7 @@ public class NewFloatingBulkPriceTest : TestBase
         var model = new NewFloatingBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -336,7 +336,7 @@ public class NewFloatingBulkPriceTest : TestBase
         var model = new NewFloatingBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -375,7 +375,7 @@ public class NewFloatingBulkPriceTest : TestBase
         var model = new NewFloatingBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -391,7 +391,7 @@ public class NewFloatingBulkPriceTest : TestBase
         var model = new NewFloatingBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -443,7 +443,7 @@ public class NewFloatingBulkPriceTest : TestBase
         var model = new NewFloatingBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -472,7 +472,7 @@ public class NewFloatingBulkPriceTest : TestBase
         var model = new NewFloatingBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -517,11 +517,11 @@ public class NewFloatingBulkPriceTest : TestBase
 public class NewFloatingBulkPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingBulkPriceCadence.Annual)]
-    [InlineData(NewFloatingBulkPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingBulkPriceCadence.OneTime)]
     [InlineData(NewFloatingBulkPriceCadence.Monthly)]
     [InlineData(NewFloatingBulkPriceCadence.Quarterly)]
-    [InlineData(NewFloatingBulkPriceCadence.OneTime)]
+    [InlineData(NewFloatingBulkPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingBulkPriceCadence.Annual)]
     [InlineData(NewFloatingBulkPriceCadence.Custom)]
     public void Validation_Works(NewFloatingBulkPriceCadence rawValue)
     {
@@ -543,11 +543,11 @@ public class NewFloatingBulkPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewFloatingBulkPriceCadence.Annual)]
-    [InlineData(NewFloatingBulkPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingBulkPriceCadence.OneTime)]
     [InlineData(NewFloatingBulkPriceCadence.Monthly)]
     [InlineData(NewFloatingBulkPriceCadence.Quarterly)]
-    [InlineData(NewFloatingBulkPriceCadence.OneTime)]
+    [InlineData(NewFloatingBulkPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingBulkPriceCadence.Annual)]
     [InlineData(NewFloatingBulkPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewFloatingBulkPriceCadence rawValue)
     {

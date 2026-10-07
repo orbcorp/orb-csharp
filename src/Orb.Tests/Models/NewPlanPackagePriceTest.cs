@@ -13,7 +13,7 @@ public class NewPlanPackagePriceTest : TestBase
     {
         var model = new NewPlanPackagePrice
         {
-            Cadence = NewPlanPackagePriceCadence.Annual,
+            Cadence = NewPlanPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -52,7 +52,7 @@ public class NewPlanPackagePriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanPackagePriceCadence> expectedCadence =
-            NewPlanPackagePriceCadence.Annual;
+            NewPlanPackagePriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanPackagePriceModelType> expectedModelType =
             NewPlanPackagePriceModelType.Package;
@@ -128,7 +128,7 @@ public class NewPlanPackagePriceTest : TestBase
     {
         var model = new NewPlanPackagePrice
         {
-            Cadence = NewPlanPackagePriceCadence.Annual,
+            Cadence = NewPlanPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -180,7 +180,7 @@ public class NewPlanPackagePriceTest : TestBase
     {
         var model = new NewPlanPackagePrice
         {
-            Cadence = NewPlanPackagePriceCadence.Annual,
+            Cadence = NewPlanPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -226,7 +226,7 @@ public class NewPlanPackagePriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanPackagePriceCadence> expectedCadence =
-            NewPlanPackagePriceCadence.Annual;
+            NewPlanPackagePriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanPackagePriceModelType> expectedModelType =
             NewPlanPackagePriceModelType.Package;
@@ -305,7 +305,7 @@ public class NewPlanPackagePriceTest : TestBase
     {
         var model = new NewPlanPackagePrice
         {
-            Cadence = NewPlanPackagePriceCadence.Annual,
+            Cadence = NewPlanPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -351,7 +351,7 @@ public class NewPlanPackagePriceTest : TestBase
     {
         var model = new NewPlanPackagePrice
         {
-            Cadence = NewPlanPackagePriceCadence.Annual,
+            Cadence = NewPlanPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -393,7 +393,7 @@ public class NewPlanPackagePriceTest : TestBase
     {
         var model = new NewPlanPackagePrice
         {
-            Cadence = NewPlanPackagePriceCadence.Annual,
+            Cadence = NewPlanPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -408,7 +408,7 @@ public class NewPlanPackagePriceTest : TestBase
     {
         var model = new NewPlanPackagePrice
         {
-            Cadence = NewPlanPackagePriceCadence.Annual,
+            Cadence = NewPlanPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -465,7 +465,7 @@ public class NewPlanPackagePriceTest : TestBase
     {
         var model = new NewPlanPackagePrice
         {
-            Cadence = NewPlanPackagePriceCadence.Annual,
+            Cadence = NewPlanPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -495,7 +495,7 @@ public class NewPlanPackagePriceTest : TestBase
     {
         var model = new NewPlanPackagePrice
         {
-            Cadence = NewPlanPackagePriceCadence.Annual,
+            Cadence = NewPlanPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -542,11 +542,11 @@ public class NewPlanPackagePriceTest : TestBase
 public class NewPlanPackagePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanPackagePriceCadence.Annual)]
-    [InlineData(NewPlanPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanPackagePriceCadence.OneTime)]
     [InlineData(NewPlanPackagePriceCadence.Monthly)]
     [InlineData(NewPlanPackagePriceCadence.Quarterly)]
-    [InlineData(NewPlanPackagePriceCadence.OneTime)]
+    [InlineData(NewPlanPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanPackagePriceCadence.Annual)]
     [InlineData(NewPlanPackagePriceCadence.Custom)]
     public void Validation_Works(NewPlanPackagePriceCadence rawValue)
     {
@@ -568,11 +568,11 @@ public class NewPlanPackagePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanPackagePriceCadence.Annual)]
-    [InlineData(NewPlanPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanPackagePriceCadence.OneTime)]
     [InlineData(NewPlanPackagePriceCadence.Monthly)]
     [InlineData(NewPlanPackagePriceCadence.Quarterly)]
-    [InlineData(NewPlanPackagePriceCadence.OneTime)]
+    [InlineData(NewPlanPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanPackagePriceCadence.Annual)]
     [InlineData(NewPlanPackagePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanPackagePriceCadence rawValue)
     {

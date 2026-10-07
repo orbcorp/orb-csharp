@@ -351,11 +351,11 @@ class NewFloatingMaxGroupTieredPackagePriceFromRaw
 [JsonConverter(typeof(NewFloatingMaxGroupTieredPackagePriceCadenceConverter))]
 public enum NewFloatingMaxGroupTieredPackagePriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -370,11 +370,11 @@ sealed class NewFloatingMaxGroupTieredPackagePriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
-            "semi_annual" => NewFloatingMaxGroupTieredPackagePriceCadence.SemiAnnual,
+            "one_time" => NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
             "monthly" => NewFloatingMaxGroupTieredPackagePriceCadence.Monthly,
             "quarterly" => NewFloatingMaxGroupTieredPackagePriceCadence.Quarterly,
-            "one_time" => NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
+            "semi_annual" => NewFloatingMaxGroupTieredPackagePriceCadence.SemiAnnual,
+            "annual" => NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
             "custom" => NewFloatingMaxGroupTieredPackagePriceCadence.Custom,
             _ => (NewFloatingMaxGroupTieredPackagePriceCadence)(-1),
         };
@@ -390,11 +390,11 @@ sealed class NewFloatingMaxGroupTieredPackagePriceCadenceConverter
             writer,
             value switch
             {
-                NewFloatingMaxGroupTieredPackagePriceCadence.Annual => "annual",
-                NewFloatingMaxGroupTieredPackagePriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingMaxGroupTieredPackagePriceCadence.OneTime => "one_time",
                 NewFloatingMaxGroupTieredPackagePriceCadence.Monthly => "monthly",
                 NewFloatingMaxGroupTieredPackagePriceCadence.Quarterly => "quarterly",
-                NewFloatingMaxGroupTieredPackagePriceCadence.OneTime => "one_time",
+                NewFloatingMaxGroupTieredPackagePriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingMaxGroupTieredPackagePriceCadence.Annual => "annual",
                 NewFloatingMaxGroupTieredPackagePriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

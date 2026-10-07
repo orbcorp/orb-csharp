@@ -14,7 +14,7 @@ public class NewSubscriptionUnitWithProrationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithProrationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -56,7 +56,7 @@ public class NewSubscriptionUnitWithProrationPriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionUnitWithProrationPriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -131,7 +131,7 @@ public class NewSubscriptionUnitWithProrationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithProrationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -185,7 +185,7 @@ public class NewSubscriptionUnitWithProrationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithProrationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -235,7 +235,7 @@ public class NewSubscriptionUnitWithProrationPriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionUnitWithProrationPriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -313,7 +313,7 @@ public class NewSubscriptionUnitWithProrationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithProrationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -360,7 +360,7 @@ public class NewSubscriptionUnitWithProrationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithProrationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -403,7 +403,7 @@ public class NewSubscriptionUnitWithProrationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithProrationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -419,7 +419,7 @@ public class NewSubscriptionUnitWithProrationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithProrationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -477,7 +477,7 @@ public class NewSubscriptionUnitWithProrationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithProrationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -508,7 +508,7 @@ public class NewSubscriptionUnitWithProrationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithProrationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionUnitWithProrationPriceModelType.UnitWithProration,
@@ -556,11 +556,11 @@ public class NewSubscriptionUnitWithProrationPriceTest : TestBase
 public class NewSubscriptionUnitWithProrationPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Custom)]
     public void Validation_Works(
         Subscriptions::NewSubscriptionUnitWithProrationPriceCadence rawValue
@@ -584,11 +584,11 @@ public class NewSubscriptionUnitWithProrationPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionUnitWithProrationPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionUnitWithProrationPriceCadence rawValue

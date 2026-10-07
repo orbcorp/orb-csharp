@@ -13,7 +13,7 @@ public class NewFloatingGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithMeteredMinimumConfig = new()
             {
@@ -66,7 +66,7 @@ public class NewFloatingGroupedWithMeteredMinimumPriceTest : TestBase
         };
 
         ApiEnum<string, NewFloatingGroupedWithMeteredMinimumPriceCadence> expectedCadence =
-            NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual;
+            NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime;
         string expectedCurrency = "currency";
         GroupedWithMeteredMinimumConfig expectedGroupedWithMeteredMinimumConfig = new()
         {
@@ -153,7 +153,7 @@ public class NewFloatingGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithMeteredMinimumConfig = new()
             {
@@ -219,7 +219,7 @@ public class NewFloatingGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithMeteredMinimumConfig = new()
             {
@@ -279,7 +279,7 @@ public class NewFloatingGroupedWithMeteredMinimumPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewFloatingGroupedWithMeteredMinimumPriceCadence> expectedCadence =
-            NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual;
+            NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime;
         string expectedCurrency = "currency";
         GroupedWithMeteredMinimumConfig expectedGroupedWithMeteredMinimumConfig = new()
         {
@@ -369,7 +369,7 @@ public class NewFloatingGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithMeteredMinimumConfig = new()
             {
@@ -429,7 +429,7 @@ public class NewFloatingGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithMeteredMinimumConfig = new()
             {
@@ -483,7 +483,7 @@ public class NewFloatingGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithMeteredMinimumConfig = new()
             {
@@ -514,7 +514,7 @@ public class NewFloatingGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithMeteredMinimumConfig = new()
             {
@@ -581,7 +581,7 @@ public class NewFloatingGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithMeteredMinimumConfig = new()
             {
@@ -625,7 +625,7 @@ public class NewFloatingGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithMeteredMinimumConfig = new()
             {
@@ -686,11 +686,11 @@ public class NewFloatingGroupedWithMeteredMinimumPriceTest : TestBase
 public class NewFloatingGroupedWithMeteredMinimumPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual)]
-    [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime)]
     [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.Monthly)]
     [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.Quarterly)]
-    [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime)]
+    [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual)]
     [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.Custom)]
     public void Validation_Works(NewFloatingGroupedWithMeteredMinimumPriceCadence rawValue)
     {
@@ -711,11 +711,11 @@ public class NewFloatingGroupedWithMeteredMinimumPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual)]
-    [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime)]
     [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.Monthly)]
     [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.Quarterly)]
-    [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime)]
+    [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual)]
     [InlineData(NewFloatingGroupedWithMeteredMinimumPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         NewFloatingGroupedWithMeteredMinimumPriceCadence rawValue

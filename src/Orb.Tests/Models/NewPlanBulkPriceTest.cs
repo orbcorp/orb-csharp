@@ -14,7 +14,7 @@ public class NewPlanBulkPriceTest : TestBase
         var model = new NewPlanBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewPlanBulkPriceCadence.Annual,
+            Cadence = NewPlanBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkPriceModelType.Bulk,
             Name = "Annual fee",
@@ -54,7 +54,7 @@ public class NewPlanBulkPriceTest : TestBase
         BulkConfig expectedBulkConfig = new(
             [new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]
         );
-        ApiEnum<string, NewPlanBulkPriceCadence> expectedCadence = NewPlanBulkPriceCadence.Annual;
+        ApiEnum<string, NewPlanBulkPriceCadence> expectedCadence = NewPlanBulkPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanBulkPriceModelType> expectedModelType =
             NewPlanBulkPriceModelType.Bulk;
@@ -126,7 +126,7 @@ public class NewPlanBulkPriceTest : TestBase
         var model = new NewPlanBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewPlanBulkPriceCadence.Annual,
+            Cadence = NewPlanBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkPriceModelType.Bulk,
             Name = "Annual fee",
@@ -178,7 +178,7 @@ public class NewPlanBulkPriceTest : TestBase
         var model = new NewPlanBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewPlanBulkPriceCadence.Annual,
+            Cadence = NewPlanBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkPriceModelType.Bulk,
             Name = "Annual fee",
@@ -225,7 +225,7 @@ public class NewPlanBulkPriceTest : TestBase
         BulkConfig expectedBulkConfig = new(
             [new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]
         );
-        ApiEnum<string, NewPlanBulkPriceCadence> expectedCadence = NewPlanBulkPriceCadence.Annual;
+        ApiEnum<string, NewPlanBulkPriceCadence> expectedCadence = NewPlanBulkPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanBulkPriceModelType> expectedModelType =
             NewPlanBulkPriceModelType.Bulk;
@@ -300,7 +300,7 @@ public class NewPlanBulkPriceTest : TestBase
         var model = new NewPlanBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewPlanBulkPriceCadence.Annual,
+            Cadence = NewPlanBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkPriceModelType.Bulk,
             Name = "Annual fee",
@@ -346,7 +346,7 @@ public class NewPlanBulkPriceTest : TestBase
         var model = new NewPlanBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewPlanBulkPriceCadence.Annual,
+            Cadence = NewPlanBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkPriceModelType.Bulk,
             Name = "Annual fee",
@@ -388,7 +388,7 @@ public class NewPlanBulkPriceTest : TestBase
         var model = new NewPlanBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewPlanBulkPriceCadence.Annual,
+            Cadence = NewPlanBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkPriceModelType.Bulk,
             Name = "Annual fee",
@@ -403,7 +403,7 @@ public class NewPlanBulkPriceTest : TestBase
         var model = new NewPlanBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewPlanBulkPriceCadence.Annual,
+            Cadence = NewPlanBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkPriceModelType.Bulk,
             Name = "Annual fee",
@@ -460,7 +460,7 @@ public class NewPlanBulkPriceTest : TestBase
         var model = new NewPlanBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewPlanBulkPriceCadence.Annual,
+            Cadence = NewPlanBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkPriceModelType.Bulk,
             Name = "Annual fee",
@@ -490,7 +490,7 @@ public class NewPlanBulkPriceTest : TestBase
         var model = new NewPlanBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewPlanBulkPriceCadence.Annual,
+            Cadence = NewPlanBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkPriceModelType.Bulk,
             Name = "Annual fee",
@@ -536,11 +536,11 @@ public class NewPlanBulkPriceTest : TestBase
 public class NewPlanBulkPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanBulkPriceCadence.Annual)]
-    [InlineData(NewPlanBulkPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanBulkPriceCadence.OneTime)]
     [InlineData(NewPlanBulkPriceCadence.Monthly)]
     [InlineData(NewPlanBulkPriceCadence.Quarterly)]
-    [InlineData(NewPlanBulkPriceCadence.OneTime)]
+    [InlineData(NewPlanBulkPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanBulkPriceCadence.Annual)]
     [InlineData(NewPlanBulkPriceCadence.Custom)]
     public void Validation_Works(NewPlanBulkPriceCadence rawValue)
     {
@@ -562,11 +562,11 @@ public class NewPlanBulkPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanBulkPriceCadence.Annual)]
-    [InlineData(NewPlanBulkPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanBulkPriceCadence.OneTime)]
     [InlineData(NewPlanBulkPriceCadence.Monthly)]
     [InlineData(NewPlanBulkPriceCadence.Quarterly)]
-    [InlineData(NewPlanBulkPriceCadence.OneTime)]
+    [InlineData(NewPlanBulkPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanBulkPriceCadence.Annual)]
     [InlineData(NewPlanBulkPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanBulkPriceCadence rawValue)
     {

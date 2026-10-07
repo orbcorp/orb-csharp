@@ -361,11 +361,11 @@ class NewPlanTieredPackagePriceFromRaw : IFromRawJson<NewPlanTieredPackagePrice>
 [JsonConverter(typeof(NewPlanTieredPackagePriceCadenceConverter))]
 public enum NewPlanTieredPackagePriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -380,11 +380,11 @@ sealed class NewPlanTieredPackagePriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewPlanTieredPackagePriceCadence.Annual,
-            "semi_annual" => NewPlanTieredPackagePriceCadence.SemiAnnual,
+            "one_time" => NewPlanTieredPackagePriceCadence.OneTime,
             "monthly" => NewPlanTieredPackagePriceCadence.Monthly,
             "quarterly" => NewPlanTieredPackagePriceCadence.Quarterly,
-            "one_time" => NewPlanTieredPackagePriceCadence.OneTime,
+            "semi_annual" => NewPlanTieredPackagePriceCadence.SemiAnnual,
+            "annual" => NewPlanTieredPackagePriceCadence.Annual,
             "custom" => NewPlanTieredPackagePriceCadence.Custom,
             _ => (NewPlanTieredPackagePriceCadence)(-1),
         };
@@ -400,11 +400,11 @@ sealed class NewPlanTieredPackagePriceCadenceConverter
             writer,
             value switch
             {
-                NewPlanTieredPackagePriceCadence.Annual => "annual",
-                NewPlanTieredPackagePriceCadence.SemiAnnual => "semi_annual",
+                NewPlanTieredPackagePriceCadence.OneTime => "one_time",
                 NewPlanTieredPackagePriceCadence.Monthly => "monthly",
                 NewPlanTieredPackagePriceCadence.Quarterly => "quarterly",
-                NewPlanTieredPackagePriceCadence.OneTime => "one_time",
+                NewPlanTieredPackagePriceCadence.SemiAnnual => "semi_annual",
+                NewPlanTieredPackagePriceCadence.Annual => "annual",
                 NewPlanTieredPackagePriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

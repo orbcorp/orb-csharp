@@ -13,7 +13,7 @@ public class NewFloatingGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithProratedMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithProratedMinimumConfig = new()
             {
@@ -57,7 +57,7 @@ public class NewFloatingGroupedWithProratedMinimumPriceTest : TestBase
         };
 
         ApiEnum<string, NewFloatingGroupedWithProratedMinimumPriceCadence> expectedCadence =
-            NewFloatingGroupedWithProratedMinimumPriceCadence.Annual;
+            NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime;
         string expectedCurrency = "currency";
         GroupedWithProratedMinimumConfig expectedGroupedWithProratedMinimumConfig = new()
         {
@@ -135,7 +135,7 @@ public class NewFloatingGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithProratedMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithProratedMinimumConfig = new()
             {
@@ -192,7 +192,7 @@ public class NewFloatingGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithProratedMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithProratedMinimumConfig = new()
             {
@@ -243,7 +243,7 @@ public class NewFloatingGroupedWithProratedMinimumPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewFloatingGroupedWithProratedMinimumPriceCadence> expectedCadence =
-            NewFloatingGroupedWithProratedMinimumPriceCadence.Annual;
+            NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime;
         string expectedCurrency = "currency";
         GroupedWithProratedMinimumConfig expectedGroupedWithProratedMinimumConfig = new()
         {
@@ -324,7 +324,7 @@ public class NewFloatingGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithProratedMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithProratedMinimumConfig = new()
             {
@@ -375,7 +375,7 @@ public class NewFloatingGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithProratedMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithProratedMinimumConfig = new()
             {
@@ -420,7 +420,7 @@ public class NewFloatingGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithProratedMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithProratedMinimumConfig = new()
             {
@@ -442,7 +442,7 @@ public class NewFloatingGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithProratedMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithProratedMinimumConfig = new()
             {
@@ -500,7 +500,7 @@ public class NewFloatingGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithProratedMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithProratedMinimumConfig = new()
             {
@@ -535,7 +535,7 @@ public class NewFloatingGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new NewFloatingGroupedWithProratedMinimumPrice
         {
-            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithProratedMinimumConfig = new()
             {
@@ -587,11 +587,11 @@ public class NewFloatingGroupedWithProratedMinimumPriceTest : TestBase
 public class NewFloatingGroupedWithProratedMinimumPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.Annual)]
-    [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime)]
     [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.Monthly)]
     [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.Quarterly)]
-    [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime)]
+    [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.Annual)]
     [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.Custom)]
     public void Validation_Works(NewFloatingGroupedWithProratedMinimumPriceCadence rawValue)
     {
@@ -612,11 +612,11 @@ public class NewFloatingGroupedWithProratedMinimumPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.Annual)]
-    [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime)]
     [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.Monthly)]
     [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.Quarterly)]
-    [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime)]
+    [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.Annual)]
     [InlineData(NewFloatingGroupedWithProratedMinimumPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         NewFloatingGroupedWithProratedMinimumPriceCadence rawValue

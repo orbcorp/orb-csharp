@@ -14,7 +14,7 @@ public class NewSubscriptionMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -65,7 +65,7 @@ public class NewSubscriptionMaxGroupTieredPackagePriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::MaxGroupTieredPackageConfig expectedMaxGroupTieredPackageConfig = new()
         {
@@ -149,7 +149,7 @@ public class NewSubscriptionMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -212,7 +212,7 @@ public class NewSubscriptionMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -271,7 +271,7 @@ public class NewSubscriptionMaxGroupTieredPackagePriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::MaxGroupTieredPackageConfig expectedMaxGroupTieredPackageConfig = new()
         {
@@ -358,7 +358,7 @@ public class NewSubscriptionMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -414,7 +414,7 @@ public class NewSubscriptionMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -466,7 +466,7 @@ public class NewSubscriptionMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -491,7 +491,7 @@ public class NewSubscriptionMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -558,7 +558,7 @@ public class NewSubscriptionMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -598,7 +598,7 @@ public class NewSubscriptionMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMaxGroupTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -655,11 +655,11 @@ public class NewSubscriptionMaxGroupTieredPackagePriceTest : TestBase
 public class NewSubscriptionMaxGroupTieredPackagePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Custom)]
     public void Validation_Works(
         Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence rawValue
@@ -683,11 +683,11 @@ public class NewSubscriptionMaxGroupTieredPackagePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence rawValue

@@ -13,7 +13,7 @@ public class NewPlanGroupedAllocationPriceTest : TestBase
     {
         var model = new NewPlanGroupedAllocationPrice
         {
-            Cadence = NewPlanGroupedAllocationPriceCadence.Annual,
+            Cadence = NewPlanGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -57,7 +57,7 @@ public class NewPlanGroupedAllocationPriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanGroupedAllocationPriceCadence> expectedCadence =
-            NewPlanGroupedAllocationPriceCadence.Annual;
+            NewPlanGroupedAllocationPriceCadence.OneTime;
         NewPlanGroupedAllocationPriceGroupedAllocationConfig expectedGroupedAllocationConfig = new()
         {
             Allocation = "allocation",
@@ -134,7 +134,7 @@ public class NewPlanGroupedAllocationPriceTest : TestBase
     {
         var model = new NewPlanGroupedAllocationPrice
         {
-            Cadence = NewPlanGroupedAllocationPriceCadence.Annual,
+            Cadence = NewPlanGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -191,7 +191,7 @@ public class NewPlanGroupedAllocationPriceTest : TestBase
     {
         var model = new NewPlanGroupedAllocationPrice
         {
-            Cadence = NewPlanGroupedAllocationPriceCadence.Annual,
+            Cadence = NewPlanGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -242,7 +242,7 @@ public class NewPlanGroupedAllocationPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanGroupedAllocationPriceCadence> expectedCadence =
-            NewPlanGroupedAllocationPriceCadence.Annual;
+            NewPlanGroupedAllocationPriceCadence.OneTime;
         NewPlanGroupedAllocationPriceGroupedAllocationConfig expectedGroupedAllocationConfig = new()
         {
             Allocation = "allocation",
@@ -322,7 +322,7 @@ public class NewPlanGroupedAllocationPriceTest : TestBase
     {
         var model = new NewPlanGroupedAllocationPrice
         {
-            Cadence = NewPlanGroupedAllocationPriceCadence.Annual,
+            Cadence = NewPlanGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -373,7 +373,7 @@ public class NewPlanGroupedAllocationPriceTest : TestBase
     {
         var model = new NewPlanGroupedAllocationPrice
         {
-            Cadence = NewPlanGroupedAllocationPriceCadence.Annual,
+            Cadence = NewPlanGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -420,7 +420,7 @@ public class NewPlanGroupedAllocationPriceTest : TestBase
     {
         var model = new NewPlanGroupedAllocationPrice
         {
-            Cadence = NewPlanGroupedAllocationPriceCadence.Annual,
+            Cadence = NewPlanGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -440,7 +440,7 @@ public class NewPlanGroupedAllocationPriceTest : TestBase
     {
         var model = new NewPlanGroupedAllocationPrice
         {
-            Cadence = NewPlanGroupedAllocationPriceCadence.Annual,
+            Cadence = NewPlanGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -502,7 +502,7 @@ public class NewPlanGroupedAllocationPriceTest : TestBase
     {
         var model = new NewPlanGroupedAllocationPrice
         {
-            Cadence = NewPlanGroupedAllocationPriceCadence.Annual,
+            Cadence = NewPlanGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -537,7 +537,7 @@ public class NewPlanGroupedAllocationPriceTest : TestBase
     {
         var model = new NewPlanGroupedAllocationPrice
         {
-            Cadence = NewPlanGroupedAllocationPriceCadence.Annual,
+            Cadence = NewPlanGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -589,11 +589,11 @@ public class NewPlanGroupedAllocationPriceTest : TestBase
 public class NewPlanGroupedAllocationPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanGroupedAllocationPriceCadence.Annual)]
-    [InlineData(NewPlanGroupedAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanGroupedAllocationPriceCadence.OneTime)]
     [InlineData(NewPlanGroupedAllocationPriceCadence.Monthly)]
     [InlineData(NewPlanGroupedAllocationPriceCadence.Quarterly)]
-    [InlineData(NewPlanGroupedAllocationPriceCadence.OneTime)]
+    [InlineData(NewPlanGroupedAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanGroupedAllocationPriceCadence.Annual)]
     [InlineData(NewPlanGroupedAllocationPriceCadence.Custom)]
     public void Validation_Works(NewPlanGroupedAllocationPriceCadence rawValue)
     {
@@ -614,11 +614,11 @@ public class NewPlanGroupedAllocationPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanGroupedAllocationPriceCadence.Annual)]
-    [InlineData(NewPlanGroupedAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanGroupedAllocationPriceCadence.OneTime)]
     [InlineData(NewPlanGroupedAllocationPriceCadence.Monthly)]
     [InlineData(NewPlanGroupedAllocationPriceCadence.Quarterly)]
-    [InlineData(NewPlanGroupedAllocationPriceCadence.OneTime)]
+    [InlineData(NewPlanGroupedAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanGroupedAllocationPriceCadence.Annual)]
     [InlineData(NewPlanGroupedAllocationPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanGroupedAllocationPriceCadence rawValue)
     {

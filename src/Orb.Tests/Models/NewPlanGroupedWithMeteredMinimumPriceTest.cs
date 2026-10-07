@@ -13,7 +13,7 @@ public class NewPlanGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewPlanGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime,
             GroupedWithMeteredMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -66,7 +66,7 @@ public class NewPlanGroupedWithMeteredMinimumPriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanGroupedWithMeteredMinimumPriceCadence> expectedCadence =
-            NewPlanGroupedWithMeteredMinimumPriceCadence.Annual;
+            NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime;
         NewPlanGroupedWithMeteredMinimumPriceGroupedWithMeteredMinimumConfig expectedGroupedWithMeteredMinimumConfig =
             new()
             {
@@ -156,7 +156,7 @@ public class NewPlanGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewPlanGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime,
             GroupedWithMeteredMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -222,7 +222,7 @@ public class NewPlanGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewPlanGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime,
             GroupedWithMeteredMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -282,7 +282,7 @@ public class NewPlanGroupedWithMeteredMinimumPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanGroupedWithMeteredMinimumPriceCadence> expectedCadence =
-            NewPlanGroupedWithMeteredMinimumPriceCadence.Annual;
+            NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime;
         NewPlanGroupedWithMeteredMinimumPriceGroupedWithMeteredMinimumConfig expectedGroupedWithMeteredMinimumConfig =
             new()
             {
@@ -375,7 +375,7 @@ public class NewPlanGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewPlanGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime,
             GroupedWithMeteredMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -435,7 +435,7 @@ public class NewPlanGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewPlanGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime,
             GroupedWithMeteredMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -491,7 +491,7 @@ public class NewPlanGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewPlanGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime,
             GroupedWithMeteredMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -520,7 +520,7 @@ public class NewPlanGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewPlanGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime,
             GroupedWithMeteredMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -591,7 +591,7 @@ public class NewPlanGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewPlanGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime,
             GroupedWithMeteredMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -635,7 +635,7 @@ public class NewPlanGroupedWithMeteredMinimumPriceTest : TestBase
     {
         var model = new NewPlanGroupedWithMeteredMinimumPrice
         {
-            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime,
             GroupedWithMeteredMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -696,11 +696,11 @@ public class NewPlanGroupedWithMeteredMinimumPriceTest : TestBase
 public class NewPlanGroupedWithMeteredMinimumPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.Annual)]
-    [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime)]
     [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.Monthly)]
     [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.Quarterly)]
-    [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime)]
+    [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.Annual)]
     [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.Custom)]
     public void Validation_Works(NewPlanGroupedWithMeteredMinimumPriceCadence rawValue)
     {
@@ -721,11 +721,11 @@ public class NewPlanGroupedWithMeteredMinimumPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.Annual)]
-    [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime)]
     [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.Monthly)]
     [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.Quarterly)]
-    [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime)]
+    [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.Annual)]
     [InlineData(NewPlanGroupedWithMeteredMinimumPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanGroupedWithMeteredMinimumPriceCadence rawValue)
     {

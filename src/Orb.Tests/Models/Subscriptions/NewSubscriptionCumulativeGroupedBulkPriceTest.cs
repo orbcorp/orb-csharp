@@ -14,7 +14,7 @@ public class NewSubscriptionCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice
         {
-            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -68,7 +68,7 @@ public class NewSubscriptionCumulativeGroupedBulkPriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime;
         Subscriptions::CumulativeGroupedBulkConfig expectedCumulativeGroupedBulkConfig = new()
         {
             DimensionValues =
@@ -155,7 +155,7 @@ public class NewSubscriptionCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice
         {
-            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -221,7 +221,7 @@ public class NewSubscriptionCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice
         {
-            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -283,7 +283,7 @@ public class NewSubscriptionCumulativeGroupedBulkPriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime;
         Subscriptions::CumulativeGroupedBulkConfig expectedCumulativeGroupedBulkConfig = new()
         {
             DimensionValues =
@@ -373,7 +373,7 @@ public class NewSubscriptionCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice
         {
-            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -432,7 +432,7 @@ public class NewSubscriptionCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice
         {
-            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -487,7 +487,7 @@ public class NewSubscriptionCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice
         {
-            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -515,7 +515,7 @@ public class NewSubscriptionCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice
         {
-            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -585,7 +585,7 @@ public class NewSubscriptionCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice
         {
-            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -628,7 +628,7 @@ public class NewSubscriptionCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionCumulativeGroupedBulkPrice
         {
-            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -688,11 +688,11 @@ public class NewSubscriptionCumulativeGroupedBulkPriceTest : TestBase
 public class NewSubscriptionCumulativeGroupedBulkPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Custom)]
     public void Validation_Works(
         Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence rawValue
@@ -716,11 +716,11 @@ public class NewSubscriptionCumulativeGroupedBulkPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence rawValue

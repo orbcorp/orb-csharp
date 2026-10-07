@@ -46,7 +46,7 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                     },
                     Price = new NewFloatingUnitPrice()
                     {
-                        Cadence = NewFloatingUnitPriceCadence.Annual,
+                        Cadence = NewFloatingUnitPriceCadence.OneTime,
                         Currency = "currency",
                         ItemID = "item_id",
                         ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -124,7 +124,7 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                 },
                 Price = new NewFloatingUnitPrice()
                 {
-                    Cadence = NewFloatingUnitPriceCadence.Annual,
+                    Cadence = NewFloatingUnitPriceCadence.OneTime,
                     Currency = "currency",
                     ItemID = "item_id",
                     ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -259,7 +259,7 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                     },
                     Price = new NewFloatingUnitPrice()
                     {
-                        Cadence = NewFloatingUnitPriceCadence.Annual,
+                        Cadence = NewFloatingUnitPriceCadence.OneTime,
                         Currency = "currency",
                         ItemID = "item_id",
                         ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -346,7 +346,7 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                     },
                     Price = new NewFloatingUnitPrice()
                     {
-                        Cadence = NewFloatingUnitPriceCadence.Annual,
+                        Cadence = NewFloatingUnitPriceCadence.OneTime,
                         Currency = "currency",
                         ItemID = "item_id",
                         ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -457,7 +457,7 @@ public class PriceEvaluatePreviewEventsParamsTest : TestBase
                     },
                     Price = new NewFloatingUnitPrice()
                     {
-                        Cadence = NewFloatingUnitPriceCadence.Annual,
+                        Cadence = NewFloatingUnitPriceCadence.OneTime,
                         Currency = "currency",
                         ItemID = "item_id",
                         ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -742,7 +742,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
             },
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -799,7 +799,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice expectedPrice =
             new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -876,7 +876,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
             },
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -944,7 +944,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
             },
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1009,7 +1009,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice expectedPrice =
             new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1091,7 +1091,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
             },
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1151,7 +1151,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
             },
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1212,7 +1212,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
             },
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1272,7 +1272,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
             },
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1336,7 +1336,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
             },
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1474,7 +1474,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationTest : TestBase
             },
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1531,7 +1531,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
     {
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value = new NewFloatingUnitPrice()
         {
-            Cadence = NewFloatingUnitPriceCadence.Annual,
+            Cadence = NewFloatingUnitPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1580,7 +1580,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
     {
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value = new NewFloatingTieredPrice()
         {
-            Cadence = NewFloatingTieredPriceCadence.Annual,
+            Cadence = NewFloatingTieredPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPriceModelType.Tiered,
@@ -1637,7 +1637,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value = new NewFloatingBulkPrice()
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -1691,7 +1691,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                     ],
                 },
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -1733,7 +1733,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
     {
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value = new NewFloatingPackagePrice()
         {
-            Cadence = NewFloatingPackagePriceCadence.Annual,
+            Cadence = NewFloatingPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackagePriceModelType.Package,
@@ -1777,7 +1777,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
     {
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value = new NewFloatingMatrixPrice()
         {
-            Cadence = NewFloatingMatrixPriceCadence.Annual,
+            Cadence = NewFloatingMatrixPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixConfig = new()
@@ -1836,7 +1836,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingThresholdTotalAmountPrice()
             {
-                Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+                Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -1889,7 +1889,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingTieredPackagePrice()
             {
-                Cadence = NewFloatingTieredPackagePriceCadence.Annual,
+                Cadence = NewFloatingTieredPackagePriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingTieredPackagePriceModelType.TieredPackage,
@@ -1942,7 +1942,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingTieredWithMinimumPrice()
             {
-                Cadence = NewFloatingTieredWithMinimumPriceCadence.Annual,
+                Cadence = NewFloatingTieredWithMinimumPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -2006,7 +2006,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingGroupedTieredPrice()
             {
-                Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+                Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
                 Currency = "currency",
                 GroupedTieredConfig = new()
                 {
@@ -2060,7 +2060,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrix()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
                 Currency = "currency",
                 GroupedTieredMatrixConfig = new()
                 {
@@ -2117,7 +2117,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingTieredPackageWithMinimumPrice()
             {
-                Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+                Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType =
@@ -2181,7 +2181,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingPackageWithAllocationPrice()
             {
-                Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+                Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -2231,7 +2231,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingUnitWithPercentPrice()
             {
-                Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+                Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -2276,7 +2276,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingMatrixWithAllocationPrice()
             {
-                Cadence = NewFloatingMatrixWithAllocationPriceCadence.Annual,
+                Cadence = NewFloatingMatrixWithAllocationPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithAllocationConfig = new()
@@ -2337,7 +2337,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocation()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -2396,7 +2396,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscounts()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -2467,7 +2467,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingTieredWithProrationPrice()
             {
-                Cadence = NewFloatingTieredWithProrationPriceCadence.Annual,
+                Cadence = NewFloatingTieredWithProrationPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingTieredWithProrationPriceModelType.TieredWithProration,
@@ -2514,7 +2514,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingUnitWithProrationPrice()
             {
-                Cadence = NewFloatingUnitWithProrationPriceCadence.Annual,
+                Cadence = NewFloatingUnitWithProrationPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitWithProrationPriceModelType.UnitWithProration,
@@ -2559,7 +2559,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingGroupedAllocationPrice()
             {
-                Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+                Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
                 Currency = "currency",
                 GroupedAllocationConfig = new()
                 {
@@ -2615,7 +2615,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                         new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                     ]
                 ),
-                Cadence = NewFloatingBulkWithProrationPriceCadence.Annual,
+                Cadence = NewFloatingBulkWithProrationPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingBulkWithProrationPriceModelType.BulkWithProration,
@@ -2659,7 +2659,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingGroupedWithProratedMinimumPrice()
             {
-                Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+                Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
                 Currency = "currency",
                 GroupedWithProratedMinimumConfig = new()
                 {
@@ -2710,7 +2710,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingGroupedWithMeteredMinimumPrice()
             {
-                Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+                Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMeteredMinimumConfig = new()
                 {
@@ -2775,7 +2775,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholds()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
@@ -2825,7 +2825,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingMatrixWithDisplayNamePrice()
             {
-                Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+                Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithDisplayNameConfig = new()
@@ -2882,7 +2882,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingGroupedTieredPackagePrice()
             {
-                Cadence = NewFloatingGroupedTieredPackagePriceCadence.Annual,
+                Cadence = NewFloatingGroupedTieredPackagePriceCadence.OneTime,
                 Currency = "currency",
                 GroupedTieredPackageConfig = new()
                 {
@@ -2936,7 +2936,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingMaxGroupTieredPackagePrice()
             {
-                Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+                Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MaxGroupTieredPackageConfig = new()
@@ -2990,7 +2990,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingScalableMatrixWithUnitPricingPrice()
             {
-                Cadence = NewFloatingScalableMatrixWithUnitPricingPriceCadence.Annual,
+                Cadence = NewFloatingScalableMatrixWithUnitPricingPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType =
@@ -3052,7 +3052,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingScalableMatrixWithTieredPricingPrice()
             {
-                Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+                Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType =
@@ -3116,7 +3116,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingCumulativeGroupedBulkPrice()
             {
-                Cadence = NewFloatingCumulativeGroupedBulkPriceCadence.Annual,
+                Cadence = NewFloatingCumulativeGroupedBulkPriceCadence.OneTime,
                 CumulativeGroupedBulkConfig = new()
                 {
                     DimensionValues =
@@ -3174,7 +3174,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocation()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -3225,7 +3225,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowance()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
                 Currency = "currency",
                 DailyCreditAllowanceConfig = new()
                 {
@@ -3280,7 +3280,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowance()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
@@ -3332,7 +3332,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingMinimumCompositePrice()
             {
-                Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+                Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MinimumCompositeConfig = new()
@@ -3381,7 +3381,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercent()
             {
-                Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
+                Cadence =
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -3432,7 +3433,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutput()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
                 Currency = "currency",
                 EventOutputConfig = new()
                 {
@@ -3480,7 +3481,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
     {
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value = new NewFloatingUnitPrice()
         {
-            Cadence = NewFloatingUnitPriceCadence.Annual,
+            Cadence = NewFloatingUnitPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -3536,7 +3537,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
     {
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value = new NewFloatingTieredPrice()
         {
-            Cadence = NewFloatingTieredPriceCadence.Annual,
+            Cadence = NewFloatingTieredPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPriceModelType.Tiered,
@@ -3600,7 +3601,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value = new NewFloatingBulkPrice()
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -3661,7 +3662,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                     ],
                 },
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -3710,7 +3711,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
     {
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value = new NewFloatingPackagePrice()
         {
-            Cadence = NewFloatingPackagePriceCadence.Annual,
+            Cadence = NewFloatingPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackagePriceModelType.Package,
@@ -3761,7 +3762,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
     {
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value = new NewFloatingMatrixPrice()
         {
-            Cadence = NewFloatingMatrixPriceCadence.Annual,
+            Cadence = NewFloatingMatrixPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixConfig = new()
@@ -3827,7 +3828,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingThresholdTotalAmountPrice()
             {
-                Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+                Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -3887,7 +3888,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingTieredPackagePrice()
             {
-                Cadence = NewFloatingTieredPackagePriceCadence.Annual,
+                Cadence = NewFloatingTieredPackagePriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingTieredPackagePriceModelType.TieredPackage,
@@ -3947,7 +3948,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingTieredWithMinimumPrice()
             {
-                Cadence = NewFloatingTieredWithMinimumPriceCadence.Annual,
+                Cadence = NewFloatingTieredWithMinimumPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -4018,7 +4019,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingGroupedTieredPrice()
             {
-                Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+                Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
                 Currency = "currency",
                 GroupedTieredConfig = new()
                 {
@@ -4079,7 +4080,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrix()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
                 Currency = "currency",
                 GroupedTieredMatrixConfig = new()
                 {
@@ -4143,7 +4144,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingTieredPackageWithMinimumPrice()
             {
-                Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+                Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType =
@@ -4214,7 +4215,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingPackageWithAllocationPrice()
             {
-                Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+                Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -4271,7 +4272,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingUnitWithPercentPrice()
             {
-                Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+                Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -4323,7 +4324,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingMatrixWithAllocationPrice()
             {
-                Cadence = NewFloatingMatrixWithAllocationPriceCadence.Annual,
+                Cadence = NewFloatingMatrixWithAllocationPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithAllocationConfig = new()
@@ -4391,7 +4392,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocation()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -4457,7 +4458,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscounts()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -4535,7 +4536,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingTieredWithProrationPrice()
             {
-                Cadence = NewFloatingTieredWithProrationPriceCadence.Annual,
+                Cadence = NewFloatingTieredWithProrationPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingTieredWithProrationPriceModelType.TieredWithProration,
@@ -4589,7 +4590,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingUnitWithProrationPrice()
             {
-                Cadence = NewFloatingUnitWithProrationPriceCadence.Annual,
+                Cadence = NewFloatingUnitWithProrationPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitWithProrationPriceModelType.UnitWithProration,
@@ -4641,7 +4642,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingGroupedAllocationPrice()
             {
-                Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+                Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
                 Currency = "currency",
                 GroupedAllocationConfig = new()
                 {
@@ -4704,7 +4705,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
                         new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                     ]
                 ),
-                Cadence = NewFloatingBulkWithProrationPriceCadence.Annual,
+                Cadence = NewFloatingBulkWithProrationPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingBulkWithProrationPriceModelType.BulkWithProration,
@@ -4755,7 +4756,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingGroupedWithProratedMinimumPrice()
             {
-                Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+                Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
                 Currency = "currency",
                 GroupedWithProratedMinimumConfig = new()
                 {
@@ -4813,7 +4814,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingGroupedWithMeteredMinimumPrice()
             {
-                Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+                Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMeteredMinimumConfig = new()
                 {
@@ -4885,7 +4886,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholds()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
@@ -4942,7 +4943,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingMatrixWithDisplayNamePrice()
             {
-                Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+                Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithDisplayNameConfig = new()
@@ -5006,7 +5007,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingGroupedTieredPackagePrice()
             {
-                Cadence = NewFloatingGroupedTieredPackagePriceCadence.Annual,
+                Cadence = NewFloatingGroupedTieredPackagePriceCadence.OneTime,
                 Currency = "currency",
                 GroupedTieredPackageConfig = new()
                 {
@@ -5067,7 +5068,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingMaxGroupTieredPackagePrice()
             {
-                Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+                Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MaxGroupTieredPackageConfig = new()
@@ -5128,7 +5129,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingScalableMatrixWithUnitPricingPrice()
             {
-                Cadence = NewFloatingScalableMatrixWithUnitPricingPriceCadence.Annual,
+                Cadence = NewFloatingScalableMatrixWithUnitPricingPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType =
@@ -5197,7 +5198,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingScalableMatrixWithTieredPricingPrice()
             {
-                Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+                Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType =
@@ -5268,7 +5269,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingCumulativeGroupedBulkPrice()
             {
-                Cadence = NewFloatingCumulativeGroupedBulkPriceCadence.Annual,
+                Cadence = NewFloatingCumulativeGroupedBulkPriceCadence.OneTime,
                 CumulativeGroupedBulkConfig = new()
                 {
                     DimensionValues =
@@ -5333,7 +5334,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocation()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -5391,7 +5392,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowance()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
                 Currency = "currency",
                 DailyCreditAllowanceConfig = new()
                 {
@@ -5453,7 +5454,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowance()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MeteredAllowanceConfig = new()
@@ -5512,7 +5513,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new NewFloatingMinimumCompositePrice()
             {
-                Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+                Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MinimumCompositeConfig = new()
@@ -5568,7 +5569,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
         PriceEvaluatePreviewEventsParamsPriceEvaluationPrice value =
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercent()
             {
-                Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
+                Cadence =
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -5626,7 +5628,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTest : TestBase
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutput()
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
                 Currency = "currency",
                 EventOutputConfig = new()
                 {
@@ -5694,7 +5696,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
                 ],
             },
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -5743,7 +5745,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("bulk_with_filters");
@@ -5821,7 +5823,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
                 ],
             },
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -5881,7 +5883,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
                 ],
             },
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -5938,7 +5940,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("bulk_with_filters");
@@ -6019,7 +6021,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
                 ],
             },
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6072,7 +6074,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
                 ],
             },
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6119,7 +6121,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
                 ],
             },
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6143,7 +6145,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
                 ],
             },
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6203,7 +6205,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
                 ],
             },
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6240,7 +6242,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
                 ],
             },
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6674,15 +6676,15 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
     : TestBase
 {
     [Theory]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual)]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.SemiAnnual
-    )]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Monthly)]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Quarterly
     )]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime)]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.SemiAnnual
+    )]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Custom)]
     public void Validation_Works(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence rawValue
@@ -6711,15 +6713,15 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
     }
 
     [Theory]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual)]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.SemiAnnual
-    )]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Monthly)]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Quarterly
     )]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime)]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.SemiAnnual
+    )]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Custom)]
     public void SerializationRoundtrip_Works(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence rawValue
@@ -6855,7 +6857,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrix
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -6908,7 +6910,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime;
         string expectedCurrency = "currency";
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixGroupedTieredMatrixConfig expectedGroupedTieredMatrixConfig =
             new()
@@ -6992,7 +6994,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrix
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7057,7 +7059,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrix
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7118,7 +7120,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime;
         string expectedCurrency = "currency";
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixGroupedTieredMatrixConfig expectedGroupedTieredMatrixConfig =
             new()
@@ -7205,7 +7207,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrix
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7263,7 +7265,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrix
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7315,7 +7317,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrix
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7344,7 +7346,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrix
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7409,7 +7411,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrix
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7451,7 +7453,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrix
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7511,10 +7513,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
 {
     [Theory]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual
-    )]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Monthly
@@ -7523,7 +7522,10 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.SemiAnnual
+    )]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Custom
@@ -7556,10 +7558,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
 
     [Theory]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual
-    )]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Monthly
@@ -7568,7 +7567,10 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.SemiAnnual
+    )]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Custom
@@ -7981,7 +7983,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -8035,7 +8037,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
@@ -8126,7 +8128,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -8193,7 +8195,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -8255,7 +8257,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
@@ -8349,7 +8351,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -8409,7 +8411,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -8463,7 +8465,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -8494,7 +8496,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -8561,7 +8563,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -8605,7 +8607,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 Name = "Annual fee",
@@ -8668,10 +8670,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
 {
     [Theory]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual
-    )]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Monthly
@@ -8680,7 +8679,10 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.SemiAnnual
+    )]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Custom
@@ -8713,10 +8715,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
 
     [Theory]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual
-    )]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Monthly
@@ -8725,7 +8724,10 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.SemiAnnual
+    )]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Custom
@@ -9163,7 +9165,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -9230,7 +9232,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig expectedMatrixWithThresholdDiscountsConfig =
@@ -9332,7 +9334,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -9412,7 +9414,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -9487,7 +9489,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig expectedMatrixWithThresholdDiscountsConfig =
@@ -9592,7 +9594,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -9665,7 +9667,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -9732,7 +9734,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -9776,7 +9778,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -9856,7 +9858,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -9913,7 +9915,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscounts
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -9988,10 +9990,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
 {
     [Theory]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual
-    )]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Monthly
@@ -10000,7 +9999,10 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.SemiAnnual
+    )]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Custom
@@ -10033,10 +10035,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
 
     [Theory]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual
-    )]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Monthly
@@ -10045,7 +10044,10 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.SemiAnnual
+    )]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Custom
@@ -11058,7 +11060,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
@@ -11104,7 +11106,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime;
         string expectedCurrency = "currency";
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig expectedGroupedWithMinMaxThresholdsConfig =
             new()
@@ -11187,7 +11189,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
@@ -11246,7 +11248,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
@@ -11300,7 +11302,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime;
         string expectedCurrency = "currency";
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig expectedGroupedWithMinMaxThresholdsConfig =
             new()
@@ -11386,7 +11388,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
@@ -11438,7 +11440,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
@@ -11484,7 +11486,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
@@ -11507,7 +11509,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
@@ -11566,7 +11568,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
@@ -11602,7 +11604,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholds
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
                 Currency = "currency",
                 GroupedWithMinMaxThresholdsConfig = new()
                 {
@@ -11656,10 +11658,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
 {
     [Theory]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual
-    )]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Monthly
@@ -11668,7 +11667,10 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.SemiAnnual
+    )]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Custom
@@ -11701,10 +11703,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
 
     [Theory]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual
-    )]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Monthly
@@ -11713,7 +11712,10 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.SemiAnnual
+    )]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Custom
@@ -11967,7 +11969,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -12013,7 +12015,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime;
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig expectedCumulativeGroupedAllocationConfig =
             new()
             {
@@ -12096,7 +12098,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -12155,7 +12157,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -12209,7 +12211,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime;
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig expectedCumulativeGroupedAllocationConfig =
             new()
             {
@@ -12295,7 +12297,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -12347,7 +12349,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -12393,7 +12395,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -12416,7 +12418,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -12475,7 +12477,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -12511,7 +12513,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocation
             {
                 Cadence =
-                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
+                    PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
                 CumulativeGroupedAllocationConfig = new()
                 {
                     CumulativeAllocation = "cumulative_allocation",
@@ -12565,10 +12567,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
 {
     [Theory]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual
-    )]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Monthly
@@ -12577,7 +12576,10 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.SemiAnnual
+    )]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Custom
@@ -12610,10 +12612,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
 
     [Theory]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual
-    )]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Monthly
@@ -12622,7 +12621,10 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.SemiAnnual
+    )]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Custom
@@ -12874,7 +12876,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -12921,7 +12923,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime;
         string expectedCurrency = "currency";
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceDailyCreditAllowanceConfig expectedDailyCreditAllowanceConfig =
             new()
@@ -12999,7 +13001,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13058,7 +13060,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13113,7 +13115,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime;
         string expectedCurrency = "currency";
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceDailyCreditAllowanceConfig expectedDailyCreditAllowanceConfig =
             new()
@@ -13194,7 +13196,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13246,7 +13248,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13292,7 +13294,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13315,7 +13317,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13374,7 +13376,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13410,7 +13412,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13466,10 +13468,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
 {
     [Theory]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual
-    )]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Monthly
@@ -13478,7 +13477,10 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.SemiAnnual
+    )]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Custom
@@ -13511,10 +13513,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
 
     [Theory]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual
-    )]
-    [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Monthly
@@ -13523,7 +13522,10 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.SemiAnnual
+    )]
+    [InlineData(
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Custom
@@ -13909,7 +13911,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -13957,7 +13959,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceMeteredAllowanceConfig expectedMeteredAllowanceConfig =
@@ -14036,7 +14038,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14096,7 +14098,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14152,7 +14154,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceMeteredAllowanceConfig expectedMeteredAllowanceConfig =
@@ -14234,7 +14236,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14287,7 +14289,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14334,7 +14336,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14358,7 +14360,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14418,7 +14420,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14455,7 +14457,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowance
         {
             Cadence =
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14509,9 +14511,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
     : TestBase
 {
     [Theory]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual)]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Monthly
@@ -14520,8 +14521,9 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.SemiAnnual
     )]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Custom)]
     public void Validation_Works(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence rawValue
@@ -14550,9 +14552,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
     }
 
     [Theory]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual)]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.SemiAnnual
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime
     )]
     [InlineData(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Monthly
@@ -14561,8 +14562,9 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Quarterly
     )]
     [InlineData(
-        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime
+        PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.SemiAnnual
     )]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence rawValue
@@ -14902,7 +14904,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercent
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
+            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -14948,7 +14950,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("percent");
@@ -15024,7 +15026,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercent
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
+            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15081,7 +15083,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercent
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
+            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15135,7 +15137,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("percent");
@@ -15214,7 +15216,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercent
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
+            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15264,7 +15266,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercent
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
+            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15308,7 +15310,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercent
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
+            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15329,7 +15331,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercent
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
+            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15386,7 +15388,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercent
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
+            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15420,7 +15422,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercent
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
+            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15471,11 +15473,11 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentTest : T
 public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual)]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.SemiAnnual)]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Monthly)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Quarterly)]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime)]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.SemiAnnual)]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Custom)]
     public void Validation_Works(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence rawValue
@@ -15499,11 +15501,11 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadenceT
     }
 
     [Theory]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual)]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.SemiAnnual)]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Monthly)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Quarterly)]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime)]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.SemiAnnual)]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Custom)]
     public void SerializationRoundtrip_Works(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence rawValue
@@ -15855,7 +15857,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutput
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
+            Cadence =
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -15900,7 +15903,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime;
         string expectedCurrency = "currency";
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputEventOutputConfig expectedEventOutputConfig =
             new()
@@ -15975,7 +15978,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutput
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
+            Cadence =
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16031,7 +16035,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutput
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
+            Cadence =
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16084,7 +16089,7 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
             string,
             PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence
         > expectedCadence =
-            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual;
+            PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime;
         string expectedCurrency = "currency";
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputEventOutputConfig expectedEventOutputConfig =
             new()
@@ -16162,7 +16167,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutput
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
+            Cadence =
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16211,7 +16217,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutput
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
+            Cadence =
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16254,7 +16261,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutput
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
+            Cadence =
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16274,7 +16282,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutput
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
+            Cadence =
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16330,7 +16339,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutput
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
+            Cadence =
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16363,7 +16373,8 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
     {
         var model = new PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutput
         {
-            Cadence = PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
+            Cadence =
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16413,11 +16424,11 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputTest
 public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual)]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.SemiAnnual)]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Monthly)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Quarterly)]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime)]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.SemiAnnual)]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Custom)]
     public void Validation_Works(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence rawValue
@@ -16443,11 +16454,11 @@ public class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCade
     }
 
     [Theory]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual)]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.SemiAnnual)]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Monthly)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Quarterly)]
-    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime)]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.SemiAnnual)]
+    [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual)]
     [InlineData(PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Custom)]
     public void SerializationRoundtrip_Works(
         PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence rawValue

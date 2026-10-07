@@ -13,7 +13,7 @@ public class NewPlanGroupedTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanGroupedTieredPackagePrice
         {
-            Cadence = NewPlanGroupedTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanGroupedTieredPackagePriceCadence.OneTime,
             GroupedTieredPackageConfig = new()
             {
                 GroupingKey = "x",
@@ -61,7 +61,7 @@ public class NewPlanGroupedTieredPackagePriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanGroupedTieredPackagePriceCadence> expectedCadence =
-            NewPlanGroupedTieredPackagePriceCadence.Annual;
+            NewPlanGroupedTieredPackagePriceCadence.OneTime;
         NewPlanGroupedTieredPackagePriceGroupedTieredPackageConfig expectedGroupedTieredPackageConfig =
             new()
             {
@@ -143,7 +143,7 @@ public class NewPlanGroupedTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanGroupedTieredPackagePrice
         {
-            Cadence = NewPlanGroupedTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanGroupedTieredPackagePriceCadence.OneTime,
             GroupedTieredPackageConfig = new()
             {
                 GroupingKey = "x",
@@ -204,7 +204,7 @@ public class NewPlanGroupedTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanGroupedTieredPackagePrice
         {
-            Cadence = NewPlanGroupedTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanGroupedTieredPackagePriceCadence.OneTime,
             GroupedTieredPackageConfig = new()
             {
                 GroupingKey = "x",
@@ -259,7 +259,7 @@ public class NewPlanGroupedTieredPackagePriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanGroupedTieredPackagePriceCadence> expectedCadence =
-            NewPlanGroupedTieredPackagePriceCadence.Annual;
+            NewPlanGroupedTieredPackagePriceCadence.OneTime;
         NewPlanGroupedTieredPackagePriceGroupedTieredPackageConfig expectedGroupedTieredPackageConfig =
             new()
             {
@@ -344,7 +344,7 @@ public class NewPlanGroupedTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanGroupedTieredPackagePrice
         {
-            Cadence = NewPlanGroupedTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanGroupedTieredPackagePriceCadence.OneTime,
             GroupedTieredPackageConfig = new()
             {
                 GroupingKey = "x",
@@ -399,7 +399,7 @@ public class NewPlanGroupedTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanGroupedTieredPackagePrice
         {
-            Cadence = NewPlanGroupedTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanGroupedTieredPackagePriceCadence.OneTime,
             GroupedTieredPackageConfig = new()
             {
                 GroupingKey = "x",
@@ -450,7 +450,7 @@ public class NewPlanGroupedTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanGroupedTieredPackagePrice
         {
-            Cadence = NewPlanGroupedTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanGroupedTieredPackagePriceCadence.OneTime,
             GroupedTieredPackageConfig = new()
             {
                 GroupingKey = "x",
@@ -474,7 +474,7 @@ public class NewPlanGroupedTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanGroupedTieredPackagePrice
         {
-            Cadence = NewPlanGroupedTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanGroupedTieredPackagePriceCadence.OneTime,
             GroupedTieredPackageConfig = new()
             {
                 GroupingKey = "x",
@@ -540,7 +540,7 @@ public class NewPlanGroupedTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanGroupedTieredPackagePrice
         {
-            Cadence = NewPlanGroupedTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanGroupedTieredPackagePriceCadence.OneTime,
             GroupedTieredPackageConfig = new()
             {
                 GroupingKey = "x",
@@ -579,7 +579,7 @@ public class NewPlanGroupedTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanGroupedTieredPackagePrice
         {
-            Cadence = NewPlanGroupedTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanGroupedTieredPackagePriceCadence.OneTime,
             GroupedTieredPackageConfig = new()
             {
                 GroupingKey = "x",
@@ -635,11 +635,11 @@ public class NewPlanGroupedTieredPackagePriceTest : TestBase
 public class NewPlanGroupedTieredPackagePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanGroupedTieredPackagePriceCadence.Annual)]
-    [InlineData(NewPlanGroupedTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanGroupedTieredPackagePriceCadence.OneTime)]
     [InlineData(NewPlanGroupedTieredPackagePriceCadence.Monthly)]
     [InlineData(NewPlanGroupedTieredPackagePriceCadence.Quarterly)]
-    [InlineData(NewPlanGroupedTieredPackagePriceCadence.OneTime)]
+    [InlineData(NewPlanGroupedTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanGroupedTieredPackagePriceCadence.Annual)]
     [InlineData(NewPlanGroupedTieredPackagePriceCadence.Custom)]
     public void Validation_Works(NewPlanGroupedTieredPackagePriceCadence rawValue)
     {
@@ -660,11 +660,11 @@ public class NewPlanGroupedTieredPackagePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanGroupedTieredPackagePriceCadence.Annual)]
-    [InlineData(NewPlanGroupedTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanGroupedTieredPackagePriceCadence.OneTime)]
     [InlineData(NewPlanGroupedTieredPackagePriceCadence.Monthly)]
     [InlineData(NewPlanGroupedTieredPackagePriceCadence.Quarterly)]
-    [InlineData(NewPlanGroupedTieredPackagePriceCadence.OneTime)]
+    [InlineData(NewPlanGroupedTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanGroupedTieredPackagePriceCadence.Annual)]
     [InlineData(NewPlanGroupedTieredPackagePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanGroupedTieredPackagePriceCadence rawValue)
     {

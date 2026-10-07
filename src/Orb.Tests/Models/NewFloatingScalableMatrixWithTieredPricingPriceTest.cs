@@ -13,7 +13,7 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceTest : TestBase
     {
         var model = new NewFloatingScalableMatrixWithTieredPricingPrice
         {
-            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -70,7 +70,7 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceTest : TestBase
         };
 
         ApiEnum<string, NewFloatingScalableMatrixWithTieredPricingPriceCadence> expectedCadence =
-            NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual;
+            NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         ApiEnum<
@@ -164,7 +164,7 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceTest : TestBase
     {
         var model = new NewFloatingScalableMatrixWithTieredPricingPrice
         {
-            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -235,7 +235,7 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceTest : TestBase
     {
         var model = new NewFloatingScalableMatrixWithTieredPricingPrice
         {
-            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -300,7 +300,7 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewFloatingScalableMatrixWithTieredPricingPriceCadence> expectedCadence =
-            NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual;
+            NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         ApiEnum<
@@ -397,7 +397,7 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceTest : TestBase
     {
         var model = new NewFloatingScalableMatrixWithTieredPricingPrice
         {
-            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -461,7 +461,7 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceTest : TestBase
     {
         var model = new NewFloatingScalableMatrixWithTieredPricingPrice
         {
-            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -519,7 +519,7 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceTest : TestBase
     {
         var model = new NewFloatingScalableMatrixWithTieredPricingPrice
         {
-            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -554,7 +554,7 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceTest : TestBase
     {
         var model = new NewFloatingScalableMatrixWithTieredPricingPrice
         {
-            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -625,7 +625,7 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceTest : TestBase
     {
         var model = new NewFloatingScalableMatrixWithTieredPricingPrice
         {
-            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -673,7 +673,7 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceTest : TestBase
     {
         var model = new NewFloatingScalableMatrixWithTieredPricingPrice
         {
-            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -738,11 +738,11 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceTest : TestBase
 public class NewFloatingScalableMatrixWithTieredPricingPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual)]
-    [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime)]
     [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.Monthly)]
     [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.Quarterly)]
-    [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime)]
+    [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual)]
     [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.Custom)]
     public void Validation_Works(NewFloatingScalableMatrixWithTieredPricingPriceCadence rawValue)
     {
@@ -763,11 +763,11 @@ public class NewFloatingScalableMatrixWithTieredPricingPriceCadenceTest : TestBa
     }
 
     [Theory]
-    [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual)]
-    [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime)]
     [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.Monthly)]
     [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.Quarterly)]
-    [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime)]
+    [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual)]
     [InlineData(NewFloatingScalableMatrixWithTieredPricingPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         NewFloatingScalableMatrixWithTieredPricingPriceCadence rawValue

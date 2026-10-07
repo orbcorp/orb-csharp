@@ -355,11 +355,11 @@ class NewPlanTieredPriceFromRaw : IFromRawJson<NewPlanTieredPrice>
 [JsonConverter(typeof(NewPlanTieredPriceCadenceConverter))]
 public enum NewPlanTieredPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -373,11 +373,11 @@ sealed class NewPlanTieredPriceCadenceConverter : JsonConverter<NewPlanTieredPri
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewPlanTieredPriceCadence.Annual,
-            "semi_annual" => NewPlanTieredPriceCadence.SemiAnnual,
+            "one_time" => NewPlanTieredPriceCadence.OneTime,
             "monthly" => NewPlanTieredPriceCadence.Monthly,
             "quarterly" => NewPlanTieredPriceCadence.Quarterly,
-            "one_time" => NewPlanTieredPriceCadence.OneTime,
+            "semi_annual" => NewPlanTieredPriceCadence.SemiAnnual,
+            "annual" => NewPlanTieredPriceCadence.Annual,
             "custom" => NewPlanTieredPriceCadence.Custom,
             _ => (NewPlanTieredPriceCadence)(-1),
         };
@@ -393,11 +393,11 @@ sealed class NewPlanTieredPriceCadenceConverter : JsonConverter<NewPlanTieredPri
             writer,
             value switch
             {
-                NewPlanTieredPriceCadence.Annual => "annual",
-                NewPlanTieredPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanTieredPriceCadence.OneTime => "one_time",
                 NewPlanTieredPriceCadence.Monthly => "monthly",
                 NewPlanTieredPriceCadence.Quarterly => "quarterly",
-                NewPlanTieredPriceCadence.OneTime => "one_time",
+                NewPlanTieredPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanTieredPriceCadence.Annual => "annual",
                 NewPlanTieredPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

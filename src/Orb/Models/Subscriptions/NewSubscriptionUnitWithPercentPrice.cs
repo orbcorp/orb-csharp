@@ -363,11 +363,11 @@ class NewSubscriptionUnitWithPercentPriceFromRaw : IFromRawJson<NewSubscriptionU
 [JsonConverter(typeof(NewSubscriptionUnitWithPercentPriceCadenceConverter))]
 public enum NewSubscriptionUnitWithPercentPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -382,11 +382,11 @@ sealed class NewSubscriptionUnitWithPercentPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewSubscriptionUnitWithPercentPriceCadence.Annual,
-            "semi_annual" => NewSubscriptionUnitWithPercentPriceCadence.SemiAnnual,
+            "one_time" => NewSubscriptionUnitWithPercentPriceCadence.OneTime,
             "monthly" => NewSubscriptionUnitWithPercentPriceCadence.Monthly,
             "quarterly" => NewSubscriptionUnitWithPercentPriceCadence.Quarterly,
-            "one_time" => NewSubscriptionUnitWithPercentPriceCadence.OneTime,
+            "semi_annual" => NewSubscriptionUnitWithPercentPriceCadence.SemiAnnual,
+            "annual" => NewSubscriptionUnitWithPercentPriceCadence.Annual,
             "custom" => NewSubscriptionUnitWithPercentPriceCadence.Custom,
             _ => (NewSubscriptionUnitWithPercentPriceCadence)(-1),
         };
@@ -402,11 +402,11 @@ sealed class NewSubscriptionUnitWithPercentPriceCadenceConverter
             writer,
             value switch
             {
-                NewSubscriptionUnitWithPercentPriceCadence.Annual => "annual",
-                NewSubscriptionUnitWithPercentPriceCadence.SemiAnnual => "semi_annual",
+                NewSubscriptionUnitWithPercentPriceCadence.OneTime => "one_time",
                 NewSubscriptionUnitWithPercentPriceCadence.Monthly => "monthly",
                 NewSubscriptionUnitWithPercentPriceCadence.Quarterly => "quarterly",
-                NewSubscriptionUnitWithPercentPriceCadence.OneTime => "one_time",
+                NewSubscriptionUnitWithPercentPriceCadence.SemiAnnual => "semi_annual",
+                NewSubscriptionUnitWithPercentPriceCadence.Annual => "annual",
                 NewSubscriptionUnitWithPercentPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

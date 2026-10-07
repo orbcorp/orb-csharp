@@ -350,11 +350,11 @@ class NewFloatingPackageWithAllocationPriceFromRaw
 [JsonConverter(typeof(NewFloatingPackageWithAllocationPriceCadenceConverter))]
 public enum NewFloatingPackageWithAllocationPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -369,11 +369,11 @@ sealed class NewFloatingPackageWithAllocationPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewFloatingPackageWithAllocationPriceCadence.Annual,
-            "semi_annual" => NewFloatingPackageWithAllocationPriceCadence.SemiAnnual,
+            "one_time" => NewFloatingPackageWithAllocationPriceCadence.OneTime,
             "monthly" => NewFloatingPackageWithAllocationPriceCadence.Monthly,
             "quarterly" => NewFloatingPackageWithAllocationPriceCadence.Quarterly,
-            "one_time" => NewFloatingPackageWithAllocationPriceCadence.OneTime,
+            "semi_annual" => NewFloatingPackageWithAllocationPriceCadence.SemiAnnual,
+            "annual" => NewFloatingPackageWithAllocationPriceCadence.Annual,
             "custom" => NewFloatingPackageWithAllocationPriceCadence.Custom,
             _ => (NewFloatingPackageWithAllocationPriceCadence)(-1),
         };
@@ -389,11 +389,11 @@ sealed class NewFloatingPackageWithAllocationPriceCadenceConverter
             writer,
             value switch
             {
-                NewFloatingPackageWithAllocationPriceCadence.Annual => "annual",
-                NewFloatingPackageWithAllocationPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingPackageWithAllocationPriceCadence.OneTime => "one_time",
                 NewFloatingPackageWithAllocationPriceCadence.Monthly => "monthly",
                 NewFloatingPackageWithAllocationPriceCadence.Quarterly => "quarterly",
-                NewFloatingPackageWithAllocationPriceCadence.OneTime => "one_time",
+                NewFloatingPackageWithAllocationPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingPackageWithAllocationPriceCadence.Annual => "annual",
                 NewFloatingPackageWithAllocationPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

@@ -13,7 +13,7 @@ public class NewFloatingMinimumCompositePriceTest : TestBase
     {
         var model = new NewFloatingMinimumCompositePrice
         {
-            Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+            Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
@@ -51,7 +51,7 @@ public class NewFloatingMinimumCompositePriceTest : TestBase
         };
 
         ApiEnum<string, NewFloatingMinimumCompositePriceCadence> expectedCadence =
-            NewFloatingMinimumCompositePriceCadence.Annual;
+            NewFloatingMinimumCompositePriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         MinimumCompositeConfig expectedMinimumCompositeConfig = new()
@@ -125,7 +125,7 @@ public class NewFloatingMinimumCompositePriceTest : TestBase
     {
         var model = new NewFloatingMinimumCompositePrice
         {
-            Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+            Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
@@ -176,7 +176,7 @@ public class NewFloatingMinimumCompositePriceTest : TestBase
     {
         var model = new NewFloatingMinimumCompositePrice
         {
-            Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+            Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
@@ -221,7 +221,7 @@ public class NewFloatingMinimumCompositePriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewFloatingMinimumCompositePriceCadence> expectedCadence =
-            NewFloatingMinimumCompositePriceCadence.Annual;
+            NewFloatingMinimumCompositePriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         MinimumCompositeConfig expectedMinimumCompositeConfig = new()
@@ -298,7 +298,7 @@ public class NewFloatingMinimumCompositePriceTest : TestBase
     {
         var model = new NewFloatingMinimumCompositePrice
         {
-            Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+            Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
@@ -343,7 +343,7 @@ public class NewFloatingMinimumCompositePriceTest : TestBase
     {
         var model = new NewFloatingMinimumCompositePrice
         {
-            Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+            Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
@@ -382,7 +382,7 @@ public class NewFloatingMinimumCompositePriceTest : TestBase
     {
         var model = new NewFloatingMinimumCompositePrice
         {
-            Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+            Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
@@ -398,7 +398,7 @@ public class NewFloatingMinimumCompositePriceTest : TestBase
     {
         var model = new NewFloatingMinimumCompositePrice
         {
-            Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+            Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
@@ -450,7 +450,7 @@ public class NewFloatingMinimumCompositePriceTest : TestBase
     {
         var model = new NewFloatingMinimumCompositePrice
         {
-            Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+            Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
@@ -479,7 +479,7 @@ public class NewFloatingMinimumCompositePriceTest : TestBase
     {
         var model = new NewFloatingMinimumCompositePrice
         {
-            Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+            Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
@@ -525,11 +525,11 @@ public class NewFloatingMinimumCompositePriceTest : TestBase
 public class NewFloatingMinimumCompositePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingMinimumCompositePriceCadence.Annual)]
-    [InlineData(NewFloatingMinimumCompositePriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingMinimumCompositePriceCadence.OneTime)]
     [InlineData(NewFloatingMinimumCompositePriceCadence.Monthly)]
     [InlineData(NewFloatingMinimumCompositePriceCadence.Quarterly)]
-    [InlineData(NewFloatingMinimumCompositePriceCadence.OneTime)]
+    [InlineData(NewFloatingMinimumCompositePriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingMinimumCompositePriceCadence.Annual)]
     [InlineData(NewFloatingMinimumCompositePriceCadence.Custom)]
     public void Validation_Works(NewFloatingMinimumCompositePriceCadence rawValue)
     {
@@ -550,11 +550,11 @@ public class NewFloatingMinimumCompositePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewFloatingMinimumCompositePriceCadence.Annual)]
-    [InlineData(NewFloatingMinimumCompositePriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingMinimumCompositePriceCadence.OneTime)]
     [InlineData(NewFloatingMinimumCompositePriceCadence.Monthly)]
     [InlineData(NewFloatingMinimumCompositePriceCadence.Quarterly)]
-    [InlineData(NewFloatingMinimumCompositePriceCadence.OneTime)]
+    [InlineData(NewFloatingMinimumCompositePriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingMinimumCompositePriceCadence.Annual)]
     [InlineData(NewFloatingMinimumCompositePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewFloatingMinimumCompositePriceCadence rawValue)
     {

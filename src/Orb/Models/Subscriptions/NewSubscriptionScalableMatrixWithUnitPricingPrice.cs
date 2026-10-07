@@ -375,11 +375,11 @@ class NewSubscriptionScalableMatrixWithUnitPricingPriceFromRaw
 [JsonConverter(typeof(NewSubscriptionScalableMatrixWithUnitPricingPriceCadenceConverter))]
 public enum NewSubscriptionScalableMatrixWithUnitPricingPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -394,11 +394,11 @@ sealed class NewSubscriptionScalableMatrixWithUnitPricingPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
-            "semi_annual" => NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.SemiAnnual,
+            "one_time" => NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
             "monthly" => NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Monthly,
             "quarterly" => NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Quarterly,
-            "one_time" => NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
+            "semi_annual" => NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.SemiAnnual,
+            "annual" => NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
             "custom" => NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Custom,
             _ => (NewSubscriptionScalableMatrixWithUnitPricingPriceCadence)(-1),
         };
@@ -414,12 +414,12 @@ sealed class NewSubscriptionScalableMatrixWithUnitPricingPriceCadenceConverter
             writer,
             value switch
             {
-                NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual => "annual",
-                NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.SemiAnnual =>
-                    "semi_annual",
+                NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime => "one_time",
                 NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Monthly => "monthly",
                 NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Quarterly => "quarterly",
-                NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime => "one_time",
+                NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.SemiAnnual =>
+                    "semi_annual",
+                NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual => "annual",
                 NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

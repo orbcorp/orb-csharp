@@ -369,11 +369,11 @@ class NewSubscriptionThresholdTotalAmountPriceFromRaw
 [JsonConverter(typeof(NewSubscriptionThresholdTotalAmountPriceCadenceConverter))]
 public enum NewSubscriptionThresholdTotalAmountPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -388,11 +388,11 @@ sealed class NewSubscriptionThresholdTotalAmountPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
-            "semi_annual" => NewSubscriptionThresholdTotalAmountPriceCadence.SemiAnnual,
+            "one_time" => NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
             "monthly" => NewSubscriptionThresholdTotalAmountPriceCadence.Monthly,
             "quarterly" => NewSubscriptionThresholdTotalAmountPriceCadence.Quarterly,
-            "one_time" => NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
+            "semi_annual" => NewSubscriptionThresholdTotalAmountPriceCadence.SemiAnnual,
+            "annual" => NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
             "custom" => NewSubscriptionThresholdTotalAmountPriceCadence.Custom,
             _ => (NewSubscriptionThresholdTotalAmountPriceCadence)(-1),
         };
@@ -408,11 +408,11 @@ sealed class NewSubscriptionThresholdTotalAmountPriceCadenceConverter
             writer,
             value switch
             {
-                NewSubscriptionThresholdTotalAmountPriceCadence.Annual => "annual",
-                NewSubscriptionThresholdTotalAmountPriceCadence.SemiAnnual => "semi_annual",
+                NewSubscriptionThresholdTotalAmountPriceCadence.OneTime => "one_time",
                 NewSubscriptionThresholdTotalAmountPriceCadence.Monthly => "monthly",
                 NewSubscriptionThresholdTotalAmountPriceCadence.Quarterly => "quarterly",
-                NewSubscriptionThresholdTotalAmountPriceCadence.OneTime => "one_time",
+                NewSubscriptionThresholdTotalAmountPriceCadence.SemiAnnual => "semi_annual",
+                NewSubscriptionThresholdTotalAmountPriceCadence.Annual => "annual",
                 NewSubscriptionThresholdTotalAmountPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

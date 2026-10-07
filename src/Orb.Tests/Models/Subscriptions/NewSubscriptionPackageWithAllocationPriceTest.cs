@@ -14,7 +14,7 @@ public class NewSubscriptionPackageWithAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionPackageWithAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -61,7 +61,7 @@ public class NewSubscriptionPackageWithAllocationPriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -141,7 +141,7 @@ public class NewSubscriptionPackageWithAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionPackageWithAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -200,7 +200,7 @@ public class NewSubscriptionPackageWithAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionPackageWithAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -255,7 +255,7 @@ public class NewSubscriptionPackageWithAllocationPriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -338,7 +338,7 @@ public class NewSubscriptionPackageWithAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionPackageWithAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -390,7 +390,7 @@ public class NewSubscriptionPackageWithAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionPackageWithAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -438,7 +438,7 @@ public class NewSubscriptionPackageWithAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionPackageWithAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -459,7 +459,7 @@ public class NewSubscriptionPackageWithAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionPackageWithAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -522,7 +522,7 @@ public class NewSubscriptionPackageWithAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionPackageWithAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -558,7 +558,7 @@ public class NewSubscriptionPackageWithAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionPackageWithAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -611,11 +611,11 @@ public class NewSubscriptionPackageWithAllocationPriceTest : TestBase
 public class NewSubscriptionPackageWithAllocationPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Custom)]
     public void Validation_Works(
         Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence rawValue
@@ -639,11 +639,11 @@ public class NewSubscriptionPackageWithAllocationPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence rawValue

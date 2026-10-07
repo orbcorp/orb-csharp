@@ -349,11 +349,11 @@ class NewFloatingMinimumCompositePriceFromRaw : IFromRawJson<NewFloatingMinimumC
 [JsonConverter(typeof(NewFloatingMinimumCompositePriceCadenceConverter))]
 public enum NewFloatingMinimumCompositePriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -368,11 +368,11 @@ sealed class NewFloatingMinimumCompositePriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewFloatingMinimumCompositePriceCadence.Annual,
-            "semi_annual" => NewFloatingMinimumCompositePriceCadence.SemiAnnual,
+            "one_time" => NewFloatingMinimumCompositePriceCadence.OneTime,
             "monthly" => NewFloatingMinimumCompositePriceCadence.Monthly,
             "quarterly" => NewFloatingMinimumCompositePriceCadence.Quarterly,
-            "one_time" => NewFloatingMinimumCompositePriceCadence.OneTime,
+            "semi_annual" => NewFloatingMinimumCompositePriceCadence.SemiAnnual,
+            "annual" => NewFloatingMinimumCompositePriceCadence.Annual,
             "custom" => NewFloatingMinimumCompositePriceCadence.Custom,
             _ => (NewFloatingMinimumCompositePriceCadence)(-1),
         };
@@ -388,11 +388,11 @@ sealed class NewFloatingMinimumCompositePriceCadenceConverter
             writer,
             value switch
             {
-                NewFloatingMinimumCompositePriceCadence.Annual => "annual",
-                NewFloatingMinimumCompositePriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingMinimumCompositePriceCadence.OneTime => "one_time",
                 NewFloatingMinimumCompositePriceCadence.Monthly => "monthly",
                 NewFloatingMinimumCompositePriceCadence.Quarterly => "quarterly",
-                NewFloatingMinimumCompositePriceCadence.OneTime => "one_time",
+                NewFloatingMinimumCompositePriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingMinimumCompositePriceCadence.Annual => "annual",
                 NewFloatingMinimumCompositePriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

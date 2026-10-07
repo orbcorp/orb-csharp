@@ -14,7 +14,7 @@ public class NewSubscriptionTieredWithMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredWithMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -75,7 +75,7 @@ public class NewSubscriptionTieredWithMinimumPriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -169,7 +169,7 @@ public class NewSubscriptionTieredWithMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredWithMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -242,7 +242,7 @@ public class NewSubscriptionTieredWithMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredWithMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -311,7 +311,7 @@ public class NewSubscriptionTieredWithMinimumPriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -408,7 +408,7 @@ public class NewSubscriptionTieredWithMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredWithMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -474,7 +474,7 @@ public class NewSubscriptionTieredWithMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredWithMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -536,7 +536,7 @@ public class NewSubscriptionTieredWithMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredWithMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -571,7 +571,7 @@ public class NewSubscriptionTieredWithMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredWithMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -648,7 +648,7 @@ public class NewSubscriptionTieredWithMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredWithMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -698,7 +698,7 @@ public class NewSubscriptionTieredWithMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredWithMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -765,11 +765,11 @@ public class NewSubscriptionTieredWithMinimumPriceTest : TestBase
 public class NewSubscriptionTieredWithMinimumPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Custom)]
     public void Validation_Works(
         Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence rawValue
@@ -793,11 +793,11 @@ public class NewSubscriptionTieredWithMinimumPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence rawValue

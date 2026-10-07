@@ -6550,11 +6550,11 @@ class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersBulkWithFi
 )]
 public enum SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -6569,16 +6569,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCad
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence)(-1),
@@ -6595,16 +6595,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCad
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -7303,11 +7303,11 @@ class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixFromRa
 )]
 public enum SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -7322,16 +7322,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence)(-1),
@@ -7348,16 +7348,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatri
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -8284,11 +8284,11 @@ class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocatio
 )]
 public enum SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -8303,16 +8303,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Custom,
             _ =>
@@ -8332,16 +8332,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAl
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -9298,11 +9298,11 @@ class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscou
 )]
 public enum SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -9317,16 +9317,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Custom,
             _ =>
@@ -9346,16 +9346,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThreshol
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -10445,11 +10445,11 @@ class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationFromRa
 )]
 public enum SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -10464,16 +10464,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence)(-1),
@@ -10490,16 +10490,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProratio
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -11396,11 +11396,11 @@ class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThreshol
 )]
 public enum SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -11415,16 +11415,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Custom,
             _ =>
@@ -11444,16 +11444,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxT
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -12276,11 +12276,11 @@ class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocati
 )]
 public enum SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -12295,16 +12295,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Custom,
             _ =>
@@ -12324,16 +12324,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedA
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -13156,11 +13156,11 @@ class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceFromR
 )]
 public enum SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -13175,16 +13175,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence)(-1),
@@ -13201,16 +13201,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowan
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -14166,11 +14166,11 @@ class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceFromRaw
 )]
 public enum SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -14185,16 +14185,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCa
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence)(-1),
@@ -14211,16 +14211,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCa
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -15078,11 +15078,11 @@ class SubscriptionSchedulePlanChangeParamsAddPricePricePercentFromRaw
 [JsonConverter(typeof(SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadenceConverter))]
 public enum SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -15097,13 +15097,13 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadenceConv
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.SemiAnnual,
+            "one_time" => SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
             "monthly" => SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Quarterly,
-            "one_time" => SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.SemiAnnual,
+            "annual" => SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual,
             "custom" => SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence)(-1),
         };
@@ -15119,15 +15119,15 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadenceConv
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual => "annual",
-                SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Annual => "annual",
                 SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -15956,11 +15956,11 @@ class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputFromRaw
 )]
 public enum SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -15975,15 +15975,15 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.SemiAnnual,
+            "annual" => SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual,
             "custom" => SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence)(-1),
         };
@@ -15999,16 +15999,16 @@ sealed class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -22358,11 +22358,11 @@ class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersBulkWi
 )]
 public enum SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -22377,16 +22377,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence)(-1),
@@ -22403,16 +22403,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFilter
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -23111,11 +23111,11 @@ class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixFr
 )]
 public enum SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -23130,16 +23130,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence)(
@@ -23158,16 +23158,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredM
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -24094,11 +24094,11 @@ class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAlloc
 )]
 public enum SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -24113,16 +24113,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Custom,
             _ =>
@@ -24142,16 +24142,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWi
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -25109,11 +25109,11 @@ class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDi
 )]
 public enum SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -25128,16 +25128,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Custom,
             _ =>
@@ -25157,16 +25157,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThre
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -26256,11 +26256,11 @@ class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationFr
 )]
 public enum SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -26275,16 +26275,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence)(
@@ -26303,16 +26303,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithPror
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -27209,11 +27209,11 @@ class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThre
 )]
 public enum SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -27228,16 +27228,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Custom,
             _ =>
@@ -27257,16 +27257,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMin
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -28089,11 +28089,11 @@ class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllo
 )]
 public enum SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -28108,16 +28108,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Custom,
             _ =>
@@ -28137,16 +28137,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGrou
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -28969,11 +28969,11 @@ class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceF
 )]
 public enum SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -28988,16 +28988,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence)(
@@ -29016,16 +29016,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAll
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -29983,11 +29983,11 @@ class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceFromR
 )]
 public enum SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -30002,16 +30002,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence)(-1),
@@ -30028,16 +30028,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowan
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -30897,11 +30897,11 @@ class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentFromRaw
 )]
 public enum SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -30916,15 +30916,15 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.SemiAnnual,
+            "annual" => SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual,
             "custom" => SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence)(-1),
         };
@@ -30940,16 +30940,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -31783,11 +31783,11 @@ class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputFromRaw
 )]
 public enum SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -31802,16 +31802,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCad
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
-            "semi_annual" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.SemiAnnual,
+            "one_time" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
             "monthly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Monthly,
             "quarterly" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Quarterly,
-            "one_time" =>
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime,
+            "semi_annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.SemiAnnual,
+            "annual" =>
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual,
             "custom" =>
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Custom,
             _ => (SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence)(-1),
@@ -31828,16 +31828,16 @@ sealed class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCad
             writer,
             value switch
             {
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual =>
-                    "annual",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.SemiAnnual =>
-                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime =>
+                    "one_time",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Monthly =>
                     "monthly",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Quarterly =>
                     "quarterly",
-                SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.OneTime =>
-                    "one_time",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.SemiAnnual =>
+                    "semi_annual",
+                SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Annual =>
+                    "annual",
                 SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(

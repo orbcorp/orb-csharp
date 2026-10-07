@@ -355,11 +355,11 @@ class NewPlanUnitPriceFromRaw : IFromRawJson<NewPlanUnitPrice>
 [JsonConverter(typeof(NewPlanUnitPriceCadenceConverter))]
 public enum NewPlanUnitPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -373,11 +373,11 @@ sealed class NewPlanUnitPriceCadenceConverter : JsonConverter<NewPlanUnitPriceCa
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewPlanUnitPriceCadence.Annual,
-            "semi_annual" => NewPlanUnitPriceCadence.SemiAnnual,
+            "one_time" => NewPlanUnitPriceCadence.OneTime,
             "monthly" => NewPlanUnitPriceCadence.Monthly,
             "quarterly" => NewPlanUnitPriceCadence.Quarterly,
-            "one_time" => NewPlanUnitPriceCadence.OneTime,
+            "semi_annual" => NewPlanUnitPriceCadence.SemiAnnual,
+            "annual" => NewPlanUnitPriceCadence.Annual,
             "custom" => NewPlanUnitPriceCadence.Custom,
             _ => (NewPlanUnitPriceCadence)(-1),
         };
@@ -393,11 +393,11 @@ sealed class NewPlanUnitPriceCadenceConverter : JsonConverter<NewPlanUnitPriceCa
             writer,
             value switch
             {
-                NewPlanUnitPriceCadence.Annual => "annual",
-                NewPlanUnitPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanUnitPriceCadence.OneTime => "one_time",
                 NewPlanUnitPriceCadence.Monthly => "monthly",
                 NewPlanUnitPriceCadence.Quarterly => "quarterly",
-                NewPlanUnitPriceCadence.OneTime => "one_time",
+                NewPlanUnitPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanUnitPriceCadence.Annual => "annual",
                 NewPlanUnitPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

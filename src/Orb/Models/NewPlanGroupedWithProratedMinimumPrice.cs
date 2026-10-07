@@ -366,11 +366,11 @@ class NewPlanGroupedWithProratedMinimumPriceFromRaw
 [JsonConverter(typeof(NewPlanGroupedWithProratedMinimumPriceCadenceConverter))]
 public enum NewPlanGroupedWithProratedMinimumPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -385,11 +385,11 @@ sealed class NewPlanGroupedWithProratedMinimumPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewPlanGroupedWithProratedMinimumPriceCadence.Annual,
-            "semi_annual" => NewPlanGroupedWithProratedMinimumPriceCadence.SemiAnnual,
+            "one_time" => NewPlanGroupedWithProratedMinimumPriceCadence.OneTime,
             "monthly" => NewPlanGroupedWithProratedMinimumPriceCadence.Monthly,
             "quarterly" => NewPlanGroupedWithProratedMinimumPriceCadence.Quarterly,
-            "one_time" => NewPlanGroupedWithProratedMinimumPriceCadence.OneTime,
+            "semi_annual" => NewPlanGroupedWithProratedMinimumPriceCadence.SemiAnnual,
+            "annual" => NewPlanGroupedWithProratedMinimumPriceCadence.Annual,
             "custom" => NewPlanGroupedWithProratedMinimumPriceCadence.Custom,
             _ => (NewPlanGroupedWithProratedMinimumPriceCadence)(-1),
         };
@@ -405,11 +405,11 @@ sealed class NewPlanGroupedWithProratedMinimumPriceCadenceConverter
             writer,
             value switch
             {
-                NewPlanGroupedWithProratedMinimumPriceCadence.Annual => "annual",
-                NewPlanGroupedWithProratedMinimumPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanGroupedWithProratedMinimumPriceCadence.OneTime => "one_time",
                 NewPlanGroupedWithProratedMinimumPriceCadence.Monthly => "monthly",
                 NewPlanGroupedWithProratedMinimumPriceCadence.Quarterly => "quarterly",
-                NewPlanGroupedWithProratedMinimumPriceCadence.OneTime => "one_time",
+                NewPlanGroupedWithProratedMinimumPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanGroupedWithProratedMinimumPriceCadence.Annual => "annual",
                 NewPlanGroupedWithProratedMinimumPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

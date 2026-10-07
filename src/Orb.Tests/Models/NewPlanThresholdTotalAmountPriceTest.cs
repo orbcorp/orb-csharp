@@ -13,7 +13,7 @@ public class NewPlanThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewPlanThresholdTotalAmountPrice
         {
-            Cadence = NewPlanThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewPlanThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
             Name = "Annual fee",
@@ -60,7 +60,7 @@ public class NewPlanThresholdTotalAmountPriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanThresholdTotalAmountPriceCadence> expectedCadence =
-            NewPlanThresholdTotalAmountPriceCadence.Annual;
+            NewPlanThresholdTotalAmountPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanThresholdTotalAmountPriceModelType> expectedModelType =
             NewPlanThresholdTotalAmountPriceModelType.ThresholdTotalAmount;
@@ -141,7 +141,7 @@ public class NewPlanThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewPlanThresholdTotalAmountPrice
         {
-            Cadence = NewPlanThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewPlanThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
             Name = "Annual fee",
@@ -201,7 +201,7 @@ public class NewPlanThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewPlanThresholdTotalAmountPrice
         {
-            Cadence = NewPlanThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewPlanThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
             Name = "Annual fee",
@@ -255,7 +255,7 @@ public class NewPlanThresholdTotalAmountPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanThresholdTotalAmountPriceCadence> expectedCadence =
-            NewPlanThresholdTotalAmountPriceCadence.Annual;
+            NewPlanThresholdTotalAmountPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanThresholdTotalAmountPriceModelType> expectedModelType =
             NewPlanThresholdTotalAmountPriceModelType.ThresholdTotalAmount;
@@ -339,7 +339,7 @@ public class NewPlanThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewPlanThresholdTotalAmountPrice
         {
-            Cadence = NewPlanThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewPlanThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
             Name = "Annual fee",
@@ -393,7 +393,7 @@ public class NewPlanThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewPlanThresholdTotalAmountPrice
         {
-            Cadence = NewPlanThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewPlanThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
             Name = "Annual fee",
@@ -443,7 +443,7 @@ public class NewPlanThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewPlanThresholdTotalAmountPrice
         {
-            Cadence = NewPlanThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewPlanThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
             Name = "Annual fee",
@@ -466,7 +466,7 @@ public class NewPlanThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewPlanThresholdTotalAmountPrice
         {
-            Cadence = NewPlanThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewPlanThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
             Name = "Annual fee",
@@ -531,7 +531,7 @@ public class NewPlanThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewPlanThresholdTotalAmountPrice
         {
-            Cadence = NewPlanThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewPlanThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
             Name = "Annual fee",
@@ -569,7 +569,7 @@ public class NewPlanThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewPlanThresholdTotalAmountPrice
         {
-            Cadence = NewPlanThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewPlanThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
             Name = "Annual fee",
@@ -624,11 +624,11 @@ public class NewPlanThresholdTotalAmountPriceTest : TestBase
 public class NewPlanThresholdTotalAmountPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanThresholdTotalAmountPriceCadence.Annual)]
-    [InlineData(NewPlanThresholdTotalAmountPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanThresholdTotalAmountPriceCadence.OneTime)]
     [InlineData(NewPlanThresholdTotalAmountPriceCadence.Monthly)]
     [InlineData(NewPlanThresholdTotalAmountPriceCadence.Quarterly)]
-    [InlineData(NewPlanThresholdTotalAmountPriceCadence.OneTime)]
+    [InlineData(NewPlanThresholdTotalAmountPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanThresholdTotalAmountPriceCadence.Annual)]
     [InlineData(NewPlanThresholdTotalAmountPriceCadence.Custom)]
     public void Validation_Works(NewPlanThresholdTotalAmountPriceCadence rawValue)
     {
@@ -649,11 +649,11 @@ public class NewPlanThresholdTotalAmountPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanThresholdTotalAmountPriceCadence.Annual)]
-    [InlineData(NewPlanThresholdTotalAmountPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanThresholdTotalAmountPriceCadence.OneTime)]
     [InlineData(NewPlanThresholdTotalAmountPriceCadence.Monthly)]
     [InlineData(NewPlanThresholdTotalAmountPriceCadence.Quarterly)]
-    [InlineData(NewPlanThresholdTotalAmountPriceCadence.OneTime)]
+    [InlineData(NewPlanThresholdTotalAmountPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanThresholdTotalAmountPriceCadence.Annual)]
     [InlineData(NewPlanThresholdTotalAmountPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanThresholdTotalAmountPriceCadence rawValue)
     {

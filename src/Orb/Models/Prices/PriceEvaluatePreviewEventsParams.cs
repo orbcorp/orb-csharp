@@ -4460,11 +4460,11 @@ class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersBulkWit
 )]
 public enum PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -4479,16 +4479,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
-            "semi_annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.SemiAnnual,
+            "one_time" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
             "monthly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Monthly,
             "quarterly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Quarterly,
-            "one_time" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime,
+            "semi_annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.SemiAnnual,
+            "annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual,
             "custom" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Custom,
             _ => (PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence)(-1),
@@ -4505,16 +4505,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFilters
             writer,
             value switch
             {
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual =>
-                    "annual",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.SemiAnnual =>
-                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime =>
+                    "one_time",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Monthly =>
                     "monthly",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Quarterly =>
                     "quarterly",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.OneTime =>
-                    "one_time",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.SemiAnnual =>
+                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Annual =>
+                    "annual",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -5197,11 +5197,11 @@ class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixFro
 )]
 public enum PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -5216,16 +5216,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
-            "semi_annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.SemiAnnual,
+            "one_time" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
             "monthly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Monthly,
             "quarterly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Quarterly,
-            "one_time" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime,
+            "semi_annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.SemiAnnual,
+            "annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual,
             "custom" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Custom,
             _ => (PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence)(
@@ -5244,16 +5244,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMa
             writer,
             value switch
             {
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual =>
-                    "annual",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.SemiAnnual =>
-                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime =>
+                    "one_time",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Monthly =>
                     "monthly",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Quarterly =>
                     "quarterly",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.OneTime =>
-                    "one_time",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.SemiAnnual =>
+                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Annual =>
+                    "annual",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedTieredMatrixCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -6164,11 +6164,11 @@ class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAlloca
 )]
 public enum PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -6183,16 +6183,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
-            "semi_annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.SemiAnnual,
+            "one_time" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
             "monthly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Monthly,
             "quarterly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Quarterly,
-            "one_time" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime,
+            "semi_annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.SemiAnnual,
+            "annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual,
             "custom" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Custom,
             _ =>
@@ -6212,16 +6212,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWit
             writer,
             value switch
             {
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual =>
-                    "annual",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.SemiAnnual =>
-                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime =>
+                    "one_time",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Monthly =>
                     "monthly",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Quarterly =>
                     "quarterly",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.OneTime =>
-                    "one_time",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.SemiAnnual =>
+                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Annual =>
+                    "annual",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceTieredMatrixWithAllocationCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -7162,11 +7162,11 @@ class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDis
 )]
 public enum PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -7181,16 +7181,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
-            "semi_annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.SemiAnnual,
+            "one_time" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
             "monthly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Monthly,
             "quarterly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Quarterly,
-            "one_time" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime,
+            "semi_annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.SemiAnnual,
+            "annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual,
             "custom" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Custom,
             _ =>
@@ -7210,16 +7210,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThres
             writer,
             value switch
             {
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual =>
-                    "annual",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.SemiAnnual =>
-                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime =>
+                    "one_time",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Monthly =>
                     "monthly",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Quarterly =>
                     "quarterly",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.OneTime =>
-                    "one_time",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.SemiAnnual =>
+                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Annual =>
+                    "annual",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMatrixWithThresholdDiscountsCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -8293,11 +8293,11 @@ class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThres
 )]
 public enum PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -8312,16 +8312,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
-            "semi_annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.SemiAnnual,
+            "one_time" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
             "monthly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Monthly,
             "quarterly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Quarterly,
-            "one_time" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime,
+            "semi_annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.SemiAnnual,
+            "annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual,
             "custom" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Custom,
             _ =>
@@ -8341,16 +8341,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinM
             writer,
             value switch
             {
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual =>
-                    "annual",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.SemiAnnual =>
-                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime =>
+                    "one_time",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Monthly =>
                     "monthly",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Quarterly =>
                     "quarterly",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.OneTime =>
-                    "one_time",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.SemiAnnual =>
+                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Annual =>
+                    "annual",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceGroupedWithMinMaxThresholdsCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -9157,11 +9157,11 @@ class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAlloc
 )]
 public enum PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -9176,16 +9176,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
-            "semi_annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.SemiAnnual,
+            "one_time" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
             "monthly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Monthly,
             "quarterly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Quarterly,
-            "one_time" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime,
+            "semi_annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.SemiAnnual,
+            "annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual,
             "custom" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Custom,
             _ =>
@@ -9205,16 +9205,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroup
             writer,
             value switch
             {
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual =>
-                    "annual",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.SemiAnnual =>
-                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime =>
+                    "one_time",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Monthly =>
                     "monthly",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Quarterly =>
                     "quarterly",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.OneTime =>
-                    "one_time",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.SemiAnnual =>
+                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Annual =>
+                    "annual",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceCumulativeGroupedAllocationCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -10021,11 +10021,11 @@ class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceFr
 )]
 public enum PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -10040,16 +10040,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
-            "semi_annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.SemiAnnual,
+            "one_time" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
             "monthly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Monthly,
             "quarterly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Quarterly,
-            "one_time" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime,
+            "semi_annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.SemiAnnual,
+            "annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual,
             "custom" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Custom,
             _ => (PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence)(
@@ -10068,16 +10068,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllo
             writer,
             value switch
             {
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual =>
-                    "annual",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.SemiAnnual =>
-                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime =>
+                    "one_time",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Monthly =>
                     "monthly",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Quarterly =>
                     "quarterly",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.OneTime =>
-                    "one_time",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.SemiAnnual =>
+                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Annual =>
+                    "annual",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceDailyCreditAllowanceCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -11019,11 +11019,11 @@ class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceFromRa
 )]
 public enum PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -11038,16 +11038,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
-            "semi_annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.SemiAnnual,
+            "one_time" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
             "monthly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Monthly,
             "quarterly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Quarterly,
-            "one_time" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime,
+            "semi_annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.SemiAnnual,
+            "annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual,
             "custom" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Custom,
             _ => (PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence)(-1),
@@ -11064,16 +11064,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanc
             writer,
             value switch
             {
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual =>
-                    "annual",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.SemiAnnual =>
-                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime =>
+                    "one_time",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Monthly =>
                     "monthly",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Quarterly =>
                     "quarterly",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.OneTime =>
-                    "one_time",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.SemiAnnual =>
+                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Annual =>
+                    "annual",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceMeteredAllowanceCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -11915,11 +11915,11 @@ class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentFromRaw
 [JsonConverter(typeof(PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadenceConverter))]
 public enum PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -11934,14 +11934,14 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadenceC
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
-            "semi_annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.SemiAnnual,
+            "one_time" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
             "monthly" => PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Monthly,
             "quarterly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Quarterly,
-            "one_time" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime,
+            "semi_annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.SemiAnnual,
+            "annual" => PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual,
             "custom" => PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Custom,
             _ => (PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence)(-1),
         };
@@ -11957,16 +11957,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadenceC
             writer,
             value switch
             {
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual =>
-                    "annual",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.SemiAnnual =>
-                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime =>
+                    "one_time",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Monthly =>
                     "monthly",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Quarterly =>
                     "quarterly",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.OneTime =>
-                    "one_time",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.SemiAnnual =>
+                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Annual =>
+                    "annual",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPricePercentCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(
@@ -12784,11 +12784,11 @@ class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputFromRaw
 )]
 public enum PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -12803,16 +12803,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCade
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
-            "semi_annual" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.SemiAnnual,
+            "one_time" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
             "monthly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Monthly,
             "quarterly" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Quarterly,
-            "one_time" =>
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime,
+            "semi_annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.SemiAnnual,
+            "annual" =>
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual,
             "custom" =>
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Custom,
             _ => (PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence)(-1),
@@ -12829,16 +12829,16 @@ sealed class PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCade
             writer,
             value switch
             {
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual =>
-                    "annual",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.SemiAnnual =>
-                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime =>
+                    "one_time",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Monthly =>
                     "monthly",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Quarterly =>
                     "quarterly",
-                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.OneTime =>
-                    "one_time",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.SemiAnnual =>
+                    "semi_annual",
+                PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Annual =>
+                    "annual",
                 PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence.Custom =>
                     "custom",
                 _ => throw new OrbInvalidDataException(

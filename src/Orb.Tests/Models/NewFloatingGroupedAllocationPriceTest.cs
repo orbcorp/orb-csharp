@@ -13,7 +13,7 @@ public class NewFloatingGroupedAllocationPriceTest : TestBase
     {
         var model = new NewFloatingGroupedAllocationPrice
         {
-            Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+            Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
             Currency = "currency",
             GroupedAllocationConfig = new()
             {
@@ -56,7 +56,7 @@ public class NewFloatingGroupedAllocationPriceTest : TestBase
         };
 
         ApiEnum<string, NewFloatingGroupedAllocationPriceCadence> expectedCadence =
-            NewFloatingGroupedAllocationPriceCadence.Annual;
+            NewFloatingGroupedAllocationPriceCadence.OneTime;
         string expectedCurrency = "currency";
         GroupedAllocationConfig expectedGroupedAllocationConfig = new()
         {
@@ -131,7 +131,7 @@ public class NewFloatingGroupedAllocationPriceTest : TestBase
     {
         var model = new NewFloatingGroupedAllocationPrice
         {
-            Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+            Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
             Currency = "currency",
             GroupedAllocationConfig = new()
             {
@@ -187,7 +187,7 @@ public class NewFloatingGroupedAllocationPriceTest : TestBase
     {
         var model = new NewFloatingGroupedAllocationPrice
         {
-            Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+            Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
             Currency = "currency",
             GroupedAllocationConfig = new()
             {
@@ -237,7 +237,7 @@ public class NewFloatingGroupedAllocationPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewFloatingGroupedAllocationPriceCadence> expectedCadence =
-            NewFloatingGroupedAllocationPriceCadence.Annual;
+            NewFloatingGroupedAllocationPriceCadence.OneTime;
         string expectedCurrency = "currency";
         GroupedAllocationConfig expectedGroupedAllocationConfig = new()
         {
@@ -315,7 +315,7 @@ public class NewFloatingGroupedAllocationPriceTest : TestBase
     {
         var model = new NewFloatingGroupedAllocationPrice
         {
-            Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+            Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
             Currency = "currency",
             GroupedAllocationConfig = new()
             {
@@ -365,7 +365,7 @@ public class NewFloatingGroupedAllocationPriceTest : TestBase
     {
         var model = new NewFloatingGroupedAllocationPrice
         {
-            Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+            Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
             Currency = "currency",
             GroupedAllocationConfig = new()
             {
@@ -409,7 +409,7 @@ public class NewFloatingGroupedAllocationPriceTest : TestBase
     {
         var model = new NewFloatingGroupedAllocationPrice
         {
-            Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+            Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
             Currency = "currency",
             GroupedAllocationConfig = new()
             {
@@ -430,7 +430,7 @@ public class NewFloatingGroupedAllocationPriceTest : TestBase
     {
         var model = new NewFloatingGroupedAllocationPrice
         {
-            Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+            Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
             Currency = "currency",
             GroupedAllocationConfig = new()
             {
@@ -487,7 +487,7 @@ public class NewFloatingGroupedAllocationPriceTest : TestBase
     {
         var model = new NewFloatingGroupedAllocationPrice
         {
-            Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+            Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
             Currency = "currency",
             GroupedAllocationConfig = new()
             {
@@ -521,7 +521,7 @@ public class NewFloatingGroupedAllocationPriceTest : TestBase
     {
         var model = new NewFloatingGroupedAllocationPrice
         {
-            Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+            Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
             Currency = "currency",
             GroupedAllocationConfig = new()
             {
@@ -572,11 +572,11 @@ public class NewFloatingGroupedAllocationPriceTest : TestBase
 public class NewFloatingGroupedAllocationPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingGroupedAllocationPriceCadence.Annual)]
-    [InlineData(NewFloatingGroupedAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedAllocationPriceCadence.OneTime)]
     [InlineData(NewFloatingGroupedAllocationPriceCadence.Monthly)]
     [InlineData(NewFloatingGroupedAllocationPriceCadence.Quarterly)]
-    [InlineData(NewFloatingGroupedAllocationPriceCadence.OneTime)]
+    [InlineData(NewFloatingGroupedAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedAllocationPriceCadence.Annual)]
     [InlineData(NewFloatingGroupedAllocationPriceCadence.Custom)]
     public void Validation_Works(NewFloatingGroupedAllocationPriceCadence rawValue)
     {
@@ -597,11 +597,11 @@ public class NewFloatingGroupedAllocationPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewFloatingGroupedAllocationPriceCadence.Annual)]
-    [InlineData(NewFloatingGroupedAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedAllocationPriceCadence.OneTime)]
     [InlineData(NewFloatingGroupedAllocationPriceCadence.Monthly)]
     [InlineData(NewFloatingGroupedAllocationPriceCadence.Quarterly)]
-    [InlineData(NewFloatingGroupedAllocationPriceCadence.OneTime)]
+    [InlineData(NewFloatingGroupedAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedAllocationPriceCadence.Annual)]
     [InlineData(NewFloatingGroupedAllocationPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewFloatingGroupedAllocationPriceCadence rawValue)
     {

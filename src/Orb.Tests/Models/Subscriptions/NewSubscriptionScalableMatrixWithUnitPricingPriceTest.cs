@@ -15,7 +15,7 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice
         {
             Cadence =
-                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -74,7 +74,7 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceTest : TestBase
             string,
             Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence
         > expectedCadence =
-            Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual;
+            Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -170,7 +170,7 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice
         {
             Cadence =
-                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -241,7 +241,7 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice
         {
             Cadence =
-                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -308,7 +308,7 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceTest : TestBase
             string,
             Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence
         > expectedCadence =
-            Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual;
+            Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -407,7 +407,7 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice
         {
             Cadence =
-                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -471,7 +471,7 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice
         {
             Cadence =
-                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -531,7 +531,7 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice
         {
             Cadence =
-                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -564,7 +564,7 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice
         {
             Cadence =
-                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -639,7 +639,7 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice
         {
             Cadence =
-                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -687,7 +687,7 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPrice
         {
             Cadence =
-                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual,
+                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -751,11 +751,11 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceTest : TestBase
 public class NewSubscriptionScalableMatrixWithUnitPricingPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Custom)]
     public void Validation_Works(
         Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence rawValue
@@ -781,11 +781,11 @@ public class NewSubscriptionScalableMatrixWithUnitPricingPriceCadenceTest : Test
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence rawValue

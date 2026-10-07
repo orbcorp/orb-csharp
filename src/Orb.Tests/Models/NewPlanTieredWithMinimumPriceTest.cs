@@ -13,7 +13,7 @@ public class NewPlanTieredWithMinimumPriceTest : TestBase
     {
         var model = new NewPlanTieredWithMinimumPrice
         {
-            Cadence = NewPlanTieredWithMinimumPriceCadence.Annual,
+            Cadence = NewPlanTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredWithMinimumPriceModelType.TieredWithMinimum,
             Name = "Annual fee",
@@ -71,7 +71,7 @@ public class NewPlanTieredWithMinimumPriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanTieredWithMinimumPriceCadence> expectedCadence =
-            NewPlanTieredWithMinimumPriceCadence.Annual;
+            NewPlanTieredWithMinimumPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanTieredWithMinimumPriceModelType> expectedModelType =
             NewPlanTieredWithMinimumPriceModelType.TieredWithMinimum;
@@ -162,7 +162,7 @@ public class NewPlanTieredWithMinimumPriceTest : TestBase
     {
         var model = new NewPlanTieredWithMinimumPrice
         {
-            Cadence = NewPlanTieredWithMinimumPriceCadence.Annual,
+            Cadence = NewPlanTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredWithMinimumPriceModelType.TieredWithMinimum,
             Name = "Annual fee",
@@ -233,7 +233,7 @@ public class NewPlanTieredWithMinimumPriceTest : TestBase
     {
         var model = new NewPlanTieredWithMinimumPrice
         {
-            Cadence = NewPlanTieredWithMinimumPriceCadence.Annual,
+            Cadence = NewPlanTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredWithMinimumPriceModelType.TieredWithMinimum,
             Name = "Annual fee",
@@ -298,7 +298,7 @@ public class NewPlanTieredWithMinimumPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanTieredWithMinimumPriceCadence> expectedCadence =
-            NewPlanTieredWithMinimumPriceCadence.Annual;
+            NewPlanTieredWithMinimumPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanTieredWithMinimumPriceModelType> expectedModelType =
             NewPlanTieredWithMinimumPriceModelType.TieredWithMinimum;
@@ -392,7 +392,7 @@ public class NewPlanTieredWithMinimumPriceTest : TestBase
     {
         var model = new NewPlanTieredWithMinimumPrice
         {
-            Cadence = NewPlanTieredWithMinimumPriceCadence.Annual,
+            Cadence = NewPlanTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredWithMinimumPriceModelType.TieredWithMinimum,
             Name = "Annual fee",
@@ -457,7 +457,7 @@ public class NewPlanTieredWithMinimumPriceTest : TestBase
     {
         var model = new NewPlanTieredWithMinimumPrice
         {
-            Cadence = NewPlanTieredWithMinimumPriceCadence.Annual,
+            Cadence = NewPlanTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredWithMinimumPriceModelType.TieredWithMinimum,
             Name = "Annual fee",
@@ -518,7 +518,7 @@ public class NewPlanTieredWithMinimumPriceTest : TestBase
     {
         var model = new NewPlanTieredWithMinimumPrice
         {
-            Cadence = NewPlanTieredWithMinimumPriceCadence.Annual,
+            Cadence = NewPlanTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredWithMinimumPriceModelType.TieredWithMinimum,
             Name = "Annual fee",
@@ -552,7 +552,7 @@ public class NewPlanTieredWithMinimumPriceTest : TestBase
     {
         var model = new NewPlanTieredWithMinimumPrice
         {
-            Cadence = NewPlanTieredWithMinimumPriceCadence.Annual,
+            Cadence = NewPlanTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredWithMinimumPriceModelType.TieredWithMinimum,
             Name = "Annual fee",
@@ -628,7 +628,7 @@ public class NewPlanTieredWithMinimumPriceTest : TestBase
     {
         var model = new NewPlanTieredWithMinimumPrice
         {
-            Cadence = NewPlanTieredWithMinimumPriceCadence.Annual,
+            Cadence = NewPlanTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredWithMinimumPriceModelType.TieredWithMinimum,
             Name = "Annual fee",
@@ -677,7 +677,7 @@ public class NewPlanTieredWithMinimumPriceTest : TestBase
     {
         var model = new NewPlanTieredWithMinimumPrice
         {
-            Cadence = NewPlanTieredWithMinimumPriceCadence.Annual,
+            Cadence = NewPlanTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredWithMinimumPriceModelType.TieredWithMinimum,
             Name = "Annual fee",
@@ -743,11 +743,11 @@ public class NewPlanTieredWithMinimumPriceTest : TestBase
 public class NewPlanTieredWithMinimumPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanTieredWithMinimumPriceCadence.Annual)]
-    [InlineData(NewPlanTieredWithMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanTieredWithMinimumPriceCadence.OneTime)]
     [InlineData(NewPlanTieredWithMinimumPriceCadence.Monthly)]
     [InlineData(NewPlanTieredWithMinimumPriceCadence.Quarterly)]
-    [InlineData(NewPlanTieredWithMinimumPriceCadence.OneTime)]
+    [InlineData(NewPlanTieredWithMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanTieredWithMinimumPriceCadence.Annual)]
     [InlineData(NewPlanTieredWithMinimumPriceCadence.Custom)]
     public void Validation_Works(NewPlanTieredWithMinimumPriceCadence rawValue)
     {
@@ -768,11 +768,11 @@ public class NewPlanTieredWithMinimumPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanTieredWithMinimumPriceCadence.Annual)]
-    [InlineData(NewPlanTieredWithMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanTieredWithMinimumPriceCadence.OneTime)]
     [InlineData(NewPlanTieredWithMinimumPriceCadence.Monthly)]
     [InlineData(NewPlanTieredWithMinimumPriceCadence.Quarterly)]
-    [InlineData(NewPlanTieredWithMinimumPriceCadence.OneTime)]
+    [InlineData(NewPlanTieredWithMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanTieredWithMinimumPriceCadence.Annual)]
     [InlineData(NewPlanTieredWithMinimumPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanTieredWithMinimumPriceCadence rawValue)
     {

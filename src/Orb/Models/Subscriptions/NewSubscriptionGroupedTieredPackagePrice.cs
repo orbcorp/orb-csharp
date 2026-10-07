@@ -369,11 +369,11 @@ class NewSubscriptionGroupedTieredPackagePriceFromRaw
 [JsonConverter(typeof(NewSubscriptionGroupedTieredPackagePriceCadenceConverter))]
 public enum NewSubscriptionGroupedTieredPackagePriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -388,11 +388,11 @@ sealed class NewSubscriptionGroupedTieredPackagePriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewSubscriptionGroupedTieredPackagePriceCadence.Annual,
-            "semi_annual" => NewSubscriptionGroupedTieredPackagePriceCadence.SemiAnnual,
+            "one_time" => NewSubscriptionGroupedTieredPackagePriceCadence.OneTime,
             "monthly" => NewSubscriptionGroupedTieredPackagePriceCadence.Monthly,
             "quarterly" => NewSubscriptionGroupedTieredPackagePriceCadence.Quarterly,
-            "one_time" => NewSubscriptionGroupedTieredPackagePriceCadence.OneTime,
+            "semi_annual" => NewSubscriptionGroupedTieredPackagePriceCadence.SemiAnnual,
+            "annual" => NewSubscriptionGroupedTieredPackagePriceCadence.Annual,
             "custom" => NewSubscriptionGroupedTieredPackagePriceCadence.Custom,
             _ => (NewSubscriptionGroupedTieredPackagePriceCadence)(-1),
         };
@@ -408,11 +408,11 @@ sealed class NewSubscriptionGroupedTieredPackagePriceCadenceConverter
             writer,
             value switch
             {
-                NewSubscriptionGroupedTieredPackagePriceCadence.Annual => "annual",
-                NewSubscriptionGroupedTieredPackagePriceCadence.SemiAnnual => "semi_annual",
+                NewSubscriptionGroupedTieredPackagePriceCadence.OneTime => "one_time",
                 NewSubscriptionGroupedTieredPackagePriceCadence.Monthly => "monthly",
                 NewSubscriptionGroupedTieredPackagePriceCadence.Quarterly => "quarterly",
-                NewSubscriptionGroupedTieredPackagePriceCadence.OneTime => "one_time",
+                NewSubscriptionGroupedTieredPackagePriceCadence.SemiAnnual => "semi_annual",
+                NewSubscriptionGroupedTieredPackagePriceCadence.Annual => "annual",
                 NewSubscriptionGroupedTieredPackagePriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

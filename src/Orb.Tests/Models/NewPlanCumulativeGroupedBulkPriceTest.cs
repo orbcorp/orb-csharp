@@ -13,7 +13,7 @@ public class NewPlanCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new NewPlanCumulativeGroupedBulkPrice
         {
-            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -64,7 +64,7 @@ public class NewPlanCumulativeGroupedBulkPriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanCumulativeGroupedBulkPriceCadence> expectedCadence =
-            NewPlanCumulativeGroupedBulkPriceCadence.Annual;
+            NewPlanCumulativeGroupedBulkPriceCadence.OneTime;
         NewPlanCumulativeGroupedBulkPriceCumulativeGroupedBulkConfig expectedCumulativeGroupedBulkConfig =
             new()
             {
@@ -149,7 +149,7 @@ public class NewPlanCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new NewPlanCumulativeGroupedBulkPrice
         {
-            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -213,7 +213,7 @@ public class NewPlanCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new NewPlanCumulativeGroupedBulkPrice
         {
-            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -271,7 +271,7 @@ public class NewPlanCumulativeGroupedBulkPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanCumulativeGroupedBulkPriceCadence> expectedCadence =
-            NewPlanCumulativeGroupedBulkPriceCadence.Annual;
+            NewPlanCumulativeGroupedBulkPriceCadence.OneTime;
         NewPlanCumulativeGroupedBulkPriceCumulativeGroupedBulkConfig expectedCumulativeGroupedBulkConfig =
             new()
             {
@@ -359,7 +359,7 @@ public class NewPlanCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new NewPlanCumulativeGroupedBulkPrice
         {
-            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -417,7 +417,7 @@ public class NewPlanCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new NewPlanCumulativeGroupedBulkPrice
         {
-            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -471,7 +471,7 @@ public class NewPlanCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new NewPlanCumulativeGroupedBulkPrice
         {
-            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -498,7 +498,7 @@ public class NewPlanCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new NewPlanCumulativeGroupedBulkPrice
         {
-            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -567,7 +567,7 @@ public class NewPlanCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new NewPlanCumulativeGroupedBulkPrice
         {
-            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -609,7 +609,7 @@ public class NewPlanCumulativeGroupedBulkPriceTest : TestBase
     {
         var model = new NewPlanCumulativeGroupedBulkPrice
         {
-            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -668,11 +668,11 @@ public class NewPlanCumulativeGroupedBulkPriceTest : TestBase
 public class NewPlanCumulativeGroupedBulkPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.Annual)]
-    [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.OneTime)]
     [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.Monthly)]
     [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.Quarterly)]
-    [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.OneTime)]
+    [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.Annual)]
     [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.Custom)]
     public void Validation_Works(NewPlanCumulativeGroupedBulkPriceCadence rawValue)
     {
@@ -693,11 +693,11 @@ public class NewPlanCumulativeGroupedBulkPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.Annual)]
-    [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.OneTime)]
     [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.Monthly)]
     [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.Quarterly)]
-    [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.OneTime)]
+    [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.Annual)]
     [InlineData(NewPlanCumulativeGroupedBulkPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanCumulativeGroupedBulkPriceCadence rawValue)
     {

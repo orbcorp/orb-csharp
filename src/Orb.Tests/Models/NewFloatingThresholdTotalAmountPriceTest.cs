@@ -13,7 +13,7 @@ public class NewFloatingThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewFloatingThresholdTotalAmountPrice
         {
-            Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -59,7 +59,7 @@ public class NewFloatingThresholdTotalAmountPriceTest : TestBase
         };
 
         ApiEnum<string, NewFloatingThresholdTotalAmountPriceCadence> expectedCadence =
-            NewFloatingThresholdTotalAmountPriceCadence.Annual;
+            NewFloatingThresholdTotalAmountPriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         ApiEnum<string, NewFloatingThresholdTotalAmountPriceModelType> expectedModelType =
@@ -137,7 +137,7 @@ public class NewFloatingThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewFloatingThresholdTotalAmountPrice
         {
-            Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -196,7 +196,7 @@ public class NewFloatingThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewFloatingThresholdTotalAmountPrice
         {
-            Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -249,7 +249,7 @@ public class NewFloatingThresholdTotalAmountPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewFloatingThresholdTotalAmountPriceCadence> expectedCadence =
-            NewFloatingThresholdTotalAmountPriceCadence.Annual;
+            NewFloatingThresholdTotalAmountPriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         ApiEnum<string, NewFloatingThresholdTotalAmountPriceModelType> expectedModelType =
@@ -330,7 +330,7 @@ public class NewFloatingThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewFloatingThresholdTotalAmountPrice
         {
-            Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -383,7 +383,7 @@ public class NewFloatingThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewFloatingThresholdTotalAmountPrice
         {
-            Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -430,7 +430,7 @@ public class NewFloatingThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewFloatingThresholdTotalAmountPrice
         {
-            Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -454,7 +454,7 @@ public class NewFloatingThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewFloatingThresholdTotalAmountPrice
         {
-            Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -514,7 +514,7 @@ public class NewFloatingThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewFloatingThresholdTotalAmountPrice
         {
-            Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -551,7 +551,7 @@ public class NewFloatingThresholdTotalAmountPriceTest : TestBase
     {
         var model = new NewFloatingThresholdTotalAmountPrice
         {
-            Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -605,11 +605,11 @@ public class NewFloatingThresholdTotalAmountPriceTest : TestBase
 public class NewFloatingThresholdTotalAmountPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingThresholdTotalAmountPriceCadence.Annual)]
-    [InlineData(NewFloatingThresholdTotalAmountPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingThresholdTotalAmountPriceCadence.OneTime)]
     [InlineData(NewFloatingThresholdTotalAmountPriceCadence.Monthly)]
     [InlineData(NewFloatingThresholdTotalAmountPriceCadence.Quarterly)]
-    [InlineData(NewFloatingThresholdTotalAmountPriceCadence.OneTime)]
+    [InlineData(NewFloatingThresholdTotalAmountPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingThresholdTotalAmountPriceCadence.Annual)]
     [InlineData(NewFloatingThresholdTotalAmountPriceCadence.Custom)]
     public void Validation_Works(NewFloatingThresholdTotalAmountPriceCadence rawValue)
     {
@@ -630,11 +630,11 @@ public class NewFloatingThresholdTotalAmountPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewFloatingThresholdTotalAmountPriceCadence.Annual)]
-    [InlineData(NewFloatingThresholdTotalAmountPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingThresholdTotalAmountPriceCadence.OneTime)]
     [InlineData(NewFloatingThresholdTotalAmountPriceCadence.Monthly)]
     [InlineData(NewFloatingThresholdTotalAmountPriceCadence.Quarterly)]
-    [InlineData(NewFloatingThresholdTotalAmountPriceCadence.OneTime)]
+    [InlineData(NewFloatingThresholdTotalAmountPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingThresholdTotalAmountPriceCadence.Annual)]
     [InlineData(NewFloatingThresholdTotalAmountPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewFloatingThresholdTotalAmountPriceCadence rawValue)
     {

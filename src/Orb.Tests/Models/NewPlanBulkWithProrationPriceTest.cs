@@ -19,7 +19,7 @@ public class NewPlanBulkWithProrationPriceTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ]
             ),
-            Cadence = NewPlanBulkWithProrationPriceCadence.Annual,
+            Cadence = NewPlanBulkWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkWithProrationPriceModelType.BulkWithProration,
             Name = "Annual fee",
@@ -63,7 +63,7 @@ public class NewPlanBulkWithProrationPriceTest : TestBase
             ]
         );
         ApiEnum<string, NewPlanBulkWithProrationPriceCadence> expectedCadence =
-            NewPlanBulkWithProrationPriceCadence.Annual;
+            NewPlanBulkWithProrationPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanBulkWithProrationPriceModelType> expectedModelType =
             NewPlanBulkWithProrationPriceModelType.BulkWithProration;
@@ -140,7 +140,7 @@ public class NewPlanBulkWithProrationPriceTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ]
             ),
-            Cadence = NewPlanBulkWithProrationPriceCadence.Annual,
+            Cadence = NewPlanBulkWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkWithProrationPriceModelType.BulkWithProration,
             Name = "Annual fee",
@@ -197,7 +197,7 @@ public class NewPlanBulkWithProrationPriceTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ]
             ),
-            Cadence = NewPlanBulkWithProrationPriceCadence.Annual,
+            Cadence = NewPlanBulkWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkWithProrationPriceModelType.BulkWithProration,
             Name = "Annual fee",
@@ -248,7 +248,7 @@ public class NewPlanBulkWithProrationPriceTest : TestBase
             ]
         );
         ApiEnum<string, NewPlanBulkWithProrationPriceCadence> expectedCadence =
-            NewPlanBulkWithProrationPriceCadence.Annual;
+            NewPlanBulkWithProrationPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanBulkWithProrationPriceModelType> expectedModelType =
             NewPlanBulkWithProrationPriceModelType.BulkWithProration;
@@ -328,7 +328,7 @@ public class NewPlanBulkWithProrationPriceTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ]
             ),
-            Cadence = NewPlanBulkWithProrationPriceCadence.Annual,
+            Cadence = NewPlanBulkWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkWithProrationPriceModelType.BulkWithProration,
             Name = "Annual fee",
@@ -379,7 +379,7 @@ public class NewPlanBulkWithProrationPriceTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ]
             ),
-            Cadence = NewPlanBulkWithProrationPriceCadence.Annual,
+            Cadence = NewPlanBulkWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkWithProrationPriceModelType.BulkWithProration,
             Name = "Annual fee",
@@ -426,7 +426,7 @@ public class NewPlanBulkWithProrationPriceTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ]
             ),
-            Cadence = NewPlanBulkWithProrationPriceCadence.Annual,
+            Cadence = NewPlanBulkWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkWithProrationPriceModelType.BulkWithProration,
             Name = "Annual fee",
@@ -446,7 +446,7 @@ public class NewPlanBulkWithProrationPriceTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ]
             ),
-            Cadence = NewPlanBulkWithProrationPriceCadence.Annual,
+            Cadence = NewPlanBulkWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkWithProrationPriceModelType.BulkWithProration,
             Name = "Annual fee",
@@ -508,7 +508,7 @@ public class NewPlanBulkWithProrationPriceTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ]
             ),
-            Cadence = NewPlanBulkWithProrationPriceCadence.Annual,
+            Cadence = NewPlanBulkWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkWithProrationPriceModelType.BulkWithProration,
             Name = "Annual fee",
@@ -543,7 +543,7 @@ public class NewPlanBulkWithProrationPriceTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ]
             ),
-            Cadence = NewPlanBulkWithProrationPriceCadence.Annual,
+            Cadence = NewPlanBulkWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanBulkWithProrationPriceModelType.BulkWithProration,
             Name = "Annual fee",
@@ -842,11 +842,11 @@ public class NewPlanBulkWithProrationPriceBulkWithProrationConfigTierTest : Test
 public class NewPlanBulkWithProrationPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanBulkWithProrationPriceCadence.Annual)]
-    [InlineData(NewPlanBulkWithProrationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanBulkWithProrationPriceCadence.OneTime)]
     [InlineData(NewPlanBulkWithProrationPriceCadence.Monthly)]
     [InlineData(NewPlanBulkWithProrationPriceCadence.Quarterly)]
-    [InlineData(NewPlanBulkWithProrationPriceCadence.OneTime)]
+    [InlineData(NewPlanBulkWithProrationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanBulkWithProrationPriceCadence.Annual)]
     [InlineData(NewPlanBulkWithProrationPriceCadence.Custom)]
     public void Validation_Works(NewPlanBulkWithProrationPriceCadence rawValue)
     {
@@ -867,11 +867,11 @@ public class NewPlanBulkWithProrationPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanBulkWithProrationPriceCadence.Annual)]
-    [InlineData(NewPlanBulkWithProrationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanBulkWithProrationPriceCadence.OneTime)]
     [InlineData(NewPlanBulkWithProrationPriceCadence.Monthly)]
     [InlineData(NewPlanBulkWithProrationPriceCadence.Quarterly)]
-    [InlineData(NewPlanBulkWithProrationPriceCadence.OneTime)]
+    [InlineData(NewPlanBulkWithProrationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanBulkWithProrationPriceCadence.Annual)]
     [InlineData(NewPlanBulkWithProrationPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanBulkWithProrationPriceCadence rawValue)
     {

@@ -14,7 +14,7 @@ public class NewSubscriptionTieredPriceTest : TestBase
     {
         var model = new NewSubscriptionTieredPrice
         {
-            Cadence = NewSubscriptionTieredPriceCadence.Annual,
+            Cadence = NewSubscriptionTieredPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionTieredPriceModelType.Tiered,
             Name = "Annual fee",
@@ -65,7 +65,7 @@ public class NewSubscriptionTieredPriceTest : TestBase
         };
 
         ApiEnum<string, NewSubscriptionTieredPriceCadence> expectedCadence =
-            NewSubscriptionTieredPriceCadence.Annual;
+            NewSubscriptionTieredPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewSubscriptionTieredPriceModelType> expectedModelType =
             NewSubscriptionTieredPriceModelType.Tiered;
@@ -149,7 +149,7 @@ public class NewSubscriptionTieredPriceTest : TestBase
     {
         var model = new NewSubscriptionTieredPrice
         {
-            Cadence = NewSubscriptionTieredPriceCadence.Annual,
+            Cadence = NewSubscriptionTieredPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionTieredPriceModelType.Tiered,
             Name = "Annual fee",
@@ -213,7 +213,7 @@ public class NewSubscriptionTieredPriceTest : TestBase
     {
         var model = new NewSubscriptionTieredPrice
         {
-            Cadence = NewSubscriptionTieredPriceCadence.Annual,
+            Cadence = NewSubscriptionTieredPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionTieredPriceModelType.Tiered,
             Name = "Annual fee",
@@ -271,7 +271,7 @@ public class NewSubscriptionTieredPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewSubscriptionTieredPriceCadence> expectedCadence =
-            NewSubscriptionTieredPriceCadence.Annual;
+            NewSubscriptionTieredPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewSubscriptionTieredPriceModelType> expectedModelType =
             NewSubscriptionTieredPriceModelType.Tiered;
@@ -358,7 +358,7 @@ public class NewSubscriptionTieredPriceTest : TestBase
     {
         var model = new NewSubscriptionTieredPrice
         {
-            Cadence = NewSubscriptionTieredPriceCadence.Annual,
+            Cadence = NewSubscriptionTieredPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionTieredPriceModelType.Tiered,
             Name = "Annual fee",
@@ -416,7 +416,7 @@ public class NewSubscriptionTieredPriceTest : TestBase
     {
         var model = new NewSubscriptionTieredPrice
         {
-            Cadence = NewSubscriptionTieredPriceCadence.Annual,
+            Cadence = NewSubscriptionTieredPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionTieredPriceModelType.Tiered,
             Name = "Annual fee",
@@ -470,7 +470,7 @@ public class NewSubscriptionTieredPriceTest : TestBase
     {
         var model = new NewSubscriptionTieredPrice
         {
-            Cadence = NewSubscriptionTieredPriceCadence.Annual,
+            Cadence = NewSubscriptionTieredPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionTieredPriceModelType.Tiered,
             Name = "Annual fee",
@@ -497,7 +497,7 @@ public class NewSubscriptionTieredPriceTest : TestBase
     {
         var model = new NewSubscriptionTieredPrice
         {
-            Cadence = NewSubscriptionTieredPriceCadence.Annual,
+            Cadence = NewSubscriptionTieredPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionTieredPriceModelType.Tiered,
             Name = "Annual fee",
@@ -566,7 +566,7 @@ public class NewSubscriptionTieredPriceTest : TestBase
     {
         var model = new NewSubscriptionTieredPrice
         {
-            Cadence = NewSubscriptionTieredPriceCadence.Annual,
+            Cadence = NewSubscriptionTieredPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionTieredPriceModelType.Tiered,
             Name = "Annual fee",
@@ -608,7 +608,7 @@ public class NewSubscriptionTieredPriceTest : TestBase
     {
         var model = new NewSubscriptionTieredPrice
         {
-            Cadence = NewSubscriptionTieredPriceCadence.Annual,
+            Cadence = NewSubscriptionTieredPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionTieredPriceModelType.Tiered,
             Name = "Annual fee",
@@ -667,11 +667,11 @@ public class NewSubscriptionTieredPriceTest : TestBase
 public class NewSubscriptionTieredPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewSubscriptionTieredPriceCadence.Annual)]
-    [InlineData(NewSubscriptionTieredPriceCadence.SemiAnnual)]
+    [InlineData(NewSubscriptionTieredPriceCadence.OneTime)]
     [InlineData(NewSubscriptionTieredPriceCadence.Monthly)]
     [InlineData(NewSubscriptionTieredPriceCadence.Quarterly)]
-    [InlineData(NewSubscriptionTieredPriceCadence.OneTime)]
+    [InlineData(NewSubscriptionTieredPriceCadence.SemiAnnual)]
+    [InlineData(NewSubscriptionTieredPriceCadence.Annual)]
     [InlineData(NewSubscriptionTieredPriceCadence.Custom)]
     public void Validation_Works(NewSubscriptionTieredPriceCadence rawValue)
     {
@@ -693,11 +693,11 @@ public class NewSubscriptionTieredPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewSubscriptionTieredPriceCadence.Annual)]
-    [InlineData(NewSubscriptionTieredPriceCadence.SemiAnnual)]
+    [InlineData(NewSubscriptionTieredPriceCadence.OneTime)]
     [InlineData(NewSubscriptionTieredPriceCadence.Monthly)]
     [InlineData(NewSubscriptionTieredPriceCadence.Quarterly)]
-    [InlineData(NewSubscriptionTieredPriceCadence.OneTime)]
+    [InlineData(NewSubscriptionTieredPriceCadence.SemiAnnual)]
+    [InlineData(NewSubscriptionTieredPriceCadence.Annual)]
     [InlineData(NewSubscriptionTieredPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewSubscriptionTieredPriceCadence rawValue)
     {

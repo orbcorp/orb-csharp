@@ -356,11 +356,11 @@ class NewFloatingScalableMatrixWithUnitPricingPriceFromRaw
 [JsonConverter(typeof(NewFloatingScalableMatrixWithUnitPricingPriceCadenceConverter))]
 public enum NewFloatingScalableMatrixWithUnitPricingPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -375,11 +375,11 @@ sealed class NewFloatingScalableMatrixWithUnitPricingPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewFloatingScalableMatrixWithUnitPricingPriceCadence.Annual,
-            "semi_annual" => NewFloatingScalableMatrixWithUnitPricingPriceCadence.SemiAnnual,
+            "one_time" => NewFloatingScalableMatrixWithUnitPricingPriceCadence.OneTime,
             "monthly" => NewFloatingScalableMatrixWithUnitPricingPriceCadence.Monthly,
             "quarterly" => NewFloatingScalableMatrixWithUnitPricingPriceCadence.Quarterly,
-            "one_time" => NewFloatingScalableMatrixWithUnitPricingPriceCadence.OneTime,
+            "semi_annual" => NewFloatingScalableMatrixWithUnitPricingPriceCadence.SemiAnnual,
+            "annual" => NewFloatingScalableMatrixWithUnitPricingPriceCadence.Annual,
             "custom" => NewFloatingScalableMatrixWithUnitPricingPriceCadence.Custom,
             _ => (NewFloatingScalableMatrixWithUnitPricingPriceCadence)(-1),
         };
@@ -395,11 +395,11 @@ sealed class NewFloatingScalableMatrixWithUnitPricingPriceCadenceConverter
             writer,
             value switch
             {
-                NewFloatingScalableMatrixWithUnitPricingPriceCadence.Annual => "annual",
-                NewFloatingScalableMatrixWithUnitPricingPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingScalableMatrixWithUnitPricingPriceCadence.OneTime => "one_time",
                 NewFloatingScalableMatrixWithUnitPricingPriceCadence.Monthly => "monthly",
                 NewFloatingScalableMatrixWithUnitPricingPriceCadence.Quarterly => "quarterly",
-                NewFloatingScalableMatrixWithUnitPricingPriceCadence.OneTime => "one_time",
+                NewFloatingScalableMatrixWithUnitPricingPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingScalableMatrixWithUnitPricingPriceCadence.Annual => "annual",
                 NewFloatingScalableMatrixWithUnitPricingPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

@@ -14,7 +14,7 @@ public class NewSubscriptionUnitWithPercentPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithPercentPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -53,7 +53,7 @@ public class NewSubscriptionUnitWithPercentPriceTest : TestBase
         };
 
         ApiEnum<string, Subscriptions::NewSubscriptionUnitWithPercentPriceCadence> expectedCadence =
-            Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual;
+            Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -132,7 +132,7 @@ public class NewSubscriptionUnitWithPercentPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithPercentPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -185,7 +185,7 @@ public class NewSubscriptionUnitWithPercentPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithPercentPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -232,7 +232,7 @@ public class NewSubscriptionUnitWithPercentPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, Subscriptions::NewSubscriptionUnitWithPercentPriceCadence> expectedCadence =
-            Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual;
+            Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -314,7 +314,7 @@ public class NewSubscriptionUnitWithPercentPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithPercentPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -360,7 +360,7 @@ public class NewSubscriptionUnitWithPercentPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithPercentPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -402,7 +402,7 @@ public class NewSubscriptionUnitWithPercentPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithPercentPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -417,7 +417,7 @@ public class NewSubscriptionUnitWithPercentPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithPercentPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -474,7 +474,7 @@ public class NewSubscriptionUnitWithPercentPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithPercentPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -504,7 +504,7 @@ public class NewSubscriptionUnitWithPercentPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionUnitWithPercentPrice
         {
-            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionUnitWithPercentPriceModelType.UnitWithPercent,
             Name = "Annual fee",
@@ -551,11 +551,11 @@ public class NewSubscriptionUnitWithPercentPriceTest : TestBase
 public class NewSubscriptionUnitWithPercentPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Custom)]
     public void Validation_Works(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence rawValue)
     {
@@ -576,11 +576,11 @@ public class NewSubscriptionUnitWithPercentPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionUnitWithPercentPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionUnitWithPercentPriceCadence rawValue

@@ -13,7 +13,7 @@ public class NewPlanMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanMaxGroupTieredPackagePrice
         {
-            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -61,7 +61,7 @@ public class NewPlanMaxGroupTieredPackagePriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanMaxGroupTieredPackagePriceCadence> expectedCadence =
-            NewPlanMaxGroupTieredPackagePriceCadence.Annual;
+            NewPlanMaxGroupTieredPackagePriceCadence.OneTime;
         string expectedItemID = "item_id";
         NewPlanMaxGroupTieredPackagePriceMaxGroupTieredPackageConfig expectedMaxGroupTieredPackageConfig =
             new()
@@ -143,7 +143,7 @@ public class NewPlanMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanMaxGroupTieredPackagePrice
         {
-            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -204,7 +204,7 @@ public class NewPlanMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanMaxGroupTieredPackagePrice
         {
-            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -259,7 +259,7 @@ public class NewPlanMaxGroupTieredPackagePriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanMaxGroupTieredPackagePriceCadence> expectedCadence =
-            NewPlanMaxGroupTieredPackagePriceCadence.Annual;
+            NewPlanMaxGroupTieredPackagePriceCadence.OneTime;
         string expectedItemID = "item_id";
         NewPlanMaxGroupTieredPackagePriceMaxGroupTieredPackageConfig expectedMaxGroupTieredPackageConfig =
             new()
@@ -344,7 +344,7 @@ public class NewPlanMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanMaxGroupTieredPackagePrice
         {
-            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -399,7 +399,7 @@ public class NewPlanMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanMaxGroupTieredPackagePrice
         {
-            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -450,7 +450,7 @@ public class NewPlanMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanMaxGroupTieredPackagePrice
         {
-            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -474,7 +474,7 @@ public class NewPlanMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanMaxGroupTieredPackagePrice
         {
-            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -540,7 +540,7 @@ public class NewPlanMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanMaxGroupTieredPackagePrice
         {
-            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -579,7 +579,7 @@ public class NewPlanMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanMaxGroupTieredPackagePrice
         {
-            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
             {
@@ -635,11 +635,11 @@ public class NewPlanMaxGroupTieredPackagePriceTest : TestBase
 public class NewPlanMaxGroupTieredPackagePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.Annual)]
-    [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.OneTime)]
     [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.Monthly)]
     [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.Quarterly)]
-    [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.OneTime)]
+    [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.Annual)]
     [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.Custom)]
     public void Validation_Works(NewPlanMaxGroupTieredPackagePriceCadence rawValue)
     {
@@ -660,11 +660,11 @@ public class NewPlanMaxGroupTieredPackagePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.Annual)]
-    [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.OneTime)]
     [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.Monthly)]
     [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.Quarterly)]
-    [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.OneTime)]
+    [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.Annual)]
     [InlineData(NewPlanMaxGroupTieredPackagePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanMaxGroupTieredPackagePriceCadence rawValue)
     {

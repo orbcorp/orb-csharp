@@ -366,11 +366,11 @@ class NewPlanMatrixWithDisplayNamePriceFromRaw : IFromRawJson<NewPlanMatrixWithD
 [JsonConverter(typeof(NewPlanMatrixWithDisplayNamePriceCadenceConverter))]
 public enum NewPlanMatrixWithDisplayNamePriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -385,11 +385,11 @@ sealed class NewPlanMatrixWithDisplayNamePriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewPlanMatrixWithDisplayNamePriceCadence.Annual,
-            "semi_annual" => NewPlanMatrixWithDisplayNamePriceCadence.SemiAnnual,
+            "one_time" => NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
             "monthly" => NewPlanMatrixWithDisplayNamePriceCadence.Monthly,
             "quarterly" => NewPlanMatrixWithDisplayNamePriceCadence.Quarterly,
-            "one_time" => NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
+            "semi_annual" => NewPlanMatrixWithDisplayNamePriceCadence.SemiAnnual,
+            "annual" => NewPlanMatrixWithDisplayNamePriceCadence.Annual,
             "custom" => NewPlanMatrixWithDisplayNamePriceCadence.Custom,
             _ => (NewPlanMatrixWithDisplayNamePriceCadence)(-1),
         };
@@ -405,11 +405,11 @@ sealed class NewPlanMatrixWithDisplayNamePriceCadenceConverter
             writer,
             value switch
             {
-                NewPlanMatrixWithDisplayNamePriceCadence.Annual => "annual",
-                NewPlanMatrixWithDisplayNamePriceCadence.SemiAnnual => "semi_annual",
+                NewPlanMatrixWithDisplayNamePriceCadence.OneTime => "one_time",
                 NewPlanMatrixWithDisplayNamePriceCadence.Monthly => "monthly",
                 NewPlanMatrixWithDisplayNamePriceCadence.Quarterly => "quarterly",
-                NewPlanMatrixWithDisplayNamePriceCadence.OneTime => "one_time",
+                NewPlanMatrixWithDisplayNamePriceCadence.SemiAnnual => "semi_annual",
+                NewPlanMatrixWithDisplayNamePriceCadence.Annual => "annual",
                 NewPlanMatrixWithDisplayNamePriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

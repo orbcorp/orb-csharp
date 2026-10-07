@@ -366,11 +366,11 @@ class NewPlanThresholdTotalAmountPriceFromRaw : IFromRawJson<NewPlanThresholdTot
 [JsonConverter(typeof(NewPlanThresholdTotalAmountPriceCadenceConverter))]
 public enum NewPlanThresholdTotalAmountPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -385,11 +385,11 @@ sealed class NewPlanThresholdTotalAmountPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewPlanThresholdTotalAmountPriceCadence.Annual,
-            "semi_annual" => NewPlanThresholdTotalAmountPriceCadence.SemiAnnual,
+            "one_time" => NewPlanThresholdTotalAmountPriceCadence.OneTime,
             "monthly" => NewPlanThresholdTotalAmountPriceCadence.Monthly,
             "quarterly" => NewPlanThresholdTotalAmountPriceCadence.Quarterly,
-            "one_time" => NewPlanThresholdTotalAmountPriceCadence.OneTime,
+            "semi_annual" => NewPlanThresholdTotalAmountPriceCadence.SemiAnnual,
+            "annual" => NewPlanThresholdTotalAmountPriceCadence.Annual,
             "custom" => NewPlanThresholdTotalAmountPriceCadence.Custom,
             _ => (NewPlanThresholdTotalAmountPriceCadence)(-1),
         };
@@ -405,11 +405,11 @@ sealed class NewPlanThresholdTotalAmountPriceCadenceConverter
             writer,
             value switch
             {
-                NewPlanThresholdTotalAmountPriceCadence.Annual => "annual",
-                NewPlanThresholdTotalAmountPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanThresholdTotalAmountPriceCadence.OneTime => "one_time",
                 NewPlanThresholdTotalAmountPriceCadence.Monthly => "monthly",
                 NewPlanThresholdTotalAmountPriceCadence.Quarterly => "quarterly",
-                NewPlanThresholdTotalAmountPriceCadence.OneTime => "one_time",
+                NewPlanThresholdTotalAmountPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanThresholdTotalAmountPriceCadence.Annual => "annual",
                 NewPlanThresholdTotalAmountPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

@@ -13,7 +13,7 @@ public class NewFloatingTieredPackageWithMinimumPriceTest : TestBase
     {
         var model = new NewFloatingTieredPackageWithMinimumPrice
         {
-            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -69,7 +69,7 @@ public class NewFloatingTieredPackageWithMinimumPriceTest : TestBase
         };
 
         ApiEnum<string, NewFloatingTieredPackageWithMinimumPriceCadence> expectedCadence =
-            NewFloatingTieredPackageWithMinimumPriceCadence.Annual;
+            NewFloatingTieredPackageWithMinimumPriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         ApiEnum<string, NewFloatingTieredPackageWithMinimumPriceModelType> expectedModelType =
@@ -157,7 +157,7 @@ public class NewFloatingTieredPackageWithMinimumPriceTest : TestBase
     {
         var model = new NewFloatingTieredPackageWithMinimumPrice
         {
-            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -226,7 +226,7 @@ public class NewFloatingTieredPackageWithMinimumPriceTest : TestBase
     {
         var model = new NewFloatingTieredPackageWithMinimumPrice
         {
-            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -289,7 +289,7 @@ public class NewFloatingTieredPackageWithMinimumPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewFloatingTieredPackageWithMinimumPriceCadence> expectedCadence =
-            NewFloatingTieredPackageWithMinimumPriceCadence.Annual;
+            NewFloatingTieredPackageWithMinimumPriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         ApiEnum<string, NewFloatingTieredPackageWithMinimumPriceModelType> expectedModelType =
@@ -383,7 +383,7 @@ public class NewFloatingTieredPackageWithMinimumPriceTest : TestBase
     {
         var model = new NewFloatingTieredPackageWithMinimumPrice
         {
-            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -446,7 +446,7 @@ public class NewFloatingTieredPackageWithMinimumPriceTest : TestBase
     {
         var model = new NewFloatingTieredPackageWithMinimumPrice
         {
-            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -503,7 +503,7 @@ public class NewFloatingTieredPackageWithMinimumPriceTest : TestBase
     {
         var model = new NewFloatingTieredPackageWithMinimumPrice
         {
-            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -537,7 +537,7 @@ public class NewFloatingTieredPackageWithMinimumPriceTest : TestBase
     {
         var model = new NewFloatingTieredPackageWithMinimumPrice
         {
-            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -607,7 +607,7 @@ public class NewFloatingTieredPackageWithMinimumPriceTest : TestBase
     {
         var model = new NewFloatingTieredPackageWithMinimumPrice
         {
-            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -654,7 +654,7 @@ public class NewFloatingTieredPackageWithMinimumPriceTest : TestBase
     {
         var model = new NewFloatingTieredPackageWithMinimumPrice
         {
-            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -718,11 +718,11 @@ public class NewFloatingTieredPackageWithMinimumPriceTest : TestBase
 public class NewFloatingTieredPackageWithMinimumPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.Annual)]
-    [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.OneTime)]
     [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.Monthly)]
     [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.Quarterly)]
-    [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.OneTime)]
+    [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.Annual)]
     [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.Custom)]
     public void Validation_Works(NewFloatingTieredPackageWithMinimumPriceCadence rawValue)
     {
@@ -743,11 +743,11 @@ public class NewFloatingTieredPackageWithMinimumPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.Annual)]
-    [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.OneTime)]
     [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.Monthly)]
     [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.Quarterly)]
-    [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.OneTime)]
+    [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.Annual)]
     [InlineData(NewFloatingTieredPackageWithMinimumPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         NewFloatingTieredPackageWithMinimumPriceCadence rawValue

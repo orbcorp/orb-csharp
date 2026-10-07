@@ -355,11 +355,11 @@ class NewPlanPackagePriceFromRaw : IFromRawJson<NewPlanPackagePrice>
 [JsonConverter(typeof(NewPlanPackagePriceCadenceConverter))]
 public enum NewPlanPackagePriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -373,11 +373,11 @@ sealed class NewPlanPackagePriceCadenceConverter : JsonConverter<NewPlanPackageP
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewPlanPackagePriceCadence.Annual,
-            "semi_annual" => NewPlanPackagePriceCadence.SemiAnnual,
+            "one_time" => NewPlanPackagePriceCadence.OneTime,
             "monthly" => NewPlanPackagePriceCadence.Monthly,
             "quarterly" => NewPlanPackagePriceCadence.Quarterly,
-            "one_time" => NewPlanPackagePriceCadence.OneTime,
+            "semi_annual" => NewPlanPackagePriceCadence.SemiAnnual,
+            "annual" => NewPlanPackagePriceCadence.Annual,
             "custom" => NewPlanPackagePriceCadence.Custom,
             _ => (NewPlanPackagePriceCadence)(-1),
         };
@@ -393,11 +393,11 @@ sealed class NewPlanPackagePriceCadenceConverter : JsonConverter<NewPlanPackageP
             writer,
             value switch
             {
-                NewPlanPackagePriceCadence.Annual => "annual",
-                NewPlanPackagePriceCadence.SemiAnnual => "semi_annual",
+                NewPlanPackagePriceCadence.OneTime => "one_time",
                 NewPlanPackagePriceCadence.Monthly => "monthly",
                 NewPlanPackagePriceCadence.Quarterly => "quarterly",
-                NewPlanPackagePriceCadence.OneTime => "one_time",
+                NewPlanPackagePriceCadence.SemiAnnual => "semi_annual",
+                NewPlanPackagePriceCadence.Annual => "annual",
                 NewPlanPackagePriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

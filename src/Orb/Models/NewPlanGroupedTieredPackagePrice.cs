@@ -366,11 +366,11 @@ class NewPlanGroupedTieredPackagePriceFromRaw : IFromRawJson<NewPlanGroupedTiere
 [JsonConverter(typeof(NewPlanGroupedTieredPackagePriceCadenceConverter))]
 public enum NewPlanGroupedTieredPackagePriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -385,11 +385,11 @@ sealed class NewPlanGroupedTieredPackagePriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewPlanGroupedTieredPackagePriceCadence.Annual,
-            "semi_annual" => NewPlanGroupedTieredPackagePriceCadence.SemiAnnual,
+            "one_time" => NewPlanGroupedTieredPackagePriceCadence.OneTime,
             "monthly" => NewPlanGroupedTieredPackagePriceCadence.Monthly,
             "quarterly" => NewPlanGroupedTieredPackagePriceCadence.Quarterly,
-            "one_time" => NewPlanGroupedTieredPackagePriceCadence.OneTime,
+            "semi_annual" => NewPlanGroupedTieredPackagePriceCadence.SemiAnnual,
+            "annual" => NewPlanGroupedTieredPackagePriceCadence.Annual,
             "custom" => NewPlanGroupedTieredPackagePriceCadence.Custom,
             _ => (NewPlanGroupedTieredPackagePriceCadence)(-1),
         };
@@ -405,11 +405,11 @@ sealed class NewPlanGroupedTieredPackagePriceCadenceConverter
             writer,
             value switch
             {
-                NewPlanGroupedTieredPackagePriceCadence.Annual => "annual",
-                NewPlanGroupedTieredPackagePriceCadence.SemiAnnual => "semi_annual",
+                NewPlanGroupedTieredPackagePriceCadence.OneTime => "one_time",
                 NewPlanGroupedTieredPackagePriceCadence.Monthly => "monthly",
                 NewPlanGroupedTieredPackagePriceCadence.Quarterly => "quarterly",
-                NewPlanGroupedTieredPackagePriceCadence.OneTime => "one_time",
+                NewPlanGroupedTieredPackagePriceCadence.SemiAnnual => "semi_annual",
+                NewPlanGroupedTieredPackagePriceCadence.Annual => "annual",
                 NewPlanGroupedTieredPackagePriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

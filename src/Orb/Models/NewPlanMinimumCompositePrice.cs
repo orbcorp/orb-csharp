@@ -360,11 +360,11 @@ class NewPlanMinimumCompositePriceFromRaw : IFromRawJson<NewPlanMinimumComposite
 [JsonConverter(typeof(NewPlanMinimumCompositePriceCadenceConverter))]
 public enum NewPlanMinimumCompositePriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -379,11 +379,11 @@ sealed class NewPlanMinimumCompositePriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewPlanMinimumCompositePriceCadence.Annual,
-            "semi_annual" => NewPlanMinimumCompositePriceCadence.SemiAnnual,
+            "one_time" => NewPlanMinimumCompositePriceCadence.OneTime,
             "monthly" => NewPlanMinimumCompositePriceCadence.Monthly,
             "quarterly" => NewPlanMinimumCompositePriceCadence.Quarterly,
-            "one_time" => NewPlanMinimumCompositePriceCadence.OneTime,
+            "semi_annual" => NewPlanMinimumCompositePriceCadence.SemiAnnual,
+            "annual" => NewPlanMinimumCompositePriceCadence.Annual,
             "custom" => NewPlanMinimumCompositePriceCadence.Custom,
             _ => (NewPlanMinimumCompositePriceCadence)(-1),
         };
@@ -399,11 +399,11 @@ sealed class NewPlanMinimumCompositePriceCadenceConverter
             writer,
             value switch
             {
-                NewPlanMinimumCompositePriceCadence.Annual => "annual",
-                NewPlanMinimumCompositePriceCadence.SemiAnnual => "semi_annual",
+                NewPlanMinimumCompositePriceCadence.OneTime => "one_time",
                 NewPlanMinimumCompositePriceCadence.Monthly => "monthly",
                 NewPlanMinimumCompositePriceCadence.Quarterly => "quarterly",
-                NewPlanMinimumCompositePriceCadence.OneTime => "one_time",
+                NewPlanMinimumCompositePriceCadence.SemiAnnual => "semi_annual",
+                NewPlanMinimumCompositePriceCadence.Annual => "annual",
                 NewPlanMinimumCompositePriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

@@ -13,7 +13,7 @@ public class NewFloatingMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewFloatingMaxGroupTieredPackagePrice
         {
-            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
@@ -60,7 +60,7 @@ public class NewFloatingMaxGroupTieredPackagePriceTest : TestBase
         };
 
         ApiEnum<string, NewFloatingMaxGroupTieredPackagePriceCadence> expectedCadence =
-            NewFloatingMaxGroupTieredPackagePriceCadence.Annual;
+            NewFloatingMaxGroupTieredPackagePriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         MaxGroupTieredPackageConfig expectedMaxGroupTieredPackageConfig = new()
@@ -139,7 +139,7 @@ public class NewFloatingMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewFloatingMaxGroupTieredPackagePrice
         {
-            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
@@ -199,7 +199,7 @@ public class NewFloatingMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewFloatingMaxGroupTieredPackagePrice
         {
-            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
@@ -253,7 +253,7 @@ public class NewFloatingMaxGroupTieredPackagePriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewFloatingMaxGroupTieredPackagePriceCadence> expectedCadence =
-            NewFloatingMaxGroupTieredPackagePriceCadence.Annual;
+            NewFloatingMaxGroupTieredPackagePriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         MaxGroupTieredPackageConfig expectedMaxGroupTieredPackageConfig = new()
@@ -335,7 +335,7 @@ public class NewFloatingMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewFloatingMaxGroupTieredPackagePrice
         {
-            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
@@ -389,7 +389,7 @@ public class NewFloatingMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewFloatingMaxGroupTieredPackagePrice
         {
-            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
@@ -437,7 +437,7 @@ public class NewFloatingMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewFloatingMaxGroupTieredPackagePrice
         {
-            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
@@ -462,7 +462,7 @@ public class NewFloatingMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewFloatingMaxGroupTieredPackagePrice
         {
-            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
@@ -523,7 +523,7 @@ public class NewFloatingMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewFloatingMaxGroupTieredPackagePrice
         {
-            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
@@ -561,7 +561,7 @@ public class NewFloatingMaxGroupTieredPackagePriceTest : TestBase
     {
         var model = new NewFloatingMaxGroupTieredPackagePrice
         {
-            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
@@ -616,11 +616,11 @@ public class NewFloatingMaxGroupTieredPackagePriceTest : TestBase
 public class NewFloatingMaxGroupTieredPackagePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.Annual)]
-    [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.OneTime)]
     [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.Monthly)]
     [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.Quarterly)]
-    [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.OneTime)]
+    [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.Annual)]
     [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.Custom)]
     public void Validation_Works(NewFloatingMaxGroupTieredPackagePriceCadence rawValue)
     {
@@ -641,11 +641,11 @@ public class NewFloatingMaxGroupTieredPackagePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.Annual)]
-    [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.OneTime)]
     [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.Monthly)]
     [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.Quarterly)]
-    [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.OneTime)]
+    [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.Annual)]
     [InlineData(NewFloatingMaxGroupTieredPackagePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewFloatingMaxGroupTieredPackagePriceCadence rawValue)
     {

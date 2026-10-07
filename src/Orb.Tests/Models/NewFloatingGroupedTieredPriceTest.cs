@@ -13,7 +13,7 @@ public class NewFloatingGroupedTieredPriceTest : TestBase
     {
         var model = new NewFloatingGroupedTieredPrice
         {
-            Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredConfig = new()
             {
@@ -59,7 +59,7 @@ public class NewFloatingGroupedTieredPriceTest : TestBase
         };
 
         ApiEnum<string, NewFloatingGroupedTieredPriceCadence> expectedCadence =
-            NewFloatingGroupedTieredPriceCadence.Annual;
+            NewFloatingGroupedTieredPriceCadence.OneTime;
         string expectedCurrency = "currency";
         GroupedTieredConfig expectedGroupedTieredConfig = new()
         {
@@ -137,7 +137,7 @@ public class NewFloatingGroupedTieredPriceTest : TestBase
     {
         var model = new NewFloatingGroupedTieredPrice
         {
-            Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredConfig = new()
             {
@@ -196,7 +196,7 @@ public class NewFloatingGroupedTieredPriceTest : TestBase
     {
         var model = new NewFloatingGroupedTieredPrice
         {
-            Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredConfig = new()
             {
@@ -249,7 +249,7 @@ public class NewFloatingGroupedTieredPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewFloatingGroupedTieredPriceCadence> expectedCadence =
-            NewFloatingGroupedTieredPriceCadence.Annual;
+            NewFloatingGroupedTieredPriceCadence.OneTime;
         string expectedCurrency = "currency";
         GroupedTieredConfig expectedGroupedTieredConfig = new()
         {
@@ -330,7 +330,7 @@ public class NewFloatingGroupedTieredPriceTest : TestBase
     {
         var model = new NewFloatingGroupedTieredPrice
         {
-            Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredConfig = new()
             {
@@ -383,7 +383,7 @@ public class NewFloatingGroupedTieredPriceTest : TestBase
     {
         var model = new NewFloatingGroupedTieredPrice
         {
-            Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredConfig = new()
             {
@@ -430,7 +430,7 @@ public class NewFloatingGroupedTieredPriceTest : TestBase
     {
         var model = new NewFloatingGroupedTieredPrice
         {
-            Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredConfig = new()
             {
@@ -454,7 +454,7 @@ public class NewFloatingGroupedTieredPriceTest : TestBase
     {
         var model = new NewFloatingGroupedTieredPrice
         {
-            Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredConfig = new()
             {
@@ -514,7 +514,7 @@ public class NewFloatingGroupedTieredPriceTest : TestBase
     {
         var model = new NewFloatingGroupedTieredPrice
         {
-            Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredConfig = new()
             {
@@ -551,7 +551,7 @@ public class NewFloatingGroupedTieredPriceTest : TestBase
     {
         var model = new NewFloatingGroupedTieredPrice
         {
-            Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredConfig = new()
             {
@@ -605,11 +605,11 @@ public class NewFloatingGroupedTieredPriceTest : TestBase
 public class NewFloatingGroupedTieredPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingGroupedTieredPriceCadence.Annual)]
-    [InlineData(NewFloatingGroupedTieredPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedTieredPriceCadence.OneTime)]
     [InlineData(NewFloatingGroupedTieredPriceCadence.Monthly)]
     [InlineData(NewFloatingGroupedTieredPriceCadence.Quarterly)]
-    [InlineData(NewFloatingGroupedTieredPriceCadence.OneTime)]
+    [InlineData(NewFloatingGroupedTieredPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedTieredPriceCadence.Annual)]
     [InlineData(NewFloatingGroupedTieredPriceCadence.Custom)]
     public void Validation_Works(NewFloatingGroupedTieredPriceCadence rawValue)
     {
@@ -630,11 +630,11 @@ public class NewFloatingGroupedTieredPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewFloatingGroupedTieredPriceCadence.Annual)]
-    [InlineData(NewFloatingGroupedTieredPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedTieredPriceCadence.OneTime)]
     [InlineData(NewFloatingGroupedTieredPriceCadence.Monthly)]
     [InlineData(NewFloatingGroupedTieredPriceCadence.Quarterly)]
-    [InlineData(NewFloatingGroupedTieredPriceCadence.OneTime)]
+    [InlineData(NewFloatingGroupedTieredPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingGroupedTieredPriceCadence.Annual)]
     [InlineData(NewFloatingGroupedTieredPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewFloatingGroupedTieredPriceCadence rawValue)
     {

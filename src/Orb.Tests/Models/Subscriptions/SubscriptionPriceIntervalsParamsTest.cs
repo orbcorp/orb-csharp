@@ -67,7 +67,7 @@ public class SubscriptionPriceIntervalsParamsTest : TestBase
                     MinimumAmount = 0,
                     Price = new NewFloatingUnitPrice()
                     {
-                        Cadence = NewFloatingUnitPriceCadence.Annual,
+                        Cadence = NewFloatingUnitPriceCadence.OneTime,
                         Currency = "currency",
                         ItemID = "item_id",
                         ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -232,7 +232,7 @@ public class SubscriptionPriceIntervalsParamsTest : TestBase
                 MinimumAmount = 0,
                 Price = new NewFloatingUnitPrice()
                 {
-                    Cadence = NewFloatingUnitPriceCadence.Annual,
+                    Cadence = NewFloatingUnitPriceCadence.OneTime,
                     Currency = "currency",
                     ItemID = "item_id",
                     ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -475,7 +475,7 @@ public class SubscriptionPriceIntervalsParamsTest : TestBase
                     MinimumAmount = 0,
                     Price = new NewFloatingUnitPrice()
                     {
-                        Cadence = NewFloatingUnitPriceCadence.Annual,
+                        Cadence = NewFloatingUnitPriceCadence.OneTime,
                         Currency = "currency",
                         ItemID = "item_id",
                         ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -649,7 +649,7 @@ public class SubscriptionPriceIntervalsParamsTest : TestBase
                     MinimumAmount = 0,
                     Price = new NewFloatingUnitPrice()
                     {
-                        Cadence = NewFloatingUnitPriceCadence.Annual,
+                        Cadence = NewFloatingUnitPriceCadence.OneTime,
                         Currency = "currency",
                         ItemID = "item_id",
                         ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -844,7 +844,7 @@ public class SubscriptionPriceIntervalsParamsTest : TestBase
                     MinimumAmount = 0,
                     Price = new NewFloatingUnitPrice()
                     {
-                        Cadence = NewFloatingUnitPriceCadence.Annual,
+                        Cadence = NewFloatingUnitPriceCadence.OneTime,
                         Currency = "currency",
                         ItemID = "item_id",
                         ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1017,7 +1017,7 @@ public class AddTest : TestBase
             MinimumAmount = 0,
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1109,7 +1109,7 @@ public class AddTest : TestBase
         double expectedMinimumAmount = 0;
         Subscriptions::PriceModel expectedPrice = new NewFloatingUnitPrice()
         {
-            Cadence = NewFloatingUnitPriceCadence.Annual,
+            Cadence = NewFloatingUnitPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1249,7 +1249,7 @@ public class AddTest : TestBase
             MinimumAmount = 0,
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1355,7 +1355,7 @@ public class AddTest : TestBase
             MinimumAmount = 0,
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1454,7 +1454,7 @@ public class AddTest : TestBase
         double expectedMinimumAmount = 0;
         Subscriptions::PriceModel expectedPrice = new NewFloatingUnitPrice()
         {
-            Cadence = NewFloatingUnitPriceCadence.Annual,
+            Cadence = NewFloatingUnitPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1599,7 +1599,7 @@ public class AddTest : TestBase
             MinimumAmount = 0,
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -1815,7 +1815,7 @@ public class AddTest : TestBase
             MinimumAmount = 0,
             Price = new NewFloatingUnitPrice()
             {
-                Cadence = NewFloatingUnitPriceCadence.Annual,
+                Cadence = NewFloatingUnitPriceCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -2306,7 +2306,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingUnitPrice()
         {
-            Cadence = NewFloatingUnitPriceCadence.Annual,
+            Cadence = NewFloatingUnitPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -2355,7 +2355,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingTieredPrice()
         {
-            Cadence = NewFloatingTieredPriceCadence.Annual,
+            Cadence = NewFloatingTieredPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPriceModelType.Tiered,
@@ -2412,7 +2412,7 @@ public class PriceModelTest : TestBase
         Subscriptions::PriceModel value = new NewFloatingBulkPrice()
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -2464,7 +2464,7 @@ public class PriceModelTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.Annual,
+            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -2506,7 +2506,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingPackagePrice()
         {
-            Cadence = NewFloatingPackagePriceCadence.Annual,
+            Cadence = NewFloatingPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackagePriceModelType.Package,
@@ -2550,7 +2550,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingMatrixPrice()
         {
-            Cadence = NewFloatingMatrixPriceCadence.Annual,
+            Cadence = NewFloatingMatrixPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixConfig = new()
@@ -2608,7 +2608,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingThresholdTotalAmountPrice()
         {
-            Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -2660,7 +2660,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingTieredPackagePrice()
         {
-            Cadence = NewFloatingTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackagePriceModelType.TieredPackage,
@@ -2712,7 +2712,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingTieredWithMinimumPrice()
         {
-            Cadence = NewFloatingTieredWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -2775,7 +2775,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingGroupedTieredPrice()
         {
-            Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredConfig = new()
             {
@@ -2827,7 +2827,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelGroupedTieredMatrix()
         {
-            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -2883,7 +2883,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingTieredPackageWithMinimumPrice()
         {
-            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -2945,7 +2945,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingPackageWithAllocationPrice()
         {
-            Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -2994,7 +2994,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingUnitWithPercentPrice()
         {
-            Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -3038,7 +3038,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingMatrixWithAllocationPrice()
         {
-            Cadence = NewFloatingMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
@@ -3097,7 +3097,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelTieredMatrixWithAllocation()
         {
-            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -3155,7 +3155,7 @@ public class PriceModelTest : TestBase
         Subscriptions::PriceModel value =
             new Subscriptions::PriceModelMatrixWithThresholdDiscounts()
             {
-                Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual,
+                Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -3225,7 +3225,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingTieredWithProrationPrice()
         {
-            Cadence = NewFloatingTieredWithProrationPriceCadence.Annual,
+            Cadence = NewFloatingTieredWithProrationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredWithProrationPriceModelType.TieredWithProration,
@@ -3271,7 +3271,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingUnitWithProrationPrice()
         {
-            Cadence = NewFloatingUnitWithProrationPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithProrationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithProrationPriceModelType.UnitWithProration,
@@ -3315,7 +3315,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingGroupedAllocationPrice()
         {
-            Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+            Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
             Currency = "currency",
             GroupedAllocationConfig = new()
             {
@@ -3370,7 +3370,7 @@ public class PriceModelTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ]
             ),
-            Cadence = NewFloatingBulkWithProrationPriceCadence.Annual,
+            Cadence = NewFloatingBulkWithProrationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingBulkWithProrationPriceModelType.BulkWithProration,
@@ -3413,7 +3413,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingGroupedWithProratedMinimumPrice()
         {
-            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithProratedMinimumConfig = new()
             {
@@ -3463,7 +3463,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingGroupedWithMeteredMinimumPrice()
         {
-            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithMeteredMinimumConfig = new()
             {
@@ -3522,7 +3522,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelGroupedWithMinMaxThresholds()
         {
-            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime,
             Currency = "currency",
             GroupedWithMinMaxThresholdsConfig = new()
             {
@@ -3571,7 +3571,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingMatrixWithDisplayNamePrice()
         {
-            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
@@ -3627,7 +3627,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingGroupedTieredPackagePrice()
         {
-            Cadence = NewFloatingGroupedTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredPackageConfig = new()
             {
@@ -3680,7 +3680,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingMaxGroupTieredPackagePrice()
         {
-            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
@@ -3733,7 +3733,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingScalableMatrixWithUnitPricingPrice()
         {
-            Cadence = NewFloatingScalableMatrixWithUnitPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithUnitPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -3794,7 +3794,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingScalableMatrixWithTieredPricingPrice()
         {
-            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -3857,7 +3857,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingCumulativeGroupedBulkPrice()
         {
-            Cadence = NewFloatingCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = NewFloatingCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -3913,7 +3913,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelCumulativeGroupedAllocation()
         {
-            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -3962,7 +3962,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelDailyCreditAllowance()
         {
-            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -4012,7 +4012,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelMeteredAllowance()
         {
-            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -4063,7 +4063,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingMinimumCompositePrice()
         {
-            Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+            Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
@@ -4107,7 +4107,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelPercent()
         {
-            Cadence = Subscriptions::PriceModelPercentCadence.Annual,
+            Cadence = Subscriptions::PriceModelPercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -4156,7 +4156,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelEventOutput()
         {
-            Cadence = Subscriptions::PriceModelEventOutputCadence.Annual,
+            Cadence = Subscriptions::PriceModelEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -4204,7 +4204,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingUnitPrice()
         {
-            Cadence = NewFloatingUnitPriceCadence.Annual,
+            Cadence = NewFloatingUnitPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitPriceModelType.Unit,
@@ -4259,7 +4259,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingTieredPrice()
         {
-            Cadence = NewFloatingTieredPriceCadence.Annual,
+            Cadence = NewFloatingTieredPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPriceModelType.Tiered,
@@ -4322,7 +4322,7 @@ public class PriceModelTest : TestBase
         Subscriptions::PriceModel value = new NewFloatingBulkPrice()
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = NewFloatingBulkPriceCadence.Annual,
+            Cadence = NewFloatingBulkPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = ModelType.Bulk,
@@ -4380,7 +4380,7 @@ public class PriceModelTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.Annual,
+            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -4428,7 +4428,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingPackagePrice()
         {
-            Cadence = NewFloatingPackagePriceCadence.Annual,
+            Cadence = NewFloatingPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackagePriceModelType.Package,
@@ -4478,7 +4478,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingMatrixPrice()
         {
-            Cadence = NewFloatingMatrixPriceCadence.Annual,
+            Cadence = NewFloatingMatrixPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixConfig = new()
@@ -4542,7 +4542,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingThresholdTotalAmountPrice()
         {
-            Cadence = NewFloatingThresholdTotalAmountPriceCadence.Annual,
+            Cadence = NewFloatingThresholdTotalAmountPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -4600,7 +4600,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingTieredPackagePrice()
         {
-            Cadence = NewFloatingTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackagePriceModelType.TieredPackage,
@@ -4658,7 +4658,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingTieredWithMinimumPrice()
         {
-            Cadence = NewFloatingTieredWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredWithMinimumPriceModelType.TieredWithMinimum,
@@ -4727,7 +4727,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingGroupedTieredPrice()
         {
-            Cadence = NewFloatingGroupedTieredPriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredConfig = new()
             {
@@ -4785,7 +4785,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelGroupedTieredMatrix()
         {
-            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -4847,7 +4847,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingTieredPackageWithMinimumPrice()
         {
-            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.Annual,
+            Cadence = NewFloatingTieredPackageWithMinimumPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredPackageWithMinimumPriceModelType.TieredPackageWithMinimum,
@@ -4915,7 +4915,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingPackageWithAllocationPrice()
         {
-            Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -4970,7 +4970,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingUnitWithPercentPrice()
         {
-            Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -5020,7 +5020,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingMatrixWithAllocationPrice()
         {
-            Cadence = NewFloatingMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
@@ -5085,7 +5085,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelTieredMatrixWithAllocation()
         {
-            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -5149,7 +5149,7 @@ public class PriceModelTest : TestBase
         Subscriptions::PriceModel value =
             new Subscriptions::PriceModelMatrixWithThresholdDiscounts()
             {
-                Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual,
+                Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime,
                 Currency = "currency",
                 ItemID = "item_id",
                 MatrixWithThresholdDiscountsConfig = new()
@@ -5225,7 +5225,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingTieredWithProrationPrice()
         {
-            Cadence = NewFloatingTieredWithProrationPriceCadence.Annual,
+            Cadence = NewFloatingTieredWithProrationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingTieredWithProrationPriceModelType.TieredWithProration,
@@ -5277,7 +5277,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingUnitWithProrationPrice()
         {
-            Cadence = NewFloatingUnitWithProrationPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithProrationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithProrationPriceModelType.UnitWithProration,
@@ -5327,7 +5327,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingGroupedAllocationPrice()
         {
-            Cadence = NewFloatingGroupedAllocationPriceCadence.Annual,
+            Cadence = NewFloatingGroupedAllocationPriceCadence.OneTime,
             Currency = "currency",
             GroupedAllocationConfig = new()
             {
@@ -5388,7 +5388,7 @@ public class PriceModelTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ]
             ),
-            Cadence = NewFloatingBulkWithProrationPriceCadence.Annual,
+            Cadence = NewFloatingBulkWithProrationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingBulkWithProrationPriceModelType.BulkWithProration,
@@ -5437,7 +5437,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingGroupedWithProratedMinimumPrice()
         {
-            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithProratedMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithProratedMinimumConfig = new()
             {
@@ -5493,7 +5493,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingGroupedWithMeteredMinimumPrice()
         {
-            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.Annual,
+            Cadence = NewFloatingGroupedWithMeteredMinimumPriceCadence.OneTime,
             Currency = "currency",
             GroupedWithMeteredMinimumConfig = new()
             {
@@ -5558,7 +5558,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelGroupedWithMinMaxThresholds()
         {
-            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime,
             Currency = "currency",
             GroupedWithMinMaxThresholdsConfig = new()
             {
@@ -5613,7 +5613,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingMatrixWithDisplayNamePrice()
         {
-            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
@@ -5675,7 +5675,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingGroupedTieredPackagePrice()
         {
-            Cadence = NewFloatingGroupedTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingGroupedTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             GroupedTieredPackageConfig = new()
             {
@@ -5734,7 +5734,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingMaxGroupTieredPackagePrice()
         {
-            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.Annual,
+            Cadence = NewFloatingMaxGroupTieredPackagePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MaxGroupTieredPackageConfig = new()
@@ -5793,7 +5793,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingScalableMatrixWithUnitPricingPrice()
         {
-            Cadence = NewFloatingScalableMatrixWithUnitPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithUnitPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -5860,7 +5860,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingScalableMatrixWithTieredPricingPrice()
         {
-            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.Annual,
+            Cadence = NewFloatingScalableMatrixWithTieredPricingPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType =
@@ -5929,7 +5929,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingCumulativeGroupedBulkPrice()
         {
-            Cadence = NewFloatingCumulativeGroupedBulkPriceCadence.Annual,
+            Cadence = NewFloatingCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
             {
                 DimensionValues =
@@ -5991,7 +5991,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelCumulativeGroupedAllocation()
         {
-            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -6046,7 +6046,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelDailyCreditAllowance()
         {
-            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -6102,7 +6102,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelMeteredAllowance()
         {
-            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -6159,7 +6159,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new NewFloatingMinimumCompositePrice()
         {
-            Cadence = NewFloatingMinimumCompositePriceCadence.Annual,
+            Cadence = NewFloatingMinimumCompositePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
@@ -6209,7 +6209,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelPercent()
         {
-            Cadence = Subscriptions::PriceModelPercentCadence.Annual,
+            Cadence = Subscriptions::PriceModelPercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6264,7 +6264,7 @@ public class PriceModelTest : TestBase
     {
         Subscriptions::PriceModel value = new Subscriptions::PriceModelEventOutput()
         {
-            Cadence = Subscriptions::PriceModelEventOutputCadence.Annual,
+            Cadence = Subscriptions::PriceModelEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -6330,7 +6330,7 @@ public class PriceModelBulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.Annual,
+            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6376,7 +6376,7 @@ public class PriceModelBulkWithFiltersTest : TestBase
                 ],
             };
         ApiEnum<string, Subscriptions::PriceModelBulkWithFiltersCadence> expectedCadence =
-            Subscriptions::PriceModelBulkWithFiltersCadence.Annual;
+            Subscriptions::PriceModelBulkWithFiltersCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("bulk_with_filters");
@@ -6453,7 +6453,7 @@ public class PriceModelBulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.Annual,
+            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6511,7 +6511,7 @@ public class PriceModelBulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.Annual,
+            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6564,7 +6564,7 @@ public class PriceModelBulkWithFiltersTest : TestBase
                 ],
             };
         ApiEnum<string, Subscriptions::PriceModelBulkWithFiltersCadence> expectedCadence =
-            Subscriptions::PriceModelBulkWithFiltersCadence.Annual;
+            Subscriptions::PriceModelBulkWithFiltersCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("bulk_with_filters");
@@ -6644,7 +6644,7 @@ public class PriceModelBulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.Annual,
+            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6696,7 +6696,7 @@ public class PriceModelBulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.Annual,
+            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6742,7 +6742,7 @@ public class PriceModelBulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.Annual,
+            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6765,7 +6765,7 @@ public class PriceModelBulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.Annual,
+            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6824,7 +6824,7 @@ public class PriceModelBulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.Annual,
+            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -6860,7 +6860,7 @@ public class PriceModelBulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.Annual,
+            Cadence = Subscriptions::PriceModelBulkWithFiltersCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -7268,11 +7268,11 @@ public class PriceModelBulkWithFiltersBulkWithFiltersConfigTierTest : TestBase
 public class PriceModelBulkWithFiltersCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.Annual)]
     [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.Custom)]
     public void Validation_Works(Subscriptions::PriceModelBulkWithFiltersCadence rawValue)
     {
@@ -7293,11 +7293,11 @@ public class PriceModelBulkWithFiltersCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.Annual)]
     [InlineData(Subscriptions::PriceModelBulkWithFiltersCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::PriceModelBulkWithFiltersCadence rawValue
@@ -7419,7 +7419,7 @@ public class PriceModelGroupedTieredMatrixTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedTieredMatrix
         {
-            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7469,7 +7469,7 @@ public class PriceModelGroupedTieredMatrixTest : TestBase
         };
 
         ApiEnum<string, Subscriptions::PriceModelGroupedTieredMatrixCadence> expectedCadence =
-            Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual;
+            Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime;
         string expectedCurrency = "currency";
         Subscriptions::PriceModelGroupedTieredMatrixGroupedTieredMatrixConfig expectedGroupedTieredMatrixConfig =
             new()
@@ -7552,7 +7552,7 @@ public class PriceModelGroupedTieredMatrixTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedTieredMatrix
         {
-            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7615,7 +7615,7 @@ public class PriceModelGroupedTieredMatrixTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedTieredMatrix
         {
-            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7672,7 +7672,7 @@ public class PriceModelGroupedTieredMatrixTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, Subscriptions::PriceModelGroupedTieredMatrixCadence> expectedCadence =
-            Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual;
+            Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime;
         string expectedCurrency = "currency";
         Subscriptions::PriceModelGroupedTieredMatrixGroupedTieredMatrixConfig expectedGroupedTieredMatrixConfig =
             new()
@@ -7758,7 +7758,7 @@ public class PriceModelGroupedTieredMatrixTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedTieredMatrix
         {
-            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7815,7 +7815,7 @@ public class PriceModelGroupedTieredMatrixTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedTieredMatrix
         {
-            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7866,7 +7866,7 @@ public class PriceModelGroupedTieredMatrixTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedTieredMatrix
         {
-            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7894,7 +7894,7 @@ public class PriceModelGroupedTieredMatrixTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedTieredMatrix
         {
-            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7958,7 +7958,7 @@ public class PriceModelGroupedTieredMatrixTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedTieredMatrix
         {
-            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -7999,7 +7999,7 @@ public class PriceModelGroupedTieredMatrixTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedTieredMatrix
         {
-            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime,
             Currency = "currency",
             GroupedTieredMatrixConfig = new()
             {
@@ -8057,11 +8057,11 @@ public class PriceModelGroupedTieredMatrixTest : TestBase
 public class PriceModelGroupedTieredMatrixCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual)]
     [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.Custom)]
     public void Validation_Works(Subscriptions::PriceModelGroupedTieredMatrixCadence rawValue)
     {
@@ -8082,11 +8082,11 @@ public class PriceModelGroupedTieredMatrixCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.Annual)]
     [InlineData(Subscriptions::PriceModelGroupedTieredMatrixCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::PriceModelGroupedTieredMatrixCadence rawValue
@@ -8468,7 +8468,7 @@ public class PriceModelTieredMatrixWithAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelTieredMatrixWithAllocation
         {
-            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -8521,7 +8521,7 @@ public class PriceModelTieredMatrixWithAllocationTest : TestBase
         ApiEnum<
             string,
             Subscriptions::PriceModelTieredMatrixWithAllocationCadence
-        > expectedCadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual;
+        > expectedCadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
@@ -8610,7 +8610,7 @@ public class PriceModelTieredMatrixWithAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelTieredMatrixWithAllocation
         {
-            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -8675,7 +8675,7 @@ public class PriceModelTieredMatrixWithAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelTieredMatrixWithAllocation
         {
-            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -8736,7 +8736,7 @@ public class PriceModelTieredMatrixWithAllocationTest : TestBase
         ApiEnum<
             string,
             Subscriptions::PriceModelTieredMatrixWithAllocationCadence
-        > expectedCadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual;
+        > expectedCadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
@@ -8828,7 +8828,7 @@ public class PriceModelTieredMatrixWithAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelTieredMatrixWithAllocation
         {
-            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -8886,7 +8886,7 @@ public class PriceModelTieredMatrixWithAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelTieredMatrixWithAllocation
         {
-            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -8938,7 +8938,7 @@ public class PriceModelTieredMatrixWithAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelTieredMatrixWithAllocation
         {
-            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -8967,7 +8967,7 @@ public class PriceModelTieredMatrixWithAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelTieredMatrixWithAllocation
         {
-            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -9032,7 +9032,7 @@ public class PriceModelTieredMatrixWithAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelTieredMatrixWithAllocation
         {
-            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -9074,7 +9074,7 @@ public class PriceModelTieredMatrixWithAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelTieredMatrixWithAllocation
         {
-            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -9133,11 +9133,11 @@ public class PriceModelTieredMatrixWithAllocationTest : TestBase
 public class PriceModelTieredMatrixWithAllocationCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual)]
     [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Custom)]
     public void Validation_Works(
         Subscriptions::PriceModelTieredMatrixWithAllocationCadence rawValue
@@ -9161,11 +9161,11 @@ public class PriceModelTieredMatrixWithAllocationCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Annual)]
     [InlineData(Subscriptions::PriceModelTieredMatrixWithAllocationCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::PriceModelTieredMatrixWithAllocationCadence rawValue
@@ -9583,7 +9583,7 @@ public class PriceModelMatrixWithThresholdDiscountsTest : TestBase
     {
         var model = new Subscriptions::PriceModelMatrixWithThresholdDiscounts
         {
-            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual,
+            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
@@ -9647,7 +9647,7 @@ public class PriceModelMatrixWithThresholdDiscountsTest : TestBase
         ApiEnum<
             string,
             Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence
-        > expectedCadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual;
+        > expectedCadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         Subscriptions::PriceModelMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig expectedMatrixWithThresholdDiscountsConfig =
@@ -9747,7 +9747,7 @@ public class PriceModelMatrixWithThresholdDiscountsTest : TestBase
     {
         var model = new Subscriptions::PriceModelMatrixWithThresholdDiscounts
         {
-            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual,
+            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
@@ -9823,7 +9823,7 @@ public class PriceModelMatrixWithThresholdDiscountsTest : TestBase
     {
         var model = new Subscriptions::PriceModelMatrixWithThresholdDiscounts
         {
-            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual,
+            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
@@ -9895,7 +9895,7 @@ public class PriceModelMatrixWithThresholdDiscountsTest : TestBase
         ApiEnum<
             string,
             Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence
-        > expectedCadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual;
+        > expectedCadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         Subscriptions::PriceModelMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig expectedMatrixWithThresholdDiscountsConfig =
@@ -9998,7 +9998,7 @@ public class PriceModelMatrixWithThresholdDiscountsTest : TestBase
     {
         var model = new Subscriptions::PriceModelMatrixWithThresholdDiscounts
         {
-            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual,
+            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
@@ -10067,7 +10067,7 @@ public class PriceModelMatrixWithThresholdDiscountsTest : TestBase
     {
         var model = new Subscriptions::PriceModelMatrixWithThresholdDiscounts
         {
-            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual,
+            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
@@ -10130,7 +10130,7 @@ public class PriceModelMatrixWithThresholdDiscountsTest : TestBase
     {
         var model = new Subscriptions::PriceModelMatrixWithThresholdDiscounts
         {
-            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual,
+            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
@@ -10170,7 +10170,7 @@ public class PriceModelMatrixWithThresholdDiscountsTest : TestBase
     {
         var model = new Subscriptions::PriceModelMatrixWithThresholdDiscounts
         {
-            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual,
+            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
@@ -10246,7 +10246,7 @@ public class PriceModelMatrixWithThresholdDiscountsTest : TestBase
     {
         var model = new Subscriptions::PriceModelMatrixWithThresholdDiscounts
         {
-            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual,
+            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
@@ -10299,7 +10299,7 @@ public class PriceModelMatrixWithThresholdDiscountsTest : TestBase
     {
         var model = new Subscriptions::PriceModelMatrixWithThresholdDiscounts
         {
-            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual,
+            Cadence = Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
@@ -10369,11 +10369,11 @@ public class PriceModelMatrixWithThresholdDiscountsTest : TestBase
 public class PriceModelMatrixWithThresholdDiscountsCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual)]
     [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Custom)]
     public void Validation_Works(
         Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence rawValue
@@ -10397,11 +10397,11 @@ public class PriceModelMatrixWithThresholdDiscountsCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Annual)]
     [InlineData(Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence rawValue
@@ -11395,7 +11395,7 @@ public class PriceModelGroupedWithMinMaxThresholdsTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedWithMinMaxThresholds
         {
-            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime,
             Currency = "currency",
             GroupedWithMinMaxThresholdsConfig = new()
             {
@@ -11440,7 +11440,7 @@ public class PriceModelGroupedWithMinMaxThresholdsTest : TestBase
         ApiEnum<
             string,
             Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence
-        > expectedCadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual;
+        > expectedCadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime;
         string expectedCurrency = "currency";
         Subscriptions::PriceModelGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig expectedGroupedWithMinMaxThresholdsConfig =
             new()
@@ -11521,7 +11521,7 @@ public class PriceModelGroupedWithMinMaxThresholdsTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedWithMinMaxThresholds
         {
-            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime,
             Currency = "currency",
             GroupedWithMinMaxThresholdsConfig = new()
             {
@@ -11578,7 +11578,7 @@ public class PriceModelGroupedWithMinMaxThresholdsTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedWithMinMaxThresholds
         {
-            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime,
             Currency = "currency",
             GroupedWithMinMaxThresholdsConfig = new()
             {
@@ -11631,7 +11631,7 @@ public class PriceModelGroupedWithMinMaxThresholdsTest : TestBase
         ApiEnum<
             string,
             Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence
-        > expectedCadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual;
+        > expectedCadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime;
         string expectedCurrency = "currency";
         Subscriptions::PriceModelGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig expectedGroupedWithMinMaxThresholdsConfig =
             new()
@@ -11715,7 +11715,7 @@ public class PriceModelGroupedWithMinMaxThresholdsTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedWithMinMaxThresholds
         {
-            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime,
             Currency = "currency",
             GroupedWithMinMaxThresholdsConfig = new()
             {
@@ -11765,7 +11765,7 @@ public class PriceModelGroupedWithMinMaxThresholdsTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedWithMinMaxThresholds
         {
-            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime,
             Currency = "currency",
             GroupedWithMinMaxThresholdsConfig = new()
             {
@@ -11809,7 +11809,7 @@ public class PriceModelGroupedWithMinMaxThresholdsTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedWithMinMaxThresholds
         {
-            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime,
             Currency = "currency",
             GroupedWithMinMaxThresholdsConfig = new()
             {
@@ -11830,7 +11830,7 @@ public class PriceModelGroupedWithMinMaxThresholdsTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedWithMinMaxThresholds
         {
-            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime,
             Currency = "currency",
             GroupedWithMinMaxThresholdsConfig = new()
             {
@@ -11887,7 +11887,7 @@ public class PriceModelGroupedWithMinMaxThresholdsTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedWithMinMaxThresholds
         {
-            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime,
             Currency = "currency",
             GroupedWithMinMaxThresholdsConfig = new()
             {
@@ -11921,7 +11921,7 @@ public class PriceModelGroupedWithMinMaxThresholdsTest : TestBase
     {
         var model = new Subscriptions::PriceModelGroupedWithMinMaxThresholds
         {
-            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual,
+            Cadence = Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime,
             Currency = "currency",
             GroupedWithMinMaxThresholdsConfig = new()
             {
@@ -11972,11 +11972,11 @@ public class PriceModelGroupedWithMinMaxThresholdsTest : TestBase
 public class PriceModelGroupedWithMinMaxThresholdsCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual)]
     [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Custom)]
     public void Validation_Works(
         Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence rawValue
@@ -12000,11 +12000,11 @@ public class PriceModelGroupedWithMinMaxThresholdsCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Annual)]
     [InlineData(Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence rawValue
@@ -12239,7 +12239,7 @@ public class PriceModelCumulativeGroupedAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelCumulativeGroupedAllocation
         {
-            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -12284,7 +12284,7 @@ public class PriceModelCumulativeGroupedAllocationTest : TestBase
         ApiEnum<
             string,
             Subscriptions::PriceModelCumulativeGroupedAllocationCadence
-        > expectedCadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual;
+        > expectedCadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime;
         Subscriptions::PriceModelCumulativeGroupedAllocationCumulativeGroupedAllocationConfig expectedCumulativeGroupedAllocationConfig =
             new()
             {
@@ -12365,7 +12365,7 @@ public class PriceModelCumulativeGroupedAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelCumulativeGroupedAllocation
         {
-            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -12422,7 +12422,7 @@ public class PriceModelCumulativeGroupedAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelCumulativeGroupedAllocation
         {
-            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -12475,7 +12475,7 @@ public class PriceModelCumulativeGroupedAllocationTest : TestBase
         ApiEnum<
             string,
             Subscriptions::PriceModelCumulativeGroupedAllocationCadence
-        > expectedCadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual;
+        > expectedCadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime;
         Subscriptions::PriceModelCumulativeGroupedAllocationCumulativeGroupedAllocationConfig expectedCumulativeGroupedAllocationConfig =
             new()
             {
@@ -12559,7 +12559,7 @@ public class PriceModelCumulativeGroupedAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelCumulativeGroupedAllocation
         {
-            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -12609,7 +12609,7 @@ public class PriceModelCumulativeGroupedAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelCumulativeGroupedAllocation
         {
-            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -12653,7 +12653,7 @@ public class PriceModelCumulativeGroupedAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelCumulativeGroupedAllocation
         {
-            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -12674,7 +12674,7 @@ public class PriceModelCumulativeGroupedAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelCumulativeGroupedAllocation
         {
-            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -12731,7 +12731,7 @@ public class PriceModelCumulativeGroupedAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelCumulativeGroupedAllocation
         {
-            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -12765,7 +12765,7 @@ public class PriceModelCumulativeGroupedAllocationTest : TestBase
     {
         var model = new Subscriptions::PriceModelCumulativeGroupedAllocation
         {
-            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual,
+            Cadence = Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -12816,11 +12816,11 @@ public class PriceModelCumulativeGroupedAllocationTest : TestBase
 public class PriceModelCumulativeGroupedAllocationCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual)]
     [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Custom)]
     public void Validation_Works(
         Subscriptions::PriceModelCumulativeGroupedAllocationCadence rawValue
@@ -12844,11 +12844,11 @@ public class PriceModelCumulativeGroupedAllocationCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Annual)]
     [InlineData(Subscriptions::PriceModelCumulativeGroupedAllocationCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::PriceModelCumulativeGroupedAllocationCadence rawValue
@@ -13083,7 +13083,7 @@ public class PriceModelDailyCreditAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelDailyCreditAllowance
         {
-            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13127,7 +13127,7 @@ public class PriceModelDailyCreditAllowanceTest : TestBase
         };
 
         ApiEnum<string, Subscriptions::PriceModelDailyCreditAllowanceCadence> expectedCadence =
-            Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual;
+            Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime;
         string expectedCurrency = "currency";
         Subscriptions::PriceModelDailyCreditAllowanceDailyCreditAllowanceConfig expectedDailyCreditAllowanceConfig =
             new()
@@ -13204,7 +13204,7 @@ public class PriceModelDailyCreditAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelDailyCreditAllowance
         {
-            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13262,7 +13262,7 @@ public class PriceModelDailyCreditAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelDailyCreditAllowance
         {
-            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13314,7 +13314,7 @@ public class PriceModelDailyCreditAllowanceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, Subscriptions::PriceModelDailyCreditAllowanceCadence> expectedCadence =
-            Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual;
+            Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime;
         string expectedCurrency = "currency";
         Subscriptions::PriceModelDailyCreditAllowanceDailyCreditAllowanceConfig expectedDailyCreditAllowanceConfig =
             new()
@@ -13394,7 +13394,7 @@ public class PriceModelDailyCreditAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelDailyCreditAllowance
         {
-            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13445,7 +13445,7 @@ public class PriceModelDailyCreditAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelDailyCreditAllowance
         {
-            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13490,7 +13490,7 @@ public class PriceModelDailyCreditAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelDailyCreditAllowance
         {
-            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13512,7 +13512,7 @@ public class PriceModelDailyCreditAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelDailyCreditAllowance
         {
-            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13570,7 +13570,7 @@ public class PriceModelDailyCreditAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelDailyCreditAllowance
         {
-            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13605,7 +13605,7 @@ public class PriceModelDailyCreditAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelDailyCreditAllowance
         {
-            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime,
             Currency = "currency",
             DailyCreditAllowanceConfig = new()
             {
@@ -13657,11 +13657,11 @@ public class PriceModelDailyCreditAllowanceTest : TestBase
 public class PriceModelDailyCreditAllowanceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual)]
     [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.Custom)]
     public void Validation_Works(Subscriptions::PriceModelDailyCreditAllowanceCadence rawValue)
     {
@@ -13682,11 +13682,11 @@ public class PriceModelDailyCreditAllowanceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.Annual)]
     [InlineData(Subscriptions::PriceModelDailyCreditAllowanceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::PriceModelDailyCreditAllowanceCadence rawValue
@@ -14047,7 +14047,7 @@ public class PriceModelMeteredAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelMeteredAllowance
         {
-            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14092,7 +14092,7 @@ public class PriceModelMeteredAllowanceTest : TestBase
         };
 
         ApiEnum<string, Subscriptions::PriceModelMeteredAllowanceCadence> expectedCadence =
-            Subscriptions::PriceModelMeteredAllowanceCadence.Annual;
+            Subscriptions::PriceModelMeteredAllowanceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         Subscriptions::PriceModelMeteredAllowanceMeteredAllowanceConfig expectedMeteredAllowanceConfig =
@@ -14170,7 +14170,7 @@ public class PriceModelMeteredAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelMeteredAllowance
         {
-            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14228,7 +14228,7 @@ public class PriceModelMeteredAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelMeteredAllowance
         {
-            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14280,7 +14280,7 @@ public class PriceModelMeteredAllowanceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, Subscriptions::PriceModelMeteredAllowanceCadence> expectedCadence =
-            Subscriptions::PriceModelMeteredAllowanceCadence.Annual;
+            Subscriptions::PriceModelMeteredAllowanceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         Subscriptions::PriceModelMeteredAllowanceMeteredAllowanceConfig expectedMeteredAllowanceConfig =
@@ -14361,7 +14361,7 @@ public class PriceModelMeteredAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelMeteredAllowance
         {
-            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14413,7 +14413,7 @@ public class PriceModelMeteredAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelMeteredAllowance
         {
-            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14459,7 +14459,7 @@ public class PriceModelMeteredAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelMeteredAllowance
         {
-            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14482,7 +14482,7 @@ public class PriceModelMeteredAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelMeteredAllowance
         {
-            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14541,7 +14541,7 @@ public class PriceModelMeteredAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelMeteredAllowance
         {
-            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14577,7 +14577,7 @@ public class PriceModelMeteredAllowanceTest : TestBase
     {
         var model = new Subscriptions::PriceModelMeteredAllowance
         {
-            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.Annual,
+            Cadence = Subscriptions::PriceModelMeteredAllowanceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
@@ -14630,11 +14630,11 @@ public class PriceModelMeteredAllowanceTest : TestBase
 public class PriceModelMeteredAllowanceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.Annual)]
     [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.Custom)]
     public void Validation_Works(Subscriptions::PriceModelMeteredAllowanceCadence rawValue)
     {
@@ -14655,11 +14655,11 @@ public class PriceModelMeteredAllowanceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.Annual)]
     [InlineData(Subscriptions::PriceModelMeteredAllowanceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::PriceModelMeteredAllowanceCadence rawValue
@@ -14975,7 +14975,7 @@ public class PriceModelPercentTest : TestBase
     {
         var model = new Subscriptions::PriceModelPercent
         {
-            Cadence = Subscriptions::PriceModelPercentCadence.Annual,
+            Cadence = Subscriptions::PriceModelPercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15018,7 +15018,7 @@ public class PriceModelPercentTest : TestBase
         };
 
         ApiEnum<string, Subscriptions::PriceModelPercentCadence> expectedCadence =
-            Subscriptions::PriceModelPercentCadence.Annual;
+            Subscriptions::PriceModelPercentCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("percent");
@@ -15093,7 +15093,7 @@ public class PriceModelPercentTest : TestBase
     {
         var model = new Subscriptions::PriceModelPercent
         {
-            Cadence = Subscriptions::PriceModelPercentCadence.Annual,
+            Cadence = Subscriptions::PriceModelPercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15149,7 +15149,7 @@ public class PriceModelPercentTest : TestBase
     {
         var model = new Subscriptions::PriceModelPercent
         {
-            Cadence = Subscriptions::PriceModelPercentCadence.Annual,
+            Cadence = Subscriptions::PriceModelPercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15199,7 +15199,7 @@ public class PriceModelPercentTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, Subscriptions::PriceModelPercentCadence> expectedCadence =
-            Subscriptions::PriceModelPercentCadence.Annual;
+            Subscriptions::PriceModelPercentCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("percent");
@@ -15277,7 +15277,7 @@ public class PriceModelPercentTest : TestBase
     {
         var model = new Subscriptions::PriceModelPercent
         {
-            Cadence = Subscriptions::PriceModelPercentCadence.Annual,
+            Cadence = Subscriptions::PriceModelPercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15327,7 +15327,7 @@ public class PriceModelPercentTest : TestBase
     {
         var model = new Subscriptions::PriceModelPercent
         {
-            Cadence = Subscriptions::PriceModelPercentCadence.Annual,
+            Cadence = Subscriptions::PriceModelPercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15371,7 +15371,7 @@ public class PriceModelPercentTest : TestBase
     {
         var model = new Subscriptions::PriceModelPercent
         {
-            Cadence = Subscriptions::PriceModelPercentCadence.Annual,
+            Cadence = Subscriptions::PriceModelPercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15392,7 +15392,7 @@ public class PriceModelPercentTest : TestBase
     {
         var model = new Subscriptions::PriceModelPercent
         {
-            Cadence = Subscriptions::PriceModelPercentCadence.Annual,
+            Cadence = Subscriptions::PriceModelPercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15449,7 +15449,7 @@ public class PriceModelPercentTest : TestBase
     {
         var model = new Subscriptions::PriceModelPercent
         {
-            Cadence = Subscriptions::PriceModelPercentCadence.Annual,
+            Cadence = Subscriptions::PriceModelPercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15483,7 +15483,7 @@ public class PriceModelPercentTest : TestBase
     {
         var model = new Subscriptions::PriceModelPercent
         {
-            Cadence = Subscriptions::PriceModelPercentCadence.Annual,
+            Cadence = Subscriptions::PriceModelPercentCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             Name = "Annual fee",
@@ -15534,11 +15534,11 @@ public class PriceModelPercentTest : TestBase
 public class PriceModelPercentCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::PriceModelPercentCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelPercentCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelPercentCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelPercentCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelPercentCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelPercentCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelPercentCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelPercentCadence.Annual)]
     [InlineData(Subscriptions::PriceModelPercentCadence.Custom)]
     public void Validation_Works(Subscriptions::PriceModelPercentCadence rawValue)
     {
@@ -15559,11 +15559,11 @@ public class PriceModelPercentCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::PriceModelPercentCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelPercentCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelPercentCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelPercentCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelPercentCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelPercentCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelPercentCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelPercentCadence.Annual)]
     [InlineData(Subscriptions::PriceModelPercentCadence.Custom)]
     public void SerializationRoundtrip_Works(Subscriptions::PriceModelPercentCadence rawValue)
     {
@@ -15909,7 +15909,7 @@ public class PriceModelEventOutputTest : TestBase
     {
         var model = new Subscriptions::PriceModelEventOutput
         {
-            Cadence = Subscriptions::PriceModelEventOutputCadence.Annual,
+            Cadence = Subscriptions::PriceModelEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -15951,7 +15951,7 @@ public class PriceModelEventOutputTest : TestBase
         };
 
         ApiEnum<string, Subscriptions::PriceModelEventOutputCadence> expectedCadence =
-            Subscriptions::PriceModelEventOutputCadence.Annual;
+            Subscriptions::PriceModelEventOutputCadence.OneTime;
         string expectedCurrency = "currency";
         Subscriptions::PriceModelEventOutputEventOutputConfig expectedEventOutputConfig = new()
         {
@@ -16025,7 +16025,7 @@ public class PriceModelEventOutputTest : TestBase
     {
         var model = new Subscriptions::PriceModelEventOutput
         {
-            Cadence = Subscriptions::PriceModelEventOutputCadence.Annual,
+            Cadence = Subscriptions::PriceModelEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16080,7 +16080,7 @@ public class PriceModelEventOutputTest : TestBase
     {
         var model = new Subscriptions::PriceModelEventOutput
         {
-            Cadence = Subscriptions::PriceModelEventOutputCadence.Annual,
+            Cadence = Subscriptions::PriceModelEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16129,7 +16129,7 @@ public class PriceModelEventOutputTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, Subscriptions::PriceModelEventOutputCadence> expectedCadence =
-            Subscriptions::PriceModelEventOutputCadence.Annual;
+            Subscriptions::PriceModelEventOutputCadence.OneTime;
         string expectedCurrency = "currency";
         Subscriptions::PriceModelEventOutputEventOutputConfig expectedEventOutputConfig = new()
         {
@@ -16206,7 +16206,7 @@ public class PriceModelEventOutputTest : TestBase
     {
         var model = new Subscriptions::PriceModelEventOutput
         {
-            Cadence = Subscriptions::PriceModelEventOutputCadence.Annual,
+            Cadence = Subscriptions::PriceModelEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16255,7 +16255,7 @@ public class PriceModelEventOutputTest : TestBase
     {
         var model = new Subscriptions::PriceModelEventOutput
         {
-            Cadence = Subscriptions::PriceModelEventOutputCadence.Annual,
+            Cadence = Subscriptions::PriceModelEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16298,7 +16298,7 @@ public class PriceModelEventOutputTest : TestBase
     {
         var model = new Subscriptions::PriceModelEventOutput
         {
-            Cadence = Subscriptions::PriceModelEventOutputCadence.Annual,
+            Cadence = Subscriptions::PriceModelEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16318,7 +16318,7 @@ public class PriceModelEventOutputTest : TestBase
     {
         var model = new Subscriptions::PriceModelEventOutput
         {
-            Cadence = Subscriptions::PriceModelEventOutputCadence.Annual,
+            Cadence = Subscriptions::PriceModelEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16374,7 +16374,7 @@ public class PriceModelEventOutputTest : TestBase
     {
         var model = new Subscriptions::PriceModelEventOutput
         {
-            Cadence = Subscriptions::PriceModelEventOutputCadence.Annual,
+            Cadence = Subscriptions::PriceModelEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16407,7 +16407,7 @@ public class PriceModelEventOutputTest : TestBase
     {
         var model = new Subscriptions::PriceModelEventOutput
         {
-            Cadence = Subscriptions::PriceModelEventOutputCadence.Annual,
+            Cadence = Subscriptions::PriceModelEventOutputCadence.OneTime,
             Currency = "currency",
             EventOutputConfig = new()
             {
@@ -16457,11 +16457,11 @@ public class PriceModelEventOutputTest : TestBase
 public class PriceModelEventOutputCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::PriceModelEventOutputCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelEventOutputCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelEventOutputCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelEventOutputCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelEventOutputCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelEventOutputCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelEventOutputCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelEventOutputCadence.Annual)]
     [InlineData(Subscriptions::PriceModelEventOutputCadence.Custom)]
     public void Validation_Works(Subscriptions::PriceModelEventOutputCadence rawValue)
     {
@@ -16482,11 +16482,11 @@ public class PriceModelEventOutputCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::PriceModelEventOutputCadence.Annual)]
-    [InlineData(Subscriptions::PriceModelEventOutputCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelEventOutputCadence.OneTime)]
     [InlineData(Subscriptions::PriceModelEventOutputCadence.Monthly)]
     [InlineData(Subscriptions::PriceModelEventOutputCadence.Quarterly)]
-    [InlineData(Subscriptions::PriceModelEventOutputCadence.OneTime)]
+    [InlineData(Subscriptions::PriceModelEventOutputCadence.SemiAnnual)]
+    [InlineData(Subscriptions::PriceModelEventOutputCadence.Annual)]
     [InlineData(Subscriptions::PriceModelEventOutputCadence.Custom)]
     public void SerializationRoundtrip_Works(Subscriptions::PriceModelEventOutputCadence rawValue)
     {

@@ -13,7 +13,7 @@ public class NewFloatingMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewFloatingMatrixWithDisplayNamePrice
         {
-            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
@@ -63,7 +63,7 @@ public class NewFloatingMatrixWithDisplayNamePriceTest : TestBase
         };
 
         ApiEnum<string, NewFloatingMatrixWithDisplayNamePriceCadence> expectedCadence =
-            NewFloatingMatrixWithDisplayNamePriceCadence.Annual;
+            NewFloatingMatrixWithDisplayNamePriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         MatrixWithDisplayNameConfig expectedMatrixWithDisplayNameConfig = new()
@@ -145,7 +145,7 @@ public class NewFloatingMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewFloatingMatrixWithDisplayNamePrice
         {
-            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
@@ -208,7 +208,7 @@ public class NewFloatingMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewFloatingMatrixWithDisplayNamePrice
         {
-            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
@@ -265,7 +265,7 @@ public class NewFloatingMatrixWithDisplayNamePriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewFloatingMatrixWithDisplayNamePriceCadence> expectedCadence =
-            NewFloatingMatrixWithDisplayNamePriceCadence.Annual;
+            NewFloatingMatrixWithDisplayNamePriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         MatrixWithDisplayNameConfig expectedMatrixWithDisplayNameConfig = new()
@@ -350,7 +350,7 @@ public class NewFloatingMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewFloatingMatrixWithDisplayNamePrice
         {
-            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
@@ -407,7 +407,7 @@ public class NewFloatingMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewFloatingMatrixWithDisplayNamePrice
         {
-            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
@@ -458,7 +458,7 @@ public class NewFloatingMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewFloatingMatrixWithDisplayNamePrice
         {
-            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
@@ -486,7 +486,7 @@ public class NewFloatingMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewFloatingMatrixWithDisplayNamePrice
         {
-            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
@@ -550,7 +550,7 @@ public class NewFloatingMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewFloatingMatrixWithDisplayNamePrice
         {
-            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
@@ -591,7 +591,7 @@ public class NewFloatingMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewFloatingMatrixWithDisplayNamePrice
         {
-            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
@@ -649,11 +649,11 @@ public class NewFloatingMatrixWithDisplayNamePriceTest : TestBase
 public class NewFloatingMatrixWithDisplayNamePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.Annual)]
-    [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.OneTime)]
     [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.Monthly)]
     [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.Quarterly)]
-    [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.OneTime)]
+    [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.Annual)]
     [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.Custom)]
     public void Validation_Works(NewFloatingMatrixWithDisplayNamePriceCadence rawValue)
     {
@@ -674,11 +674,11 @@ public class NewFloatingMatrixWithDisplayNamePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.Annual)]
-    [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.OneTime)]
     [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.Monthly)]
     [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.Quarterly)]
-    [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.OneTime)]
+    [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.Annual)]
     [InlineData(NewFloatingMatrixWithDisplayNamePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewFloatingMatrixWithDisplayNamePriceCadence rawValue)
     {

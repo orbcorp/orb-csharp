@@ -14,7 +14,7 @@ public class NewSubscriptionMinimumCompositePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMinimumCompositePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType =
@@ -56,7 +56,7 @@ public class NewSubscriptionMinimumCompositePriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionMinimumCompositePriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::MinimumCompositeConfig expectedMinimumCompositeConfig = new()
         {
@@ -135,7 +135,7 @@ public class NewSubscriptionMinimumCompositePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMinimumCompositePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType =
@@ -189,7 +189,7 @@ public class NewSubscriptionMinimumCompositePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMinimumCompositePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType =
@@ -239,7 +239,7 @@ public class NewSubscriptionMinimumCompositePriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionMinimumCompositePriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::MinimumCompositeConfig expectedMinimumCompositeConfig = new()
         {
@@ -321,7 +321,7 @@ public class NewSubscriptionMinimumCompositePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMinimumCompositePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType =
@@ -368,7 +368,7 @@ public class NewSubscriptionMinimumCompositePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMinimumCompositePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType =
@@ -411,7 +411,7 @@ public class NewSubscriptionMinimumCompositePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMinimumCompositePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType =
@@ -427,7 +427,7 @@ public class NewSubscriptionMinimumCompositePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMinimumCompositePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType =
@@ -485,7 +485,7 @@ public class NewSubscriptionMinimumCompositePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMinimumCompositePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType =
@@ -516,7 +516,7 @@ public class NewSubscriptionMinimumCompositePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMinimumCompositePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType =
@@ -564,11 +564,11 @@ public class NewSubscriptionMinimumCompositePriceTest : TestBase
 public class NewSubscriptionMinimumCompositePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Custom)]
     public void Validation_Works(
         Subscriptions::NewSubscriptionMinimumCompositePriceCadence rawValue
@@ -592,11 +592,11 @@ public class NewSubscriptionMinimumCompositePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionMinimumCompositePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionMinimumCompositePriceCadence rawValue

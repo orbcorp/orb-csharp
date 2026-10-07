@@ -351,11 +351,11 @@ class NewFloatingThresholdTotalAmountPriceFromRaw
 [JsonConverter(typeof(NewFloatingThresholdTotalAmountPriceCadenceConverter))]
 public enum NewFloatingThresholdTotalAmountPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -370,11 +370,11 @@ sealed class NewFloatingThresholdTotalAmountPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewFloatingThresholdTotalAmountPriceCadence.Annual,
-            "semi_annual" => NewFloatingThresholdTotalAmountPriceCadence.SemiAnnual,
+            "one_time" => NewFloatingThresholdTotalAmountPriceCadence.OneTime,
             "monthly" => NewFloatingThresholdTotalAmountPriceCadence.Monthly,
             "quarterly" => NewFloatingThresholdTotalAmountPriceCadence.Quarterly,
-            "one_time" => NewFloatingThresholdTotalAmountPriceCadence.OneTime,
+            "semi_annual" => NewFloatingThresholdTotalAmountPriceCadence.SemiAnnual,
+            "annual" => NewFloatingThresholdTotalAmountPriceCadence.Annual,
             "custom" => NewFloatingThresholdTotalAmountPriceCadence.Custom,
             _ => (NewFloatingThresholdTotalAmountPriceCadence)(-1),
         };
@@ -390,11 +390,11 @@ sealed class NewFloatingThresholdTotalAmountPriceCadenceConverter
             writer,
             value switch
             {
-                NewFloatingThresholdTotalAmountPriceCadence.Annual => "annual",
-                NewFloatingThresholdTotalAmountPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingThresholdTotalAmountPriceCadence.OneTime => "one_time",
                 NewFloatingThresholdTotalAmountPriceCadence.Monthly => "monthly",
                 NewFloatingThresholdTotalAmountPriceCadence.Quarterly => "quarterly",
-                NewFloatingThresholdTotalAmountPriceCadence.OneTime => "one_time",
+                NewFloatingThresholdTotalAmountPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingThresholdTotalAmountPriceCadence.Annual => "annual",
                 NewFloatingThresholdTotalAmountPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

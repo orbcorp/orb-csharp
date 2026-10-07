@@ -1994,11 +1994,11 @@ class LicenseAllocationPriceFromRaw : IFromRawJson<LicenseAllocationPrice>
 [JsonConverter(typeof(CadenceConverter))]
 public enum Cadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -2012,11 +2012,11 @@ sealed class CadenceConverter : JsonConverter<Cadence>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => Cadence.Annual,
-            "semi_annual" => Cadence.SemiAnnual,
+            "one_time" => Cadence.OneTime,
             "monthly" => Cadence.Monthly,
             "quarterly" => Cadence.Quarterly,
-            "one_time" => Cadence.OneTime,
+            "semi_annual" => Cadence.SemiAnnual,
+            "annual" => Cadence.Annual,
             "custom" => Cadence.Custom,
             _ => (Cadence)(-1),
         };
@@ -2028,11 +2028,11 @@ sealed class CadenceConverter : JsonConverter<Cadence>
             writer,
             value switch
             {
-                Cadence.Annual => "annual",
-                Cadence.SemiAnnual => "semi_annual",
+                Cadence.OneTime => "one_time",
                 Cadence.Monthly => "monthly",
                 Cadence.Quarterly => "quarterly",
-                Cadence.OneTime => "one_time",
+                Cadence.SemiAnnual => "semi_annual",
+                Cadence.Annual => "annual",
                 Cadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -6061,11 +6061,11 @@ class BulkWithFiltersConfigTierFromRaw : IFromRawJson<BulkWithFiltersConfigTier>
 [JsonConverter(typeof(BulkWithFiltersCadenceConverter))]
 public enum BulkWithFiltersCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -6079,11 +6079,11 @@ sealed class BulkWithFiltersCadenceConverter : JsonConverter<BulkWithFiltersCade
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => BulkWithFiltersCadence.Annual,
-            "semi_annual" => BulkWithFiltersCadence.SemiAnnual,
+            "one_time" => BulkWithFiltersCadence.OneTime,
             "monthly" => BulkWithFiltersCadence.Monthly,
             "quarterly" => BulkWithFiltersCadence.Quarterly,
-            "one_time" => BulkWithFiltersCadence.OneTime,
+            "semi_annual" => BulkWithFiltersCadence.SemiAnnual,
+            "annual" => BulkWithFiltersCadence.Annual,
             "custom" => BulkWithFiltersCadence.Custom,
             _ => (BulkWithFiltersCadence)(-1),
         };
@@ -6099,11 +6099,11 @@ sealed class BulkWithFiltersCadenceConverter : JsonConverter<BulkWithFiltersCade
             writer,
             value switch
             {
-                BulkWithFiltersCadence.Annual => "annual",
-                BulkWithFiltersCadence.SemiAnnual => "semi_annual",
+                BulkWithFiltersCadence.OneTime => "one_time",
                 BulkWithFiltersCadence.Monthly => "monthly",
                 BulkWithFiltersCadence.Quarterly => "quarterly",
-                BulkWithFiltersCadence.OneTime => "one_time",
+                BulkWithFiltersCadence.SemiAnnual => "semi_annual",
+                BulkWithFiltersCadence.Annual => "annual",
                 BulkWithFiltersCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -6767,11 +6767,11 @@ class GroupedTieredMatrixFromRaw : IFromRawJson<GroupedTieredMatrix>
 [JsonConverter(typeof(GroupedTieredMatrixCadenceConverter))]
 public enum GroupedTieredMatrixCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -6785,11 +6785,11 @@ sealed class GroupedTieredMatrixCadenceConverter : JsonConverter<GroupedTieredMa
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => GroupedTieredMatrixCadence.Annual,
-            "semi_annual" => GroupedTieredMatrixCadence.SemiAnnual,
+            "one_time" => GroupedTieredMatrixCadence.OneTime,
             "monthly" => GroupedTieredMatrixCadence.Monthly,
             "quarterly" => GroupedTieredMatrixCadence.Quarterly,
-            "one_time" => GroupedTieredMatrixCadence.OneTime,
+            "semi_annual" => GroupedTieredMatrixCadence.SemiAnnual,
+            "annual" => GroupedTieredMatrixCadence.Annual,
             "custom" => GroupedTieredMatrixCadence.Custom,
             _ => (GroupedTieredMatrixCadence)(-1),
         };
@@ -6805,11 +6805,11 @@ sealed class GroupedTieredMatrixCadenceConverter : JsonConverter<GroupedTieredMa
             writer,
             value switch
             {
-                GroupedTieredMatrixCadence.Annual => "annual",
-                GroupedTieredMatrixCadence.SemiAnnual => "semi_annual",
+                GroupedTieredMatrixCadence.OneTime => "one_time",
                 GroupedTieredMatrixCadence.Monthly => "monthly",
                 GroupedTieredMatrixCadence.Quarterly => "quarterly",
-                GroupedTieredMatrixCadence.OneTime => "one_time",
+                GroupedTieredMatrixCadence.SemiAnnual => "semi_annual",
+                GroupedTieredMatrixCadence.Annual => "annual",
                 GroupedTieredMatrixCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -7673,11 +7673,11 @@ class TieredMatrixWithAllocationFromRaw : IFromRawJson<TieredMatrixWithAllocatio
 [JsonConverter(typeof(TieredMatrixWithAllocationCadenceConverter))]
 public enum TieredMatrixWithAllocationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -7692,11 +7692,11 @@ sealed class TieredMatrixWithAllocationCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => TieredMatrixWithAllocationCadence.Annual,
-            "semi_annual" => TieredMatrixWithAllocationCadence.SemiAnnual,
+            "one_time" => TieredMatrixWithAllocationCadence.OneTime,
             "monthly" => TieredMatrixWithAllocationCadence.Monthly,
             "quarterly" => TieredMatrixWithAllocationCadence.Quarterly,
-            "one_time" => TieredMatrixWithAllocationCadence.OneTime,
+            "semi_annual" => TieredMatrixWithAllocationCadence.SemiAnnual,
+            "annual" => TieredMatrixWithAllocationCadence.Annual,
             "custom" => TieredMatrixWithAllocationCadence.Custom,
             _ => (TieredMatrixWithAllocationCadence)(-1),
         };
@@ -7712,11 +7712,11 @@ sealed class TieredMatrixWithAllocationCadenceConverter
             writer,
             value switch
             {
-                TieredMatrixWithAllocationCadence.Annual => "annual",
-                TieredMatrixWithAllocationCadence.SemiAnnual => "semi_annual",
+                TieredMatrixWithAllocationCadence.OneTime => "one_time",
                 TieredMatrixWithAllocationCadence.Monthly => "monthly",
                 TieredMatrixWithAllocationCadence.Quarterly => "quarterly",
-                TieredMatrixWithAllocationCadence.OneTime => "one_time",
+                TieredMatrixWithAllocationCadence.SemiAnnual => "semi_annual",
+                TieredMatrixWithAllocationCadence.Annual => "annual",
                 TieredMatrixWithAllocationCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -8619,11 +8619,11 @@ class MatrixWithThresholdDiscountsFromRaw : IFromRawJson<MatrixWithThresholdDisc
 [JsonConverter(typeof(MatrixWithThresholdDiscountsCadenceConverter))]
 public enum MatrixWithThresholdDiscountsCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -8638,11 +8638,11 @@ sealed class MatrixWithThresholdDiscountsCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => MatrixWithThresholdDiscountsCadence.Annual,
-            "semi_annual" => MatrixWithThresholdDiscountsCadence.SemiAnnual,
+            "one_time" => MatrixWithThresholdDiscountsCadence.OneTime,
             "monthly" => MatrixWithThresholdDiscountsCadence.Monthly,
             "quarterly" => MatrixWithThresholdDiscountsCadence.Quarterly,
-            "one_time" => MatrixWithThresholdDiscountsCadence.OneTime,
+            "semi_annual" => MatrixWithThresholdDiscountsCadence.SemiAnnual,
+            "annual" => MatrixWithThresholdDiscountsCadence.Annual,
             "custom" => MatrixWithThresholdDiscountsCadence.Custom,
             _ => (MatrixWithThresholdDiscountsCadence)(-1),
         };
@@ -8658,11 +8658,11 @@ sealed class MatrixWithThresholdDiscountsCadenceConverter
             writer,
             value switch
             {
-                MatrixWithThresholdDiscountsCadence.Annual => "annual",
-                MatrixWithThresholdDiscountsCadence.SemiAnnual => "semi_annual",
+                MatrixWithThresholdDiscountsCadence.OneTime => "one_time",
                 MatrixWithThresholdDiscountsCadence.Monthly => "monthly",
                 MatrixWithThresholdDiscountsCadence.Quarterly => "quarterly",
-                MatrixWithThresholdDiscountsCadence.OneTime => "one_time",
+                MatrixWithThresholdDiscountsCadence.SemiAnnual => "semi_annual",
+                MatrixWithThresholdDiscountsCadence.Annual => "annual",
                 MatrixWithThresholdDiscountsCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -9663,11 +9663,11 @@ class TieredWithProrationFromRaw : IFromRawJson<TieredWithProration>
 [JsonConverter(typeof(TieredWithProrationCadenceConverter))]
 public enum TieredWithProrationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -9681,11 +9681,11 @@ sealed class TieredWithProrationCadenceConverter : JsonConverter<TieredWithProra
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => TieredWithProrationCadence.Annual,
-            "semi_annual" => TieredWithProrationCadence.SemiAnnual,
+            "one_time" => TieredWithProrationCadence.OneTime,
             "monthly" => TieredWithProrationCadence.Monthly,
             "quarterly" => TieredWithProrationCadence.Quarterly,
-            "one_time" => TieredWithProrationCadence.OneTime,
+            "semi_annual" => TieredWithProrationCadence.SemiAnnual,
+            "annual" => TieredWithProrationCadence.Annual,
             "custom" => TieredWithProrationCadence.Custom,
             _ => (TieredWithProrationCadence)(-1),
         };
@@ -9701,11 +9701,11 @@ sealed class TieredWithProrationCadenceConverter : JsonConverter<TieredWithProra
             writer,
             value switch
             {
-                TieredWithProrationCadence.Annual => "annual",
-                TieredWithProrationCadence.SemiAnnual => "semi_annual",
+                TieredWithProrationCadence.OneTime => "one_time",
                 TieredWithProrationCadence.Monthly => "monthly",
                 TieredWithProrationCadence.Quarterly => "quarterly",
-                TieredWithProrationCadence.OneTime => "one_time",
+                TieredWithProrationCadence.SemiAnnual => "semi_annual",
+                TieredWithProrationCadence.Annual => "annual",
                 TieredWithProrationCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -10537,11 +10537,11 @@ class GroupedWithMinMaxThresholdsFromRaw : IFromRawJson<GroupedWithMinMaxThresho
 [JsonConverter(typeof(GroupedWithMinMaxThresholdsCadenceConverter))]
 public enum GroupedWithMinMaxThresholdsCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -10556,11 +10556,11 @@ sealed class GroupedWithMinMaxThresholdsCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => GroupedWithMinMaxThresholdsCadence.Annual,
-            "semi_annual" => GroupedWithMinMaxThresholdsCadence.SemiAnnual,
+            "one_time" => GroupedWithMinMaxThresholdsCadence.OneTime,
             "monthly" => GroupedWithMinMaxThresholdsCadence.Monthly,
             "quarterly" => GroupedWithMinMaxThresholdsCadence.Quarterly,
-            "one_time" => GroupedWithMinMaxThresholdsCadence.OneTime,
+            "semi_annual" => GroupedWithMinMaxThresholdsCadence.SemiAnnual,
+            "annual" => GroupedWithMinMaxThresholdsCadence.Annual,
             "custom" => GroupedWithMinMaxThresholdsCadence.Custom,
             _ => (GroupedWithMinMaxThresholdsCadence)(-1),
         };
@@ -10576,11 +10576,11 @@ sealed class GroupedWithMinMaxThresholdsCadenceConverter
             writer,
             value switch
             {
-                GroupedWithMinMaxThresholdsCadence.Annual => "annual",
-                GroupedWithMinMaxThresholdsCadence.SemiAnnual => "semi_annual",
+                GroupedWithMinMaxThresholdsCadence.OneTime => "one_time",
                 GroupedWithMinMaxThresholdsCadence.Monthly => "monthly",
                 GroupedWithMinMaxThresholdsCadence.Quarterly => "quarterly",
-                GroupedWithMinMaxThresholdsCadence.OneTime => "one_time",
+                GroupedWithMinMaxThresholdsCadence.SemiAnnual => "semi_annual",
+                GroupedWithMinMaxThresholdsCadence.Annual => "annual",
                 GroupedWithMinMaxThresholdsCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -11359,11 +11359,11 @@ class CumulativeGroupedAllocationFromRaw : IFromRawJson<CumulativeGroupedAllocat
 [JsonConverter(typeof(CumulativeGroupedAllocationCadenceConverter))]
 public enum CumulativeGroupedAllocationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -11378,11 +11378,11 @@ sealed class CumulativeGroupedAllocationCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => CumulativeGroupedAllocationCadence.Annual,
-            "semi_annual" => CumulativeGroupedAllocationCadence.SemiAnnual,
+            "one_time" => CumulativeGroupedAllocationCadence.OneTime,
             "monthly" => CumulativeGroupedAllocationCadence.Monthly,
             "quarterly" => CumulativeGroupedAllocationCadence.Quarterly,
-            "one_time" => CumulativeGroupedAllocationCadence.OneTime,
+            "semi_annual" => CumulativeGroupedAllocationCadence.SemiAnnual,
+            "annual" => CumulativeGroupedAllocationCadence.Annual,
             "custom" => CumulativeGroupedAllocationCadence.Custom,
             _ => (CumulativeGroupedAllocationCadence)(-1),
         };
@@ -11398,11 +11398,11 @@ sealed class CumulativeGroupedAllocationCadenceConverter
             writer,
             value switch
             {
-                CumulativeGroupedAllocationCadence.Annual => "annual",
-                CumulativeGroupedAllocationCadence.SemiAnnual => "semi_annual",
+                CumulativeGroupedAllocationCadence.OneTime => "one_time",
                 CumulativeGroupedAllocationCadence.Monthly => "monthly",
                 CumulativeGroupedAllocationCadence.Quarterly => "quarterly",
-                CumulativeGroupedAllocationCadence.OneTime => "one_time",
+                CumulativeGroupedAllocationCadence.SemiAnnual => "semi_annual",
+                CumulativeGroupedAllocationCadence.Annual => "annual",
                 CumulativeGroupedAllocationCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -12179,11 +12179,11 @@ class DailyCreditAllowanceFromRaw : IFromRawJson<DailyCreditAllowance>
 [JsonConverter(typeof(DailyCreditAllowanceCadenceConverter))]
 public enum DailyCreditAllowanceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -12197,11 +12197,11 @@ sealed class DailyCreditAllowanceCadenceConverter : JsonConverter<DailyCreditAll
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => DailyCreditAllowanceCadence.Annual,
-            "semi_annual" => DailyCreditAllowanceCadence.SemiAnnual,
+            "one_time" => DailyCreditAllowanceCadence.OneTime,
             "monthly" => DailyCreditAllowanceCadence.Monthly,
             "quarterly" => DailyCreditAllowanceCadence.Quarterly,
-            "one_time" => DailyCreditAllowanceCadence.OneTime,
+            "semi_annual" => DailyCreditAllowanceCadence.SemiAnnual,
+            "annual" => DailyCreditAllowanceCadence.Annual,
             "custom" => DailyCreditAllowanceCadence.Custom,
             _ => (DailyCreditAllowanceCadence)(-1),
         };
@@ -12217,11 +12217,11 @@ sealed class DailyCreditAllowanceCadenceConverter : JsonConverter<DailyCreditAll
             writer,
             value switch
             {
-                DailyCreditAllowanceCadence.Annual => "annual",
-                DailyCreditAllowanceCadence.SemiAnnual => "semi_annual",
+                DailyCreditAllowanceCadence.OneTime => "one_time",
                 DailyCreditAllowanceCadence.Monthly => "monthly",
                 DailyCreditAllowanceCadence.Quarterly => "quarterly",
-                DailyCreditAllowanceCadence.OneTime => "one_time",
+                DailyCreditAllowanceCadence.SemiAnnual => "semi_annual",
+                DailyCreditAllowanceCadence.Annual => "annual",
                 DailyCreditAllowanceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -13117,11 +13117,11 @@ class MeteredAllowanceFromRaw : IFromRawJson<MeteredAllowance>
 [JsonConverter(typeof(MeteredAllowanceCadenceConverter))]
 public enum MeteredAllowanceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -13135,11 +13135,11 @@ sealed class MeteredAllowanceCadenceConverter : JsonConverter<MeteredAllowanceCa
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => MeteredAllowanceCadence.Annual,
-            "semi_annual" => MeteredAllowanceCadence.SemiAnnual,
+            "one_time" => MeteredAllowanceCadence.OneTime,
             "monthly" => MeteredAllowanceCadence.Monthly,
             "quarterly" => MeteredAllowanceCadence.Quarterly,
-            "one_time" => MeteredAllowanceCadence.OneTime,
+            "semi_annual" => MeteredAllowanceCadence.SemiAnnual,
+            "annual" => MeteredAllowanceCadence.Annual,
             "custom" => MeteredAllowanceCadence.Custom,
             _ => (MeteredAllowanceCadence)(-1),
         };
@@ -13155,11 +13155,11 @@ sealed class MeteredAllowanceCadenceConverter : JsonConverter<MeteredAllowanceCa
             writer,
             value switch
             {
-                MeteredAllowanceCadence.Annual => "annual",
-                MeteredAllowanceCadence.SemiAnnual => "semi_annual",
+                MeteredAllowanceCadence.OneTime => "one_time",
                 MeteredAllowanceCadence.Monthly => "monthly",
                 MeteredAllowanceCadence.Quarterly => "quarterly",
-                MeteredAllowanceCadence.OneTime => "one_time",
+                MeteredAllowanceCadence.SemiAnnual => "semi_annual",
+                MeteredAllowanceCadence.Annual => "annual",
                 MeteredAllowanceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -13966,11 +13966,11 @@ class PercentFromRaw : IFromRawJson<Percent>
 [JsonConverter(typeof(PercentCadenceConverter))]
 public enum PercentCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -13984,11 +13984,11 @@ sealed class PercentCadenceConverter : JsonConverter<PercentCadence>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => PercentCadence.Annual,
-            "semi_annual" => PercentCadence.SemiAnnual,
+            "one_time" => PercentCadence.OneTime,
             "monthly" => PercentCadence.Monthly,
             "quarterly" => PercentCadence.Quarterly,
-            "one_time" => PercentCadence.OneTime,
+            "semi_annual" => PercentCadence.SemiAnnual,
+            "annual" => PercentCadence.Annual,
             "custom" => PercentCadence.Custom,
             _ => (PercentCadence)(-1),
         };
@@ -14004,11 +14004,11 @@ sealed class PercentCadenceConverter : JsonConverter<PercentCadence>
             writer,
             value switch
             {
-                PercentCadence.Annual => "annual",
-                PercentCadence.SemiAnnual => "semi_annual",
+                PercentCadence.OneTime => "one_time",
                 PercentCadence.Monthly => "monthly",
                 PercentCadence.Quarterly => "quarterly",
-                PercentCadence.OneTime => "one_time",
+                PercentCadence.SemiAnnual => "semi_annual",
+                PercentCadence.Annual => "annual",
                 PercentCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -14784,11 +14784,11 @@ class EventOutputFromRaw : IFromRawJson<EventOutput>
 [JsonConverter(typeof(EventOutputCadenceConverter))]
 public enum EventOutputCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -14802,11 +14802,11 @@ sealed class EventOutputCadenceConverter : JsonConverter<EventOutputCadence>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => EventOutputCadence.Annual,
-            "semi_annual" => EventOutputCadence.SemiAnnual,
+            "one_time" => EventOutputCadence.OneTime,
             "monthly" => EventOutputCadence.Monthly,
             "quarterly" => EventOutputCadence.Quarterly,
-            "one_time" => EventOutputCadence.OneTime,
+            "semi_annual" => EventOutputCadence.SemiAnnual,
+            "annual" => EventOutputCadence.Annual,
             "custom" => EventOutputCadence.Custom,
             _ => (EventOutputCadence)(-1),
         };
@@ -14822,11 +14822,11 @@ sealed class EventOutputCadenceConverter : JsonConverter<EventOutputCadence>
             writer,
             value switch
             {
-                EventOutputCadence.Annual => "annual",
-                EventOutputCadence.SemiAnnual => "semi_annual",
+                EventOutputCadence.OneTime => "one_time",
                 EventOutputCadence.Monthly => "monthly",
                 EventOutputCadence.Quarterly => "quarterly",
-                EventOutputCadence.OneTime => "one_time",
+                EventOutputCadence.SemiAnnual => "semi_annual",
+                EventOutputCadence.Annual => "annual",
                 EventOutputCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -17235,11 +17235,11 @@ class ReplacePriceLicenseAllocationPriceFromRaw : IFromRawJson<ReplacePriceLicen
 [JsonConverter(typeof(ReplacePriceLicenseAllocationPriceCadenceConverter))]
 public enum ReplacePriceLicenseAllocationPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -17254,11 +17254,11 @@ sealed class ReplacePriceLicenseAllocationPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => ReplacePriceLicenseAllocationPriceCadence.Annual,
-            "semi_annual" => ReplacePriceLicenseAllocationPriceCadence.SemiAnnual,
+            "one_time" => ReplacePriceLicenseAllocationPriceCadence.OneTime,
             "monthly" => ReplacePriceLicenseAllocationPriceCadence.Monthly,
             "quarterly" => ReplacePriceLicenseAllocationPriceCadence.Quarterly,
-            "one_time" => ReplacePriceLicenseAllocationPriceCadence.OneTime,
+            "semi_annual" => ReplacePriceLicenseAllocationPriceCadence.SemiAnnual,
+            "annual" => ReplacePriceLicenseAllocationPriceCadence.Annual,
             "custom" => ReplacePriceLicenseAllocationPriceCadence.Custom,
             _ => (ReplacePriceLicenseAllocationPriceCadence)(-1),
         };
@@ -17274,11 +17274,11 @@ sealed class ReplacePriceLicenseAllocationPriceCadenceConverter
             writer,
             value switch
             {
-                ReplacePriceLicenseAllocationPriceCadence.Annual => "annual",
-                ReplacePriceLicenseAllocationPriceCadence.SemiAnnual => "semi_annual",
+                ReplacePriceLicenseAllocationPriceCadence.OneTime => "one_time",
                 ReplacePriceLicenseAllocationPriceCadence.Monthly => "monthly",
                 ReplacePriceLicenseAllocationPriceCadence.Quarterly => "quarterly",
-                ReplacePriceLicenseAllocationPriceCadence.OneTime => "one_time",
+                ReplacePriceLicenseAllocationPriceCadence.SemiAnnual => "semi_annual",
+                ReplacePriceLicenseAllocationPriceCadence.Annual => "annual",
                 ReplacePriceLicenseAllocationPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -21483,11 +21483,11 @@ class ReplacePricePriceBulkWithFiltersBulkWithFiltersConfigTierFromRaw
 [JsonConverter(typeof(ReplacePricePriceBulkWithFiltersCadenceConverter))]
 public enum ReplacePricePriceBulkWithFiltersCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -21502,11 +21502,11 @@ sealed class ReplacePricePriceBulkWithFiltersCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => ReplacePricePriceBulkWithFiltersCadence.Annual,
-            "semi_annual" => ReplacePricePriceBulkWithFiltersCadence.SemiAnnual,
+            "one_time" => ReplacePricePriceBulkWithFiltersCadence.OneTime,
             "monthly" => ReplacePricePriceBulkWithFiltersCadence.Monthly,
             "quarterly" => ReplacePricePriceBulkWithFiltersCadence.Quarterly,
-            "one_time" => ReplacePricePriceBulkWithFiltersCadence.OneTime,
+            "semi_annual" => ReplacePricePriceBulkWithFiltersCadence.SemiAnnual,
+            "annual" => ReplacePricePriceBulkWithFiltersCadence.Annual,
             "custom" => ReplacePricePriceBulkWithFiltersCadence.Custom,
             _ => (ReplacePricePriceBulkWithFiltersCadence)(-1),
         };
@@ -21522,11 +21522,11 @@ sealed class ReplacePricePriceBulkWithFiltersCadenceConverter
             writer,
             value switch
             {
-                ReplacePricePriceBulkWithFiltersCadence.Annual => "annual",
-                ReplacePricePriceBulkWithFiltersCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceBulkWithFiltersCadence.OneTime => "one_time",
                 ReplacePricePriceBulkWithFiltersCadence.Monthly => "monthly",
                 ReplacePricePriceBulkWithFiltersCadence.Quarterly => "quarterly",
-                ReplacePricePriceBulkWithFiltersCadence.OneTime => "one_time",
+                ReplacePricePriceBulkWithFiltersCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceBulkWithFiltersCadence.Annual => "annual",
                 ReplacePricePriceBulkWithFiltersCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -22199,11 +22199,11 @@ class ReplacePricePriceGroupedTieredMatrixFromRaw
 [JsonConverter(typeof(ReplacePricePriceGroupedTieredMatrixCadenceConverter))]
 public enum ReplacePricePriceGroupedTieredMatrixCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -22218,11 +22218,11 @@ sealed class ReplacePricePriceGroupedTieredMatrixCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => ReplacePricePriceGroupedTieredMatrixCadence.Annual,
-            "semi_annual" => ReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual,
+            "one_time" => ReplacePricePriceGroupedTieredMatrixCadence.OneTime,
             "monthly" => ReplacePricePriceGroupedTieredMatrixCadence.Monthly,
             "quarterly" => ReplacePricePriceGroupedTieredMatrixCadence.Quarterly,
-            "one_time" => ReplacePricePriceGroupedTieredMatrixCadence.OneTime,
+            "semi_annual" => ReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual,
+            "annual" => ReplacePricePriceGroupedTieredMatrixCadence.Annual,
             "custom" => ReplacePricePriceGroupedTieredMatrixCadence.Custom,
             _ => (ReplacePricePriceGroupedTieredMatrixCadence)(-1),
         };
@@ -22238,11 +22238,11 @@ sealed class ReplacePricePriceGroupedTieredMatrixCadenceConverter
             writer,
             value switch
             {
-                ReplacePricePriceGroupedTieredMatrixCadence.Annual => "annual",
-                ReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceGroupedTieredMatrixCadence.OneTime => "one_time",
                 ReplacePricePriceGroupedTieredMatrixCadence.Monthly => "monthly",
                 ReplacePricePriceGroupedTieredMatrixCadence.Quarterly => "quarterly",
-                ReplacePricePriceGroupedTieredMatrixCadence.OneTime => "one_time",
+                ReplacePricePriceGroupedTieredMatrixCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceGroupedTieredMatrixCadence.Annual => "annual",
                 ReplacePricePriceGroupedTieredMatrixCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -23133,11 +23133,11 @@ class ReplacePricePriceTieredMatrixWithAllocationFromRaw
 [JsonConverter(typeof(ReplacePricePriceTieredMatrixWithAllocationCadenceConverter))]
 public enum ReplacePricePriceTieredMatrixWithAllocationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -23152,11 +23152,11 @@ sealed class ReplacePricePriceTieredMatrixWithAllocationCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => ReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
-            "semi_annual" => ReplacePricePriceTieredMatrixWithAllocationCadence.SemiAnnual,
+            "one_time" => ReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
             "monthly" => ReplacePricePriceTieredMatrixWithAllocationCadence.Monthly,
             "quarterly" => ReplacePricePriceTieredMatrixWithAllocationCadence.Quarterly,
-            "one_time" => ReplacePricePriceTieredMatrixWithAllocationCadence.OneTime,
+            "semi_annual" => ReplacePricePriceTieredMatrixWithAllocationCadence.SemiAnnual,
+            "annual" => ReplacePricePriceTieredMatrixWithAllocationCadence.Annual,
             "custom" => ReplacePricePriceTieredMatrixWithAllocationCadence.Custom,
             _ => (ReplacePricePriceTieredMatrixWithAllocationCadence)(-1),
         };
@@ -23172,11 +23172,11 @@ sealed class ReplacePricePriceTieredMatrixWithAllocationCadenceConverter
             writer,
             value switch
             {
-                ReplacePricePriceTieredMatrixWithAllocationCadence.Annual => "annual",
-                ReplacePricePriceTieredMatrixWithAllocationCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceTieredMatrixWithAllocationCadence.OneTime => "one_time",
                 ReplacePricePriceTieredMatrixWithAllocationCadence.Monthly => "monthly",
                 ReplacePricePriceTieredMatrixWithAllocationCadence.Quarterly => "quarterly",
-                ReplacePricePriceTieredMatrixWithAllocationCadence.OneTime => "one_time",
+                ReplacePricePriceTieredMatrixWithAllocationCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceTieredMatrixWithAllocationCadence.Annual => "annual",
                 ReplacePricePriceTieredMatrixWithAllocationCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -24105,11 +24105,11 @@ class ReplacePricePriceMatrixWithThresholdDiscountsFromRaw
 [JsonConverter(typeof(ReplacePricePriceMatrixWithThresholdDiscountsCadenceConverter))]
 public enum ReplacePricePriceMatrixWithThresholdDiscountsCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -24124,11 +24124,11 @@ sealed class ReplacePricePriceMatrixWithThresholdDiscountsCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => ReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
-            "semi_annual" => ReplacePricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual,
+            "one_time" => ReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             "monthly" => ReplacePricePriceMatrixWithThresholdDiscountsCadence.Monthly,
             "quarterly" => ReplacePricePriceMatrixWithThresholdDiscountsCadence.Quarterly,
-            "one_time" => ReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime,
+            "semi_annual" => ReplacePricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual,
+            "annual" => ReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual,
             "custom" => ReplacePricePriceMatrixWithThresholdDiscountsCadence.Custom,
             _ => (ReplacePricePriceMatrixWithThresholdDiscountsCadence)(-1),
         };
@@ -24144,11 +24144,11 @@ sealed class ReplacePricePriceMatrixWithThresholdDiscountsCadenceConverter
             writer,
             value switch
             {
-                ReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual => "annual",
-                ReplacePricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime => "one_time",
                 ReplacePricePriceMatrixWithThresholdDiscountsCadence.Monthly => "monthly",
                 ReplacePricePriceMatrixWithThresholdDiscountsCadence.Quarterly => "quarterly",
-                ReplacePricePriceMatrixWithThresholdDiscountsCadence.OneTime => "one_time",
+                ReplacePricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceMatrixWithThresholdDiscountsCadence.Annual => "annual",
                 ReplacePricePriceMatrixWithThresholdDiscountsCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -25213,11 +25213,11 @@ class ReplacePricePriceTieredWithProrationFromRaw
 [JsonConverter(typeof(ReplacePricePriceTieredWithProrationCadenceConverter))]
 public enum ReplacePricePriceTieredWithProrationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -25232,11 +25232,11 @@ sealed class ReplacePricePriceTieredWithProrationCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => ReplacePricePriceTieredWithProrationCadence.Annual,
-            "semi_annual" => ReplacePricePriceTieredWithProrationCadence.SemiAnnual,
+            "one_time" => ReplacePricePriceTieredWithProrationCadence.OneTime,
             "monthly" => ReplacePricePriceTieredWithProrationCadence.Monthly,
             "quarterly" => ReplacePricePriceTieredWithProrationCadence.Quarterly,
-            "one_time" => ReplacePricePriceTieredWithProrationCadence.OneTime,
+            "semi_annual" => ReplacePricePriceTieredWithProrationCadence.SemiAnnual,
+            "annual" => ReplacePricePriceTieredWithProrationCadence.Annual,
             "custom" => ReplacePricePriceTieredWithProrationCadence.Custom,
             _ => (ReplacePricePriceTieredWithProrationCadence)(-1),
         };
@@ -25252,11 +25252,11 @@ sealed class ReplacePricePriceTieredWithProrationCadenceConverter
             writer,
             value switch
             {
-                ReplacePricePriceTieredWithProrationCadence.Annual => "annual",
-                ReplacePricePriceTieredWithProrationCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceTieredWithProrationCadence.OneTime => "one_time",
                 ReplacePricePriceTieredWithProrationCadence.Monthly => "monthly",
                 ReplacePricePriceTieredWithProrationCadence.Quarterly => "quarterly",
-                ReplacePricePriceTieredWithProrationCadence.OneTime => "one_time",
+                ReplacePricePriceTieredWithProrationCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceTieredWithProrationCadence.Annual => "annual",
                 ReplacePricePriceTieredWithProrationCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -26117,11 +26117,11 @@ class ReplacePricePriceGroupedWithMinMaxThresholdsFromRaw
 [JsonConverter(typeof(ReplacePricePriceGroupedWithMinMaxThresholdsCadenceConverter))]
 public enum ReplacePricePriceGroupedWithMinMaxThresholdsCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -26136,11 +26136,11 @@ sealed class ReplacePricePriceGroupedWithMinMaxThresholdsCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => ReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
-            "semi_annual" => ReplacePricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual,
+            "one_time" => ReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             "monthly" => ReplacePricePriceGroupedWithMinMaxThresholdsCadence.Monthly,
             "quarterly" => ReplacePricePriceGroupedWithMinMaxThresholdsCadence.Quarterly,
-            "one_time" => ReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
+            "semi_annual" => ReplacePricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual,
+            "annual" => ReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual,
             "custom" => ReplacePricePriceGroupedWithMinMaxThresholdsCadence.Custom,
             _ => (ReplacePricePriceGroupedWithMinMaxThresholdsCadence)(-1),
         };
@@ -26156,11 +26156,11 @@ sealed class ReplacePricePriceGroupedWithMinMaxThresholdsCadenceConverter
             writer,
             value switch
             {
-                ReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual => "annual",
-                ReplacePricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime => "one_time",
                 ReplacePricePriceGroupedWithMinMaxThresholdsCadence.Monthly => "monthly",
                 ReplacePricePriceGroupedWithMinMaxThresholdsCadence.Quarterly => "quarterly",
-                ReplacePricePriceGroupedWithMinMaxThresholdsCadence.OneTime => "one_time",
+                ReplacePricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceGroupedWithMinMaxThresholdsCadence.Annual => "annual",
                 ReplacePricePriceGroupedWithMinMaxThresholdsCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -26960,11 +26960,11 @@ class ReplacePricePriceCumulativeGroupedAllocationFromRaw
 [JsonConverter(typeof(ReplacePricePriceCumulativeGroupedAllocationCadenceConverter))]
 public enum ReplacePricePriceCumulativeGroupedAllocationCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -26979,11 +26979,11 @@ sealed class ReplacePricePriceCumulativeGroupedAllocationCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => ReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
-            "semi_annual" => ReplacePricePriceCumulativeGroupedAllocationCadence.SemiAnnual,
+            "one_time" => ReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
             "monthly" => ReplacePricePriceCumulativeGroupedAllocationCadence.Monthly,
             "quarterly" => ReplacePricePriceCumulativeGroupedAllocationCadence.Quarterly,
-            "one_time" => ReplacePricePriceCumulativeGroupedAllocationCadence.OneTime,
+            "semi_annual" => ReplacePricePriceCumulativeGroupedAllocationCadence.SemiAnnual,
+            "annual" => ReplacePricePriceCumulativeGroupedAllocationCadence.Annual,
             "custom" => ReplacePricePriceCumulativeGroupedAllocationCadence.Custom,
             _ => (ReplacePricePriceCumulativeGroupedAllocationCadence)(-1),
         };
@@ -26999,11 +26999,11 @@ sealed class ReplacePricePriceCumulativeGroupedAllocationCadenceConverter
             writer,
             value switch
             {
-                ReplacePricePriceCumulativeGroupedAllocationCadence.Annual => "annual",
-                ReplacePricePriceCumulativeGroupedAllocationCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceCumulativeGroupedAllocationCadence.OneTime => "one_time",
                 ReplacePricePriceCumulativeGroupedAllocationCadence.Monthly => "monthly",
                 ReplacePricePriceCumulativeGroupedAllocationCadence.Quarterly => "quarterly",
-                ReplacePricePriceCumulativeGroupedAllocationCadence.OneTime => "one_time",
+                ReplacePricePriceCumulativeGroupedAllocationCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceCumulativeGroupedAllocationCadence.Annual => "annual",
                 ReplacePricePriceCumulativeGroupedAllocationCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -27801,11 +27801,11 @@ class ReplacePricePriceDailyCreditAllowanceFromRaw
 [JsonConverter(typeof(ReplacePricePriceDailyCreditAllowanceCadenceConverter))]
 public enum ReplacePricePriceDailyCreditAllowanceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -27820,11 +27820,11 @@ sealed class ReplacePricePriceDailyCreditAllowanceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => ReplacePricePriceDailyCreditAllowanceCadence.Annual,
-            "semi_annual" => ReplacePricePriceDailyCreditAllowanceCadence.SemiAnnual,
+            "one_time" => ReplacePricePriceDailyCreditAllowanceCadence.OneTime,
             "monthly" => ReplacePricePriceDailyCreditAllowanceCadence.Monthly,
             "quarterly" => ReplacePricePriceDailyCreditAllowanceCadence.Quarterly,
-            "one_time" => ReplacePricePriceDailyCreditAllowanceCadence.OneTime,
+            "semi_annual" => ReplacePricePriceDailyCreditAllowanceCadence.SemiAnnual,
+            "annual" => ReplacePricePriceDailyCreditAllowanceCadence.Annual,
             "custom" => ReplacePricePriceDailyCreditAllowanceCadence.Custom,
             _ => (ReplacePricePriceDailyCreditAllowanceCadence)(-1),
         };
@@ -27840,11 +27840,11 @@ sealed class ReplacePricePriceDailyCreditAllowanceCadenceConverter
             writer,
             value switch
             {
-                ReplacePricePriceDailyCreditAllowanceCadence.Annual => "annual",
-                ReplacePricePriceDailyCreditAllowanceCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceDailyCreditAllowanceCadence.OneTime => "one_time",
                 ReplacePricePriceDailyCreditAllowanceCadence.Monthly => "monthly",
                 ReplacePricePriceDailyCreditAllowanceCadence.Quarterly => "quarterly",
-                ReplacePricePriceDailyCreditAllowanceCadence.OneTime => "one_time",
+                ReplacePricePriceDailyCreditAllowanceCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceDailyCreditAllowanceCadence.Annual => "annual",
                 ReplacePricePriceDailyCreditAllowanceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -28766,11 +28766,11 @@ class ReplacePricePriceMeteredAllowanceFromRaw : IFromRawJson<ReplacePricePriceM
 [JsonConverter(typeof(ReplacePricePriceMeteredAllowanceCadenceConverter))]
 public enum ReplacePricePriceMeteredAllowanceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -28785,11 +28785,11 @@ sealed class ReplacePricePriceMeteredAllowanceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => ReplacePricePriceMeteredAllowanceCadence.Annual,
-            "semi_annual" => ReplacePricePriceMeteredAllowanceCadence.SemiAnnual,
+            "one_time" => ReplacePricePriceMeteredAllowanceCadence.OneTime,
             "monthly" => ReplacePricePriceMeteredAllowanceCadence.Monthly,
             "quarterly" => ReplacePricePriceMeteredAllowanceCadence.Quarterly,
-            "one_time" => ReplacePricePriceMeteredAllowanceCadence.OneTime,
+            "semi_annual" => ReplacePricePriceMeteredAllowanceCadence.SemiAnnual,
+            "annual" => ReplacePricePriceMeteredAllowanceCadence.Annual,
             "custom" => ReplacePricePriceMeteredAllowanceCadence.Custom,
             _ => (ReplacePricePriceMeteredAllowanceCadence)(-1),
         };
@@ -28805,11 +28805,11 @@ sealed class ReplacePricePriceMeteredAllowanceCadenceConverter
             writer,
             value switch
             {
-                ReplacePricePriceMeteredAllowanceCadence.Annual => "annual",
-                ReplacePricePriceMeteredAllowanceCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceMeteredAllowanceCadence.OneTime => "one_time",
                 ReplacePricePriceMeteredAllowanceCadence.Monthly => "monthly",
                 ReplacePricePriceMeteredAllowanceCadence.Quarterly => "quarterly",
-                ReplacePricePriceMeteredAllowanceCadence.OneTime => "one_time",
+                ReplacePricePriceMeteredAllowanceCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceMeteredAllowanceCadence.Annual => "annual",
                 ReplacePricePriceMeteredAllowanceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -29637,11 +29637,11 @@ class ReplacePricePricePercentFromRaw : IFromRawJson<ReplacePricePricePercent>
 [JsonConverter(typeof(ReplacePricePricePercentCadenceConverter))]
 public enum ReplacePricePricePercentCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -29656,11 +29656,11 @@ sealed class ReplacePricePricePercentCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => ReplacePricePricePercentCadence.Annual,
-            "semi_annual" => ReplacePricePricePercentCadence.SemiAnnual,
+            "one_time" => ReplacePricePricePercentCadence.OneTime,
             "monthly" => ReplacePricePricePercentCadence.Monthly,
             "quarterly" => ReplacePricePricePercentCadence.Quarterly,
-            "one_time" => ReplacePricePricePercentCadence.OneTime,
+            "semi_annual" => ReplacePricePricePercentCadence.SemiAnnual,
+            "annual" => ReplacePricePricePercentCadence.Annual,
             "custom" => ReplacePricePricePercentCadence.Custom,
             _ => (ReplacePricePricePercentCadence)(-1),
         };
@@ -29676,11 +29676,11 @@ sealed class ReplacePricePricePercentCadenceConverter
             writer,
             value switch
             {
-                ReplacePricePricePercentCadence.Annual => "annual",
-                ReplacePricePricePercentCadence.SemiAnnual => "semi_annual",
+                ReplacePricePricePercentCadence.OneTime => "one_time",
                 ReplacePricePricePercentCadence.Monthly => "monthly",
                 ReplacePricePricePercentCadence.Quarterly => "quarterly",
-                ReplacePricePricePercentCadence.OneTime => "one_time",
+                ReplacePricePricePercentCadence.SemiAnnual => "semi_annual",
+                ReplacePricePricePercentCadence.Annual => "annual",
                 ReplacePricePricePercentCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
@@ -30477,11 +30477,11 @@ class ReplacePricePriceEventOutputFromRaw : IFromRawJson<ReplacePricePriceEventO
 [JsonConverter(typeof(ReplacePricePriceEventOutputCadenceConverter))]
 public enum ReplacePricePriceEventOutputCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -30496,11 +30496,11 @@ sealed class ReplacePricePriceEventOutputCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => ReplacePricePriceEventOutputCadence.Annual,
-            "semi_annual" => ReplacePricePriceEventOutputCadence.SemiAnnual,
+            "one_time" => ReplacePricePriceEventOutputCadence.OneTime,
             "monthly" => ReplacePricePriceEventOutputCadence.Monthly,
             "quarterly" => ReplacePricePriceEventOutputCadence.Quarterly,
-            "one_time" => ReplacePricePriceEventOutputCadence.OneTime,
+            "semi_annual" => ReplacePricePriceEventOutputCadence.SemiAnnual,
+            "annual" => ReplacePricePriceEventOutputCadence.Annual,
             "custom" => ReplacePricePriceEventOutputCadence.Custom,
             _ => (ReplacePricePriceEventOutputCadence)(-1),
         };
@@ -30516,11 +30516,11 @@ sealed class ReplacePricePriceEventOutputCadenceConverter
             writer,
             value switch
             {
-                ReplacePricePriceEventOutputCadence.Annual => "annual",
-                ReplacePricePriceEventOutputCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceEventOutputCadence.OneTime => "one_time",
                 ReplacePricePriceEventOutputCadence.Monthly => "monthly",
                 ReplacePricePriceEventOutputCadence.Quarterly => "quarterly",
-                ReplacePricePriceEventOutputCadence.OneTime => "one_time",
+                ReplacePricePriceEventOutputCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceEventOutputCadence.Annual => "annual",
                 ReplacePricePriceEventOutputCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

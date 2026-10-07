@@ -13,7 +13,7 @@ public class NewPlanMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanMatrixWithAllocationPrice
         {
-            Cadence = NewPlanMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -67,7 +67,7 @@ public class NewPlanMatrixWithAllocationPriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanMatrixWithAllocationPriceCadence> expectedCadence =
-            NewPlanMatrixWithAllocationPriceCadence.Annual;
+            NewPlanMatrixWithAllocationPriceCadence.OneTime;
         string expectedItemID = "item_id";
         MatrixWithAllocationConfig expectedMatrixWithAllocationConfig = new()
         {
@@ -154,7 +154,7 @@ public class NewPlanMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanMatrixWithAllocationPrice
         {
-            Cadence = NewPlanMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -221,7 +221,7 @@ public class NewPlanMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanMatrixWithAllocationPrice
         {
-            Cadence = NewPlanMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -282,7 +282,7 @@ public class NewPlanMatrixWithAllocationPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanMatrixWithAllocationPriceCadence> expectedCadence =
-            NewPlanMatrixWithAllocationPriceCadence.Annual;
+            NewPlanMatrixWithAllocationPriceCadence.OneTime;
         string expectedItemID = "item_id";
         MatrixWithAllocationConfig expectedMatrixWithAllocationConfig = new()
         {
@@ -372,7 +372,7 @@ public class NewPlanMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanMatrixWithAllocationPrice
         {
-            Cadence = NewPlanMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -433,7 +433,7 @@ public class NewPlanMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanMatrixWithAllocationPrice
         {
-            Cadence = NewPlanMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -490,7 +490,7 @@ public class NewPlanMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanMatrixWithAllocationPrice
         {
-            Cadence = NewPlanMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -520,7 +520,7 @@ public class NewPlanMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanMatrixWithAllocationPrice
         {
-            Cadence = NewPlanMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -592,7 +592,7 @@ public class NewPlanMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanMatrixWithAllocationPrice
         {
-            Cadence = NewPlanMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -637,7 +637,7 @@ public class NewPlanMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanMatrixWithAllocationPrice
         {
-            Cadence = NewPlanMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -699,11 +699,11 @@ public class NewPlanMatrixWithAllocationPriceTest : TestBase
 public class NewPlanMatrixWithAllocationPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanMatrixWithAllocationPriceCadence.Annual)]
-    [InlineData(NewPlanMatrixWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMatrixWithAllocationPriceCadence.OneTime)]
     [InlineData(NewPlanMatrixWithAllocationPriceCadence.Monthly)]
     [InlineData(NewPlanMatrixWithAllocationPriceCadence.Quarterly)]
-    [InlineData(NewPlanMatrixWithAllocationPriceCadence.OneTime)]
+    [InlineData(NewPlanMatrixWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMatrixWithAllocationPriceCadence.Annual)]
     [InlineData(NewPlanMatrixWithAllocationPriceCadence.Custom)]
     public void Validation_Works(NewPlanMatrixWithAllocationPriceCadence rawValue)
     {
@@ -724,11 +724,11 @@ public class NewPlanMatrixWithAllocationPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanMatrixWithAllocationPriceCadence.Annual)]
-    [InlineData(NewPlanMatrixWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMatrixWithAllocationPriceCadence.OneTime)]
     [InlineData(NewPlanMatrixWithAllocationPriceCadence.Monthly)]
     [InlineData(NewPlanMatrixWithAllocationPriceCadence.Quarterly)]
-    [InlineData(NewPlanMatrixWithAllocationPriceCadence.OneTime)]
+    [InlineData(NewPlanMatrixWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMatrixWithAllocationPriceCadence.Annual)]
     [InlineData(NewPlanMatrixWithAllocationPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanMatrixWithAllocationPriceCadence rawValue)
     {

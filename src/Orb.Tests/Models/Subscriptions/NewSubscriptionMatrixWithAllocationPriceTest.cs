@@ -14,7 +14,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewSubscriptionMatrixWithAllocationPrice
         {
-            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -68,7 +68,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
         };
 
         ApiEnum<string, NewSubscriptionMatrixWithAllocationPriceCadence> expectedCadence =
-            NewSubscriptionMatrixWithAllocationPriceCadence.Annual;
+            NewSubscriptionMatrixWithAllocationPriceCadence.OneTime;
         string expectedItemID = "item_id";
         MatrixWithAllocationConfig expectedMatrixWithAllocationConfig = new()
         {
@@ -155,7 +155,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewSubscriptionMatrixWithAllocationPrice
         {
-            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -222,7 +222,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewSubscriptionMatrixWithAllocationPrice
         {
-            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -283,7 +283,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewSubscriptionMatrixWithAllocationPriceCadence> expectedCadence =
-            NewSubscriptionMatrixWithAllocationPriceCadence.Annual;
+            NewSubscriptionMatrixWithAllocationPriceCadence.OneTime;
         string expectedItemID = "item_id";
         MatrixWithAllocationConfig expectedMatrixWithAllocationConfig = new()
         {
@@ -373,7 +373,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewSubscriptionMatrixWithAllocationPrice
         {
-            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -434,7 +434,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewSubscriptionMatrixWithAllocationPrice
         {
-            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -491,7 +491,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewSubscriptionMatrixWithAllocationPrice
         {
-            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -521,7 +521,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewSubscriptionMatrixWithAllocationPrice
         {
-            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -593,7 +593,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewSubscriptionMatrixWithAllocationPrice
         {
-            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -638,7 +638,7 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
     {
         var model = new NewSubscriptionMatrixWithAllocationPrice
         {
-            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.Annual,
+            Cadence = NewSubscriptionMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithAllocationConfig = new()
             {
@@ -700,11 +700,11 @@ public class NewSubscriptionMatrixWithAllocationPriceTest : TestBase
 public class NewSubscriptionMatrixWithAllocationPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.Annual)]
-    [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.OneTime)]
     [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.Monthly)]
     [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.Quarterly)]
-    [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.OneTime)]
+    [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.Annual)]
     [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.Custom)]
     public void Validation_Works(NewSubscriptionMatrixWithAllocationPriceCadence rawValue)
     {
@@ -725,11 +725,11 @@ public class NewSubscriptionMatrixWithAllocationPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.Annual)]
-    [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.OneTime)]
     [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.Monthly)]
     [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.Quarterly)]
-    [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.OneTime)]
+    [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.Annual)]
     [InlineData(NewSubscriptionMatrixWithAllocationPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         NewSubscriptionMatrixWithAllocationPriceCadence rawValue

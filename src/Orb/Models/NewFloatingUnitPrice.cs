@@ -340,11 +340,11 @@ class NewFloatingUnitPriceFromRaw : IFromRawJson<NewFloatingUnitPrice>
 [JsonConverter(typeof(NewFloatingUnitPriceCadenceConverter))]
 public enum NewFloatingUnitPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -358,11 +358,11 @@ sealed class NewFloatingUnitPriceCadenceConverter : JsonConverter<NewFloatingUni
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewFloatingUnitPriceCadence.Annual,
-            "semi_annual" => NewFloatingUnitPriceCadence.SemiAnnual,
+            "one_time" => NewFloatingUnitPriceCadence.OneTime,
             "monthly" => NewFloatingUnitPriceCadence.Monthly,
             "quarterly" => NewFloatingUnitPriceCadence.Quarterly,
-            "one_time" => NewFloatingUnitPriceCadence.OneTime,
+            "semi_annual" => NewFloatingUnitPriceCadence.SemiAnnual,
+            "annual" => NewFloatingUnitPriceCadence.Annual,
             "custom" => NewFloatingUnitPriceCadence.Custom,
             _ => (NewFloatingUnitPriceCadence)(-1),
         };
@@ -378,11 +378,11 @@ sealed class NewFloatingUnitPriceCadenceConverter : JsonConverter<NewFloatingUni
             writer,
             value switch
             {
-                NewFloatingUnitPriceCadence.Annual => "annual",
-                NewFloatingUnitPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingUnitPriceCadence.OneTime => "one_time",
                 NewFloatingUnitPriceCadence.Monthly => "monthly",
                 NewFloatingUnitPriceCadence.Quarterly => "quarterly",
-                NewFloatingUnitPriceCadence.OneTime => "one_time",
+                NewFloatingUnitPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingUnitPriceCadence.Annual => "annual",
                 NewFloatingUnitPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

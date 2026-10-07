@@ -14,7 +14,7 @@ public class NewSubscriptionPackagePriceTest : TestBase
     {
         var model = new NewSubscriptionPackagePrice
         {
-            Cadence = NewSubscriptionPackagePriceCadence.Annual,
+            Cadence = NewSubscriptionPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -53,7 +53,7 @@ public class NewSubscriptionPackagePriceTest : TestBase
         };
 
         ApiEnum<string, NewSubscriptionPackagePriceCadence> expectedCadence =
-            NewSubscriptionPackagePriceCadence.Annual;
+            NewSubscriptionPackagePriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewSubscriptionPackagePriceModelType> expectedModelType =
             NewSubscriptionPackagePriceModelType.Package;
@@ -129,7 +129,7 @@ public class NewSubscriptionPackagePriceTest : TestBase
     {
         var model = new NewSubscriptionPackagePrice
         {
-            Cadence = NewSubscriptionPackagePriceCadence.Annual,
+            Cadence = NewSubscriptionPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -181,7 +181,7 @@ public class NewSubscriptionPackagePriceTest : TestBase
     {
         var model = new NewSubscriptionPackagePrice
         {
-            Cadence = NewSubscriptionPackagePriceCadence.Annual,
+            Cadence = NewSubscriptionPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -227,7 +227,7 @@ public class NewSubscriptionPackagePriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewSubscriptionPackagePriceCadence> expectedCadence =
-            NewSubscriptionPackagePriceCadence.Annual;
+            NewSubscriptionPackagePriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewSubscriptionPackagePriceModelType> expectedModelType =
             NewSubscriptionPackagePriceModelType.Package;
@@ -306,7 +306,7 @@ public class NewSubscriptionPackagePriceTest : TestBase
     {
         var model = new NewSubscriptionPackagePrice
         {
-            Cadence = NewSubscriptionPackagePriceCadence.Annual,
+            Cadence = NewSubscriptionPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -352,7 +352,7 @@ public class NewSubscriptionPackagePriceTest : TestBase
     {
         var model = new NewSubscriptionPackagePrice
         {
-            Cadence = NewSubscriptionPackagePriceCadence.Annual,
+            Cadence = NewSubscriptionPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -394,7 +394,7 @@ public class NewSubscriptionPackagePriceTest : TestBase
     {
         var model = new NewSubscriptionPackagePrice
         {
-            Cadence = NewSubscriptionPackagePriceCadence.Annual,
+            Cadence = NewSubscriptionPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -409,7 +409,7 @@ public class NewSubscriptionPackagePriceTest : TestBase
     {
         var model = new NewSubscriptionPackagePrice
         {
-            Cadence = NewSubscriptionPackagePriceCadence.Annual,
+            Cadence = NewSubscriptionPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -466,7 +466,7 @@ public class NewSubscriptionPackagePriceTest : TestBase
     {
         var model = new NewSubscriptionPackagePrice
         {
-            Cadence = NewSubscriptionPackagePriceCadence.Annual,
+            Cadence = NewSubscriptionPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -496,7 +496,7 @@ public class NewSubscriptionPackagePriceTest : TestBase
     {
         var model = new NewSubscriptionPackagePrice
         {
-            Cadence = NewSubscriptionPackagePriceCadence.Annual,
+            Cadence = NewSubscriptionPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewSubscriptionPackagePriceModelType.Package,
             Name = "Annual fee",
@@ -543,11 +543,11 @@ public class NewSubscriptionPackagePriceTest : TestBase
 public class NewSubscriptionPackagePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewSubscriptionPackagePriceCadence.Annual)]
-    [InlineData(NewSubscriptionPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewSubscriptionPackagePriceCadence.OneTime)]
     [InlineData(NewSubscriptionPackagePriceCadence.Monthly)]
     [InlineData(NewSubscriptionPackagePriceCadence.Quarterly)]
-    [InlineData(NewSubscriptionPackagePriceCadence.OneTime)]
+    [InlineData(NewSubscriptionPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewSubscriptionPackagePriceCadence.Annual)]
     [InlineData(NewSubscriptionPackagePriceCadence.Custom)]
     public void Validation_Works(NewSubscriptionPackagePriceCadence rawValue)
     {
@@ -569,11 +569,11 @@ public class NewSubscriptionPackagePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewSubscriptionPackagePriceCadence.Annual)]
-    [InlineData(NewSubscriptionPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewSubscriptionPackagePriceCadence.OneTime)]
     [InlineData(NewSubscriptionPackagePriceCadence.Monthly)]
     [InlineData(NewSubscriptionPackagePriceCadence.Quarterly)]
-    [InlineData(NewSubscriptionPackagePriceCadence.OneTime)]
+    [InlineData(NewSubscriptionPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewSubscriptionPackagePriceCadence.Annual)]
     [InlineData(NewSubscriptionPackagePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewSubscriptionPackagePriceCadence rawValue)
     {

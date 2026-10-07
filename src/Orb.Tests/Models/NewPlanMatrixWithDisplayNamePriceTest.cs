@@ -13,7 +13,7 @@ public class NewPlanMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewPlanMatrixWithDisplayNamePrice
         {
-            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -64,7 +64,7 @@ public class NewPlanMatrixWithDisplayNamePriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanMatrixWithDisplayNamePriceCadence> expectedCadence =
-            NewPlanMatrixWithDisplayNamePriceCadence.Annual;
+            NewPlanMatrixWithDisplayNamePriceCadence.OneTime;
         string expectedItemID = "item_id";
         NewPlanMatrixWithDisplayNamePriceMatrixWithDisplayNameConfig expectedMatrixWithDisplayNameConfig =
             new()
@@ -149,7 +149,7 @@ public class NewPlanMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewPlanMatrixWithDisplayNamePrice
         {
-            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -213,7 +213,7 @@ public class NewPlanMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewPlanMatrixWithDisplayNamePrice
         {
-            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -271,7 +271,7 @@ public class NewPlanMatrixWithDisplayNamePriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanMatrixWithDisplayNamePriceCadence> expectedCadence =
-            NewPlanMatrixWithDisplayNamePriceCadence.Annual;
+            NewPlanMatrixWithDisplayNamePriceCadence.OneTime;
         string expectedItemID = "item_id";
         NewPlanMatrixWithDisplayNamePriceMatrixWithDisplayNameConfig expectedMatrixWithDisplayNameConfig =
             new()
@@ -359,7 +359,7 @@ public class NewPlanMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewPlanMatrixWithDisplayNamePrice
         {
-            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -417,7 +417,7 @@ public class NewPlanMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewPlanMatrixWithDisplayNamePrice
         {
-            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -471,7 +471,7 @@ public class NewPlanMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewPlanMatrixWithDisplayNamePrice
         {
-            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -498,7 +498,7 @@ public class NewPlanMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewPlanMatrixWithDisplayNamePrice
         {
-            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -567,7 +567,7 @@ public class NewPlanMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewPlanMatrixWithDisplayNamePrice
         {
-            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -609,7 +609,7 @@ public class NewPlanMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new NewPlanMatrixWithDisplayNamePrice
         {
-            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -668,11 +668,11 @@ public class NewPlanMatrixWithDisplayNamePriceTest : TestBase
 public class NewPlanMatrixWithDisplayNamePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.Annual)]
-    [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.OneTime)]
     [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.Monthly)]
     [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.Quarterly)]
-    [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.OneTime)]
+    [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.Annual)]
     [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.Custom)]
     public void Validation_Works(NewPlanMatrixWithDisplayNamePriceCadence rawValue)
     {
@@ -693,11 +693,11 @@ public class NewPlanMatrixWithDisplayNamePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.Annual)]
-    [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.OneTime)]
     [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.Monthly)]
     [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.Quarterly)]
-    [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.OneTime)]
+    [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.Annual)]
     [InlineData(NewPlanMatrixWithDisplayNamePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanMatrixWithDisplayNamePriceCadence rawValue)
     {

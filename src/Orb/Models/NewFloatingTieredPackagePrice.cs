@@ -345,11 +345,11 @@ class NewFloatingTieredPackagePriceFromRaw : IFromRawJson<NewFloatingTieredPacka
 [JsonConverter(typeof(NewFloatingTieredPackagePriceCadenceConverter))]
 public enum NewFloatingTieredPackagePriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -364,11 +364,11 @@ sealed class NewFloatingTieredPackagePriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewFloatingTieredPackagePriceCadence.Annual,
-            "semi_annual" => NewFloatingTieredPackagePriceCadence.SemiAnnual,
+            "one_time" => NewFloatingTieredPackagePriceCadence.OneTime,
             "monthly" => NewFloatingTieredPackagePriceCadence.Monthly,
             "quarterly" => NewFloatingTieredPackagePriceCadence.Quarterly,
-            "one_time" => NewFloatingTieredPackagePriceCadence.OneTime,
+            "semi_annual" => NewFloatingTieredPackagePriceCadence.SemiAnnual,
+            "annual" => NewFloatingTieredPackagePriceCadence.Annual,
             "custom" => NewFloatingTieredPackagePriceCadence.Custom,
             _ => (NewFloatingTieredPackagePriceCadence)(-1),
         };
@@ -384,11 +384,11 @@ sealed class NewFloatingTieredPackagePriceCadenceConverter
             writer,
             value switch
             {
-                NewFloatingTieredPackagePriceCadence.Annual => "annual",
-                NewFloatingTieredPackagePriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingTieredPackagePriceCadence.OneTime => "one_time",
                 NewFloatingTieredPackagePriceCadence.Monthly => "monthly",
                 NewFloatingTieredPackagePriceCadence.Quarterly => "quarterly",
-                NewFloatingTieredPackagePriceCadence.OneTime => "one_time",
+                NewFloatingTieredPackagePriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingTieredPackagePriceCadence.Annual => "annual",
                 NewFloatingTieredPackagePriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

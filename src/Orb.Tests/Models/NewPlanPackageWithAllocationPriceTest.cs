@@ -13,7 +13,7 @@ public class NewPlanPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanPackageWithAllocationPrice
         {
-            Cadence = NewPlanPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackageWithAllocationPriceModelType.PackageWithAllocation,
             Name = "Annual fee",
@@ -57,7 +57,7 @@ public class NewPlanPackageWithAllocationPriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanPackageWithAllocationPriceCadence> expectedCadence =
-            NewPlanPackageWithAllocationPriceCadence.Annual;
+            NewPlanPackageWithAllocationPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanPackageWithAllocationPriceModelType> expectedModelType =
             NewPlanPackageWithAllocationPriceModelType.PackageWithAllocation;
@@ -135,7 +135,7 @@ public class NewPlanPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanPackageWithAllocationPrice
         {
-            Cadence = NewPlanPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackageWithAllocationPriceModelType.PackageWithAllocation,
             Name = "Annual fee",
@@ -192,7 +192,7 @@ public class NewPlanPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanPackageWithAllocationPrice
         {
-            Cadence = NewPlanPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackageWithAllocationPriceModelType.PackageWithAllocation,
             Name = "Annual fee",
@@ -243,7 +243,7 @@ public class NewPlanPackageWithAllocationPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanPackageWithAllocationPriceCadence> expectedCadence =
-            NewPlanPackageWithAllocationPriceCadence.Annual;
+            NewPlanPackageWithAllocationPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanPackageWithAllocationPriceModelType> expectedModelType =
             NewPlanPackageWithAllocationPriceModelType.PackageWithAllocation;
@@ -324,7 +324,7 @@ public class NewPlanPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanPackageWithAllocationPrice
         {
-            Cadence = NewPlanPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackageWithAllocationPriceModelType.PackageWithAllocation,
             Name = "Annual fee",
@@ -375,7 +375,7 @@ public class NewPlanPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanPackageWithAllocationPrice
         {
-            Cadence = NewPlanPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackageWithAllocationPriceModelType.PackageWithAllocation,
             Name = "Annual fee",
@@ -422,7 +422,7 @@ public class NewPlanPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanPackageWithAllocationPrice
         {
-            Cadence = NewPlanPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackageWithAllocationPriceModelType.PackageWithAllocation,
             Name = "Annual fee",
@@ -442,7 +442,7 @@ public class NewPlanPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanPackageWithAllocationPrice
         {
-            Cadence = NewPlanPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackageWithAllocationPriceModelType.PackageWithAllocation,
             Name = "Annual fee",
@@ -504,7 +504,7 @@ public class NewPlanPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanPackageWithAllocationPrice
         {
-            Cadence = NewPlanPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackageWithAllocationPriceModelType.PackageWithAllocation,
             Name = "Annual fee",
@@ -539,7 +539,7 @@ public class NewPlanPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewPlanPackageWithAllocationPrice
         {
-            Cadence = NewPlanPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewPlanPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanPackageWithAllocationPriceModelType.PackageWithAllocation,
             Name = "Annual fee",
@@ -591,11 +591,11 @@ public class NewPlanPackageWithAllocationPriceTest : TestBase
 public class NewPlanPackageWithAllocationPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanPackageWithAllocationPriceCadence.Annual)]
-    [InlineData(NewPlanPackageWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanPackageWithAllocationPriceCadence.OneTime)]
     [InlineData(NewPlanPackageWithAllocationPriceCadence.Monthly)]
     [InlineData(NewPlanPackageWithAllocationPriceCadence.Quarterly)]
-    [InlineData(NewPlanPackageWithAllocationPriceCadence.OneTime)]
+    [InlineData(NewPlanPackageWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanPackageWithAllocationPriceCadence.Annual)]
     [InlineData(NewPlanPackageWithAllocationPriceCadence.Custom)]
     public void Validation_Works(NewPlanPackageWithAllocationPriceCadence rawValue)
     {
@@ -616,11 +616,11 @@ public class NewPlanPackageWithAllocationPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanPackageWithAllocationPriceCadence.Annual)]
-    [InlineData(NewPlanPackageWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanPackageWithAllocationPriceCadence.OneTime)]
     [InlineData(NewPlanPackageWithAllocationPriceCadence.Monthly)]
     [InlineData(NewPlanPackageWithAllocationPriceCadence.Quarterly)]
-    [InlineData(NewPlanPackageWithAllocationPriceCadence.OneTime)]
+    [InlineData(NewPlanPackageWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanPackageWithAllocationPriceCadence.Annual)]
     [InlineData(NewPlanPackageWithAllocationPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanPackageWithAllocationPriceCadence rawValue)
     {

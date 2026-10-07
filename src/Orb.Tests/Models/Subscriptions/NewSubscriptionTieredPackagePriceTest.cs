@@ -14,7 +14,7 @@ public class NewSubscriptionTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -61,7 +61,7 @@ public class NewSubscriptionTieredPackagePriceTest : TestBase
         };
 
         ApiEnum<string, Subscriptions::NewSubscriptionTieredPackagePriceCadence> expectedCadence =
-            Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual;
+            Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -144,7 +144,7 @@ public class NewSubscriptionTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -205,7 +205,7 @@ public class NewSubscriptionTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -260,7 +260,7 @@ public class NewSubscriptionTieredPackagePriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, Subscriptions::NewSubscriptionTieredPackagePriceCadence> expectedCadence =
-            Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual;
+            Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -346,7 +346,7 @@ public class NewSubscriptionTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -400,7 +400,7 @@ public class NewSubscriptionTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -450,7 +450,7 @@ public class NewSubscriptionTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -473,7 +473,7 @@ public class NewSubscriptionTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -538,7 +538,7 @@ public class NewSubscriptionTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -576,7 +576,7 @@ public class NewSubscriptionTieredPackagePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionTieredPackagePrice
         {
-            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::NewSubscriptionTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -631,11 +631,11 @@ public class NewSubscriptionTieredPackagePriceTest : TestBase
 public class NewSubscriptionTieredPackagePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.Custom)]
     public void Validation_Works(Subscriptions::NewSubscriptionTieredPackagePriceCadence rawValue)
     {
@@ -656,11 +656,11 @@ public class NewSubscriptionTieredPackagePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionTieredPackagePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionTieredPackagePriceCadence rawValue

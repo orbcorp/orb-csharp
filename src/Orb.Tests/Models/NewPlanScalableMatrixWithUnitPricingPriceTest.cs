@@ -13,7 +13,7 @@ public class NewPlanScalableMatrixWithUnitPricingPriceTest : TestBase
     {
         var model = new NewPlanScalableMatrixWithUnitPricingPrice
         {
-            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual,
+            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 NewPlanScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -69,7 +69,7 @@ public class NewPlanScalableMatrixWithUnitPricingPriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanScalableMatrixWithUnitPricingPriceCadence> expectedCadence =
-            NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual;
+            NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanScalableMatrixWithUnitPricingPriceModelType> expectedModelType =
             NewPlanScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing;
@@ -161,7 +161,7 @@ public class NewPlanScalableMatrixWithUnitPricingPriceTest : TestBase
     {
         var model = new NewPlanScalableMatrixWithUnitPricingPrice
         {
-            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual,
+            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 NewPlanScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -230,7 +230,7 @@ public class NewPlanScalableMatrixWithUnitPricingPriceTest : TestBase
     {
         var model = new NewPlanScalableMatrixWithUnitPricingPrice
         {
-            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual,
+            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 NewPlanScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -293,7 +293,7 @@ public class NewPlanScalableMatrixWithUnitPricingPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanScalableMatrixWithUnitPricingPriceCadence> expectedCadence =
-            NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual;
+            NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanScalableMatrixWithUnitPricingPriceModelType> expectedModelType =
             NewPlanScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing;
@@ -388,7 +388,7 @@ public class NewPlanScalableMatrixWithUnitPricingPriceTest : TestBase
     {
         var model = new NewPlanScalableMatrixWithUnitPricingPrice
         {
-            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual,
+            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 NewPlanScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -451,7 +451,7 @@ public class NewPlanScalableMatrixWithUnitPricingPriceTest : TestBase
     {
         var model = new NewPlanScalableMatrixWithUnitPricingPrice
         {
-            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual,
+            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 NewPlanScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -510,7 +510,7 @@ public class NewPlanScalableMatrixWithUnitPricingPriceTest : TestBase
     {
         var model = new NewPlanScalableMatrixWithUnitPricingPrice
         {
-            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual,
+            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 NewPlanScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -542,7 +542,7 @@ public class NewPlanScalableMatrixWithUnitPricingPriceTest : TestBase
     {
         var model = new NewPlanScalableMatrixWithUnitPricingPrice
         {
-            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual,
+            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 NewPlanScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -616,7 +616,7 @@ public class NewPlanScalableMatrixWithUnitPricingPriceTest : TestBase
     {
         var model = new NewPlanScalableMatrixWithUnitPricingPrice
         {
-            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual,
+            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 NewPlanScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -663,7 +663,7 @@ public class NewPlanScalableMatrixWithUnitPricingPriceTest : TestBase
     {
         var model = new NewPlanScalableMatrixWithUnitPricingPrice
         {
-            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual,
+            Cadence = NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 NewPlanScalableMatrixWithUnitPricingPriceModelType.ScalableMatrixWithUnitPricing,
@@ -727,11 +727,11 @@ public class NewPlanScalableMatrixWithUnitPricingPriceTest : TestBase
 public class NewPlanScalableMatrixWithUnitPricingPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual)]
-    [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime)]
     [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.Monthly)]
     [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.Quarterly)]
-    [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime)]
+    [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual)]
     [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.Custom)]
     public void Validation_Works(NewPlanScalableMatrixWithUnitPricingPriceCadence rawValue)
     {
@@ -752,11 +752,11 @@ public class NewPlanScalableMatrixWithUnitPricingPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual)]
-    [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime)]
     [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.Monthly)]
     [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.Quarterly)]
-    [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime)]
+    [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.SemiAnnual)]
+    [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.Annual)]
     [InlineData(NewPlanScalableMatrixWithUnitPricingPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         NewPlanScalableMatrixWithUnitPricingPriceCadence rawValue

@@ -13,7 +13,7 @@ public class NewPlanTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanTieredPackagePrice
         {
-            Cadence = NewPlanTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -60,7 +60,7 @@ public class NewPlanTieredPackagePriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanTieredPackagePriceCadence> expectedCadence =
-            NewPlanTieredPackagePriceCadence.Annual;
+            NewPlanTieredPackagePriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanTieredPackagePriceModelType> expectedModelType =
             NewPlanTieredPackagePriceModelType.TieredPackage;
@@ -140,7 +140,7 @@ public class NewPlanTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanTieredPackagePrice
         {
-            Cadence = NewPlanTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -200,7 +200,7 @@ public class NewPlanTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanTieredPackagePrice
         {
-            Cadence = NewPlanTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -254,7 +254,7 @@ public class NewPlanTieredPackagePriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanTieredPackagePriceCadence> expectedCadence =
-            NewPlanTieredPackagePriceCadence.Annual;
+            NewPlanTieredPackagePriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, NewPlanTieredPackagePriceModelType> expectedModelType =
             NewPlanTieredPackagePriceModelType.TieredPackage;
@@ -337,7 +337,7 @@ public class NewPlanTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanTieredPackagePrice
         {
-            Cadence = NewPlanTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -391,7 +391,7 @@ public class NewPlanTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanTieredPackagePrice
         {
-            Cadence = NewPlanTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -441,7 +441,7 @@ public class NewPlanTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanTieredPackagePrice
         {
-            Cadence = NewPlanTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -464,7 +464,7 @@ public class NewPlanTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanTieredPackagePrice
         {
-            Cadence = NewPlanTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -529,7 +529,7 @@ public class NewPlanTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanTieredPackagePrice
         {
-            Cadence = NewPlanTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -567,7 +567,7 @@ public class NewPlanTieredPackagePriceTest : TestBase
     {
         var model = new NewPlanTieredPackagePrice
         {
-            Cadence = NewPlanTieredPackagePriceCadence.Annual,
+            Cadence = NewPlanTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = NewPlanTieredPackagePriceModelType.TieredPackage,
             Name = "Annual fee",
@@ -622,11 +622,11 @@ public class NewPlanTieredPackagePriceTest : TestBase
 public class NewPlanTieredPackagePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanTieredPackagePriceCadence.Annual)]
-    [InlineData(NewPlanTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanTieredPackagePriceCadence.OneTime)]
     [InlineData(NewPlanTieredPackagePriceCadence.Monthly)]
     [InlineData(NewPlanTieredPackagePriceCadence.Quarterly)]
-    [InlineData(NewPlanTieredPackagePriceCadence.OneTime)]
+    [InlineData(NewPlanTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanTieredPackagePriceCadence.Annual)]
     [InlineData(NewPlanTieredPackagePriceCadence.Custom)]
     public void Validation_Works(NewPlanTieredPackagePriceCadence rawValue)
     {
@@ -648,11 +648,11 @@ public class NewPlanTieredPackagePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanTieredPackagePriceCadence.Annual)]
-    [InlineData(NewPlanTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanTieredPackagePriceCadence.OneTime)]
     [InlineData(NewPlanTieredPackagePriceCadence.Monthly)]
     [InlineData(NewPlanTieredPackagePriceCadence.Quarterly)]
-    [InlineData(NewPlanTieredPackagePriceCadence.OneTime)]
+    [InlineData(NewPlanTieredPackagePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanTieredPackagePriceCadence.Annual)]
     [InlineData(NewPlanTieredPackagePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanTieredPackagePriceCadence rawValue)
     {

@@ -13,7 +13,7 @@ public class NewFloatingPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewFloatingPackageWithAllocationPrice
         {
-            Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -56,7 +56,7 @@ public class NewFloatingPackageWithAllocationPriceTest : TestBase
         };
 
         ApiEnum<string, NewFloatingPackageWithAllocationPriceCadence> expectedCadence =
-            NewFloatingPackageWithAllocationPriceCadence.Annual;
+            NewFloatingPackageWithAllocationPriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         ApiEnum<string, NewFloatingPackageWithAllocationPriceModelType> expectedModelType =
@@ -131,7 +131,7 @@ public class NewFloatingPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewFloatingPackageWithAllocationPrice
         {
-            Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -187,7 +187,7 @@ public class NewFloatingPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewFloatingPackageWithAllocationPrice
         {
-            Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -237,7 +237,7 @@ public class NewFloatingPackageWithAllocationPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewFloatingPackageWithAllocationPriceCadence> expectedCadence =
-            NewFloatingPackageWithAllocationPriceCadence.Annual;
+            NewFloatingPackageWithAllocationPriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         ApiEnum<string, NewFloatingPackageWithAllocationPriceModelType> expectedModelType =
@@ -315,7 +315,7 @@ public class NewFloatingPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewFloatingPackageWithAllocationPrice
         {
-            Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -365,7 +365,7 @@ public class NewFloatingPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewFloatingPackageWithAllocationPrice
         {
-            Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -409,7 +409,7 @@ public class NewFloatingPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewFloatingPackageWithAllocationPrice
         {
-            Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -430,7 +430,7 @@ public class NewFloatingPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewFloatingPackageWithAllocationPrice
         {
-            Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -487,7 +487,7 @@ public class NewFloatingPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewFloatingPackageWithAllocationPrice
         {
-            Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -521,7 +521,7 @@ public class NewFloatingPackageWithAllocationPriceTest : TestBase
     {
         var model = new NewFloatingPackageWithAllocationPrice
         {
-            Cadence = NewFloatingPackageWithAllocationPriceCadence.Annual,
+            Cadence = NewFloatingPackageWithAllocationPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingPackageWithAllocationPriceModelType.PackageWithAllocation,
@@ -572,11 +572,11 @@ public class NewFloatingPackageWithAllocationPriceTest : TestBase
 public class NewFloatingPackageWithAllocationPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingPackageWithAllocationPriceCadence.Annual)]
-    [InlineData(NewFloatingPackageWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingPackageWithAllocationPriceCadence.OneTime)]
     [InlineData(NewFloatingPackageWithAllocationPriceCadence.Monthly)]
     [InlineData(NewFloatingPackageWithAllocationPriceCadence.Quarterly)]
-    [InlineData(NewFloatingPackageWithAllocationPriceCadence.OneTime)]
+    [InlineData(NewFloatingPackageWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingPackageWithAllocationPriceCadence.Annual)]
     [InlineData(NewFloatingPackageWithAllocationPriceCadence.Custom)]
     public void Validation_Works(NewFloatingPackageWithAllocationPriceCadence rawValue)
     {
@@ -597,11 +597,11 @@ public class NewFloatingPackageWithAllocationPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewFloatingPackageWithAllocationPriceCadence.Annual)]
-    [InlineData(NewFloatingPackageWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingPackageWithAllocationPriceCadence.OneTime)]
     [InlineData(NewFloatingPackageWithAllocationPriceCadence.Monthly)]
     [InlineData(NewFloatingPackageWithAllocationPriceCadence.Quarterly)]
-    [InlineData(NewFloatingPackageWithAllocationPriceCadence.OneTime)]
+    [InlineData(NewFloatingPackageWithAllocationPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingPackageWithAllocationPriceCadence.Annual)]
     [InlineData(NewFloatingPackageWithAllocationPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewFloatingPackageWithAllocationPriceCadence rawValue)
     {

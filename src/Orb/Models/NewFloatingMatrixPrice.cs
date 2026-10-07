@@ -340,11 +340,11 @@ class NewFloatingMatrixPriceFromRaw : IFromRawJson<NewFloatingMatrixPrice>
 [JsonConverter(typeof(NewFloatingMatrixPriceCadenceConverter))]
 public enum NewFloatingMatrixPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -358,11 +358,11 @@ sealed class NewFloatingMatrixPriceCadenceConverter : JsonConverter<NewFloatingM
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewFloatingMatrixPriceCadence.Annual,
-            "semi_annual" => NewFloatingMatrixPriceCadence.SemiAnnual,
+            "one_time" => NewFloatingMatrixPriceCadence.OneTime,
             "monthly" => NewFloatingMatrixPriceCadence.Monthly,
             "quarterly" => NewFloatingMatrixPriceCadence.Quarterly,
-            "one_time" => NewFloatingMatrixPriceCadence.OneTime,
+            "semi_annual" => NewFloatingMatrixPriceCadence.SemiAnnual,
+            "annual" => NewFloatingMatrixPriceCadence.Annual,
             "custom" => NewFloatingMatrixPriceCadence.Custom,
             _ => (NewFloatingMatrixPriceCadence)(-1),
         };
@@ -378,11 +378,11 @@ sealed class NewFloatingMatrixPriceCadenceConverter : JsonConverter<NewFloatingM
             writer,
             value switch
             {
-                NewFloatingMatrixPriceCadence.Annual => "annual",
-                NewFloatingMatrixPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingMatrixPriceCadence.OneTime => "one_time",
                 NewFloatingMatrixPriceCadence.Monthly => "monthly",
                 NewFloatingMatrixPriceCadence.Quarterly => "quarterly",
-                NewFloatingMatrixPriceCadence.OneTime => "one_time",
+                NewFloatingMatrixPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingMatrixPriceCadence.Annual => "annual",
                 NewFloatingMatrixPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

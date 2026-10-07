@@ -15,7 +15,7 @@ public class NewSubscriptionBulkPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::ModelType.Bulk,
             Name = "Annual fee",
@@ -56,7 +56,7 @@ public class NewSubscriptionBulkPriceTest : TestBase
             [new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]
         );
         ApiEnum<string, Subscriptions::NewSubscriptionBulkPriceCadence> expectedCadence =
-            Subscriptions::NewSubscriptionBulkPriceCadence.Annual;
+            Subscriptions::NewSubscriptionBulkPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, Subscriptions::ModelType> expectedModelType = Subscriptions::ModelType.Bulk;
         string expectedName = "Annual fee";
@@ -127,7 +127,7 @@ public class NewSubscriptionBulkPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::ModelType.Bulk,
             Name = "Annual fee",
@@ -179,7 +179,7 @@ public class NewSubscriptionBulkPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::ModelType.Bulk,
             Name = "Annual fee",
@@ -227,7 +227,7 @@ public class NewSubscriptionBulkPriceTest : TestBase
             [new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]
         );
         ApiEnum<string, Subscriptions::NewSubscriptionBulkPriceCadence> expectedCadence =
-            Subscriptions::NewSubscriptionBulkPriceCadence.Annual;
+            Subscriptions::NewSubscriptionBulkPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<string, Subscriptions::ModelType> expectedModelType = Subscriptions::ModelType.Bulk;
         string expectedName = "Annual fee";
@@ -301,7 +301,7 @@ public class NewSubscriptionBulkPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::ModelType.Bulk,
             Name = "Annual fee",
@@ -347,7 +347,7 @@ public class NewSubscriptionBulkPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::ModelType.Bulk,
             Name = "Annual fee",
@@ -389,7 +389,7 @@ public class NewSubscriptionBulkPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::ModelType.Bulk,
             Name = "Annual fee",
@@ -404,7 +404,7 @@ public class NewSubscriptionBulkPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::ModelType.Bulk,
             Name = "Annual fee",
@@ -461,7 +461,7 @@ public class NewSubscriptionBulkPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::ModelType.Bulk,
             Name = "Annual fee",
@@ -491,7 +491,7 @@ public class NewSubscriptionBulkPriceTest : TestBase
         var model = new Subscriptions::NewSubscriptionBulkPrice
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
-            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionBulkPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType = Subscriptions::ModelType.Bulk,
             Name = "Annual fee",
@@ -537,11 +537,11 @@ public class NewSubscriptionBulkPriceTest : TestBase
 public class NewSubscriptionBulkPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.Custom)]
     public void Validation_Works(Subscriptions::NewSubscriptionBulkPriceCadence rawValue)
     {
@@ -562,11 +562,11 @@ public class NewSubscriptionBulkPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionBulkPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionBulkPriceCadence rawValue

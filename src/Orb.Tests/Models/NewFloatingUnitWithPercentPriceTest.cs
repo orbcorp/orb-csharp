@@ -13,7 +13,7 @@ public class NewFloatingUnitWithPercentPriceTest : TestBase
     {
         var model = new NewFloatingUnitWithPercentPrice
         {
-            Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -51,7 +51,7 @@ public class NewFloatingUnitWithPercentPriceTest : TestBase
         };
 
         ApiEnum<string, NewFloatingUnitWithPercentPriceCadence> expectedCadence =
-            NewFloatingUnitWithPercentPriceCadence.Annual;
+            NewFloatingUnitWithPercentPriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         ApiEnum<string, NewFloatingUnitWithPercentPriceModelType> expectedModelType =
@@ -125,7 +125,7 @@ public class NewFloatingUnitWithPercentPriceTest : TestBase
     {
         var model = new NewFloatingUnitWithPercentPrice
         {
-            Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -176,7 +176,7 @@ public class NewFloatingUnitWithPercentPriceTest : TestBase
     {
         var model = new NewFloatingUnitWithPercentPrice
         {
-            Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -221,7 +221,7 @@ public class NewFloatingUnitWithPercentPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewFloatingUnitWithPercentPriceCadence> expectedCadence =
-            NewFloatingUnitWithPercentPriceCadence.Annual;
+            NewFloatingUnitWithPercentPriceCadence.OneTime;
         string expectedCurrency = "currency";
         string expectedItemID = "item_id";
         ApiEnum<string, NewFloatingUnitWithPercentPriceModelType> expectedModelType =
@@ -298,7 +298,7 @@ public class NewFloatingUnitWithPercentPriceTest : TestBase
     {
         var model = new NewFloatingUnitWithPercentPrice
         {
-            Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -343,7 +343,7 @@ public class NewFloatingUnitWithPercentPriceTest : TestBase
     {
         var model = new NewFloatingUnitWithPercentPrice
         {
-            Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -382,7 +382,7 @@ public class NewFloatingUnitWithPercentPriceTest : TestBase
     {
         var model = new NewFloatingUnitWithPercentPrice
         {
-            Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -398,7 +398,7 @@ public class NewFloatingUnitWithPercentPriceTest : TestBase
     {
         var model = new NewFloatingUnitWithPercentPrice
         {
-            Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -450,7 +450,7 @@ public class NewFloatingUnitWithPercentPriceTest : TestBase
     {
         var model = new NewFloatingUnitWithPercentPrice
         {
-            Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -479,7 +479,7 @@ public class NewFloatingUnitWithPercentPriceTest : TestBase
     {
         var model = new NewFloatingUnitWithPercentPrice
         {
-            Cadence = NewFloatingUnitWithPercentPriceCadence.Annual,
+            Cadence = NewFloatingUnitWithPercentPriceCadence.OneTime,
             Currency = "currency",
             ItemID = "item_id",
             ModelType = NewFloatingUnitWithPercentPriceModelType.UnitWithPercent,
@@ -525,11 +525,11 @@ public class NewFloatingUnitWithPercentPriceTest : TestBase
 public class NewFloatingUnitWithPercentPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewFloatingUnitWithPercentPriceCadence.Annual)]
-    [InlineData(NewFloatingUnitWithPercentPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingUnitWithPercentPriceCadence.OneTime)]
     [InlineData(NewFloatingUnitWithPercentPriceCadence.Monthly)]
     [InlineData(NewFloatingUnitWithPercentPriceCadence.Quarterly)]
-    [InlineData(NewFloatingUnitWithPercentPriceCadence.OneTime)]
+    [InlineData(NewFloatingUnitWithPercentPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingUnitWithPercentPriceCadence.Annual)]
     [InlineData(NewFloatingUnitWithPercentPriceCadence.Custom)]
     public void Validation_Works(NewFloatingUnitWithPercentPriceCadence rawValue)
     {
@@ -550,11 +550,11 @@ public class NewFloatingUnitWithPercentPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewFloatingUnitWithPercentPriceCadence.Annual)]
-    [InlineData(NewFloatingUnitWithPercentPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingUnitWithPercentPriceCadence.OneTime)]
     [InlineData(NewFloatingUnitWithPercentPriceCadence.Monthly)]
     [InlineData(NewFloatingUnitWithPercentPriceCadence.Quarterly)]
-    [InlineData(NewFloatingUnitWithPercentPriceCadence.OneTime)]
+    [InlineData(NewFloatingUnitWithPercentPriceCadence.SemiAnnual)]
+    [InlineData(NewFloatingUnitWithPercentPriceCadence.Annual)]
     [InlineData(NewFloatingUnitWithPercentPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewFloatingUnitWithPercentPriceCadence rawValue)
     {

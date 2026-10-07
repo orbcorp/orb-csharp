@@ -46,7 +46,7 @@ public class PlanServiceTest : TestBase
                         },
                         LicenseAllocationPrice = new()
                         {
-                            Cadence = Plans::Cadence.Annual,
+                            Cadence = Plans::Cadence.OneTime,
                             ItemID = "item_id",
                             LicenseAllocations =
                             [
@@ -102,7 +102,7 @@ public class PlanServiceTest : TestBase
                         PlanPhaseOrder = 0,
                         PriceValue = new NewPlanUnitPrice()
                         {
-                            Cadence = NewPlanUnitPriceCadence.Annual,
+                            Cadence = NewPlanUnitPriceCadence.OneTime,
                             ItemID = "item_id",
                             ModelType = NewPlanUnitPriceModelType.Unit,
                             Name = "Annual fee",

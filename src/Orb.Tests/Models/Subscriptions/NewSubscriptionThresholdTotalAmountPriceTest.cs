@@ -14,7 +14,7 @@ public class NewSubscriptionThresholdTotalAmountPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionThresholdTotalAmountPrice
         {
-            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -64,7 +64,7 @@ public class NewSubscriptionThresholdTotalAmountPriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -147,7 +147,7 @@ public class NewSubscriptionThresholdTotalAmountPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionThresholdTotalAmountPrice
         {
-            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -209,7 +209,7 @@ public class NewSubscriptionThresholdTotalAmountPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionThresholdTotalAmountPrice
         {
-            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -267,7 +267,7 @@ public class NewSubscriptionThresholdTotalAmountPriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime;
         string expectedItemID = "item_id";
         ApiEnum<
             string,
@@ -353,7 +353,7 @@ public class NewSubscriptionThresholdTotalAmountPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionThresholdTotalAmountPrice
         {
-            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -408,7 +408,7 @@ public class NewSubscriptionThresholdTotalAmountPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionThresholdTotalAmountPrice
         {
-            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -459,7 +459,7 @@ public class NewSubscriptionThresholdTotalAmountPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionThresholdTotalAmountPrice
         {
-            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -483,7 +483,7 @@ public class NewSubscriptionThresholdTotalAmountPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionThresholdTotalAmountPrice
         {
-            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -549,7 +549,7 @@ public class NewSubscriptionThresholdTotalAmountPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionThresholdTotalAmountPrice
         {
-            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -588,7 +588,7 @@ public class NewSubscriptionThresholdTotalAmountPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionThresholdTotalAmountPrice
         {
-            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
             ModelType =
                 Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType.ThresholdTotalAmount,
@@ -644,11 +644,11 @@ public class NewSubscriptionThresholdTotalAmountPriceTest : TestBase
 public class NewSubscriptionThresholdTotalAmountPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Custom)]
     public void Validation_Works(
         Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence rawValue
@@ -672,11 +672,11 @@ public class NewSubscriptionThresholdTotalAmountPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence rawValue

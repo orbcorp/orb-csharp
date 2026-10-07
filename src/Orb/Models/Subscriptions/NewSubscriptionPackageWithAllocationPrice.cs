@@ -368,11 +368,11 @@ class NewSubscriptionPackageWithAllocationPriceFromRaw
 [JsonConverter(typeof(NewSubscriptionPackageWithAllocationPriceCadenceConverter))]
 public enum NewSubscriptionPackageWithAllocationPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -387,11 +387,11 @@ sealed class NewSubscriptionPackageWithAllocationPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewSubscriptionPackageWithAllocationPriceCadence.Annual,
-            "semi_annual" => NewSubscriptionPackageWithAllocationPriceCadence.SemiAnnual,
+            "one_time" => NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
             "monthly" => NewSubscriptionPackageWithAllocationPriceCadence.Monthly,
             "quarterly" => NewSubscriptionPackageWithAllocationPriceCadence.Quarterly,
-            "one_time" => NewSubscriptionPackageWithAllocationPriceCadence.OneTime,
+            "semi_annual" => NewSubscriptionPackageWithAllocationPriceCadence.SemiAnnual,
+            "annual" => NewSubscriptionPackageWithAllocationPriceCadence.Annual,
             "custom" => NewSubscriptionPackageWithAllocationPriceCadence.Custom,
             _ => (NewSubscriptionPackageWithAllocationPriceCadence)(-1),
         };
@@ -407,11 +407,11 @@ sealed class NewSubscriptionPackageWithAllocationPriceCadenceConverter
             writer,
             value switch
             {
-                NewSubscriptionPackageWithAllocationPriceCadence.Annual => "annual",
-                NewSubscriptionPackageWithAllocationPriceCadence.SemiAnnual => "semi_annual",
+                NewSubscriptionPackageWithAllocationPriceCadence.OneTime => "one_time",
                 NewSubscriptionPackageWithAllocationPriceCadence.Monthly => "monthly",
                 NewSubscriptionPackageWithAllocationPriceCadence.Quarterly => "quarterly",
-                NewSubscriptionPackageWithAllocationPriceCadence.OneTime => "one_time",
+                NewSubscriptionPackageWithAllocationPriceCadence.SemiAnnual => "semi_annual",
+                NewSubscriptionPackageWithAllocationPriceCadence.Annual => "annual",
                 NewSubscriptionPackageWithAllocationPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

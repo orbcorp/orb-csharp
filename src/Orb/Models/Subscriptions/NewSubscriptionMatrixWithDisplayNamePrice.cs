@@ -369,11 +369,11 @@ class NewSubscriptionMatrixWithDisplayNamePriceFromRaw
 [JsonConverter(typeof(NewSubscriptionMatrixWithDisplayNamePriceCadenceConverter))]
 public enum NewSubscriptionMatrixWithDisplayNamePriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -388,11 +388,11 @@ sealed class NewSubscriptionMatrixWithDisplayNamePriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
-            "semi_annual" => NewSubscriptionMatrixWithDisplayNamePriceCadence.SemiAnnual,
+            "one_time" => NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
             "monthly" => NewSubscriptionMatrixWithDisplayNamePriceCadence.Monthly,
             "quarterly" => NewSubscriptionMatrixWithDisplayNamePriceCadence.Quarterly,
-            "one_time" => NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
+            "semi_annual" => NewSubscriptionMatrixWithDisplayNamePriceCadence.SemiAnnual,
+            "annual" => NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
             "custom" => NewSubscriptionMatrixWithDisplayNamePriceCadence.Custom,
             _ => (NewSubscriptionMatrixWithDisplayNamePriceCadence)(-1),
         };
@@ -408,11 +408,11 @@ sealed class NewSubscriptionMatrixWithDisplayNamePriceCadenceConverter
             writer,
             value switch
             {
-                NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual => "annual",
-                NewSubscriptionMatrixWithDisplayNamePriceCadence.SemiAnnual => "semi_annual",
+                NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime => "one_time",
                 NewSubscriptionMatrixWithDisplayNamePriceCadence.Monthly => "monthly",
                 NewSubscriptionMatrixWithDisplayNamePriceCadence.Quarterly => "quarterly",
-                NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime => "one_time",
+                NewSubscriptionMatrixWithDisplayNamePriceCadence.SemiAnnual => "semi_annual",
+                NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual => "annual",
                 NewSubscriptionMatrixWithDisplayNamePriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

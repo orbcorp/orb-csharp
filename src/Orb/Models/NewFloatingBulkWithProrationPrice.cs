@@ -517,11 +517,11 @@ class BulkWithProrationConfigTierFromRaw : IFromRawJson<BulkWithProrationConfigT
 [JsonConverter(typeof(NewFloatingBulkWithProrationPriceCadenceConverter))]
 public enum NewFloatingBulkWithProrationPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -536,11 +536,11 @@ sealed class NewFloatingBulkWithProrationPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewFloatingBulkWithProrationPriceCadence.Annual,
-            "semi_annual" => NewFloatingBulkWithProrationPriceCadence.SemiAnnual,
+            "one_time" => NewFloatingBulkWithProrationPriceCadence.OneTime,
             "monthly" => NewFloatingBulkWithProrationPriceCadence.Monthly,
             "quarterly" => NewFloatingBulkWithProrationPriceCadence.Quarterly,
-            "one_time" => NewFloatingBulkWithProrationPriceCadence.OneTime,
+            "semi_annual" => NewFloatingBulkWithProrationPriceCadence.SemiAnnual,
+            "annual" => NewFloatingBulkWithProrationPriceCadence.Annual,
             "custom" => NewFloatingBulkWithProrationPriceCadence.Custom,
             _ => (NewFloatingBulkWithProrationPriceCadence)(-1),
         };
@@ -556,11 +556,11 @@ sealed class NewFloatingBulkWithProrationPriceCadenceConverter
             writer,
             value switch
             {
-                NewFloatingBulkWithProrationPriceCadence.Annual => "annual",
-                NewFloatingBulkWithProrationPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingBulkWithProrationPriceCadence.OneTime => "one_time",
                 NewFloatingBulkWithProrationPriceCadence.Monthly => "monthly",
                 NewFloatingBulkWithProrationPriceCadence.Quarterly => "quarterly",
-                NewFloatingBulkWithProrationPriceCadence.OneTime => "one_time",
+                NewFloatingBulkWithProrationPriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingBulkWithProrationPriceCadence.Annual => "annual",
                 NewFloatingBulkWithProrationPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

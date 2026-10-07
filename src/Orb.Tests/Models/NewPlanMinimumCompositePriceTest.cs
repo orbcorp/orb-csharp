@@ -13,7 +13,7 @@ public class NewPlanMinimumCompositePriceTest : TestBase
     {
         var model = new NewPlanMinimumCompositePrice
         {
-            Cadence = NewPlanMinimumCompositePriceCadence.Annual,
+            Cadence = NewPlanMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType = NewPlanMinimumCompositePriceModelType.MinimumComposite,
@@ -52,7 +52,7 @@ public class NewPlanMinimumCompositePriceTest : TestBase
         };
 
         ApiEnum<string, NewPlanMinimumCompositePriceCadence> expectedCadence =
-            NewPlanMinimumCompositePriceCadence.Annual;
+            NewPlanMinimumCompositePriceCadence.OneTime;
         string expectedItemID = "item_id";
         NewPlanMinimumCompositePriceMinimumCompositeConfig expectedMinimumCompositeConfig = new()
         {
@@ -128,7 +128,7 @@ public class NewPlanMinimumCompositePriceTest : TestBase
     {
         var model = new NewPlanMinimumCompositePrice
         {
-            Cadence = NewPlanMinimumCompositePriceCadence.Annual,
+            Cadence = NewPlanMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType = NewPlanMinimumCompositePriceModelType.MinimumComposite,
@@ -180,7 +180,7 @@ public class NewPlanMinimumCompositePriceTest : TestBase
     {
         var model = new NewPlanMinimumCompositePrice
         {
-            Cadence = NewPlanMinimumCompositePriceCadence.Annual,
+            Cadence = NewPlanMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType = NewPlanMinimumCompositePriceModelType.MinimumComposite,
@@ -226,7 +226,7 @@ public class NewPlanMinimumCompositePriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, NewPlanMinimumCompositePriceCadence> expectedCadence =
-            NewPlanMinimumCompositePriceCadence.Annual;
+            NewPlanMinimumCompositePriceCadence.OneTime;
         string expectedItemID = "item_id";
         NewPlanMinimumCompositePriceMinimumCompositeConfig expectedMinimumCompositeConfig = new()
         {
@@ -305,7 +305,7 @@ public class NewPlanMinimumCompositePriceTest : TestBase
     {
         var model = new NewPlanMinimumCompositePrice
         {
-            Cadence = NewPlanMinimumCompositePriceCadence.Annual,
+            Cadence = NewPlanMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType = NewPlanMinimumCompositePriceModelType.MinimumComposite,
@@ -351,7 +351,7 @@ public class NewPlanMinimumCompositePriceTest : TestBase
     {
         var model = new NewPlanMinimumCompositePrice
         {
-            Cadence = NewPlanMinimumCompositePriceCadence.Annual,
+            Cadence = NewPlanMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType = NewPlanMinimumCompositePriceModelType.MinimumComposite,
@@ -393,7 +393,7 @@ public class NewPlanMinimumCompositePriceTest : TestBase
     {
         var model = new NewPlanMinimumCompositePrice
         {
-            Cadence = NewPlanMinimumCompositePriceCadence.Annual,
+            Cadence = NewPlanMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType = NewPlanMinimumCompositePriceModelType.MinimumComposite,
@@ -408,7 +408,7 @@ public class NewPlanMinimumCompositePriceTest : TestBase
     {
         var model = new NewPlanMinimumCompositePrice
         {
-            Cadence = NewPlanMinimumCompositePriceCadence.Annual,
+            Cadence = NewPlanMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType = NewPlanMinimumCompositePriceModelType.MinimumComposite,
@@ -465,7 +465,7 @@ public class NewPlanMinimumCompositePriceTest : TestBase
     {
         var model = new NewPlanMinimumCompositePrice
         {
-            Cadence = NewPlanMinimumCompositePriceCadence.Annual,
+            Cadence = NewPlanMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType = NewPlanMinimumCompositePriceModelType.MinimumComposite,
@@ -495,7 +495,7 @@ public class NewPlanMinimumCompositePriceTest : TestBase
     {
         var model = new NewPlanMinimumCompositePrice
         {
-            Cadence = NewPlanMinimumCompositePriceCadence.Annual,
+            Cadence = NewPlanMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
             MinimumCompositeConfig = new() { MinimumAmount = "minimum_amount", Prorated = true },
             ModelType = NewPlanMinimumCompositePriceModelType.MinimumComposite,
@@ -542,11 +542,11 @@ public class NewPlanMinimumCompositePriceTest : TestBase
 public class NewPlanMinimumCompositePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(NewPlanMinimumCompositePriceCadence.Annual)]
-    [InlineData(NewPlanMinimumCompositePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMinimumCompositePriceCadence.OneTime)]
     [InlineData(NewPlanMinimumCompositePriceCadence.Monthly)]
     [InlineData(NewPlanMinimumCompositePriceCadence.Quarterly)]
-    [InlineData(NewPlanMinimumCompositePriceCadence.OneTime)]
+    [InlineData(NewPlanMinimumCompositePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMinimumCompositePriceCadence.Annual)]
     [InlineData(NewPlanMinimumCompositePriceCadence.Custom)]
     public void Validation_Works(NewPlanMinimumCompositePriceCadence rawValue)
     {
@@ -567,11 +567,11 @@ public class NewPlanMinimumCompositePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(NewPlanMinimumCompositePriceCadence.Annual)]
-    [InlineData(NewPlanMinimumCompositePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMinimumCompositePriceCadence.OneTime)]
     [InlineData(NewPlanMinimumCompositePriceCadence.Monthly)]
     [InlineData(NewPlanMinimumCompositePriceCadence.Quarterly)]
-    [InlineData(NewPlanMinimumCompositePriceCadence.OneTime)]
+    [InlineData(NewPlanMinimumCompositePriceCadence.SemiAnnual)]
+    [InlineData(NewPlanMinimumCompositePriceCadence.Annual)]
     [InlineData(NewPlanMinimumCompositePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(NewPlanMinimumCompositePriceCadence rawValue)
     {

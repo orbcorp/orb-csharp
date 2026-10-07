@@ -14,7 +14,7 @@ public class NewSubscriptionGroupedAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -61,7 +61,7 @@ public class NewSubscriptionGroupedAllocationPriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionGroupedAllocationPriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime;
         Subscriptions::GroupedAllocationConfig expectedGroupedAllocationConfig = new()
         {
             Allocation = "allocation",
@@ -141,7 +141,7 @@ public class NewSubscriptionGroupedAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -200,7 +200,7 @@ public class NewSubscriptionGroupedAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -255,7 +255,7 @@ public class NewSubscriptionGroupedAllocationPriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionGroupedAllocationPriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime;
         Subscriptions::GroupedAllocationConfig expectedGroupedAllocationConfig = new()
         {
             Allocation = "allocation",
@@ -338,7 +338,7 @@ public class NewSubscriptionGroupedAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -390,7 +390,7 @@ public class NewSubscriptionGroupedAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -438,7 +438,7 @@ public class NewSubscriptionGroupedAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -459,7 +459,7 @@ public class NewSubscriptionGroupedAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -522,7 +522,7 @@ public class NewSubscriptionGroupedAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -558,7 +558,7 @@ public class NewSubscriptionGroupedAllocationPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedAllocationPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
             {
                 Allocation = "allocation",
@@ -611,11 +611,11 @@ public class NewSubscriptionGroupedAllocationPriceTest : TestBase
 public class NewSubscriptionGroupedAllocationPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Custom)]
     public void Validation_Works(
         Subscriptions::NewSubscriptionGroupedAllocationPriceCadence rawValue
@@ -639,11 +639,11 @@ public class NewSubscriptionGroupedAllocationPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionGroupedAllocationPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionGroupedAllocationPriceCadence rawValue

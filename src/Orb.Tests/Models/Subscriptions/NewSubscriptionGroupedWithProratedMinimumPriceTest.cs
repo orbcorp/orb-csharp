@@ -14,7 +14,7 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
             GroupedWithProratedMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -62,7 +62,7 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceTest : TestBase
             string,
             Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence
         > expectedCadence =
-            Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual;
+            Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime;
         Subscriptions::GroupedWithProratedMinimumConfig expectedGroupedWithProratedMinimumConfig =
             new()
             {
@@ -146,7 +146,7 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
             GroupedWithProratedMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -205,7 +205,7 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
             GroupedWithProratedMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -261,7 +261,7 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceTest : TestBase
             string,
             Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence
         > expectedCadence =
-            Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual;
+            Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime;
         Subscriptions::GroupedWithProratedMinimumConfig expectedGroupedWithProratedMinimumConfig =
             new()
             {
@@ -348,7 +348,7 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
             GroupedWithProratedMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -400,7 +400,7 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
             GroupedWithProratedMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -448,7 +448,7 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
             GroupedWithProratedMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -469,7 +469,7 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
             GroupedWithProratedMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -532,7 +532,7 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
             GroupedWithProratedMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -568,7 +568,7 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedWithProratedMinimumPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime,
             GroupedWithProratedMinimumConfig = new()
             {
                 GroupingKey = "x",
@@ -621,11 +621,11 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceTest : TestBase
 public class NewSubscriptionGroupedWithProratedMinimumPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Custom)]
     public void Validation_Works(
         Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence rawValue
@@ -651,11 +651,11 @@ public class NewSubscriptionGroupedWithProratedMinimumPriceCadenceTest : TestBas
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence rawValue

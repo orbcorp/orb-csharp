@@ -14,7 +14,7 @@ public class NewSubscriptionMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -68,7 +68,7 @@ public class NewSubscriptionMatrixWithDisplayNamePriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::MatrixWithDisplayNameConfig expectedMatrixWithDisplayNameConfig = new()
         {
@@ -155,7 +155,7 @@ public class NewSubscriptionMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -221,7 +221,7 @@ public class NewSubscriptionMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -283,7 +283,7 @@ public class NewSubscriptionMatrixWithDisplayNamePriceTest : TestBase
         ApiEnum<
             string,
             Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence
-        > expectedCadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual;
+        > expectedCadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime;
         string expectedItemID = "item_id";
         Subscriptions::MatrixWithDisplayNameConfig expectedMatrixWithDisplayNameConfig = new()
         {
@@ -373,7 +373,7 @@ public class NewSubscriptionMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -432,7 +432,7 @@ public class NewSubscriptionMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -487,7 +487,7 @@ public class NewSubscriptionMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -515,7 +515,7 @@ public class NewSubscriptionMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -585,7 +585,7 @@ public class NewSubscriptionMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -628,7 +628,7 @@ public class NewSubscriptionMatrixWithDisplayNamePriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionMatrixWithDisplayNamePrice
         {
-            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
             MatrixWithDisplayNameConfig = new()
             {
@@ -688,11 +688,11 @@ public class NewSubscriptionMatrixWithDisplayNamePriceTest : TestBase
 public class NewSubscriptionMatrixWithDisplayNamePriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Custom)]
     public void Validation_Works(
         Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence rawValue
@@ -716,11 +716,11 @@ public class NewSubscriptionMatrixWithDisplayNamePriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence rawValue

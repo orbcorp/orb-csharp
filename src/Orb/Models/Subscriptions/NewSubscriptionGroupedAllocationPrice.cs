@@ -366,11 +366,11 @@ class NewSubscriptionGroupedAllocationPriceFromRaw
 [JsonConverter(typeof(NewSubscriptionGroupedAllocationPriceCadenceConverter))]
 public enum NewSubscriptionGroupedAllocationPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -385,11 +385,11 @@ sealed class NewSubscriptionGroupedAllocationPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewSubscriptionGroupedAllocationPriceCadence.Annual,
-            "semi_annual" => NewSubscriptionGroupedAllocationPriceCadence.SemiAnnual,
+            "one_time" => NewSubscriptionGroupedAllocationPriceCadence.OneTime,
             "monthly" => NewSubscriptionGroupedAllocationPriceCadence.Monthly,
             "quarterly" => NewSubscriptionGroupedAllocationPriceCadence.Quarterly,
-            "one_time" => NewSubscriptionGroupedAllocationPriceCadence.OneTime,
+            "semi_annual" => NewSubscriptionGroupedAllocationPriceCadence.SemiAnnual,
+            "annual" => NewSubscriptionGroupedAllocationPriceCadence.Annual,
             "custom" => NewSubscriptionGroupedAllocationPriceCadence.Custom,
             _ => (NewSubscriptionGroupedAllocationPriceCadence)(-1),
         };
@@ -405,11 +405,11 @@ sealed class NewSubscriptionGroupedAllocationPriceCadenceConverter
             writer,
             value switch
             {
-                NewSubscriptionGroupedAllocationPriceCadence.Annual => "annual",
-                NewSubscriptionGroupedAllocationPriceCadence.SemiAnnual => "semi_annual",
+                NewSubscriptionGroupedAllocationPriceCadence.OneTime => "one_time",
                 NewSubscriptionGroupedAllocationPriceCadence.Monthly => "monthly",
                 NewSubscriptionGroupedAllocationPriceCadence.Quarterly => "quarterly",
-                NewSubscriptionGroupedAllocationPriceCadence.OneTime => "one_time",
+                NewSubscriptionGroupedAllocationPriceCadence.SemiAnnual => "semi_annual",
+                NewSubscriptionGroupedAllocationPriceCadence.Annual => "annual",
                 NewSubscriptionGroupedAllocationPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

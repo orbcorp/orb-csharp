@@ -351,11 +351,11 @@ class NewFloatingMatrixWithDisplayNamePriceFromRaw
 [JsonConverter(typeof(NewFloatingMatrixWithDisplayNamePriceCadenceConverter))]
 public enum NewFloatingMatrixWithDisplayNamePriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -370,11 +370,11 @@ sealed class NewFloatingMatrixWithDisplayNamePriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
-            "semi_annual" => NewFloatingMatrixWithDisplayNamePriceCadence.SemiAnnual,
+            "one_time" => NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
             "monthly" => NewFloatingMatrixWithDisplayNamePriceCadence.Monthly,
             "quarterly" => NewFloatingMatrixWithDisplayNamePriceCadence.Quarterly,
-            "one_time" => NewFloatingMatrixWithDisplayNamePriceCadence.OneTime,
+            "semi_annual" => NewFloatingMatrixWithDisplayNamePriceCadence.SemiAnnual,
+            "annual" => NewFloatingMatrixWithDisplayNamePriceCadence.Annual,
             "custom" => NewFloatingMatrixWithDisplayNamePriceCadence.Custom,
             _ => (NewFloatingMatrixWithDisplayNamePriceCadence)(-1),
         };
@@ -390,11 +390,11 @@ sealed class NewFloatingMatrixWithDisplayNamePriceCadenceConverter
             writer,
             value switch
             {
-                NewFloatingMatrixWithDisplayNamePriceCadence.Annual => "annual",
-                NewFloatingMatrixWithDisplayNamePriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingMatrixWithDisplayNamePriceCadence.OneTime => "one_time",
                 NewFloatingMatrixWithDisplayNamePriceCadence.Monthly => "monthly",
                 NewFloatingMatrixWithDisplayNamePriceCadence.Quarterly => "quarterly",
-                NewFloatingMatrixWithDisplayNamePriceCadence.OneTime => "one_time",
+                NewFloatingMatrixWithDisplayNamePriceCadence.SemiAnnual => "semi_annual",
+                NewFloatingMatrixWithDisplayNamePriceCadence.Annual => "annual",
                 NewFloatingMatrixWithDisplayNamePriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

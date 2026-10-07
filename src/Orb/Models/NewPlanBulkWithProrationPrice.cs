@@ -553,11 +553,11 @@ class NewPlanBulkWithProrationPriceBulkWithProrationConfigTierFromRaw
 [JsonConverter(typeof(NewPlanBulkWithProrationPriceCadenceConverter))]
 public enum NewPlanBulkWithProrationPriceCadence
 {
-    Annual,
-    SemiAnnual,
+    OneTime,
     Monthly,
     Quarterly,
-    OneTime,
+    SemiAnnual,
+    Annual,
     Custom,
 }
 
@@ -572,11 +572,11 @@ sealed class NewPlanBulkWithProrationPriceCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "annual" => NewPlanBulkWithProrationPriceCadence.Annual,
-            "semi_annual" => NewPlanBulkWithProrationPriceCadence.SemiAnnual,
+            "one_time" => NewPlanBulkWithProrationPriceCadence.OneTime,
             "monthly" => NewPlanBulkWithProrationPriceCadence.Monthly,
             "quarterly" => NewPlanBulkWithProrationPriceCadence.Quarterly,
-            "one_time" => NewPlanBulkWithProrationPriceCadence.OneTime,
+            "semi_annual" => NewPlanBulkWithProrationPriceCadence.SemiAnnual,
+            "annual" => NewPlanBulkWithProrationPriceCadence.Annual,
             "custom" => NewPlanBulkWithProrationPriceCadence.Custom,
             _ => (NewPlanBulkWithProrationPriceCadence)(-1),
         };
@@ -592,11 +592,11 @@ sealed class NewPlanBulkWithProrationPriceCadenceConverter
             writer,
             value switch
             {
-                NewPlanBulkWithProrationPriceCadence.Annual => "annual",
-                NewPlanBulkWithProrationPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanBulkWithProrationPriceCadence.OneTime => "one_time",
                 NewPlanBulkWithProrationPriceCadence.Monthly => "monthly",
                 NewPlanBulkWithProrationPriceCadence.Quarterly => "quarterly",
-                NewPlanBulkWithProrationPriceCadence.OneTime => "one_time",
+                NewPlanBulkWithProrationPriceCadence.SemiAnnual => "semi_annual",
+                NewPlanBulkWithProrationPriceCadence.Annual => "annual",
                 NewPlanBulkWithProrationPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

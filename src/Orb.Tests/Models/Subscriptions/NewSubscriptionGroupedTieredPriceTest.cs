@@ -14,7 +14,7 @@ public class NewSubscriptionGroupedTieredPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedTieredPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
             GroupedTieredConfig = new()
             {
                 GroupingKey = "x",
@@ -61,7 +61,7 @@ public class NewSubscriptionGroupedTieredPriceTest : TestBase
         };
 
         ApiEnum<string, Subscriptions::NewSubscriptionGroupedTieredPriceCadence> expectedCadence =
-            Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual;
+            Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime;
         Subscriptions::GroupedTieredConfig expectedGroupedTieredConfig = new()
         {
             GroupingKey = "x",
@@ -144,7 +144,7 @@ public class NewSubscriptionGroupedTieredPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedTieredPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
             GroupedTieredConfig = new()
             {
                 GroupingKey = "x",
@@ -205,7 +205,7 @@ public class NewSubscriptionGroupedTieredPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedTieredPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
             GroupedTieredConfig = new()
             {
                 GroupingKey = "x",
@@ -260,7 +260,7 @@ public class NewSubscriptionGroupedTieredPriceTest : TestBase
         Assert.NotNull(deserialized);
 
         ApiEnum<string, Subscriptions::NewSubscriptionGroupedTieredPriceCadence> expectedCadence =
-            Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual;
+            Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime;
         Subscriptions::GroupedTieredConfig expectedGroupedTieredConfig = new()
         {
             GroupingKey = "x",
@@ -346,7 +346,7 @@ public class NewSubscriptionGroupedTieredPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedTieredPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
             GroupedTieredConfig = new()
             {
                 GroupingKey = "x",
@@ -400,7 +400,7 @@ public class NewSubscriptionGroupedTieredPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedTieredPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
             GroupedTieredConfig = new()
             {
                 GroupingKey = "x",
@@ -450,7 +450,7 @@ public class NewSubscriptionGroupedTieredPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedTieredPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
             GroupedTieredConfig = new()
             {
                 GroupingKey = "x",
@@ -473,7 +473,7 @@ public class NewSubscriptionGroupedTieredPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedTieredPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
             GroupedTieredConfig = new()
             {
                 GroupingKey = "x",
@@ -538,7 +538,7 @@ public class NewSubscriptionGroupedTieredPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedTieredPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
             GroupedTieredConfig = new()
             {
                 GroupingKey = "x",
@@ -576,7 +576,7 @@ public class NewSubscriptionGroupedTieredPriceTest : TestBase
     {
         var model = new Subscriptions::NewSubscriptionGroupedTieredPrice
         {
-            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual,
+            Cadence = Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime,
             GroupedTieredConfig = new()
             {
                 GroupingKey = "x",
@@ -631,11 +631,11 @@ public class NewSubscriptionGroupedTieredPriceTest : TestBase
 public class NewSubscriptionGroupedTieredPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Custom)]
     public void Validation_Works(Subscriptions::NewSubscriptionGroupedTieredPriceCadence rawValue)
     {
@@ -656,11 +656,11 @@ public class NewSubscriptionGroupedTieredPriceCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual)]
-    [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime)]
     [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Monthly)]
     [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Quarterly)]
-    [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.OneTime)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.SemiAnnual)]
+    [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Annual)]
     [InlineData(Subscriptions::NewSubscriptionGroupedTieredPriceCadence.Custom)]
     public void SerializationRoundtrip_Works(
         Subscriptions::NewSubscriptionGroupedTieredPriceCadence rawValue
