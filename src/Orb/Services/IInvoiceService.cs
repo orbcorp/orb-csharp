@@ -227,7 +227,7 @@ public interface IInvoiceService
     /// <inheritdoc cref="Pay(InvoicePayParams, CancellationToken)"/>
     Task<Invoice> Pay(
         string invoiceID,
-        InvoicePayParams parameters,
+        InvoicePayParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
@@ -477,7 +477,7 @@ public interface IInvoiceServiceWithRawResponse
     /// <inheritdoc cref="Pay(InvoicePayParams, CancellationToken)"/>
     Task<HttpResponse<Invoice>> Pay(
         string invoiceID,
-        InvoicePayParams parameters,
+        InvoicePayParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 

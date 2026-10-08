@@ -22,13 +22,32 @@ public class InvoicePayParamsTest : TestBase
     }
 
     [Fact]
-    public void Url_Works()
+    public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
-        InvoicePayParams parameters = new()
+        var parameters = new InvoicePayParams { InvoiceID = "invoice_id" };
+
+        Assert.Null(parameters.SharedPaymentTokenID);
+        Assert.False(parameters.RawBodyData.ContainsKey("shared_payment_token_id"));
+    }
+
+    [Fact]
+    public void OptionalNullableParamsSetToNullAreSetToNull_Works()
+    {
+        var parameters = new InvoicePayParams
         {
             InvoiceID = "invoice_id",
-            SharedPaymentTokenID = "shared_payment_token_id",
+
+            SharedPaymentTokenID = null,
         };
+
+        Assert.Null(parameters.SharedPaymentTokenID);
+        Assert.True(parameters.RawBodyData.ContainsKey("shared_payment_token_id"));
+    }
+
+    [Fact]
+    public void Url_Works()
+    {
+        InvoicePayParams parameters = new() { InvoiceID = "invoice_id" };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
 

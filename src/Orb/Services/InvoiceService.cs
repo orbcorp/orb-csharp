@@ -236,10 +236,12 @@ public sealed class InvoiceService : IInvoiceService
     /// <inheritdoc/>
     public Task<Invoice> Pay(
         string invoiceID,
-        InvoicePayParams parameters,
+        InvoicePayParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     {
+        parameters ??= new();
+
         return this.Pay(parameters with { InvoiceID = invoiceID }, cancellationToken);
     }
 
@@ -736,10 +738,12 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
     /// <inheritdoc/>
     public Task<HttpResponse<Invoice>> Pay(
         string invoiceID,
-        InvoicePayParams parameters,
+        InvoicePayParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     {
+        parameters ??= new();
+
         return this.Pay(parameters with { InvoiceID = invoiceID }, cancellationToken);
     }
 

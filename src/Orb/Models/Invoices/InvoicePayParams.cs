@@ -32,12 +32,12 @@ public record class InvoicePayParams : ParamsBase
     /// <summary>
     /// The ID of a shared payment token granted by an agent to use for this payment.
     /// </summary>
-    public required string SharedPaymentTokenID
+    public string? SharedPaymentTokenID
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("shared_payment_token_id");
+            return this._rawBodyData.GetNullableClass<string>("shared_payment_token_id");
         }
         init { this._rawBodyData.Set("shared_payment_token_id", value); }
     }
