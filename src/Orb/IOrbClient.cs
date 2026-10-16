@@ -73,6 +73,8 @@ public interface IOrbClient : IDisposable
 
     IItemService Items { get; }
 
+    IWebhookEndpointService WebhookEndpoints { get; }
+
     IMetricService Metrics { get; }
 
     IPlanService Plans { get; }
@@ -144,6 +146,8 @@ public interface IOrbClientWithRawResponse : IDisposable
     IInvoiceServiceWithRawResponse Invoices { get; }
 
     IItemServiceWithRawResponse Items { get; }
+
+    IWebhookEndpointServiceWithRawResponse WebhookEndpoints { get; }
 
     IMetricServiceWithRawResponse Metrics { get; }
 

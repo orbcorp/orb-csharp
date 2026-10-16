@@ -139,6 +139,12 @@ public sealed class OrbClient : IOrbClient
         get { return _items.Value; }
     }
 
+    readonly Lazy<IWebhookEndpointService> _webhookEndpoints;
+    public IWebhookEndpointService WebhookEndpoints
+    {
+        get { return _webhookEndpoints.Value; }
+    }
+
     readonly Lazy<IMetricService> _metrics;
     public IMetricService Metrics
     {
@@ -216,6 +222,7 @@ public sealed class OrbClient : IOrbClient
         _invoiceLineItems = new(() => new InvoiceLineItemService(this));
         _invoices = new(() => new InvoiceService(this));
         _items = new(() => new ItemService(this));
+        _webhookEndpoints = new(() => new WebhookEndpointService(this));
         _metrics = new(() => new MetricService(this));
         _plans = new(() => new PlanService(this));
         _prices = new(() => new PriceService(this));
@@ -364,6 +371,12 @@ public sealed class OrbClientWithRawResponse : IOrbClientWithRawResponse
     public IItemServiceWithRawResponse Items
     {
         get { return _items.Value; }
+    }
+
+    readonly Lazy<IWebhookEndpointServiceWithRawResponse> _webhookEndpoints;
+    public IWebhookEndpointServiceWithRawResponse WebhookEndpoints
+    {
+        get { return _webhookEndpoints.Value; }
     }
 
     readonly Lazy<IMetricServiceWithRawResponse> _metrics;
@@ -645,6 +658,7 @@ public sealed class OrbClientWithRawResponse : IOrbClientWithRawResponse
         _invoiceLineItems = new(() => new InvoiceLineItemServiceWithRawResponse(this));
         _invoices = new(() => new InvoiceServiceWithRawResponse(this));
         _items = new(() => new ItemServiceWithRawResponse(this));
+        _webhookEndpoints = new(() => new WebhookEndpointServiceWithRawResponse(this));
         _metrics = new(() => new MetricServiceWithRawResponse(this));
         _plans = new(() => new PlanServiceWithRawResponse(this));
         _prices = new(() => new PriceServiceWithRawResponse(this));

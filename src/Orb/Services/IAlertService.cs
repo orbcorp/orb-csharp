@@ -143,6 +143,37 @@ public interface IAlertService
     );
 
     /// <summary>
+    /// This endpoint is used to create alerts at the plan level. Plan level alerts are
+    /// automatically propagated to all subscriptions associated with the plan. These
+    /// alerts are scoped to a specific plan version; if no version is specified, the
+    /// active plan version is used.
+    ///
+    /// <para>Plan level alerts can be of three types: `usage_exceeded`,
+    /// `cost_exceeded`, or `spend_exceeded`. A `usage_exceeded` alert is scoped to a
+    /// particular metric and is triggered when the usage of that metric exceeds
+    /// predefined thresholds during the current billing cycle. A `cost_exceeded` alert
+    /// is triggered when the total amount due during the current billing cycle
+    /// surpasses predefined thresholds. `cost_exceeded` alerts do not include burndown
+    /// of pre-purchase credits. A `spend_exceeded` alert is triggered when the rated
+    /// spend (the pricing subtotal, before invoice-level adjustments and credits)
+    /// denominated in the alert's currency exceeds predefined thresholds during the
+    /// current billing cycle; `price_filters` can scope which prices contribute. Each
+    /// plan can have one `cost_exceeded` alert and one `usage_exceeded` alert per
+    /// metric that is a part of the plan.</para>
+    /// </summary>
+    Task<Alert> CreateForPlan(
+        AlertCreateForPlanParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CreateForPlan(AlertCreateForPlanParams, CancellationToken)"/>
+    Task<Alert> CreateForPlan(
+        string planID,
+        AlertCreateForPlanParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// This endpoint is used to create alerts at the subscription level.
     ///
     /// <para>Subscription level alerts can be one of three types: `usage_exceeded`,
@@ -301,6 +332,22 @@ public interface IAlertServiceWithRawResponse
     Task<HttpResponse<Alert>> CreateForExternalCustomer(
         string externalCustomerID,
         AlertCreateForExternalCustomerParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /alerts/plan_id/{plan_id}</c>, but is otherwise the
+    /// same as <see cref="IAlertService.CreateForPlan(AlertCreateForPlanParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<Alert>> CreateForPlan(
+        AlertCreateForPlanParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CreateForPlan(AlertCreateForPlanParams, CancellationToken)"/>
+    Task<HttpResponse<Alert>> CreateForPlan(
+        string planID,
+        AlertCreateForPlanParams parameters,
         CancellationToken cancellationToken = default
     );
 

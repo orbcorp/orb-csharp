@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Orb.Core;
 using Orb.Exceptions;
 using Orb.Models.DimensionalPriceGroups;
-using Orb.Services.DimensionalPriceGroups;
+using DimensionalPriceGroups = Orb.Services.DimensionalPriceGroups;
 
 namespace Orb.Services;
 
@@ -36,14 +36,21 @@ public sealed class DimensionalPriceGroupService : IDimensionalPriceGroupService
             new DimensionalPriceGroupServiceWithRawResponse(client.WithRawResponse)
         );
         _externalDimensionalPriceGroupID = new(() =>
-            new ExternalDimensionalPriceGroupIDService(client)
+            new DimensionalPriceGroups::ExternalDimensionalPriceGroupIDService(client)
         );
+        _prices = new(() => new DimensionalPriceGroups::PriceService(client));
     }
 
-    readonly Lazy<IExternalDimensionalPriceGroupIDService> _externalDimensionalPriceGroupID;
-    public IExternalDimensionalPriceGroupIDService ExternalDimensionalPriceGroupID
+    readonly Lazy<DimensionalPriceGroups::IExternalDimensionalPriceGroupIDService> _externalDimensionalPriceGroupID;
+    public DimensionalPriceGroups::IExternalDimensionalPriceGroupIDService ExternalDimensionalPriceGroupID
     {
         get { return _externalDimensionalPriceGroupID.Value; }
+    }
+
+    readonly Lazy<DimensionalPriceGroups::IPriceService> _prices;
+    public DimensionalPriceGroups::IPriceService Prices
+    {
+        get { return _prices.Value; }
     }
 
     /// <inheritdoc/>
@@ -150,14 +157,23 @@ public sealed class DimensionalPriceGroupServiceWithRawResponse
         _client = client;
 
         _externalDimensionalPriceGroupID = new(() =>
-            new ExternalDimensionalPriceGroupIDServiceWithRawResponse(client)
+            new DimensionalPriceGroups::ExternalDimensionalPriceGroupIDServiceWithRawResponse(
+                client
+            )
         );
+        _prices = new(() => new DimensionalPriceGroups::PriceServiceWithRawResponse(client));
     }
 
-    readonly Lazy<IExternalDimensionalPriceGroupIDServiceWithRawResponse> _externalDimensionalPriceGroupID;
-    public IExternalDimensionalPriceGroupIDServiceWithRawResponse ExternalDimensionalPriceGroupID
+    readonly Lazy<DimensionalPriceGroups::IExternalDimensionalPriceGroupIDServiceWithRawResponse> _externalDimensionalPriceGroupID;
+    public DimensionalPriceGroups::IExternalDimensionalPriceGroupIDServiceWithRawResponse ExternalDimensionalPriceGroupID
     {
         get { return _externalDimensionalPriceGroupID.Value; }
+    }
+
+    readonly Lazy<DimensionalPriceGroups::IPriceServiceWithRawResponse> _prices;
+    public DimensionalPriceGroups::IPriceServiceWithRawResponse Prices
+    {
+        get { return _prices.Value; }
     }
 
     /// <inheritdoc/>

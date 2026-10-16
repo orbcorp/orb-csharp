@@ -180,6 +180,28 @@ public sealed class AlertService : IAlertService
     }
 
     /// <inheritdoc/>
+    public async Task<Alert> CreateForPlan(
+        AlertCreateForPlanParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.CreateForPlan(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<Alert> CreateForPlan(
+        string planID,
+        AlertCreateForPlanParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.CreateForPlan(parameters with { PlanID = planID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public async Task<Alert> CreateForSubscription(
         AlertCreateForSubscriptionParams parameters,
         CancellationToken cancellationToken = default
@@ -533,6 +555,47 @@ public sealed class AlertServiceWithRawResponse : IAlertServiceWithRawResponse
             },
             cancellationToken
         );
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<Alert>> CreateForPlan(
+        AlertCreateForPlanParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.PlanID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.PlanID' cannot be null");
+        }
+
+        HttpRequest<AlertCreateForPlanParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var alert = await response.Deserialize<Alert>(token).ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    alert.Validate();
+                }
+                return alert;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<Alert>> CreateForPlan(
+        string planID,
+        AlertCreateForPlanParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.CreateForPlan(parameters with { PlanID = planID }, cancellationToken);
     }
 
     /// <inheritdoc/>

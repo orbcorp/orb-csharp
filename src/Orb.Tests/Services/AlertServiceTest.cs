@@ -71,6 +71,17 @@ public class AlertServiceTest : TestBase
     }
 
     [Fact]
+    public async Task CreateForPlan_Works()
+    {
+        var alert = await this.client.Alerts.CreateForPlan(
+            "plan_id",
+            new() { Thresholds = [new(0)], Type = AlertCreateForPlanParamsType.UsageExceeded },
+            TestContext.Current.CancellationToken
+        );
+        alert.Validate();
+    }
+
+    [Fact]
     public async Task CreateForSubscription_Works()
     {
         var alert = await this.client.Alerts.CreateForSubscription(

@@ -3,7 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Orb.Core;
 using Orb.Models.DimensionalPriceGroups;
-using Orb.Services.DimensionalPriceGroups;
+using DimensionalPriceGroups = Orb.Services.DimensionalPriceGroups;
 
 namespace Orb.Services;
 
@@ -27,7 +27,9 @@ public interface IDimensionalPriceGroupService
     /// </summary>
     IDimensionalPriceGroupService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
-    IExternalDimensionalPriceGroupIDService ExternalDimensionalPriceGroupID { get; }
+    DimensionalPriceGroups::IExternalDimensionalPriceGroupIDService ExternalDimensionalPriceGroupID { get; }
+
+    DimensionalPriceGroups::IPriceService Prices { get; }
 
     /// <summary>
     /// A dimensional price group is used to partition the result of a billable metric
@@ -112,7 +114,9 @@ public interface IDimensionalPriceGroupServiceWithRawResponse
         Func<ClientOptions, ClientOptions> modifier
     );
 
-    IExternalDimensionalPriceGroupIDServiceWithRawResponse ExternalDimensionalPriceGroupID { get; }
+    DimensionalPriceGroups::IExternalDimensionalPriceGroupIDServiceWithRawResponse ExternalDimensionalPriceGroupID { get; }
+
+    DimensionalPriceGroups::IPriceServiceWithRawResponse Prices { get; }
 
     /// <summary>
     /// Returns a raw HTTP response for <c>post /dimensional_price_groups</c>, but is otherwise the

@@ -12,6 +12,7 @@ using CreditBlocks = Orb.Models.CreditBlocks;
 using CreditNotes = Orb.Models.CreditNotes;
 using Credits = Orb.Models.Customers.Credits;
 using Customers = Orb.Models.Customers;
+using DimensionalPriceGroupsPrices = Orb.Models.DimensionalPriceGroups.Prices;
 using ExternalPlanID = Orb.Models.Beta.ExternalPlanID;
 using InvoiceLineItems = Orb.Models.InvoiceLineItems;
 using Invoices = Orb.Models.Invoices;
@@ -1713,6 +1714,9 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Alerts::Operator>(),
             new ApiEnumConverter<string, Alerts::Type>(),
             new ApiEnumConverter<string, Alerts::AlertCreateForExternalCustomerParamsType>(),
+            new ApiEnumConverter<string, Alerts::AlertCreateForPlanParamsType>(),
+            new ApiEnumConverter<string, Alerts::AlertCreateForPlanParamsPriceFilterField>(),
+            new ApiEnumConverter<string, Alerts::AlertCreateForPlanParamsPriceFilterOperator>(),
             new ApiEnumConverter<string, Alerts::AlertCreateForSubscriptionParamsType>(),
             new ApiEnumConverter<
                 string,
@@ -1722,6 +1726,9 @@ public abstract record class ModelBase
                 string,
                 Alerts::AlertCreateForSubscriptionParamsPriceFilterOperator
             >(),
+            new ApiEnumConverter<string, DimensionalPriceGroupsPrices::Cadence>(),
+            new ApiEnumConverter<string, DimensionalPriceGroupsPrices::ModelType>(),
+            new ApiEnumConverter<string, DimensionalPriceGroupsPrices::Status>(),
             new ApiEnumConverter<string, SubscriptionChanges::Field>(),
             new ApiEnumConverter<string, SubscriptionChanges::Operator>(),
             new ApiEnumConverter<string, SubscriptionChanges::MutatedSubscriptionStatus>(),
