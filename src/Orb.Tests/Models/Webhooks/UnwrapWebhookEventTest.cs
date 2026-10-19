@@ -8902,6 +8902,25 @@ public class UnwrapWebhookEventTest : TestBase
     }
 
     [Fact]
+    public void PlanCreatedValidationWorks()
+    {
+        Webhooks::UnwrapWebhookEvent value = new Webhooks::PlanCreatedWebhookEvent()
+        {
+            ID = "id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Plan = new()
+            {
+                ID = "m2t5akQeh2obwxeU",
+                ExternalPlanID = "m2t5akQeh2obwxeU",
+                Name = "Example plan",
+            },
+            Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Type = Webhooks::PlanCreatedWebhookEventType.PlanCreated,
+        };
+        value.Validate();
+    }
+
+    [Fact]
     public void PlanDefaultVersionSetValidationWorks()
     {
         Webhooks::UnwrapWebhookEvent value = new Webhooks::PlanDefaultVersionSetWebhookEvent()
@@ -8916,6 +8935,321 @@ public class UnwrapWebhookEventTest : TestBase
             },
             Properties = new() { NewDefaultVersionNumber = 0, PreviousDefaultVersionNumber = 0 },
             Type = Webhooks::PlanDefaultVersionSetWebhookEventType.PlanDefaultVersionSet,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void PlanEditedValidationWorks()
+    {
+        Webhooks::UnwrapWebhookEvent value = new Webhooks::PlanEditedWebhookEvent()
+        {
+            ID = "id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Plan = new()
+            {
+                ID = "id",
+                Adjustments =
+                [
+                    new Models::PlanPhaseUsageDiscountAdjustment()
+                    {
+                        ID = "id",
+                        AdjustmentType =
+                            Models::PlanPhaseUsageDiscountAdjustmentAdjustmentType.UsageDiscount,
+                        AppliesToPriceIds = ["string"],
+                        Filters =
+                        [
+                            new()
+                            {
+                                Field = Models::PlanPhaseUsageDiscountAdjustmentFilterField.PriceID,
+                                Operator =
+                                    Models::PlanPhaseUsageDiscountAdjustmentFilterOperator.Includes,
+                                Values = ["string"],
+                            },
+                        ],
+                        IsInvoiceLevel = true,
+                        PlanPhaseOrder = 0,
+                        Reason = "reason",
+                        ReplacesAdjustmentID = "replaces_adjustment_id",
+                        UsageDiscount = 0,
+                    },
+                ],
+                BasePlan = new()
+                {
+                    ID = "m2t5akQeh2obwxeU",
+                    ExternalPlanID = "m2t5akQeh2obwxeU",
+                    Name = "Example plan",
+                },
+                BasePlanID = "base_plan_id",
+                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Currency = "currency",
+                DefaultInvoiceMemo = "default_invoice_memo",
+                Description = "description",
+                Discount = new Models::PercentageDiscount()
+                {
+                    DiscountType = Models::PercentageDiscountDiscountType.Percentage,
+                    PercentageDiscountValue = 0.15,
+                    AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                    Filters =
+                    [
+                        new()
+                        {
+                            Field = Models::PercentageDiscountFilterField.PriceID,
+                            Operator = Models::PercentageDiscountFilterOperator.Includes,
+                            Values = ["string"],
+                        },
+                    ],
+                    Reason = "reason",
+                },
+                ExternalPlanID = "external_plan_id",
+                InvoicingCurrency = "invoicing_currency",
+                Maximum = new()
+                {
+                    AppliesToPriceIds = ["string"],
+                    Filters =
+                    [
+                        new()
+                        {
+                            Field = Models::MaximumFilterField.PriceID,
+                            Operator = Models::MaximumFilterOperator.Includes,
+                            Values = ["string"],
+                        },
+                    ],
+                    MaximumAmount = "maximum_amount",
+                },
+                MaximumAmount = "maximum_amount",
+                Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+                Minimum = new()
+                {
+                    AppliesToPriceIds = ["string"],
+                    Filters =
+                    [
+                        new()
+                        {
+                            Field = Models::MinimumFilterField.PriceID,
+                            Operator = Models::MinimumFilterOperator.Includes,
+                            Values = ["string"],
+                        },
+                    ],
+                    MinimumAmount = "minimum_amount",
+                },
+                MinimumAmount = "minimum_amount",
+                Name = "name",
+                NetTerms = 0,
+                PlanPhases =
+                [
+                    new()
+                    {
+                        ID = "id",
+                        Description = "description",
+                        Discount = new Models::PercentageDiscount()
+                        {
+                            DiscountType = Models::PercentageDiscountDiscountType.Percentage,
+                            PercentageDiscountValue = 0.15,
+                            AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::PercentageDiscountFilterField.PriceID,
+                                    Operator = Models::PercentageDiscountFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            Reason = "reason",
+                        },
+                        Duration = 0,
+                        DurationUnit = Plans::PlanPlanPhaseDurationUnit.Daily,
+                        Maximum = new()
+                        {
+                            AppliesToPriceIds = ["string"],
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::MaximumFilterField.PriceID,
+                                    Operator = Models::MaximumFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            MaximumAmount = "maximum_amount",
+                        },
+                        MaximumAmount = "maximum_amount",
+                        Minimum = new()
+                        {
+                            AppliesToPriceIds = ["string"],
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::MinimumFilterField.PriceID,
+                                    Operator = Models::MinimumFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            MinimumAmount = "minimum_amount",
+                        },
+                        MinimumAmount = "minimum_amount",
+                        Name = "name",
+                        Order = 0,
+                    },
+                ],
+                Prices =
+                [
+                    new Models::Unit()
+                    {
+                        ID = "id",
+                        BillableMetric = new("id"),
+                        BillingCycleConfiguration = new()
+                        {
+                            Duration = 0,
+                            DurationUnit = Models::DurationUnit.Day,
+                        },
+                        BillingMode = Models::BillingMode.InAdvance,
+                        Cadence = Models::UnitCadence.OneTime,
+                        CompositePriceFilters =
+                        [
+                            new()
+                            {
+                                Field = Models::CompositePriceFilterField.PriceID,
+                                Operator = Models::CompositePriceFilterOperator.Includes,
+                                Values = ["string"],
+                            },
+                        ],
+                        ConversionRate = 0,
+                        ConversionRateConfig = new Models::SharedUnitConversionRateConfig()
+                        {
+                            ConversionRateType =
+                                Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                            UnitConfig = new("unit_amount"),
+                        },
+                        CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        CreditAllocation = new()
+                        {
+                            AllowsRollover = true,
+                            Currency = "currency",
+                            CustomExpiration = new()
+                            {
+                                Duration = 0,
+                                DurationUnit = Models::CustomExpirationDurationUnit.Day,
+                            },
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::AllocationFilterField.PriceID,
+                                    Operator = Models::AllocationFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            LicenseTypeID = "license_type_id",
+                        },
+                        Currency = "currency",
+                        Discount = new Models::PercentageDiscount()
+                        {
+                            DiscountType = Models::PercentageDiscountDiscountType.Percentage,
+                            PercentageDiscountValue = 0.15,
+                            AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::PercentageDiscountFilterField.PriceID,
+                                    Operator = Models::PercentageDiscountFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            Reason = "reason",
+                        },
+                        ExternalPriceID = "external_price_id",
+                        FixedPriceQuantity = 0,
+                        InvoiceGroupingKey = "invoice_grouping_key",
+                        InvoicingCycleConfiguration = new()
+                        {
+                            Duration = 0,
+                            DurationUnit = Models::DurationUnit.Day,
+                        },
+                        Item = new() { ID = "id", Name = "name" },
+                        Maximum = new()
+                        {
+                            AppliesToPriceIds = ["string"],
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::MaximumFilterField.PriceID,
+                                    Operator = Models::MaximumFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            MaximumAmount = "maximum_amount",
+                        },
+                        MaximumAmount = "maximum_amount",
+                        Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+                        Minimum = new()
+                        {
+                            AppliesToPriceIds = ["string"],
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::MinimumFilterField.PriceID,
+                                    Operator = Models::MinimumFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            MinimumAmount = "minimum_amount",
+                        },
+                        MinimumAmount = "minimum_amount",
+                        Name = "name",
+                        PlanPhaseOrder = 0,
+                        PriceType = Models::UnitPriceType.UsagePrice,
+                        ReplacesPriceID = "replaces_price_id",
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
+                        DimensionalPriceConfiguration = new()
+                        {
+                            DimensionValues = ["string"],
+                            DimensionalPriceGroupID = "dimensional_price_group_id",
+                        },
+                        LicenseType = new()
+                        {
+                            ID = "id",
+                            GroupingKey = "grouping_key",
+                            Name = "name",
+                        },
+                    },
+                ],
+                Product = new()
+                {
+                    ID = "id",
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Name = "name",
+                },
+                Status = Plans::PlanStatus.Active,
+                TrialConfig = new()
+                {
+                    TrialPeriod = 0,
+                    TrialPeriodUnit = Plans::TrialPeriodUnit.Days,
+                },
+                Version = 0,
+            },
+            Properties = new(
+                new Webhooks::PlanEditedWebhookEventPropertiesPreviousAttributes()
+                {
+                    Description = "description",
+                    ExternalPlanID = "external_plan_id",
+                    Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+                    Name = "name",
+                    Status =
+                        Webhooks::PlanEditedWebhookEventPropertiesPreviousAttributesStatus.Active,
+                }
+            ),
+            Type = Webhooks::PlanEditedWebhookEventType.PlanEdited,
         };
         value.Validate();
     }
@@ -31559,6 +31893,31 @@ public class UnwrapWebhookEventTest : TestBase
     }
 
     [Fact]
+    public void PlanCreatedSerializationRoundtripWorks()
+    {
+        Webhooks::UnwrapWebhookEvent value = new Webhooks::PlanCreatedWebhookEvent()
+        {
+            ID = "id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Plan = new()
+            {
+                ID = "m2t5akQeh2obwxeU",
+                ExternalPlanID = "m2t5akQeh2obwxeU",
+                Name = "Example plan",
+            },
+            Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Type = Webhooks::PlanCreatedWebhookEventType.PlanCreated,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Webhooks::UnwrapWebhookEvent>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void PlanDefaultVersionSetSerializationRoundtripWorks()
     {
         Webhooks::UnwrapWebhookEvent value = new Webhooks::PlanDefaultVersionSetWebhookEvent()
@@ -31573,6 +31932,327 @@ public class UnwrapWebhookEventTest : TestBase
             },
             Properties = new() { NewDefaultVersionNumber = 0, PreviousDefaultVersionNumber = 0 },
             Type = Webhooks::PlanDefaultVersionSetWebhookEventType.PlanDefaultVersionSet,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Webhooks::UnwrapWebhookEvent>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void PlanEditedSerializationRoundtripWorks()
+    {
+        Webhooks::UnwrapWebhookEvent value = new Webhooks::PlanEditedWebhookEvent()
+        {
+            ID = "id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Plan = new()
+            {
+                ID = "id",
+                Adjustments =
+                [
+                    new Models::PlanPhaseUsageDiscountAdjustment()
+                    {
+                        ID = "id",
+                        AdjustmentType =
+                            Models::PlanPhaseUsageDiscountAdjustmentAdjustmentType.UsageDiscount,
+                        AppliesToPriceIds = ["string"],
+                        Filters =
+                        [
+                            new()
+                            {
+                                Field = Models::PlanPhaseUsageDiscountAdjustmentFilterField.PriceID,
+                                Operator =
+                                    Models::PlanPhaseUsageDiscountAdjustmentFilterOperator.Includes,
+                                Values = ["string"],
+                            },
+                        ],
+                        IsInvoiceLevel = true,
+                        PlanPhaseOrder = 0,
+                        Reason = "reason",
+                        ReplacesAdjustmentID = "replaces_adjustment_id",
+                        UsageDiscount = 0,
+                    },
+                ],
+                BasePlan = new()
+                {
+                    ID = "m2t5akQeh2obwxeU",
+                    ExternalPlanID = "m2t5akQeh2obwxeU",
+                    Name = "Example plan",
+                },
+                BasePlanID = "base_plan_id",
+                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Currency = "currency",
+                DefaultInvoiceMemo = "default_invoice_memo",
+                Description = "description",
+                Discount = new Models::PercentageDiscount()
+                {
+                    DiscountType = Models::PercentageDiscountDiscountType.Percentage,
+                    PercentageDiscountValue = 0.15,
+                    AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                    Filters =
+                    [
+                        new()
+                        {
+                            Field = Models::PercentageDiscountFilterField.PriceID,
+                            Operator = Models::PercentageDiscountFilterOperator.Includes,
+                            Values = ["string"],
+                        },
+                    ],
+                    Reason = "reason",
+                },
+                ExternalPlanID = "external_plan_id",
+                InvoicingCurrency = "invoicing_currency",
+                Maximum = new()
+                {
+                    AppliesToPriceIds = ["string"],
+                    Filters =
+                    [
+                        new()
+                        {
+                            Field = Models::MaximumFilterField.PriceID,
+                            Operator = Models::MaximumFilterOperator.Includes,
+                            Values = ["string"],
+                        },
+                    ],
+                    MaximumAmount = "maximum_amount",
+                },
+                MaximumAmount = "maximum_amount",
+                Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+                Minimum = new()
+                {
+                    AppliesToPriceIds = ["string"],
+                    Filters =
+                    [
+                        new()
+                        {
+                            Field = Models::MinimumFilterField.PriceID,
+                            Operator = Models::MinimumFilterOperator.Includes,
+                            Values = ["string"],
+                        },
+                    ],
+                    MinimumAmount = "minimum_amount",
+                },
+                MinimumAmount = "minimum_amount",
+                Name = "name",
+                NetTerms = 0,
+                PlanPhases =
+                [
+                    new()
+                    {
+                        ID = "id",
+                        Description = "description",
+                        Discount = new Models::PercentageDiscount()
+                        {
+                            DiscountType = Models::PercentageDiscountDiscountType.Percentage,
+                            PercentageDiscountValue = 0.15,
+                            AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::PercentageDiscountFilterField.PriceID,
+                                    Operator = Models::PercentageDiscountFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            Reason = "reason",
+                        },
+                        Duration = 0,
+                        DurationUnit = Plans::PlanPlanPhaseDurationUnit.Daily,
+                        Maximum = new()
+                        {
+                            AppliesToPriceIds = ["string"],
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::MaximumFilterField.PriceID,
+                                    Operator = Models::MaximumFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            MaximumAmount = "maximum_amount",
+                        },
+                        MaximumAmount = "maximum_amount",
+                        Minimum = new()
+                        {
+                            AppliesToPriceIds = ["string"],
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::MinimumFilterField.PriceID,
+                                    Operator = Models::MinimumFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            MinimumAmount = "minimum_amount",
+                        },
+                        MinimumAmount = "minimum_amount",
+                        Name = "name",
+                        Order = 0,
+                    },
+                ],
+                Prices =
+                [
+                    new Models::Unit()
+                    {
+                        ID = "id",
+                        BillableMetric = new("id"),
+                        BillingCycleConfiguration = new()
+                        {
+                            Duration = 0,
+                            DurationUnit = Models::DurationUnit.Day,
+                        },
+                        BillingMode = Models::BillingMode.InAdvance,
+                        Cadence = Models::UnitCadence.OneTime,
+                        CompositePriceFilters =
+                        [
+                            new()
+                            {
+                                Field = Models::CompositePriceFilterField.PriceID,
+                                Operator = Models::CompositePriceFilterOperator.Includes,
+                                Values = ["string"],
+                            },
+                        ],
+                        ConversionRate = 0,
+                        ConversionRateConfig = new Models::SharedUnitConversionRateConfig()
+                        {
+                            ConversionRateType =
+                                Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                            UnitConfig = new("unit_amount"),
+                        },
+                        CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        CreditAllocation = new()
+                        {
+                            AllowsRollover = true,
+                            Currency = "currency",
+                            CustomExpiration = new()
+                            {
+                                Duration = 0,
+                                DurationUnit = Models::CustomExpirationDurationUnit.Day,
+                            },
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::AllocationFilterField.PriceID,
+                                    Operator = Models::AllocationFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            LicenseTypeID = "license_type_id",
+                        },
+                        Currency = "currency",
+                        Discount = new Models::PercentageDiscount()
+                        {
+                            DiscountType = Models::PercentageDiscountDiscountType.Percentage,
+                            PercentageDiscountValue = 0.15,
+                            AppliesToPriceIds = ["h74gfhdjvn7ujokd", "7hfgtgjnbvc3ujkl"],
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::PercentageDiscountFilterField.PriceID,
+                                    Operator = Models::PercentageDiscountFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            Reason = "reason",
+                        },
+                        ExternalPriceID = "external_price_id",
+                        FixedPriceQuantity = 0,
+                        InvoiceGroupingKey = "invoice_grouping_key",
+                        InvoicingCycleConfiguration = new()
+                        {
+                            Duration = 0,
+                            DurationUnit = Models::DurationUnit.Day,
+                        },
+                        Item = new() { ID = "id", Name = "name" },
+                        Maximum = new()
+                        {
+                            AppliesToPriceIds = ["string"],
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::MaximumFilterField.PriceID,
+                                    Operator = Models::MaximumFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            MaximumAmount = "maximum_amount",
+                        },
+                        MaximumAmount = "maximum_amount",
+                        Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+                        Minimum = new()
+                        {
+                            AppliesToPriceIds = ["string"],
+                            Filters =
+                            [
+                                new()
+                                {
+                                    Field = Models::MinimumFilterField.PriceID,
+                                    Operator = Models::MinimumFilterOperator.Includes,
+                                    Values = ["string"],
+                                },
+                            ],
+                            MinimumAmount = "minimum_amount",
+                        },
+                        MinimumAmount = "minimum_amount",
+                        Name = "name",
+                        PlanPhaseOrder = 0,
+                        PriceType = Models::UnitPriceType.UsagePrice,
+                        ReplacesPriceID = "replaces_price_id",
+                        UnitConfig = new()
+                        {
+                            UnitAmount = "unit_amount",
+                            Prorated = true,
+                            ScalingFactor = 0,
+                        },
+                        DimensionalPriceConfiguration = new()
+                        {
+                            DimensionValues = ["string"],
+                            DimensionalPriceGroupID = "dimensional_price_group_id",
+                        },
+                        LicenseType = new()
+                        {
+                            ID = "id",
+                            GroupingKey = "grouping_key",
+                            Name = "name",
+                        },
+                    },
+                ],
+                Product = new()
+                {
+                    ID = "id",
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Name = "name",
+                },
+                Status = Plans::PlanStatus.Active,
+                TrialConfig = new()
+                {
+                    TrialPeriod = 0,
+                    TrialPeriodUnit = Plans::TrialPeriodUnit.Days,
+                },
+                Version = 0,
+            },
+            Properties = new(
+                new Webhooks::PlanEditedWebhookEventPropertiesPreviousAttributes()
+                {
+                    Description = "description",
+                    ExternalPlanID = "external_plan_id",
+                    Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+                    Name = "name",
+                    Status =
+                        Webhooks::PlanEditedWebhookEventPropertiesPreviousAttributesStatus.Active,
+                }
+            ),
+            Type = Webhooks::PlanEditedWebhookEventType.PlanEdited,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Webhooks::UnwrapWebhookEvent>(

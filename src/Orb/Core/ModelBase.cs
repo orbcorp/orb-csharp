@@ -703,7 +703,13 @@ public abstract record class ModelBase
                 Webhooks::PaymentMethodDeletedWebhookEventPaymentMethodPaymentMethodType
             >(),
             new ApiEnumConverter<string, Webhooks::PaymentMethodDeletedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::PlanCreatedWebhookEventType>(),
             new ApiEnumConverter<string, Webhooks::PlanDefaultVersionSetWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::PlanEditedWebhookEventPropertiesPreviousAttributesStatus
+            >(),
+            new ApiEnumConverter<string, Webhooks::PlanEditedWebhookEventType>(),
             new ApiEnumConverter<string, Webhooks::PlanVersionCreatedWebhookEventType>(),
             new ApiEnumConverter<string, Webhooks::PriceEditedWebhookEventType>(),
             new ApiEnumConverter<string, Webhooks::ResourceEventTestWebhookEventType>(),

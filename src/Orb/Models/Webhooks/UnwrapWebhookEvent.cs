@@ -83,7 +83,9 @@ public record class UnwrapWebhookEvent : ModelBase
                 metricEventsDroppedByWatermark: (x) => x.ID,
                 paymentMethodCreated: (x) => x.ID,
                 paymentMethodDeleted: (x) => x.ID,
+                planCreated: (x) => x.ID,
                 planDefaultVersionSet: (x) => x.ID,
+                planEdited: (x) => x.ID,
                 planVersionCreated: (x) => x.ID,
                 priceEdited: (x) => x.ID,
                 resourceEventTest: (x) => x.ID,
@@ -171,7 +173,9 @@ public record class UnwrapWebhookEvent : ModelBase
                 metricEventsDroppedByWatermark: (x) => x.CreatedAt,
                 paymentMethodCreated: (x) => x.CreatedAt,
                 paymentMethodDeleted: (x) => x.CreatedAt,
+                planCreated: (x) => x.CreatedAt,
                 planDefaultVersionSet: (x) => x.CreatedAt,
+                planEdited: (x) => x.CreatedAt,
                 planVersionCreated: (x) => x.CreatedAt,
                 priceEdited: (x) => x.CreatedAt,
                 resourceEventTest: (x) => x.CreatedAt,
@@ -259,7 +263,9 @@ public record class UnwrapWebhookEvent : ModelBase
                 metricEventsDroppedByWatermark: (_) => null,
                 paymentMethodCreated: (_) => null,
                 paymentMethodDeleted: (_) => null,
+                planCreated: (_) => null,
                 planDefaultVersionSet: (_) => null,
+                planEdited: (_) => null,
                 planVersionCreated: (_) => null,
                 priceEdited: (_) => null,
                 resourceEventTest: (_) => null,
@@ -347,7 +353,9 @@ public record class UnwrapWebhookEvent : ModelBase
                 metricEventsDroppedByWatermark: (_) => null,
                 paymentMethodCreated: (_) => null,
                 paymentMethodDeleted: (_) => null,
+                planCreated: (_) => null,
                 planDefaultVersionSet: (_) => null,
+                planEdited: (_) => null,
                 planVersionCreated: (_) => null,
                 priceEdited: (_) => null,
                 resourceEventTest: (_) => null,
@@ -768,7 +776,19 @@ public record class UnwrapWebhookEvent : ModelBase
         this._element = element;
     }
 
+    public UnwrapWebhookEvent(PlanCreatedWebhookEvent value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
     public UnwrapWebhookEvent(PlanDefaultVersionSetWebhookEvent value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public UnwrapWebhookEvent(PlanEditedWebhookEvent value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -2133,6 +2153,27 @@ public record class UnwrapWebhookEvent : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="PlanCreatedWebhookEvent"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickPlanCreated(out var value)) {
+    ///     // `value` is of type `PlanCreatedWebhookEvent`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickPlanCreated([NotNullWhen(true)] out PlanCreatedWebhookEvent? value)
+    {
+        value = this.Value as PlanCreatedWebhookEvent;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="PlanDefaultVersionSetWebhookEvent"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -2151,6 +2192,27 @@ public record class UnwrapWebhookEvent : ModelBase
     )
     {
         value = this.Value as PlanDefaultVersionSetWebhookEvent;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="PlanEditedWebhookEvent"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickPlanEdited(out var value)) {
+    ///     // `value` is of type `PlanEditedWebhookEvent`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickPlanEdited([NotNullWhen(true)] out PlanEditedWebhookEvent? value)
+    {
+        value = this.Value as PlanEditedWebhookEvent;
         return value != null;
     }
 
@@ -2882,7 +2944,9 @@ public record class UnwrapWebhookEvent : ModelBase
     ///     (MetricEventsDroppedByWatermarkWebhookEvent value) =&gt; {...},
     ///     (PaymentMethodCreatedWebhookEvent value) =&gt; {...},
     ///     (PaymentMethodDeletedWebhookEvent value) =&gt; {...},
+    ///     (PlanCreatedWebhookEvent value) =&gt; {...},
     ///     (PlanDefaultVersionSetWebhookEvent value) =&gt; {...},
+    ///     (PlanEditedWebhookEvent value) =&gt; {...},
     ///     (PlanVersionCreatedWebhookEvent value) =&gt; {...},
     ///     (PriceEditedWebhookEvent value) =&gt; {...},
     ///     (ResourceEventTestWebhookEvent value) =&gt; {...},
@@ -2966,7 +3030,9 @@ public record class UnwrapWebhookEvent : ModelBase
         System::Action<MetricEventsDroppedByWatermarkWebhookEvent> metricEventsDroppedByWatermark,
         System::Action<PaymentMethodCreatedWebhookEvent> paymentMethodCreated,
         System::Action<PaymentMethodDeletedWebhookEvent> paymentMethodDeleted,
+        System::Action<PlanCreatedWebhookEvent> planCreated,
         System::Action<PlanDefaultVersionSetWebhookEvent> planDefaultVersionSet,
+        System::Action<PlanEditedWebhookEvent> planEdited,
         System::Action<PlanVersionCreatedWebhookEvent> planVersionCreated,
         System::Action<PriceEditedWebhookEvent> priceEdited,
         System::Action<ResourceEventTestWebhookEvent> resourceEventTest,
@@ -3147,8 +3213,14 @@ public record class UnwrapWebhookEvent : ModelBase
             case PaymentMethodDeletedWebhookEvent value:
                 paymentMethodDeleted(value);
                 break;
+            case PlanCreatedWebhookEvent value:
+                planCreated(value);
+                break;
             case PlanDefaultVersionSetWebhookEvent value:
                 planDefaultVersionSet(value);
+                break;
+            case PlanEditedWebhookEvent value:
+                planEdited(value);
                 break;
             case PlanVersionCreatedWebhookEvent value:
                 planVersionCreated(value);
@@ -3308,7 +3380,9 @@ public record class UnwrapWebhookEvent : ModelBase
     ///     (MetricEventsDroppedByWatermarkWebhookEvent value) =&gt; {...},
     ///     (PaymentMethodCreatedWebhookEvent value) =&gt; {...},
     ///     (PaymentMethodDeletedWebhookEvent value) =&gt; {...},
+    ///     (PlanCreatedWebhookEvent value) =&gt; {...},
     ///     (PlanDefaultVersionSetWebhookEvent value) =&gt; {...},
+    ///     (PlanEditedWebhookEvent value) =&gt; {...},
     ///     (PlanVersionCreatedWebhookEvent value) =&gt; {...},
     ///     (PriceEditedWebhookEvent value) =&gt; {...},
     ///     (ResourceEventTestWebhookEvent value) =&gt; {...},
@@ -3425,7 +3499,9 @@ public record class UnwrapWebhookEvent : ModelBase
         System::Func<MetricEventsDroppedByWatermarkWebhookEvent, T> metricEventsDroppedByWatermark,
         System::Func<PaymentMethodCreatedWebhookEvent, T> paymentMethodCreated,
         System::Func<PaymentMethodDeletedWebhookEvent, T> paymentMethodDeleted,
+        System::Func<PlanCreatedWebhookEvent, T> planCreated,
         System::Func<PlanDefaultVersionSetWebhookEvent, T> planDefaultVersionSet,
+        System::Func<PlanEditedWebhookEvent, T> planEdited,
         System::Func<PlanVersionCreatedWebhookEvent, T> planVersionCreated,
         System::Func<PriceEditedWebhookEvent, T> priceEdited,
         System::Func<ResourceEventTestWebhookEvent, T> resourceEventTest,
@@ -3572,7 +3648,9 @@ public record class UnwrapWebhookEvent : ModelBase
             ),
             PaymentMethodCreatedWebhookEvent value => paymentMethodCreated(value),
             PaymentMethodDeletedWebhookEvent value => paymentMethodDeleted(value),
+            PlanCreatedWebhookEvent value => planCreated(value),
             PlanDefaultVersionSetWebhookEvent value => planDefaultVersionSet(value),
+            PlanEditedWebhookEvent value => planEdited(value),
             PlanVersionCreatedWebhookEvent value => planVersionCreated(value),
             PriceEditedWebhookEvent value => priceEdited(value),
             ResourceEventTestWebhookEvent value => resourceEventTest(value),
@@ -3806,8 +3884,12 @@ public record class UnwrapWebhookEvent : ModelBase
     public static implicit operator UnwrapWebhookEvent(PaymentMethodDeletedWebhookEvent value) =>
         new(value);
 
+    public static implicit operator UnwrapWebhookEvent(PlanCreatedWebhookEvent value) => new(value);
+
     public static implicit operator UnwrapWebhookEvent(PlanDefaultVersionSetWebhookEvent value) =>
         new(value);
+
+    public static implicit operator UnwrapWebhookEvent(PlanEditedWebhookEvent value) => new(value);
 
     public static implicit operator UnwrapWebhookEvent(PlanVersionCreatedWebhookEvent value) =>
         new(value);
@@ -3985,7 +4067,9 @@ public record class UnwrapWebhookEvent : ModelBase
             (metricEventsDroppedByWatermark) => metricEventsDroppedByWatermark.Validate(),
             (paymentMethodCreated) => paymentMethodCreated.Validate(),
             (paymentMethodDeleted) => paymentMethodDeleted.Validate(),
+            (planCreated) => planCreated.Validate(),
             (planDefaultVersionSet) => planDefaultVersionSet.Validate(),
+            (planEdited) => planEdited.Validate(),
             (planVersionCreated) => planVersionCreated.Validate(),
             (priceEdited) => priceEdited.Validate(),
             (resourceEventTest) => resourceEventTest.Validate(),
@@ -4090,36 +4174,38 @@ public record class UnwrapWebhookEvent : ModelBase
             MetricEventsDroppedByWatermarkWebhookEvent _ => 46,
             PaymentMethodCreatedWebhookEvent _ => 47,
             PaymentMethodDeletedWebhookEvent _ => 48,
-            PlanDefaultVersionSetWebhookEvent _ => 49,
-            PlanVersionCreatedWebhookEvent _ => 50,
-            PriceEditedWebhookEvent _ => 51,
-            ResourceEventTestWebhookEvent _ => 52,
-            SalesOrderAccountingSyncFailedWebhookEvent _ => 53,
-            SalesOrderAccountingSyncSucceededWebhookEvent _ => 54,
-            SubscriptionAccountingSyncFailedWebhookEvent _ => 55,
-            SubscriptionAccountingSyncSucceededWebhookEvent _ => 56,
-            SubscriptionAlertDisabledWebhookEvent _ => 57,
-            SubscriptionCancellationScheduledWebhookEvent _ => 58,
-            SubscriptionCancellationUnscheduledWebhookEvent _ => 59,
-            SubscriptionCostExceededWebhookEvent _ => 60,
-            SubscriptionCreatedWebhookEvent _ => 61,
-            SubscriptionEditedWebhookEvent _ => 62,
-            SubscriptionEndedWebhookEvent _ => 63,
-            SubscriptionFixedFeeQuantityUpdatedWebhookEvent _ => 64,
-            SubscriptionGroupedCostExceededWebhookEvent _ => 65,
-            SubscriptionInvoicingThresholdExceededWebhookEvent _ => 66,
-            SubscriptionLicenseAllocationResetWebhookEvent _ => 67,
-            SubscriptionLicenseBalanceThresholdReachedWebhookEvent _ => 68,
-            SubscriptionPlanChangeScheduledWebhookEvent _ => 69,
-            SubscriptionPlanChangedWebhookEvent _ => 70,
-            SubscriptionPlanVersionChangeScheduledWebhookEvent _ => 71,
-            SubscriptionPlanVersionChangedWebhookEvent _ => 72,
-            SubscriptionSpendExceededWebhookEvent _ => 73,
-            SubscriptionStartedWebhookEvent _ => 74,
-            SubscriptionTrialEndedWebhookEvent _ => 75,
-            SubscriptionUsageExceededWebhookEvent _ => 76,
-            TransactionAccountingSyncFailedWebhookEvent _ => 77,
-            TransactionAccountingSyncSucceededWebhookEvent _ => 78,
+            PlanCreatedWebhookEvent _ => 49,
+            PlanDefaultVersionSetWebhookEvent _ => 50,
+            PlanEditedWebhookEvent _ => 51,
+            PlanVersionCreatedWebhookEvent _ => 52,
+            PriceEditedWebhookEvent _ => 53,
+            ResourceEventTestWebhookEvent _ => 54,
+            SalesOrderAccountingSyncFailedWebhookEvent _ => 55,
+            SalesOrderAccountingSyncSucceededWebhookEvent _ => 56,
+            SubscriptionAccountingSyncFailedWebhookEvent _ => 57,
+            SubscriptionAccountingSyncSucceededWebhookEvent _ => 58,
+            SubscriptionAlertDisabledWebhookEvent _ => 59,
+            SubscriptionCancellationScheduledWebhookEvent _ => 60,
+            SubscriptionCancellationUnscheduledWebhookEvent _ => 61,
+            SubscriptionCostExceededWebhookEvent _ => 62,
+            SubscriptionCreatedWebhookEvent _ => 63,
+            SubscriptionEditedWebhookEvent _ => 64,
+            SubscriptionEndedWebhookEvent _ => 65,
+            SubscriptionFixedFeeQuantityUpdatedWebhookEvent _ => 66,
+            SubscriptionGroupedCostExceededWebhookEvent _ => 67,
+            SubscriptionInvoicingThresholdExceededWebhookEvent _ => 68,
+            SubscriptionLicenseAllocationResetWebhookEvent _ => 69,
+            SubscriptionLicenseBalanceThresholdReachedWebhookEvent _ => 70,
+            SubscriptionPlanChangeScheduledWebhookEvent _ => 71,
+            SubscriptionPlanChangedWebhookEvent _ => 72,
+            SubscriptionPlanVersionChangeScheduledWebhookEvent _ => 73,
+            SubscriptionPlanVersionChangedWebhookEvent _ => 74,
+            SubscriptionSpendExceededWebhookEvent _ => 75,
+            SubscriptionStartedWebhookEvent _ => 76,
+            SubscriptionTrialEndedWebhookEvent _ => 77,
+            SubscriptionUsageExceededWebhookEvent _ => 78,
+            TransactionAccountingSyncFailedWebhookEvent _ => 79,
+            TransactionAccountingSyncSucceededWebhookEvent _ => 80,
             _ => -1,
         };
     }
@@ -4831,6 +4917,20 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
 
         try
         {
+            var deserialized = JsonSerializer.Deserialize<PlanEditedWebhookEvent>(element, options);
+            if (deserialized != null)
+            {
+                deserialized.Validate();
+                return new(deserialized, element);
+            }
+        }
+        catch (System::Exception e) when (e is JsonException || e is OrbInvalidDataException)
+        {
+            // ignore
+        }
+
+        try
+        {
             var deserialized =
                 JsonSerializer.Deserialize<CustomerCreditLedgerIncrementedWebhookEvent>(
                     element,
@@ -5391,6 +5491,23 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
         try
         {
             var deserialized = JsonSerializer.Deserialize<InvoiceCostDataExportedWebhookEvent>(
+                element,
+                options
+            );
+            if (deserialized != null)
+            {
+                deserialized.Validate();
+                return new(deserialized, element);
+            }
+        }
+        catch (System::Exception e) when (e is JsonException || e is OrbInvalidDataException)
+        {
+            // ignore
+        }
+
+        try
+        {
+            var deserialized = JsonSerializer.Deserialize<PlanCreatedWebhookEvent>(
                 element,
                 options
             );
