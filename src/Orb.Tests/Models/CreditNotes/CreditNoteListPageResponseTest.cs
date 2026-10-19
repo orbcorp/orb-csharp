@@ -41,6 +41,7 @@ public class CreditNoteListPageResponseTest : TestBase
                                     Amount = "amount",
                                     TaxRateDescription = "tax_rate_description",
                                     TaxRatePercentage = "tax_rate_percentage",
+                                    TaxReason = Models::TaxReason.Taxed,
                                 },
                             ],
                             Discounts =
@@ -118,6 +119,7 @@ public class CreditNoteListPageResponseTest : TestBase
                                 Amount = "amount",
                                 TaxRateDescription = "tax_rate_description",
                                 TaxRatePercentage = "tax_rate_percentage",
+                                TaxReason = Models::TaxReason.Taxed,
                             },
                         ],
                         Discounts =
@@ -211,6 +213,7 @@ public class CreditNoteListPageResponseTest : TestBase
                                     Amount = "amount",
                                     TaxRateDescription = "tax_rate_description",
                                     TaxRatePercentage = "tax_rate_percentage",
+                                    TaxReason = Models::TaxReason.Taxed,
                                 },
                             ],
                             Discounts =
@@ -302,6 +305,7 @@ public class CreditNoteListPageResponseTest : TestBase
                                     Amount = "amount",
                                     TaxRateDescription = "tax_rate_description",
                                     TaxRatePercentage = "tax_rate_percentage",
+                                    TaxReason = Models::TaxReason.Taxed,
                                 },
                             ],
                             Discounts =
@@ -386,6 +390,7 @@ public class CreditNoteListPageResponseTest : TestBase
                                 Amount = "amount",
                                 TaxRateDescription = "tax_rate_description",
                                 TaxRatePercentage = "tax_rate_percentage",
+                                TaxReason = Models::TaxReason.Taxed,
                             },
                         ],
                         Discounts =
@@ -479,6 +484,7 @@ public class CreditNoteListPageResponseTest : TestBase
                                     Amount = "amount",
                                     TaxRateDescription = "tax_rate_description",
                                     TaxRatePercentage = "tax_rate_percentage",
+                                    TaxReason = Models::TaxReason.Taxed,
                                 },
                             ],
                             Discounts =
@@ -564,6 +570,7 @@ public class CreditNoteListPageResponseTest : TestBase
                                     Amount = "amount",
                                     TaxRateDescription = "tax_rate_description",
                                     TaxRatePercentage = "tax_rate_percentage",
+                                    TaxReason = Models::TaxReason.Taxed,
                                 },
                             ],
                             Discounts =

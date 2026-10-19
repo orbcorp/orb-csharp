@@ -199,6 +199,7 @@ public class InvoiceLineItemCreateResponseTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = Models::TaxReason.Taxed,
                 },
             ],
             UsageCustomerIds = ["string"],
@@ -386,6 +387,7 @@ public class InvoiceLineItemCreateResponseTest : TestBase
                 Amount = "amount",
                 TaxRateDescription = "tax_rate_description",
                 TaxRatePercentage = "tax_rate_percentage",
+                TaxReason = Models::TaxReason.Taxed,
             },
         ];
         List<string> expectedUsageCustomerIds = ["string"];
@@ -615,6 +617,7 @@ public class InvoiceLineItemCreateResponseTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = Models::TaxReason.Taxed,
                 },
             ],
             UsageCustomerIds = ["string"],
@@ -818,6 +821,7 @@ public class InvoiceLineItemCreateResponseTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = Models::TaxReason.Taxed,
                 },
             ],
             UsageCustomerIds = ["string"],
@@ -1012,6 +1016,7 @@ public class InvoiceLineItemCreateResponseTest : TestBase
                 Amount = "amount",
                 TaxRateDescription = "tax_rate_description",
                 TaxRatePercentage = "tax_rate_percentage",
+                TaxReason = Models::TaxReason.Taxed,
             },
         ];
         List<string> expectedUsageCustomerIds = ["string"];
@@ -1241,6 +1246,7 @@ public class InvoiceLineItemCreateResponseTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = Models::TaxReason.Taxed,
                 },
             ],
             UsageCustomerIds = ["string"],
@@ -1438,6 +1444,7 @@ public class InvoiceLineItemCreateResponseTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = Models::TaxReason.Taxed,
                 },
             ],
             UsageCustomerIds = ["string"],

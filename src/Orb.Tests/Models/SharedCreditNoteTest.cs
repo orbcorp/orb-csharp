@@ -37,6 +37,7 @@ public class SharedCreditNoteTest : TestBase
                             Amount = "amount",
                             TaxRateDescription = "tax_rate_description",
                             TaxRatePercentage = "tax_rate_percentage",
+                            TaxReason = TaxReason.Taxed,
                         },
                     ],
                     Discounts =
@@ -111,6 +112,7 @@ public class SharedCreditNoteTest : TestBase
                         Amount = "amount",
                         TaxRateDescription = "tax_rate_description",
                         TaxRatePercentage = "tax_rate_percentage",
+                        TaxReason = TaxReason.Taxed,
                     },
                 ],
                 Discounts =
@@ -212,6 +214,7 @@ public class SharedCreditNoteTest : TestBase
                             Amount = "amount",
                             TaxRateDescription = "tax_rate_description",
                             TaxRatePercentage = "tax_rate_percentage",
+                            TaxReason = TaxReason.Taxed,
                         },
                     ],
                     Discounts =
@@ -296,6 +299,7 @@ public class SharedCreditNoteTest : TestBase
                             Amount = "amount",
                             TaxRateDescription = "tax_rate_description",
                             TaxRatePercentage = "tax_rate_percentage",
+                            TaxReason = TaxReason.Taxed,
                         },
                     ],
                     Discounts =
@@ -377,6 +381,7 @@ public class SharedCreditNoteTest : TestBase
                         Amount = "amount",
                         TaxRateDescription = "tax_rate_description",
                         TaxRatePercentage = "tax_rate_percentage",
+                        TaxReason = TaxReason.Taxed,
                     },
                 ],
                 Discounts =
@@ -478,6 +483,7 @@ public class SharedCreditNoteTest : TestBase
                             Amount = "amount",
                             TaxRateDescription = "tax_rate_description",
                             TaxRatePercentage = "tax_rate_percentage",
+                            TaxReason = TaxReason.Taxed,
                         },
                     ],
                     Discounts =
@@ -556,6 +562,7 @@ public class SharedCreditNoteTest : TestBase
                             Amount = "amount",
                             TaxRateDescription = "tax_rate_description",
                             TaxRatePercentage = "tax_rate_percentage",
+                            TaxReason = TaxReason.Taxed,
                         },
                     ],
                     Discounts =
@@ -624,6 +631,7 @@ public class SharedCreditNoteTest : TestBase
                             Amount = "amount",
                             TaxRateDescription = "tax_rate_description",
                             TaxRatePercentage = "tax_rate_percentage",
+                            TaxReason = TaxReason.Taxed,
                         },
                     ],
                     Discounts =
@@ -691,6 +699,7 @@ public class SharedCreditNoteTest : TestBase
                             Amount = "amount",
                             TaxRateDescription = "tax_rate_description",
                             TaxRatePercentage = "tax_rate_percentage",
+                            TaxReason = TaxReason.Taxed,
                         },
                     ],
                     Discounts =
@@ -762,6 +771,7 @@ public class SharedCreditNoteTest : TestBase
                             Amount = "amount",
                             TaxRateDescription = "tax_rate_description",
                             TaxRatePercentage = "tax_rate_percentage",
+                            TaxReason = TaxReason.Taxed,
                         },
                     ],
                     Discounts =
@@ -832,6 +842,7 @@ public class SharedCreditNoteTest : TestBase
                             Amount = "amount",
                             TaxRateDescription = "tax_rate_description",
                             TaxRatePercentage = "tax_rate_percentage",
+                            TaxReason = TaxReason.Taxed,
                         },
                     ],
                     Discounts =
@@ -905,6 +916,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             Discounts =
@@ -937,6 +949,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                 Amount = "amount",
                 TaxRateDescription = "tax_rate_description",
                 TaxRatePercentage = "tax_rate_percentage",
+                TaxReason = TaxReason.Taxed,
             },
         ];
         List<Discount> expectedDiscounts =
@@ -996,6 +1009,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             Discounts =
@@ -1042,6 +1056,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             Discounts =
@@ -1081,6 +1096,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                 Amount = "amount",
                 TaxRateDescription = "tax_rate_description",
                 TaxRatePercentage = "tax_rate_percentage",
+                TaxReason = TaxReason.Taxed,
             },
         ];
         List<Discount> expectedDiscounts =
@@ -1140,6 +1156,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             Discounts =
@@ -1180,6 +1197,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             EndTimeExclusive = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1208,6 +1226,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             EndTimeExclusive = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1235,6 +1254,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             EndTimeExclusive = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1266,6 +1286,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             EndTimeExclusive = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1296,6 +1317,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             Discounts =
@@ -1337,6 +1359,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             Discounts =
@@ -1375,6 +1398,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             Discounts =
@@ -1419,6 +1443,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             Discounts =
@@ -1460,6 +1485,7 @@ public class SharedCreditNoteLineItemTest : TestBase
                     Amount = "amount",
                     TaxRateDescription = "tax_rate_description",
                     TaxRatePercentage = "tax_rate_percentage",
+                    TaxReason = TaxReason.Taxed,
                 },
             ],
             Discounts =

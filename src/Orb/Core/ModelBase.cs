@@ -464,6 +464,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, EventOutputCompositePriceFilterField>(),
             new ApiEnumConverter<string, EventOutputCompositePriceFilterOperator>(),
             new ApiEnumConverter<string, EventOutputPriceType>(),
+            new ApiEnumConverter<string, TaxReason>(),
             new ApiEnumConverter<string, TierSubLineItemType>(),
             new ApiEnumConverter<string, ConversionRateType>(),
             new ApiEnumConverter<string, TrialDiscountDiscountType>(),
