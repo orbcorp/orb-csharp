@@ -74,6 +74,24 @@ public sealed record class CreditBlockAccountingSyncSucceededWebhookEvent : Json
         init { this._rawData.Set("created_at", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<
+        string,
+        CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle
+    > PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required CreditBlockAccountingSyncSucceededWebhookEventProperties Properties
     {
         get
@@ -108,6 +126,7 @@ public sealed record class CreditBlockAccountingSyncSucceededWebhookEvent : Json
         this.AccountingSyncRecord.Validate();
         this.Block.Validate();
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -1508,6 +1527,54 @@ class CreditBlockAccountingSyncSucceededWebhookEventBlockCreditCommitmentFromRaw
         CreditBlockAccountingSyncSucceededWebhookEventBlockCreditCommitment.FromRawUnchecked(
             rawData
         );
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(CreditBlockAccountingSyncSucceededWebhookEventPayloadStyleConverter))]
+public enum CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class CreditBlockAccountingSyncSucceededWebhookEventPayloadStyleConverter
+    : JsonConverter<CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle>
+{
+    public override CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
+            "standard" => CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Standard,
+            _ => (CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded => "expanded",
+                CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(

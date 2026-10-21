@@ -104,6 +104,7 @@ public class CustomerCreditBalanceRecoveredWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -251,6 +252,10 @@ public class CustomerCreditBalanceRecoveredWebhookEventTest : TestBase
             },
             ReportingConfiguration = new(true),
         };
+        ApiEnum<
+            string,
+            CustomerCreditBalanceRecoveredWebhookEventPayloadStyle
+        > expectedPayloadStyle = CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Expanded;
         CustomerCreditBalanceRecoveredWebhookEventProperties expectedProperties = new()
         {
             AlertConfiguration = new()
@@ -310,6 +315,7 @@ public class CustomerCreditBalanceRecoveredWebhookEventTest : TestBase
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCustomer, model.Customer);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -407,6 +413,7 @@ public class CustomerCreditBalanceRecoveredWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -568,6 +575,7 @@ public class CustomerCreditBalanceRecoveredWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -722,6 +730,10 @@ public class CustomerCreditBalanceRecoveredWebhookEventTest : TestBase
             },
             ReportingConfiguration = new(true),
         };
+        ApiEnum<
+            string,
+            CustomerCreditBalanceRecoveredWebhookEventPayloadStyle
+        > expectedPayloadStyle = CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Expanded;
         CustomerCreditBalanceRecoveredWebhookEventProperties expectedProperties = new()
         {
             AlertConfiguration = new()
@@ -781,6 +793,7 @@ public class CustomerCreditBalanceRecoveredWebhookEventTest : TestBase
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCustomer, deserialized.Customer);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -878,6 +891,7 @@ public class CustomerCreditBalanceRecoveredWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -1033,6 +1047,7 @@ public class CustomerCreditBalanceRecoveredWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -1095,6 +1110,62 @@ public class CustomerCreditBalanceRecoveredWebhookEventTest : TestBase
         CustomerCreditBalanceRecoveredWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class CustomerCreditBalanceRecoveredWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Expanded)]
+    [InlineData(CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(CustomerCreditBalanceRecoveredWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CustomerCreditBalanceRecoveredWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CustomerCreditBalanceRecoveredWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Expanded)]
+    [InlineData(CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        CustomerCreditBalanceRecoveredWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CustomerCreditBalanceRecoveredWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CustomerCreditBalanceRecoveredWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CustomerCreditBalanceRecoveredWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CustomerCreditBalanceRecoveredWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

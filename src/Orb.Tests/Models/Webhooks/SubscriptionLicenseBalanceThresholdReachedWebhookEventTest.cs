@@ -17,6 +17,8 @@ public class SubscriptionLicenseBalanceThresholdReachedWebhookEventTest : TestBa
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle =
+                SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -98,6 +100,11 @@ public class SubscriptionLicenseBalanceThresholdReachedWebhookEventTest : TestBa
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded;
         SubscriptionLicenseBalanceThresholdReachedWebhookEventProperties expectedProperties = new()
         {
             AlertConfiguration = new()
@@ -176,6 +183,7 @@ public class SubscriptionLicenseBalanceThresholdReachedWebhookEventTest : TestBa
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedSubscription, model.Subscription);
         Assert.Equal(expectedType, model.Type);
@@ -188,6 +196,8 @@ public class SubscriptionLicenseBalanceThresholdReachedWebhookEventTest : TestBa
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle =
+                SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -284,6 +294,8 @@ public class SubscriptionLicenseBalanceThresholdReachedWebhookEventTest : TestBa
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle =
+                SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -373,6 +385,11 @@ public class SubscriptionLicenseBalanceThresholdReachedWebhookEventTest : TestBa
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded;
         SubscriptionLicenseBalanceThresholdReachedWebhookEventProperties expectedProperties = new()
         {
             AlertConfiguration = new()
@@ -451,6 +468,7 @@ public class SubscriptionLicenseBalanceThresholdReachedWebhookEventTest : TestBa
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedSubscription, deserialized.Subscription);
         Assert.Equal(expectedType, deserialized.Type);
@@ -463,6 +481,8 @@ public class SubscriptionLicenseBalanceThresholdReachedWebhookEventTest : TestBa
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle =
+                SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -552,6 +572,8 @@ public class SubscriptionLicenseBalanceThresholdReachedWebhookEventTest : TestBa
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle =
+                SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -634,6 +656,66 @@ public class SubscriptionLicenseBalanceThresholdReachedWebhookEventTest : TestBa
         SubscriptionLicenseBalanceThresholdReachedWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(
+        SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle> value =
+            rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle> value =
+            rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

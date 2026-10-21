@@ -104,6 +104,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new CustomerEditedWebhookEventPropertiesPreviousAttributes()
                 {
@@ -233,6 +234,8 @@ public class CustomerEditedWebhookEventTest : TestBase
             },
             ReportingConfiguration = new(true),
         };
+        ApiEnum<string, CustomerEditedWebhookEventPayloadStyle> expectedPayloadStyle =
+            CustomerEditedWebhookEventPayloadStyle.Expanded;
         CustomerEditedWebhookEventProperties expectedProperties = new(
             new CustomerEditedWebhookEventPropertiesPreviousAttributes()
             {
@@ -277,6 +280,7 @@ public class CustomerEditedWebhookEventTest : TestBase
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCustomer, model.Customer);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -374,6 +378,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new CustomerEditedWebhookEventPropertiesPreviousAttributes()
                 {
@@ -517,6 +522,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new CustomerEditedWebhookEventPropertiesPreviousAttributes()
                 {
@@ -653,6 +659,8 @@ public class CustomerEditedWebhookEventTest : TestBase
             },
             ReportingConfiguration = new(true),
         };
+        ApiEnum<string, CustomerEditedWebhookEventPayloadStyle> expectedPayloadStyle =
+            CustomerEditedWebhookEventPayloadStyle.Expanded;
         CustomerEditedWebhookEventProperties expectedProperties = new(
             new CustomerEditedWebhookEventPropertiesPreviousAttributes()
             {
@@ -697,6 +705,7 @@ public class CustomerEditedWebhookEventTest : TestBase
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCustomer, deserialized.Customer);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -794,6 +803,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new CustomerEditedWebhookEventPropertiesPreviousAttributes()
                 {
@@ -931,6 +941,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new CustomerEditedWebhookEventPropertiesPreviousAttributes()
                 {
@@ -975,6 +986,60 @@ public class CustomerEditedWebhookEventTest : TestBase
         CustomerEditedWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class CustomerEditedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(CustomerEditedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(CustomerEditedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(CustomerEditedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CustomerEditedWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CustomerEditedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(CustomerEditedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(CustomerEditedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(CustomerEditedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CustomerEditedWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CustomerEditedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CustomerEditedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CustomerEditedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

@@ -31,6 +31,7 @@ public class TransactionAccountingSyncSucceededWebhookEventTest : TestBase
                 TransactionRecordID = "transaction_record_id",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Transaction = new()
             {
@@ -65,6 +66,11 @@ public class TransactionAccountingSyncSucceededWebhookEventTest : TestBase
                 TransactionRecordID = "transaction_record_id",
             };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            TransactionAccountingSyncSucceededWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded;
         TransactionAccountingSyncSucceededWebhookEventProperties expectedProperties = new(
             "connection_type"
         );
@@ -85,6 +91,7 @@ public class TransactionAccountingSyncSucceededWebhookEventTest : TestBase
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedAccountingSyncRecord, model.AccountingSyncRecord);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedTransaction, model.Transaction);
         Assert.Equal(expectedType, model.Type);
@@ -112,6 +119,7 @@ public class TransactionAccountingSyncSucceededWebhookEventTest : TestBase
                 TransactionRecordID = "transaction_record_id",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Transaction = new()
             {
@@ -160,6 +168,7 @@ public class TransactionAccountingSyncSucceededWebhookEventTest : TestBase
                 TransactionRecordID = "transaction_record_id",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Transaction = new()
             {
@@ -202,6 +211,11 @@ public class TransactionAccountingSyncSucceededWebhookEventTest : TestBase
                 TransactionRecordID = "transaction_record_id",
             };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            TransactionAccountingSyncSucceededWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded;
         TransactionAccountingSyncSucceededWebhookEventProperties expectedProperties = new(
             "connection_type"
         );
@@ -222,6 +236,7 @@ public class TransactionAccountingSyncSucceededWebhookEventTest : TestBase
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedAccountingSyncRecord, deserialized.AccountingSyncRecord);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedTransaction, deserialized.Transaction);
         Assert.Equal(expectedType, deserialized.Type);
@@ -249,6 +264,7 @@ public class TransactionAccountingSyncSucceededWebhookEventTest : TestBase
                 TransactionRecordID = "transaction_record_id",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Transaction = new()
             {
@@ -290,6 +306,7 @@ public class TransactionAccountingSyncSucceededWebhookEventTest : TestBase
                 TransactionRecordID = "transaction_record_id",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Transaction = new()
             {
@@ -699,6 +716,66 @@ public class TransactionAccountingSyncSucceededWebhookEventAccountingSyncRecordR
                 string,
                 TransactionAccountingSyncSucceededWebhookEventAccountingSyncRecordRecordType
             >
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class TransactionAccountingSyncSucceededWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded)]
+    [InlineData(TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(
+        TransactionAccountingSyncSucceededWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, TransactionAccountingSyncSucceededWebhookEventPayloadStyle> value =
+            rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, TransactionAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded)]
+    [InlineData(TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        TransactionAccountingSyncSucceededWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, TransactionAccountingSyncSucceededWebhookEventPayloadStyle> value =
+            rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, TransactionAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, TransactionAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, TransactionAccountingSyncSucceededWebhookEventPayloadStyle>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);

@@ -65,6 +65,24 @@ public sealed record class InvoiceDunningScheduleEndedWebhookEvent : JsonModel
         init { this._rawData.Set("invoice", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<
+        string,
+        InvoiceDunningScheduleEndedWebhookEventPayloadStyle
+    > PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, InvoiceDunningScheduleEndedWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required InvoiceDunningScheduleEndedWebhookEventProperties Properties
     {
         get
@@ -98,6 +116,7 @@ public sealed record class InvoiceDunningScheduleEndedWebhookEvent : JsonModel
         _ = this.ID;
         _ = this.CreatedAt;
         this.Invoice.Validate();
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -141,6 +160,54 @@ class InvoiceDunningScheduleEndedWebhookEventFromRaw
     public InvoiceDunningScheduleEndedWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => InvoiceDunningScheduleEndedWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(InvoiceDunningScheduleEndedWebhookEventPayloadStyleConverter))]
+public enum InvoiceDunningScheduleEndedWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class InvoiceDunningScheduleEndedWebhookEventPayloadStyleConverter
+    : JsonConverter<InvoiceDunningScheduleEndedWebhookEventPayloadStyle>
+{
+    public override InvoiceDunningScheduleEndedWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded,
+            "standard" => InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Standard,
+            _ => (InvoiceDunningScheduleEndedWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        InvoiceDunningScheduleEndedWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded => "expanded",
+                InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(

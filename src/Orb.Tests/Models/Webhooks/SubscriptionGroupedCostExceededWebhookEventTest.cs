@@ -17,6 +17,7 @@ public class SubscriptionGroupedCostExceededWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -97,6 +98,10 @@ public class SubscriptionGroupedCostExceededWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            SubscriptionGroupedCostExceededWebhookEventPayloadStyle
+        > expectedPayloadStyle = SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Expanded;
         SubscriptionGroupedCostExceededWebhookEventProperties expectedProperties = new()
         {
             AlertConfiguration = new()
@@ -174,6 +179,7 @@ public class SubscriptionGroupedCostExceededWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedSubscription, model.Subscription);
         Assert.Equal(expectedType, model.Type);
@@ -186,6 +192,7 @@ public class SubscriptionGroupedCostExceededWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -280,6 +287,7 @@ public class SubscriptionGroupedCostExceededWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -367,6 +375,10 @@ public class SubscriptionGroupedCostExceededWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            SubscriptionGroupedCostExceededWebhookEventPayloadStyle
+        > expectedPayloadStyle = SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Expanded;
         SubscriptionGroupedCostExceededWebhookEventProperties expectedProperties = new()
         {
             AlertConfiguration = new()
@@ -444,6 +456,7 @@ public class SubscriptionGroupedCostExceededWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedSubscription, deserialized.Subscription);
         Assert.Equal(expectedType, deserialized.Type);
@@ -456,6 +469,7 @@ public class SubscriptionGroupedCostExceededWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -544,6 +558,7 @@ public class SubscriptionGroupedCostExceededWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -625,6 +640,62 @@ public class SubscriptionGroupedCostExceededWebhookEventTest : TestBase
         SubscriptionGroupedCostExceededWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class SubscriptionGroupedCostExceededWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(SubscriptionGroupedCostExceededWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SubscriptionGroupedCostExceededWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionGroupedCostExceededWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        SubscriptionGroupedCostExceededWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SubscriptionGroupedCostExceededWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionGroupedCostExceededWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionGroupedCostExceededWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionGroupedCostExceededWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

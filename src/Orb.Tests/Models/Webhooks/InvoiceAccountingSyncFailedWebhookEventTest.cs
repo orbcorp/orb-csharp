@@ -384,6 +384,7 @@ public class InvoiceAccountingSyncFailedWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 ConnectionType = "connection_type",
@@ -761,6 +762,8 @@ public class InvoiceAccountingSyncFailedWebhookEventTest : TestBase
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
         };
+        ApiEnum<string, InvoiceAccountingSyncFailedWebhookEventPayloadStyle> expectedPayloadStyle =
+            InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded;
         InvoiceAccountingSyncFailedWebhookEventProperties expectedProperties = new()
         {
             ConnectionType = "connection_type",
@@ -773,6 +776,7 @@ public class InvoiceAccountingSyncFailedWebhookEventTest : TestBase
         Assert.Equal(expectedAccountingSyncRecord, model.AccountingSyncRecord);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedInvoice, model.Invoice);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -1151,6 +1155,7 @@ public class InvoiceAccountingSyncFailedWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 ConnectionType = "connection_type",
@@ -1542,6 +1547,7 @@ public class InvoiceAccountingSyncFailedWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 ConnectionType = "connection_type",
@@ -1926,6 +1932,8 @@ public class InvoiceAccountingSyncFailedWebhookEventTest : TestBase
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
         };
+        ApiEnum<string, InvoiceAccountingSyncFailedWebhookEventPayloadStyle> expectedPayloadStyle =
+            InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded;
         InvoiceAccountingSyncFailedWebhookEventProperties expectedProperties = new()
         {
             ConnectionType = "connection_type",
@@ -1938,6 +1946,7 @@ public class InvoiceAccountingSyncFailedWebhookEventTest : TestBase
         Assert.Equal(expectedAccountingSyncRecord, deserialized.AccountingSyncRecord);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedInvoice, deserialized.Invoice);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -2316,6 +2325,7 @@ public class InvoiceAccountingSyncFailedWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 ConnectionType = "connection_type",
@@ -2701,6 +2711,7 @@ public class InvoiceAccountingSyncFailedWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 ConnectionType = "connection_type",
@@ -3065,6 +3076,62 @@ public class InvoiceAccountingSyncFailedWebhookEventAccountingSyncRecordRecordTy
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<
             ApiEnum<string, InvoiceAccountingSyncFailedWebhookEventAccountingSyncRecordRecordType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class InvoiceAccountingSyncFailedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(InvoiceAccountingSyncFailedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, InvoiceAccountingSyncFailedWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, InvoiceAccountingSyncFailedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        InvoiceAccountingSyncFailedWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, InvoiceAccountingSyncFailedWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, InvoiceAccountingSyncFailedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, InvoiceAccountingSyncFailedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, InvoiceAccountingSyncFailedWebhookEventPayloadStyle>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);

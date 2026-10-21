@@ -384,6 +384,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 SalesOrderAccountingSyncSucceededWebhookEventType.SalesOrderAccountingSyncSucceeded,
@@ -758,6 +759,10 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
         };
+        ApiEnum<
+            string,
+            SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle
+        > expectedPayloadStyle = SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded;
         SalesOrderAccountingSyncSucceededWebhookEventProperties expectedProperties = new(
             "connection_type"
         );
@@ -768,6 +773,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
         Assert.Equal(expectedAccountingSyncRecord, model.AccountingSyncRecord);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedInvoice, model.Invoice);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -1146,6 +1152,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 SalesOrderAccountingSyncSucceededWebhookEventType.SalesOrderAccountingSyncSucceeded,
@@ -1535,6 +1542,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 SalesOrderAccountingSyncSucceededWebhookEventType.SalesOrderAccountingSyncSucceeded,
@@ -1917,6 +1925,10 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
         };
+        ApiEnum<
+            string,
+            SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle
+        > expectedPayloadStyle = SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded;
         SalesOrderAccountingSyncSucceededWebhookEventProperties expectedProperties = new(
             "connection_type"
         );
@@ -1927,6 +1939,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
         Assert.Equal(expectedAccountingSyncRecord, deserialized.AccountingSyncRecord);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedInvoice, deserialized.Invoice);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -2305,6 +2318,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 SalesOrderAccountingSyncSucceededWebhookEventType.SalesOrderAccountingSyncSucceeded,
@@ -2687,6 +2701,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 SalesOrderAccountingSyncSucceededWebhookEventType.SalesOrderAccountingSyncSucceeded,
@@ -3085,6 +3100,62 @@ public class SalesOrderAccountingSyncSucceededWebhookEventAccountingSyncRecordRe
                 string,
                 SalesOrderAccountingSyncSucceededWebhookEventAccountingSyncRecordRecordType
             >
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class SalesOrderAccountingSyncSucceededWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);

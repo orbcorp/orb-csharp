@@ -88,6 +88,7 @@ public class CreditNoteMarkedAsVoidWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = CreditNoteMarkedAsVoidWebhookEventType.CreditNoteMarkedAsVoid,
         };
@@ -166,6 +167,8 @@ public class CreditNoteMarkedAsVoidWebhookEventTest : TestBase
                 },
             ],
         };
+        ApiEnum<string, CreditNoteMarkedAsVoidWebhookEventPayloadStyle> expectedPayloadStyle =
+            CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Expanded;
         JsonElement expectedProperties = JsonSerializer.Deserialize<JsonElement>("{}");
         ApiEnum<string, CreditNoteMarkedAsVoidWebhookEventType> expectedType =
             CreditNoteMarkedAsVoidWebhookEventType.CreditNoteMarkedAsVoid;
@@ -173,6 +176,7 @@ public class CreditNoteMarkedAsVoidWebhookEventTest : TestBase
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCreditNote, model.CreditNote);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.True(JsonElement.DeepEquals(expectedProperties, model.Properties));
         Assert.Equal(expectedType, model.Type);
     }
@@ -256,6 +260,7 @@ public class CreditNoteMarkedAsVoidWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = CreditNoteMarkedAsVoidWebhookEventType.CreditNoteMarkedAsVoid,
         };
@@ -348,6 +353,7 @@ public class CreditNoteMarkedAsVoidWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = CreditNoteMarkedAsVoidWebhookEventType.CreditNoteMarkedAsVoid,
         };
@@ -433,6 +439,8 @@ public class CreditNoteMarkedAsVoidWebhookEventTest : TestBase
                 },
             ],
         };
+        ApiEnum<string, CreditNoteMarkedAsVoidWebhookEventPayloadStyle> expectedPayloadStyle =
+            CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Expanded;
         JsonElement expectedProperties = JsonSerializer.Deserialize<JsonElement>("{}");
         ApiEnum<string, CreditNoteMarkedAsVoidWebhookEventType> expectedType =
             CreditNoteMarkedAsVoidWebhookEventType.CreditNoteMarkedAsVoid;
@@ -440,6 +448,7 @@ public class CreditNoteMarkedAsVoidWebhookEventTest : TestBase
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCreditNote, deserialized.CreditNote);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.True(JsonElement.DeepEquals(expectedProperties, deserialized.Properties));
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -523,6 +532,7 @@ public class CreditNoteMarkedAsVoidWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = CreditNoteMarkedAsVoidWebhookEventType.CreditNoteMarkedAsVoid,
         };
@@ -609,6 +619,7 @@ public class CreditNoteMarkedAsVoidWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = CreditNoteMarkedAsVoidWebhookEventType.CreditNoteMarkedAsVoid,
         };
@@ -616,6 +627,62 @@ public class CreditNoteMarkedAsVoidWebhookEventTest : TestBase
         CreditNoteMarkedAsVoidWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class CreditNoteMarkedAsVoidWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Expanded)]
+    [InlineData(CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(CreditNoteMarkedAsVoidWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CreditNoteMarkedAsVoidWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditNoteMarkedAsVoidWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Expanded)]
+    [InlineData(CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        CreditNoteMarkedAsVoidWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CreditNoteMarkedAsVoidWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditNoteMarkedAsVoidWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditNoteMarkedAsVoidWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditNoteMarkedAsVoidWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

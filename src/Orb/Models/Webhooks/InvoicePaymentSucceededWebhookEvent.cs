@@ -66,6 +66,21 @@ public sealed record class InvoicePaymentSucceededWebhookEvent : JsonModel
     }
 
     /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<string, InvoicePaymentSucceededWebhookEventPayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, InvoicePaymentSucceededWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
+    /// <summary>
     /// `shared_payment_token_id` is only on the wire when the payment used one.
     /// </summary>
     public required InvoicePaymentSucceededWebhookEventProperties Properties
@@ -101,6 +116,7 @@ public sealed record class InvoicePaymentSucceededWebhookEvent : JsonModel
         _ = this.ID;
         _ = this.CreatedAt;
         this.Invoice.Validate();
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -143,6 +159,54 @@ class InvoicePaymentSucceededWebhookEventFromRaw : IFromRawJson<InvoicePaymentSu
     public InvoicePaymentSucceededWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => InvoicePaymentSucceededWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(InvoicePaymentSucceededWebhookEventPayloadStyleConverter))]
+public enum InvoicePaymentSucceededWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class InvoicePaymentSucceededWebhookEventPayloadStyleConverter
+    : JsonConverter<InvoicePaymentSucceededWebhookEventPayloadStyle>
+{
+    public override InvoicePaymentSucceededWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => InvoicePaymentSucceededWebhookEventPayloadStyle.Expanded,
+            "standard" => InvoicePaymentSucceededWebhookEventPayloadStyle.Standard,
+            _ => (InvoicePaymentSucceededWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        InvoicePaymentSucceededWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                InvoicePaymentSucceededWebhookEventPayloadStyle.Expanded => "expanded",
+                InvoicePaymentSucceededWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 /// <summary>

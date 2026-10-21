@@ -17,6 +17,7 @@ public class PriceEditedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PriceEditedWebhookEventPayloadStyle.Expanded,
             Price = new Unit()
             {
                 ID = "id",
@@ -150,6 +151,8 @@ public class PriceEditedWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, PriceEditedWebhookEventPayloadStyle> expectedPayloadStyle =
+            PriceEditedWebhookEventPayloadStyle.Expanded;
         Price expectedPrice = new Unit()
         {
             ID = "id",
@@ -279,6 +282,7 @@ public class PriceEditedWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedPrice, model.Price);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
@@ -291,6 +295,7 @@ public class PriceEditedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PriceEditedWebhookEventPayloadStyle.Expanded,
             Price = new Unit()
             {
                 ID = "id",
@@ -438,6 +443,7 @@ public class PriceEditedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PriceEditedWebhookEventPayloadStyle.Expanded,
             Price = new Unit()
             {
                 ID = "id",
@@ -578,6 +584,8 @@ public class PriceEditedWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, PriceEditedWebhookEventPayloadStyle> expectedPayloadStyle =
+            PriceEditedWebhookEventPayloadStyle.Expanded;
         Price expectedPrice = new Unit()
         {
             ID = "id",
@@ -707,6 +715,7 @@ public class PriceEditedWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedPrice, deserialized.Price);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
@@ -719,6 +728,7 @@ public class PriceEditedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PriceEditedWebhookEventPayloadStyle.Expanded,
             Price = new Unit()
             {
                 ID = "id",
@@ -860,6 +870,7 @@ public class PriceEditedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PriceEditedWebhookEventPayloadStyle.Expanded,
             Price = new Unit()
             {
                 ID = "id",
@@ -994,6 +1005,60 @@ public class PriceEditedWebhookEventTest : TestBase
         PriceEditedWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class PriceEditedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(PriceEditedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(PriceEditedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(PriceEditedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, PriceEditedWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, PriceEditedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(PriceEditedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(PriceEditedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(PriceEditedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, PriceEditedWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, PriceEditedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, PriceEditedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, PriceEditedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

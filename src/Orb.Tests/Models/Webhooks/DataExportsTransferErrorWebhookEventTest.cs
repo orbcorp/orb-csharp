@@ -16,6 +16,7 @@ public class DataExportsTransferErrorWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = DataExportsTransferErrorWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -31,6 +32,8 @@ public class DataExportsTransferErrorWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, DataExportsTransferErrorWebhookEventPayloadStyle> expectedPayloadStyle =
+            DataExportsTransferErrorWebhookEventPayloadStyle.Expanded;
         DataExportsTransferErrorWebhookEventProperties expectedProperties = new()
         {
             Description = "description",
@@ -46,6 +49,7 @@ public class DataExportsTransferErrorWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -57,6 +61,7 @@ public class DataExportsTransferErrorWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = DataExportsTransferErrorWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -86,6 +91,7 @@ public class DataExportsTransferErrorWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = DataExportsTransferErrorWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -108,6 +114,8 @@ public class DataExportsTransferErrorWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, DataExportsTransferErrorWebhookEventPayloadStyle> expectedPayloadStyle =
+            DataExportsTransferErrorWebhookEventPayloadStyle.Expanded;
         DataExportsTransferErrorWebhookEventProperties expectedProperties = new()
         {
             Description = "description",
@@ -123,6 +131,7 @@ public class DataExportsTransferErrorWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -134,6 +143,7 @@ public class DataExportsTransferErrorWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = DataExportsTransferErrorWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -157,6 +167,7 @@ public class DataExportsTransferErrorWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = DataExportsTransferErrorWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -173,6 +184,62 @@ public class DataExportsTransferErrorWebhookEventTest : TestBase
         DataExportsTransferErrorWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class DataExportsTransferErrorWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(DataExportsTransferErrorWebhookEventPayloadStyle.Expanded)]
+    [InlineData(DataExportsTransferErrorWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(DataExportsTransferErrorWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, DataExportsTransferErrorWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, DataExportsTransferErrorWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(DataExportsTransferErrorWebhookEventPayloadStyle.Expanded)]
+    [InlineData(DataExportsTransferErrorWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        DataExportsTransferErrorWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, DataExportsTransferErrorWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, DataExportsTransferErrorWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, DataExportsTransferErrorWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, DataExportsTransferErrorWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

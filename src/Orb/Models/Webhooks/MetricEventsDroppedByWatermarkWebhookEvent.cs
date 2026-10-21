@@ -47,6 +47,24 @@ public sealed record class MetricEventsDroppedByWatermarkWebhookEvent : JsonMode
     }
 
     /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<
+        string,
+        MetricEventsDroppedByWatermarkWebhookEventPayloadStyle
+    > PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, MetricEventsDroppedByWatermarkWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
+    /// <summary>
     /// `window_start` and `window_end` are ISO-8601 strings rather than datetimes:
     /// the untyped message called `.isoformat()` on them, so they keep microseconds
     /// where the webhook JSON provider would have truncated them.
@@ -83,6 +101,7 @@ public sealed record class MetricEventsDroppedByWatermarkWebhookEvent : JsonMode
     {
         _ = this.ID;
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -128,6 +147,54 @@ class MetricEventsDroppedByWatermarkWebhookEventFromRaw
     public MetricEventsDroppedByWatermarkWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => MetricEventsDroppedByWatermarkWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(MetricEventsDroppedByWatermarkWebhookEventPayloadStyleConverter))]
+public enum MetricEventsDroppedByWatermarkWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class MetricEventsDroppedByWatermarkWebhookEventPayloadStyleConverter
+    : JsonConverter<MetricEventsDroppedByWatermarkWebhookEventPayloadStyle>
+{
+    public override MetricEventsDroppedByWatermarkWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => MetricEventsDroppedByWatermarkWebhookEventPayloadStyle.Expanded,
+            "standard" => MetricEventsDroppedByWatermarkWebhookEventPayloadStyle.Standard,
+            _ => (MetricEventsDroppedByWatermarkWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        MetricEventsDroppedByWatermarkWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                MetricEventsDroppedByWatermarkWebhookEventPayloadStyle.Expanded => "expanded",
+                MetricEventsDroppedByWatermarkWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 /// <summary>

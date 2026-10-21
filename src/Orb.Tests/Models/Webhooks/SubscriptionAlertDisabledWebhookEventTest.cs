@@ -17,6 +17,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -88,6 +89,8 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, SubscriptionAlertDisabledWebhookEventPayloadStyle> expectedPayloadStyle =
+            SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded;
         SubscriptionAlertDisabledWebhookEventProperties expectedProperties = new()
         {
             AlertConfiguration = new()
@@ -156,6 +159,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedSubscription, model.Subscription);
         Assert.Equal(expectedType, model.Type);
@@ -168,6 +172,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -253,6 +258,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -331,6 +337,8 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, SubscriptionAlertDisabledWebhookEventPayloadStyle> expectedPayloadStyle =
+            SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded;
         SubscriptionAlertDisabledWebhookEventProperties expectedProperties = new()
         {
             AlertConfiguration = new()
@@ -399,6 +407,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedSubscription, deserialized.Subscription);
         Assert.Equal(expectedType, deserialized.Type);
@@ -411,6 +420,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -490,6 +500,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -562,6 +573,62 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
         SubscriptionAlertDisabledWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class SubscriptionAlertDisabledWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SubscriptionAlertDisabledWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(SubscriptionAlertDisabledWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SubscriptionAlertDisabledWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionAlertDisabledWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SubscriptionAlertDisabledWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        SubscriptionAlertDisabledWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SubscriptionAlertDisabledWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionAlertDisabledWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionAlertDisabledWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionAlertDisabledWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

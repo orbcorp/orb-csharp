@@ -51,6 +51,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 ],
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = BillableMetricEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new PreviousAttributes()
                 {
@@ -97,6 +98,8 @@ public class BillableMetricEditedWebhookEventTest : TestBase
             ],
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, BillableMetricEditedWebhookEventPayloadStyle> expectedPayloadStyle =
+            BillableMetricEditedWebhookEventPayloadStyle.Expanded;
         Properties expectedProperties = new(
             new PreviousAttributes()
             {
@@ -111,6 +114,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedBillableMetric, model.BillableMetric);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -155,6 +159,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 ],
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = BillableMetricEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new PreviousAttributes()
                 {
@@ -215,6 +220,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 ],
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = BillableMetricEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new PreviousAttributes()
                 {
@@ -268,6 +274,8 @@ public class BillableMetricEditedWebhookEventTest : TestBase
             ],
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, BillableMetricEditedWebhookEventPayloadStyle> expectedPayloadStyle =
+            BillableMetricEditedWebhookEventPayloadStyle.Expanded;
         Properties expectedProperties = new(
             new PreviousAttributes()
             {
@@ -282,6 +290,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedBillableMetric, deserialized.BillableMetric);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -326,6 +335,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 ],
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = BillableMetricEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new PreviousAttributes()
                 {
@@ -380,6 +390,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 ],
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = BillableMetricEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new PreviousAttributes()
                 {
@@ -394,6 +405,60 @@ public class BillableMetricEditedWebhookEventTest : TestBase
         BillableMetricEditedWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class BillableMetricEditedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(BillableMetricEditedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(BillableMetricEditedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(BillableMetricEditedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, BillableMetricEditedWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, BillableMetricEditedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(BillableMetricEditedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(BillableMetricEditedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(BillableMetricEditedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, BillableMetricEditedWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, BillableMetricEditedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, BillableMetricEditedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, BillableMetricEditedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

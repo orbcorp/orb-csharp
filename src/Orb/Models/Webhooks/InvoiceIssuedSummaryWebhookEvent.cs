@@ -63,6 +63,21 @@ public sealed record class InvoiceIssuedSummaryWebhookEvent : JsonModel
         init { this._rawData.Set("invoice", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<string, InvoiceIssuedSummaryWebhookEventPayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, InvoiceIssuedSummaryWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required InvoiceIssuedSummaryWebhookEventProperties Properties
     {
         get
@@ -96,6 +111,7 @@ public sealed record class InvoiceIssuedSummaryWebhookEvent : JsonModel
         _ = this.ID;
         _ = this.CreatedAt;
         this.Invoice.Validate();
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -1633,6 +1649,54 @@ sealed class InvoiceIssuedSummaryWebhookEventInvoiceStatusConverter
                 InvoiceIssuedSummaryWebhookEventInvoiceStatus.Synced => "synced",
                 InvoiceIssuedSummaryWebhookEventInvoiceStatus.Void => "void",
                 InvoiceIssuedSummaryWebhookEventInvoiceStatus.Draft => "draft",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(InvoiceIssuedSummaryWebhookEventPayloadStyleConverter))]
+public enum InvoiceIssuedSummaryWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class InvoiceIssuedSummaryWebhookEventPayloadStyleConverter
+    : JsonConverter<InvoiceIssuedSummaryWebhookEventPayloadStyle>
+{
+    public override InvoiceIssuedSummaryWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => InvoiceIssuedSummaryWebhookEventPayloadStyle.Expanded,
+            "standard" => InvoiceIssuedSummaryWebhookEventPayloadStyle.Standard,
+            _ => (InvoiceIssuedSummaryWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        InvoiceIssuedSummaryWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                InvoiceIssuedSummaryWebhookEventPayloadStyle.Expanded => "expanded",
+                InvoiceIssuedSummaryWebhookEventPayloadStyle.Standard => "standard",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

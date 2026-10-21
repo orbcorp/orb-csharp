@@ -75,6 +75,24 @@ public sealed record class CustomerCreditLedgerIncrementedWebhookEvent : JsonMod
         init { this._rawData.Set("customer", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<
+        string,
+        CustomerCreditLedgerIncrementedWebhookEventPayloadStyle
+    > PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, CustomerCreditLedgerIncrementedWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required CustomerCreditLedgerIncrementedWebhookEventProperties Properties
     {
         get
@@ -108,6 +126,7 @@ public sealed record class CustomerCreditLedgerIncrementedWebhookEvent : JsonMod
         _ = this.ID;
         _ = this.CreatedAt;
         this.Customer.Validate();
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -153,6 +172,54 @@ class CustomerCreditLedgerIncrementedWebhookEventFromRaw
     public CustomerCreditLedgerIncrementedWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => CustomerCreditLedgerIncrementedWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(CustomerCreditLedgerIncrementedWebhookEventPayloadStyleConverter))]
+public enum CustomerCreditLedgerIncrementedWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class CustomerCreditLedgerIncrementedWebhookEventPayloadStyleConverter
+    : JsonConverter<CustomerCreditLedgerIncrementedWebhookEventPayloadStyle>
+{
+    public override CustomerCreditLedgerIncrementedWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded,
+            "standard" => CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Standard,
+            _ => (CustomerCreditLedgerIncrementedWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        CustomerCreditLedgerIncrementedWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded => "expanded",
+                CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(

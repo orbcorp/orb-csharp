@@ -57,6 +57,21 @@ public sealed record class CreditNoteIssuedWebhookEvent : JsonModel
         init { this._rawData.Set("credit_note", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<string, CreditNoteIssuedWebhookEventPayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, CreditNoteIssuedWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required JsonElement Properties
     {
         get
@@ -88,6 +103,7 @@ public sealed record class CreditNoteIssuedWebhookEvent : JsonModel
         _ = this.ID;
         _ = this.CreatedAt;
         this.CreditNote.Validate();
+        this.PayloadStyle.Validate();
         _ = this.Properties;
         this.Type.Validate();
     }
@@ -128,6 +144,54 @@ class CreditNoteIssuedWebhookEventFromRaw : IFromRawJson<CreditNoteIssuedWebhook
     public CreditNoteIssuedWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => CreditNoteIssuedWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(CreditNoteIssuedWebhookEventPayloadStyleConverter))]
+public enum CreditNoteIssuedWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class CreditNoteIssuedWebhookEventPayloadStyleConverter
+    : JsonConverter<CreditNoteIssuedWebhookEventPayloadStyle>
+{
+    public override CreditNoteIssuedWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => CreditNoteIssuedWebhookEventPayloadStyle.Expanded,
+            "standard" => CreditNoteIssuedWebhookEventPayloadStyle.Standard,
+            _ => (CreditNoteIssuedWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        CreditNoteIssuedWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                CreditNoteIssuedWebhookEventPayloadStyle.Expanded => "expanded",
+                CreditNoteIssuedWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 /// <summary>

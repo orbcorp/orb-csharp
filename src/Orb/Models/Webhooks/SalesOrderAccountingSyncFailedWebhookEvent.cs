@@ -76,6 +76,24 @@ public sealed record class SalesOrderAccountingSyncFailedWebhookEvent : JsonMode
         init { this._rawData.Set("invoice", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<
+        string,
+        SalesOrderAccountingSyncFailedWebhookEventPayloadStyle
+    > PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, SalesOrderAccountingSyncFailedWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required SalesOrderAccountingSyncFailedWebhookEventProperties Properties
     {
         get
@@ -110,6 +128,7 @@ public sealed record class SalesOrderAccountingSyncFailedWebhookEvent : JsonMode
         this.AccountingSyncRecord.Validate();
         _ = this.CreatedAt;
         this.Invoice.Validate();
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -392,6 +411,54 @@ sealed class SalesOrderAccountingSyncFailedWebhookEventAccountingSyncRecordRecor
                     "sales_order",
                 SalesOrderAccountingSyncFailedWebhookEventAccountingSyncRecordRecordType.Block =>
                     "block",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(SalesOrderAccountingSyncFailedWebhookEventPayloadStyleConverter))]
+public enum SalesOrderAccountingSyncFailedWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class SalesOrderAccountingSyncFailedWebhookEventPayloadStyleConverter
+    : JsonConverter<SalesOrderAccountingSyncFailedWebhookEventPayloadStyle>
+{
+    public override SalesOrderAccountingSyncFailedWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => SalesOrderAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
+            "standard" => SalesOrderAccountingSyncFailedWebhookEventPayloadStyle.Standard,
+            _ => (SalesOrderAccountingSyncFailedWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        SalesOrderAccountingSyncFailedWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                SalesOrderAccountingSyncFailedWebhookEventPayloadStyle.Expanded => "expanded",
+                SalesOrderAccountingSyncFailedWebhookEventPayloadStyle.Standard => "standard",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

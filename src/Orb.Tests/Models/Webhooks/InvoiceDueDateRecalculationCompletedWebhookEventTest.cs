@@ -15,6 +15,7 @@ public class InvoiceDueDateRecalculationCompletedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 CompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -26,6 +27,11 @@ public class InvoiceDueDateRecalculationCompletedWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Expanded;
         InvoiceDueDateRecalculationCompletedWebhookEventProperties expectedProperties = new()
         {
             CompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -36,6 +42,7 @@ public class InvoiceDueDateRecalculationCompletedWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -47,6 +54,7 @@ public class InvoiceDueDateRecalculationCompletedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 CompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -73,6 +81,7 @@ public class InvoiceDueDateRecalculationCompletedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 CompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -92,6 +101,11 @@ public class InvoiceDueDateRecalculationCompletedWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Expanded;
         InvoiceDueDateRecalculationCompletedWebhookEventProperties expectedProperties = new()
         {
             CompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -102,6 +116,7 @@ public class InvoiceDueDateRecalculationCompletedWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -113,6 +128,7 @@ public class InvoiceDueDateRecalculationCompletedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 CompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -132,6 +148,7 @@ public class InvoiceDueDateRecalculationCompletedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 CompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -144,6 +161,66 @@ public class InvoiceDueDateRecalculationCompletedWebhookEventTest : TestBase
         InvoiceDueDateRecalculationCompletedWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(
+        InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle> value =
+            rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle> value =
+            rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

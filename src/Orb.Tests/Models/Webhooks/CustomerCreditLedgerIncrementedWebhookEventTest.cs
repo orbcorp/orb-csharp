@@ -104,6 +104,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Block = new()
@@ -254,6 +255,10 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
             },
             ReportingConfiguration = new(true),
         };
+        ApiEnum<
+            string,
+            CustomerCreditLedgerIncrementedWebhookEventPayloadStyle
+        > expectedPayloadStyle = CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded;
         CustomerCreditLedgerIncrementedWebhookEventProperties expectedProperties = new()
         {
             Block = new()
@@ -318,6 +323,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCustomer, model.Customer);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -415,6 +421,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Block = new()
@@ -579,6 +586,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Block = new()
@@ -736,6 +744,10 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
             },
             ReportingConfiguration = new(true),
         };
+        ApiEnum<
+            string,
+            CustomerCreditLedgerIncrementedWebhookEventPayloadStyle
+        > expectedPayloadStyle = CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded;
         CustomerCreditLedgerIncrementedWebhookEventProperties expectedProperties = new()
         {
             Block = new()
@@ -800,6 +812,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCustomer, deserialized.Customer);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -897,6 +910,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Block = new()
@@ -1055,6 +1069,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Block = new()
@@ -1120,6 +1135,62 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
         CustomerCreditLedgerIncrementedWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class CustomerCreditLedgerIncrementedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(CustomerCreditLedgerIncrementedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CustomerCreditLedgerIncrementedWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CustomerCreditLedgerIncrementedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        CustomerCreditLedgerIncrementedWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CustomerCreditLedgerIncrementedWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CustomerCreditLedgerIncrementedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CustomerCreditLedgerIncrementedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CustomerCreditLedgerIncrementedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

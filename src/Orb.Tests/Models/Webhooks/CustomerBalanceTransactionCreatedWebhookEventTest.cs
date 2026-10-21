@@ -104,6 +104,8 @@ public class CustomerBalanceTransactionCreatedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle =
+                Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::BalanceTransaction()
                 {
@@ -211,6 +213,11 @@ public class CustomerBalanceTransactionCreatedWebhookEventTest : TestBase
             },
             ReportingConfiguration = new(true),
         };
+        ApiEnum<
+            string,
+            Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded;
         Webhooks::CustomerBalanceTransactionCreatedWebhookEventProperties expectedProperties = new(
             new Webhooks::BalanceTransaction()
             {
@@ -232,6 +239,7 @@ public class CustomerBalanceTransactionCreatedWebhookEventTest : TestBase
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCustomer, model.Customer);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -329,6 +337,8 @@ public class CustomerBalanceTransactionCreatedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle =
+                Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::BalanceTransaction()
                 {
@@ -451,6 +461,8 @@ public class CustomerBalanceTransactionCreatedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle =
+                Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::BalanceTransaction()
                 {
@@ -566,6 +578,11 @@ public class CustomerBalanceTransactionCreatedWebhookEventTest : TestBase
             },
             ReportingConfiguration = new(true),
         };
+        ApiEnum<
+            string,
+            Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded;
         Webhooks::CustomerBalanceTransactionCreatedWebhookEventProperties expectedProperties = new(
             new Webhooks::BalanceTransaction()
             {
@@ -587,6 +604,7 @@ public class CustomerBalanceTransactionCreatedWebhookEventTest : TestBase
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCustomer, deserialized.Customer);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -684,6 +702,8 @@ public class CustomerBalanceTransactionCreatedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle =
+                Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::BalanceTransaction()
                 {
@@ -799,6 +819,8 @@ public class CustomerBalanceTransactionCreatedWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle =
+                Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::BalanceTransaction()
                 {
@@ -821,6 +843,66 @@ public class CustomerBalanceTransactionCreatedWebhookEventTest : TestBase
         Webhooks::CustomerBalanceTransactionCreatedWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class CustomerBalanceTransactionCreatedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(
+        Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle> value =
+            rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle> value =
+            rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

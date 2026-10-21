@@ -104,6 +104,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 CreditNoteAccountingSyncSucceededWebhookEventType.CreditNoteAccountingSyncSucceeded,
@@ -199,6 +200,10 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
                 },
             ],
         };
+        ApiEnum<
+            string,
+            CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle
+        > expectedPayloadStyle = CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Expanded;
         CreditNoteAccountingSyncSucceededWebhookEventProperties expectedProperties = new(
             "connection_type"
         );
@@ -209,6 +214,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
         Assert.Equal(expectedAccountingSyncRecord, model.AccountingSyncRecord);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCreditNote, model.CreditNote);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -307,6 +313,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 CreditNoteAccountingSyncSucceededWebhookEventType.CreditNoteAccountingSyncSucceeded,
@@ -416,6 +423,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 CreditNoteAccountingSyncSucceededWebhookEventType.CreditNoteAccountingSyncSucceeded,
@@ -519,6 +527,10 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
                 },
             ],
         };
+        ApiEnum<
+            string,
+            CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle
+        > expectedPayloadStyle = CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Expanded;
         CreditNoteAccountingSyncSucceededWebhookEventProperties expectedProperties = new(
             "connection_type"
         );
@@ -529,6 +541,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
         Assert.Equal(expectedAccountingSyncRecord, deserialized.AccountingSyncRecord);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCreditNote, deserialized.CreditNote);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -627,6 +640,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 CreditNoteAccountingSyncSucceededWebhookEventType.CreditNoteAccountingSyncSucceeded,
@@ -729,6 +743,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 CreditNoteAccountingSyncSucceededWebhookEventType.CreditNoteAccountingSyncSucceeded,
@@ -1127,6 +1142,62 @@ public class CreditNoteAccountingSyncSucceededWebhookEventAccountingSyncRecordRe
                 string,
                 CreditNoteAccountingSyncSucceededWebhookEventAccountingSyncRecordRecordType
             >
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class CreditNoteAccountingSyncSucceededWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Expanded)]
+    [InlineData(CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Expanded)]
+    [InlineData(CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);

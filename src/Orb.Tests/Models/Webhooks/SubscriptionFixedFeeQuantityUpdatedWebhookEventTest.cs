@@ -20,6 +20,7 @@ public class SubscriptionFixedFeeQuantityUpdatedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 EffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -706,6 +707,11 @@ public class SubscriptionFixedFeeQuantityUpdatedWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded;
         SubscriptionFixedFeeQuantityUpdatedWebhookEventProperties expectedProperties = new()
         {
             EffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1384,6 +1390,7 @@ public class SubscriptionFixedFeeQuantityUpdatedWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedSubscription, model.Subscription);
         Assert.Equal(expectedType, model.Type);
@@ -1396,6 +1403,7 @@ public class SubscriptionFixedFeeQuantityUpdatedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 EffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2097,6 +2105,7 @@ public class SubscriptionFixedFeeQuantityUpdatedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 EffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2791,6 +2800,11 @@ public class SubscriptionFixedFeeQuantityUpdatedWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded;
         SubscriptionFixedFeeQuantityUpdatedWebhookEventProperties expectedProperties = new()
         {
             EffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3469,6 +3483,7 @@ public class SubscriptionFixedFeeQuantityUpdatedWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedSubscription, deserialized.Subscription);
         Assert.Equal(expectedType, deserialized.Type);
@@ -3481,6 +3496,7 @@ public class SubscriptionFixedFeeQuantityUpdatedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 EffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -4175,6 +4191,7 @@ public class SubscriptionFixedFeeQuantityUpdatedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 EffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -4862,6 +4879,66 @@ public class SubscriptionFixedFeeQuantityUpdatedWebhookEventTest : TestBase
         SubscriptionFixedFeeQuantityUpdatedWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(
+        SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle> value =
+            rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle> value =
+            rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

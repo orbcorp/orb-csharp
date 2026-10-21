@@ -20,6 +20,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Expanded,
             Properties = new("original_cancellation_date"),
             Subscription = new()
             {
@@ -700,6 +701,11 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            SubscriptionCancellationUnscheduledWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Expanded;
         SubscriptionCancellationUnscheduledWebhookEventProperties expectedProperties = new(
             "original_cancellation_date"
         );
@@ -1374,6 +1380,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedSubscription, model.Subscription);
         Assert.Equal(expectedType, model.Type);
@@ -1386,6 +1393,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Expanded,
             Properties = new("original_cancellation_date"),
             Subscription = new()
             {
@@ -2081,6 +2089,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Expanded,
             Properties = new("original_cancellation_date"),
             Subscription = new()
             {
@@ -2769,6 +2778,11 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            SubscriptionCancellationUnscheduledWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Expanded;
         SubscriptionCancellationUnscheduledWebhookEventProperties expectedProperties = new(
             "original_cancellation_date"
         );
@@ -3443,6 +3457,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedSubscription, deserialized.Subscription);
         Assert.Equal(expectedType, deserialized.Type);
@@ -3455,6 +3470,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Expanded,
             Properties = new("original_cancellation_date"),
             Subscription = new()
             {
@@ -4143,6 +4159,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Expanded,
             Properties = new("original_cancellation_date"),
             Subscription = new()
             {
@@ -4824,6 +4841,66 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
         SubscriptionCancellationUnscheduledWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class SubscriptionCancellationUnscheduledWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(
+        SubscriptionCancellationUnscheduledWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SubscriptionCancellationUnscheduledWebhookEventPayloadStyle> value =
+            rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionCancellationUnscheduledWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        SubscriptionCancellationUnscheduledWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SubscriptionCancellationUnscheduledWebhookEventPayloadStyle> value =
+            rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionCancellationUnscheduledWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionCancellationUnscheduledWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionCancellationUnscheduledWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

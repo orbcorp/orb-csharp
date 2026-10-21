@@ -57,6 +57,19 @@ public sealed record class BackfillReflectedWebhookEvent : JsonModel
         init { this._rawData.Set("created_at", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<string, PayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, PayloadStyle>>("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required JsonElement Properties
     {
         get
@@ -88,6 +101,7 @@ public sealed record class BackfillReflectedWebhookEvent : JsonModel
         _ = this.ID;
         this.Backfill.Validate();
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         _ = this.Properties;
         this.Type.Validate();
     }
@@ -366,6 +380,53 @@ sealed class StatusConverter : JsonConverter<Status>
                 Status.Reflected => "reflected",
                 Status.PendingRevert => "pending_revert",
                 Status.Reverted => "reverted",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(PayloadStyleConverter))]
+public enum PayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class PayloadStyleConverter : JsonConverter<PayloadStyle>
+{
+    public override PayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => PayloadStyle.Expanded,
+            "standard" => PayloadStyle.Standard,
+            _ => (PayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        PayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                PayloadStyle.Expanded => "expanded",
+                PayloadStyle.Standard => "standard",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

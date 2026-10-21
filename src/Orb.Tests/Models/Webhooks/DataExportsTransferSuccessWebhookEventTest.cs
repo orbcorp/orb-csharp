@@ -16,6 +16,7 @@ public class DataExportsTransferSuccessWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -30,6 +31,8 @@ public class DataExportsTransferSuccessWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, DataExportsTransferSuccessWebhookEventPayloadStyle> expectedPayloadStyle =
+            DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded;
         DataExportsTransferSuccessWebhookEventProperties expectedProperties = new()
         {
             Description = "description",
@@ -44,6 +47,7 @@ public class DataExportsTransferSuccessWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -55,6 +59,7 @@ public class DataExportsTransferSuccessWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -83,6 +88,7 @@ public class DataExportsTransferSuccessWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -104,6 +110,8 @@ public class DataExportsTransferSuccessWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, DataExportsTransferSuccessWebhookEventPayloadStyle> expectedPayloadStyle =
+            DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded;
         DataExportsTransferSuccessWebhookEventProperties expectedProperties = new()
         {
             Description = "description",
@@ -118,6 +126,7 @@ public class DataExportsTransferSuccessWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -129,6 +138,7 @@ public class DataExportsTransferSuccessWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -151,6 +161,7 @@ public class DataExportsTransferSuccessWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -166,6 +177,62 @@ public class DataExportsTransferSuccessWebhookEventTest : TestBase
         DataExportsTransferSuccessWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class DataExportsTransferSuccessWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded)]
+    [InlineData(DataExportsTransferSuccessWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(DataExportsTransferSuccessWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, DataExportsTransferSuccessWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, DataExportsTransferSuccessWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded)]
+    [InlineData(DataExportsTransferSuccessWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        DataExportsTransferSuccessWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, DataExportsTransferSuccessWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, DataExportsTransferSuccessWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, DataExportsTransferSuccessWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, DataExportsTransferSuccessWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

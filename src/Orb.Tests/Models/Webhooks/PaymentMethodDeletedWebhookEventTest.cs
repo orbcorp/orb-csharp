@@ -15,6 +15,7 @@ public class PaymentMethodDeletedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PaymentMethodDeletedWebhookEventPayloadStyle.Expanded,
             PaymentMethod = new()
             {
                 ID = "id",
@@ -32,6 +33,8 @@ public class PaymentMethodDeletedWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, PaymentMethodDeletedWebhookEventPayloadStyle> expectedPayloadStyle =
+            PaymentMethodDeletedWebhookEventPayloadStyle.Expanded;
         PaymentMethodDeletedWebhookEventPaymentMethod expectedPaymentMethod = new()
         {
             ID = "id",
@@ -48,6 +51,7 @@ public class PaymentMethodDeletedWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedPaymentMethod, model.PaymentMethod);
         Assert.True(JsonElement.DeepEquals(expectedProperties, model.Properties));
         Assert.Equal(expectedType, model.Type);
@@ -60,6 +64,7 @@ public class PaymentMethodDeletedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PaymentMethodDeletedWebhookEventPayloadStyle.Expanded,
             PaymentMethod = new()
             {
                 ID = "id",
@@ -91,6 +96,7 @@ public class PaymentMethodDeletedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PaymentMethodDeletedWebhookEventPayloadStyle.Expanded,
             PaymentMethod = new()
             {
                 ID = "id",
@@ -115,6 +121,8 @@ public class PaymentMethodDeletedWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, PaymentMethodDeletedWebhookEventPayloadStyle> expectedPayloadStyle =
+            PaymentMethodDeletedWebhookEventPayloadStyle.Expanded;
         PaymentMethodDeletedWebhookEventPaymentMethod expectedPaymentMethod = new()
         {
             ID = "id",
@@ -131,6 +139,7 @@ public class PaymentMethodDeletedWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedPaymentMethod, deserialized.PaymentMethod);
         Assert.True(JsonElement.DeepEquals(expectedProperties, deserialized.Properties));
         Assert.Equal(expectedType, deserialized.Type);
@@ -143,6 +152,7 @@ public class PaymentMethodDeletedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PaymentMethodDeletedWebhookEventPayloadStyle.Expanded,
             PaymentMethod = new()
             {
                 ID = "id",
@@ -168,6 +178,7 @@ public class PaymentMethodDeletedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PaymentMethodDeletedWebhookEventPayloadStyle.Expanded,
             PaymentMethod = new()
             {
                 ID = "id",
@@ -186,6 +197,60 @@ public class PaymentMethodDeletedWebhookEventTest : TestBase
         PaymentMethodDeletedWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class PaymentMethodDeletedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(PaymentMethodDeletedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(PaymentMethodDeletedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(PaymentMethodDeletedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, PaymentMethodDeletedWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, PaymentMethodDeletedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(PaymentMethodDeletedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(PaymentMethodDeletedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(PaymentMethodDeletedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, PaymentMethodDeletedWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, PaymentMethodDeletedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, PaymentMethodDeletedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, PaymentMethodDeletedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

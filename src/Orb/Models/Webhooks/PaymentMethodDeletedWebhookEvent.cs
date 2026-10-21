@@ -47,6 +47,21 @@ public sealed record class PaymentMethodDeletedWebhookEvent : JsonModel
     }
 
     /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<string, PaymentMethodDeletedWebhookEventPayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, PaymentMethodDeletedWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
+    /// <summary>
     /// A payment method represents a customer's stored payment instrument held with
     /// an external payment provider (such as Adyen or Stripe).
     ///
@@ -95,6 +110,7 @@ public sealed record class PaymentMethodDeletedWebhookEvent : JsonModel
     {
         _ = this.ID;
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         this.PaymentMethod.Validate();
         _ = this.Properties;
         this.Type.Validate();
@@ -138,6 +154,54 @@ class PaymentMethodDeletedWebhookEventFromRaw : IFromRawJson<PaymentMethodDelete
     public PaymentMethodDeletedWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => PaymentMethodDeletedWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(PaymentMethodDeletedWebhookEventPayloadStyleConverter))]
+public enum PaymentMethodDeletedWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class PaymentMethodDeletedWebhookEventPayloadStyleConverter
+    : JsonConverter<PaymentMethodDeletedWebhookEventPayloadStyle>
+{
+    public override PaymentMethodDeletedWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => PaymentMethodDeletedWebhookEventPayloadStyle.Expanded,
+            "standard" => PaymentMethodDeletedWebhookEventPayloadStyle.Standard,
+            _ => (PaymentMethodDeletedWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        PaymentMethodDeletedWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                PaymentMethodDeletedWebhookEventPayloadStyle.Expanded => "expanded",
+                PaymentMethodDeletedWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 /// <summary>

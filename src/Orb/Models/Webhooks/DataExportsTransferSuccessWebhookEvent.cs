@@ -47,6 +47,21 @@ public sealed record class DataExportsTransferSuccessWebhookEvent : JsonModel
         init { this._rawData.Set("created_at", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<string, DataExportsTransferSuccessWebhookEventPayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, DataExportsTransferSuccessWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required DataExportsTransferSuccessWebhookEventProperties Properties
     {
         get
@@ -79,6 +94,7 @@ public sealed record class DataExportsTransferSuccessWebhookEvent : JsonModel
     {
         _ = this.ID;
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -122,6 +138,54 @@ class DataExportsTransferSuccessWebhookEventFromRaw
     public DataExportsTransferSuccessWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => DataExportsTransferSuccessWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(DataExportsTransferSuccessWebhookEventPayloadStyleConverter))]
+public enum DataExportsTransferSuccessWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class DataExportsTransferSuccessWebhookEventPayloadStyleConverter
+    : JsonConverter<DataExportsTransferSuccessWebhookEventPayloadStyle>
+{
+    public override DataExportsTransferSuccessWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded,
+            "standard" => DataExportsTransferSuccessWebhookEventPayloadStyle.Standard,
+            _ => (DataExportsTransferSuccessWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        DataExportsTransferSuccessWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded => "expanded",
+                DataExportsTransferSuccessWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(

@@ -46,6 +46,24 @@ public sealed record class InvoiceDueDateRecalculationCanceledWebhookEvent : Jso
         init { this._rawData.Set("created_at", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<
+        string,
+        InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle
+    > PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required InvoiceDueDateRecalculationCanceledWebhookEventProperties Properties
     {
         get
@@ -78,6 +96,7 @@ public sealed record class InvoiceDueDateRecalculationCanceledWebhookEvent : Jso
     {
         _ = this.ID;
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -123,6 +142,54 @@ class InvoiceDueDateRecalculationCanceledWebhookEventFromRaw
     public InvoiceDueDateRecalculationCanceledWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => InvoiceDueDateRecalculationCanceledWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyleConverter))]
+public enum InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyleConverter
+    : JsonConverter<InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle>
+{
+    public override InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle.Expanded,
+            "standard" => InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle.Standard,
+            _ => (InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle.Expanded => "expanded",
+                InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(

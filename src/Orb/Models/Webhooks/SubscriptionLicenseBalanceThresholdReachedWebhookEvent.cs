@@ -48,6 +48,24 @@ public sealed record class SubscriptionLicenseBalanceThresholdReachedWebhookEven
     }
 
     /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<
+        string,
+        SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle
+    > PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
+    /// <summary>
     /// Every license that crossed a threshold for one alert, batched into a single
     /// message. For account-wide alerts the licenses may span several license types.
     /// </summary>
@@ -101,6 +119,7 @@ public sealed record class SubscriptionLicenseBalanceThresholdReachedWebhookEven
     {
         _ = this.ID;
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Subscription.Validate();
         this.Type.Validate();
@@ -149,6 +168,58 @@ class SubscriptionLicenseBalanceThresholdReachedWebhookEventFromRaw
     public SubscriptionLicenseBalanceThresholdReachedWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => SubscriptionLicenseBalanceThresholdReachedWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyleConverter))]
+public enum SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyleConverter
+    : JsonConverter<SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle>
+{
+    public override SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" =>
+                SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded,
+            "standard" =>
+                SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Standard,
+            _ => (SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded =>
+                    "expanded",
+                SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Standard =>
+                    "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 /// <summary>

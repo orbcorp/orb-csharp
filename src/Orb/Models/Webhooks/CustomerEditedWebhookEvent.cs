@@ -71,6 +71,21 @@ public sealed record class CustomerEditedWebhookEvent : JsonModel
         init { this._rawData.Set("customer", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<string, CustomerEditedWebhookEventPayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, CustomerEditedWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required CustomerEditedWebhookEventProperties Properties
     {
         get
@@ -104,6 +119,7 @@ public sealed record class CustomerEditedWebhookEvent : JsonModel
         _ = this.ID;
         _ = this.CreatedAt;
         this.Customer.Validate();
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -144,6 +160,54 @@ class CustomerEditedWebhookEventFromRaw : IFromRawJson<CustomerEditedWebhookEven
     public CustomerEditedWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => CustomerEditedWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(CustomerEditedWebhookEventPayloadStyleConverter))]
+public enum CustomerEditedWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class CustomerEditedWebhookEventPayloadStyleConverter
+    : JsonConverter<CustomerEditedWebhookEventPayloadStyle>
+{
+    public override CustomerEditedWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => CustomerEditedWebhookEventPayloadStyle.Expanded,
+            "standard" => CustomerEditedWebhookEventPayloadStyle.Standard,
+            _ => (CustomerEditedWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        CustomerEditedWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                CustomerEditedWebhookEventPayloadStyle.Expanded => "expanded",
+                CustomerEditedWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(

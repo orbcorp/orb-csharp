@@ -47,6 +47,21 @@ public sealed record class SubscriptionPlanChangedWebhookEvent : JsonModel
         init { this._rawData.Set("created_at", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<string, SubscriptionPlanChangedWebhookEventPayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, SubscriptionPlanChangedWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required SubscriptionPlanChangedWebhookEventProperties Properties
     {
         get
@@ -110,6 +125,7 @@ public sealed record class SubscriptionPlanChangedWebhookEvent : JsonModel
     {
         _ = this.ID;
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Subscription.Validate();
         this.Type.Validate();
@@ -153,6 +169,54 @@ class SubscriptionPlanChangedWebhookEventFromRaw : IFromRawJson<SubscriptionPlan
     public SubscriptionPlanChangedWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => SubscriptionPlanChangedWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(SubscriptionPlanChangedWebhookEventPayloadStyleConverter))]
+public enum SubscriptionPlanChangedWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class SubscriptionPlanChangedWebhookEventPayloadStyleConverter
+    : JsonConverter<SubscriptionPlanChangedWebhookEventPayloadStyle>
+{
+    public override SubscriptionPlanChangedWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded,
+            "standard" => SubscriptionPlanChangedWebhookEventPayloadStyle.Standard,
+            _ => (SubscriptionPlanChangedWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        SubscriptionPlanChangedWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded => "expanded",
+                SubscriptionPlanChangedWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(

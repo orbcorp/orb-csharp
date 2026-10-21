@@ -29,6 +29,7 @@ public class BackfillRevertedWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = BackfillRevertedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = BackfillRevertedWebhookEventType.BackfillReverted,
         };
@@ -49,6 +50,8 @@ public class BackfillRevertedWebhookEventTest : TestBase
             DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, BackfillRevertedWebhookEventPayloadStyle> expectedPayloadStyle =
+            BackfillRevertedWebhookEventPayloadStyle.Expanded;
         JsonElement expectedProperties = JsonSerializer.Deserialize<JsonElement>("{}");
         ApiEnum<string, BackfillRevertedWebhookEventType> expectedType =
             BackfillRevertedWebhookEventType.BackfillReverted;
@@ -56,6 +59,7 @@ public class BackfillRevertedWebhookEventTest : TestBase
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedBackfill, model.Backfill);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.True(JsonElement.DeepEquals(expectedProperties, model.Properties));
         Assert.Equal(expectedType, model.Type);
     }
@@ -81,6 +85,7 @@ public class BackfillRevertedWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = BackfillRevertedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = BackfillRevertedWebhookEventType.BackfillReverted,
         };
@@ -115,6 +120,7 @@ public class BackfillRevertedWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = BackfillRevertedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = BackfillRevertedWebhookEventType.BackfillReverted,
         };
@@ -142,6 +148,8 @@ public class BackfillRevertedWebhookEventTest : TestBase
             DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, BackfillRevertedWebhookEventPayloadStyle> expectedPayloadStyle =
+            BackfillRevertedWebhookEventPayloadStyle.Expanded;
         JsonElement expectedProperties = JsonSerializer.Deserialize<JsonElement>("{}");
         ApiEnum<string, BackfillRevertedWebhookEventType> expectedType =
             BackfillRevertedWebhookEventType.BackfillReverted;
@@ -149,6 +157,7 @@ public class BackfillRevertedWebhookEventTest : TestBase
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedBackfill, deserialized.Backfill);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.True(JsonElement.DeepEquals(expectedProperties, deserialized.Properties));
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -174,6 +183,7 @@ public class BackfillRevertedWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = BackfillRevertedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = BackfillRevertedWebhookEventType.BackfillReverted,
         };
@@ -202,6 +212,7 @@ public class BackfillRevertedWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = BackfillRevertedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = BackfillRevertedWebhookEventType.BackfillReverted,
         };
@@ -521,6 +532,60 @@ public class BackfillRevertedWebhookEventBackfillStatusTest : TestBase
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<
             ApiEnum<string, BackfillRevertedWebhookEventBackfillStatus>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class BackfillRevertedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(BackfillRevertedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(BackfillRevertedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(BackfillRevertedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, BackfillRevertedWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, BackfillRevertedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(BackfillRevertedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(BackfillRevertedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(BackfillRevertedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, BackfillRevertedWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, BackfillRevertedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, BackfillRevertedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, BackfillRevertedWebhookEventPayloadStyle>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);

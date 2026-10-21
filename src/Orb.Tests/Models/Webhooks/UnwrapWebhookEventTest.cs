@@ -35,6 +35,7 @@ public class UnwrapWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::Type.BackfillReflected,
         };
@@ -62,6 +63,7 @@ public class UnwrapWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::BackfillRevertedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::BackfillRevertedWebhookEventType.BackfillReverted,
         };
@@ -108,6 +110,7 @@ public class UnwrapWebhookEventTest : TestBase
                 ],
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::BillableMetricEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::PreviousAttributes()
                 {
@@ -187,6 +190,8 @@ public class UnwrapWebhookEventTest : TestBase
                     CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::CreditBlockAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ConnectionType = "connection_type",
@@ -271,6 +276,8 @@ public class UnwrapWebhookEventTest : TestBase
                     CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Type =
                     Webhooks::CreditBlockAccountingSyncSucceededWebhookEventType.CreditBlockAccountingSyncSucceeded,
@@ -373,6 +380,8 @@ public class UnwrapWebhookEventTest : TestBase
                         },
                     ],
                 },
+                PayloadStyle =
+                    Webhooks::CreditNoteAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ConnectionType = "connection_type",
@@ -479,6 +488,8 @@ public class UnwrapWebhookEventTest : TestBase
                         },
                     ],
                 },
+                PayloadStyle =
+                    Webhooks::CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Type =
                     Webhooks::CreditNoteAccountingSyncSucceededWebhookEventType.CreditNoteAccountingSyncSucceeded,
@@ -565,6 +576,7 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = Webhooks::CreditNoteIssuedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::CreditNoteIssuedWebhookEventType.CreditNoteIssued,
         };
@@ -650,6 +662,7 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = Webhooks::CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::CreditNoteMarkedAsVoidWebhookEventType.CreditNoteMarkedAsVoid,
         };
@@ -767,6 +780,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ConnectionType = "connection_type",
@@ -889,6 +904,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Type =
                     Webhooks::CustomerAccountingSyncSucceededWebhookEventType.CustomerAccountingSyncSucceeded,
@@ -993,6 +1010,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded,
                 Properties = new(
                     new Webhooks::BalanceTransaction()
                     {
@@ -1107,6 +1126,7 @@ public class UnwrapWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = Webhooks::CustomerCreatedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::CustomerCreatedWebhookEventType.CustomerCreated,
         };
@@ -1210,6 +1230,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerCreditBalanceDepletedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     AlertConfiguration = new()
@@ -1366,6 +1388,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerCreditBalanceDroppedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     AlertConfiguration = new()
@@ -1526,6 +1550,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     AlertConfiguration = new()
@@ -1685,6 +1711,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     Block = new()
@@ -1843,6 +1871,7 @@ public class UnwrapWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = Webhooks::CustomerEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::CustomerEditedWebhookEventPropertiesPreviousAttributes()
                 {
@@ -1893,6 +1922,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::DataExportsTransferErrorWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -1915,6 +1945,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -1936,6 +1967,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::EventUnmatchedEventWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::Event()
                 {
@@ -1963,6 +1995,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::IngestionUnmatchedCustomerIdsWebhookEventPayloadStyle.Expanded,
                 Properties = new(["string"]),
                 Type =
                     Webhooks::IngestionUnmatchedCustomerIdsWebhookEventType.IngestionUnmatchedCustomerIds,
@@ -2344,6 +2378,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 ConnectionType = "connection_type",
@@ -2733,6 +2768,8 @@ public class UnwrapWebhookEventTest : TestBase
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
                 },
+                PayloadStyle =
+                    Webhooks::InvoiceAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Type =
                     Webhooks::InvoiceAccountingSyncSucceededWebhookEventType.InvoiceAccountingSyncSucceeded,
@@ -2766,6 +2803,8 @@ public class UnwrapWebhookEventTest : TestBase
                     Status = "status",
                     SubscriptionID = "subscription_id",
                 },
+                PayloadStyle =
+                    Webhooks::InvoiceAutomationScheduleStepExecutedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     Actions =
@@ -2798,6 +2837,7 @@ public class UnwrapWebhookEventTest : TestBase
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Invoice = "invoice",
+            PayloadStyle = Webhooks::InvoiceCostDataExportedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 ExportedDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3172,6 +3212,8 @@ public class UnwrapWebhookEventTest : TestBase
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
                 },
+                PayloadStyle =
+                    Webhooks::InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     DunningSchedule = new()
@@ -3564,6 +3606,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 DunningSchedule = new()
@@ -3955,6 +3998,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceDunningScheduleResetWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 DunningSchedule = new()
@@ -4345,6 +4389,8 @@ public class UnwrapWebhookEventTest : TestBase
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
                 },
+                PayloadStyle =
+                    Webhooks::InvoiceDunningScheduleStepExecutedWebhookEventPayloadStyle.Expanded,
                 Properties = new(
                     new Webhooks::InvoiceDunningScheduleStepExecutedWebhookEventPropertiesDunningStep()
                     {
@@ -4723,6 +4769,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::InvoiceEditedWebhookEventPropertiesPreviousAttributes()
                 {
@@ -4998,6 +5045,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Status = Webhooks::InvoiceInvoiceDateElapsedWebhookEventInvoiceStatus.Issued,
                 Subscription = new("VDGsT23osdLb84KD"),
             },
+            PayloadStyle = Webhooks::InvoiceInvoiceDateElapsedWebhookEventPayloadStyle.Expanded,
             Properties = new(DateTimeOffset.Parse("2019-12-27T18:11:19.117Z")),
             Type = Webhooks::InvoiceInvoiceDateElapsedWebhookEventType.InvoiceInvoiceDateElapsed,
         };
@@ -5363,6 +5411,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceIssueFailedWebhookEventPayloadStyle.Expanded,
             Properties = new("reason"),
             Type = Webhooks::InvoiceIssueFailedWebhookEventType.InvoiceIssueFailed,
         };
@@ -5728,6 +5777,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceIssuedWebhookEventPayloadStyle.Expanded,
             Properties = new(true),
             Type = Webhooks::InvoiceIssuedWebhookEventType.InvoiceIssued,
         };
@@ -5845,6 +5895,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceIssuedSummaryWebhookEventPayloadStyle.Expanded,
             Properties = new(true),
             Type = Webhooks::InvoiceIssuedSummaryWebhookEventType.InvoiceIssuedSummary,
         };
@@ -6210,6 +6261,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceManuallyMarkedAsPaidWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 ExternalID = "external_id",
@@ -6581,6 +6633,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type =
                 Webhooks::InvoiceManuallyMarkedAsVoidWebhookEventType.InvoiceManuallyMarkedAsVoid,
@@ -6947,6 +7000,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoicePaymentFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 PaymentProvider = "payment_provider",
@@ -7317,6 +7371,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoicePaymentProcessingWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 PaymentProviderID = "payment_provider_id",
@@ -7686,6 +7741,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoicePaymentSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 PaymentProvider = "payment_provider",
@@ -8057,6 +8113,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 PaymentProvider = "payment_provider",
@@ -8426,6 +8483,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 PaymentProvider = "payment_provider",
@@ -8795,6 +8853,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceUndoMarkAsPaidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::InvoiceUndoMarkAsPaidWebhookEventType.InvoiceUndoMarkAsPaid,
         };
@@ -8809,6 +8868,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     CanceledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -8828,6 +8889,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     CompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -8847,6 +8910,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::InvoiceDueDateRecalculationStartedWebhookEventPayloadStyle.Expanded,
                 Properties = new(DateTimeOffset.Parse("2019-12-27T18:11:19.117Z")),
                 Type =
                     Webhooks::InvoiceDueDateRecalculationStartedWebhookEventType.InvoiceDueDateRecalculationStarted,
@@ -8862,6 +8927,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::MetricEventsDroppedByWatermarkWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     Dropped = 0,
@@ -8883,6 +8950,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PaymentMethodCreatedWebhookEventPayloadStyle.Expanded,
             PaymentMethod = new()
             {
                 ID = "id",
@@ -8906,6 +8974,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PaymentMethodDeletedWebhookEventPayloadStyle.Expanded,
             PaymentMethod = new()
             {
                 ID = "id",
@@ -8930,6 +8999,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PlanCreatedWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "m2t5akQeh2obwxeU",
@@ -8949,6 +9019,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PlanDefaultVersionSetWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "m2t5akQeh2obwxeU",
@@ -8968,6 +9039,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PlanEditedWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "id",
@@ -9283,6 +9355,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PlanVersionCreatedWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "m2t5akQeh2obwxeU",
@@ -9306,6 +9379,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PriceEditedWebhookEventPayloadStyle.Expanded,
             Price = new Models::Unit()
             {
                 ID = "id",
@@ -9451,6 +9525,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::ResourceEventTestWebhookEventPayloadStyle.Expanded,
             Properties = new() { Message = "message" },
             Type = Webhooks::ResourceEventTestWebhookEventType.ResourceEventTest,
         };
@@ -9835,6 +9910,8 @@ public class UnwrapWebhookEventTest : TestBase
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
                 },
+                PayloadStyle =
+                    Webhooks::SalesOrderAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ConnectionType = "connection_type",
@@ -10224,6 +10301,8 @@ public class UnwrapWebhookEventTest : TestBase
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
                 },
+                PayloadStyle =
+                    Webhooks::SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Type =
                     Webhooks::SalesOrderAccountingSyncSucceededWebhookEventType.SalesOrderAccountingSyncSucceeded,
@@ -10254,6 +10333,8 @@ public class UnwrapWebhookEventTest : TestBase
                     SyncAction = "sync_action",
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ConnectionType = "connection_type",
@@ -10978,6 +11059,8 @@ public class UnwrapWebhookEventTest : TestBase
                     SyncAction = "sync_action",
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Subscription = new()
                 {
@@ -11682,6 +11765,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -11761,6 +11845,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionCancellationScheduledWebhookEventPayloadStyle.Expanded,
                 Properties = new("cancellation_date"),
                 Subscription = new()
                 {
@@ -12466,6 +12552,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Expanded,
                 Properties = new("original_cancellation_date"),
                 Subscription = new()
                 {
@@ -13170,6 +13258,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionCostExceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -13913,6 +14002,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionCreatedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Subscription = new()
             {
@@ -14604,6 +14694,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::SubscriptionEditedWebhookEventPropertiesPreviousAttributes()
                 {
@@ -15305,6 +15396,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionEndedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Subscription = new()
             {
@@ -15997,6 +16089,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     EffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -16708,6 +16802,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     AlertConfiguration = new()
@@ -16798,6 +16894,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionInvoicingThresholdExceededWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     EvaluatedAmount = "evaluated_amount",
@@ -16834,6 +16932,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionLicenseAllocationResetWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ResetAllocations =
@@ -16877,6 +16977,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     AlertConfiguration = new()
@@ -16966,6 +17068,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionPlanChangeScheduledWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ChangeDate = "change_date",
@@ -17675,6 +17779,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded,
             Properties = new("previous_plan_id"),
             Subscription = new()
             {
@@ -18367,6 +18472,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionPlanVersionChangeScheduledWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     EffectiveDate = "effective_date",
@@ -19077,6 +19184,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionPlanVersionChangedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     EffectiveDate = "effective_date",
@@ -19786,6 +19895,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionSpendExceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -20529,6 +20639,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionStartedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Subscription = new()
             {
@@ -21220,6 +21331,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionTrialEndedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Subscription = new()
             {
@@ -21911,6 +22023,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionUsageExceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -22671,6 +22784,8 @@ public class UnwrapWebhookEventTest : TestBase
                     TransactionRecordID = "transaction_record_id",
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::TransactionAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ConnectionType = "connection_type",
@@ -22716,6 +22831,8 @@ public class UnwrapWebhookEventTest : TestBase
                     TransactionRecordID = "transaction_record_id",
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Transaction = new()
                 {
@@ -22756,6 +22873,7 @@ public class UnwrapWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::Type.BackfillReflected,
         };
@@ -22789,6 +22907,7 @@ public class UnwrapWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::BackfillRevertedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::BackfillRevertedWebhookEventType.BackfillReverted,
         };
@@ -22841,6 +22960,7 @@ public class UnwrapWebhookEventTest : TestBase
                 ],
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::BillableMetricEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::PreviousAttributes()
                 {
@@ -22926,6 +23046,8 @@ public class UnwrapWebhookEventTest : TestBase
                     CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::CreditBlockAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ConnectionType = "connection_type",
@@ -23016,6 +23138,8 @@ public class UnwrapWebhookEventTest : TestBase
                     CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Type =
                     Webhooks::CreditBlockAccountingSyncSucceededWebhookEventType.CreditBlockAccountingSyncSucceeded,
@@ -23124,6 +23248,8 @@ public class UnwrapWebhookEventTest : TestBase
                         },
                     ],
                 },
+                PayloadStyle =
+                    Webhooks::CreditNoteAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ConnectionType = "connection_type",
@@ -23236,6 +23362,8 @@ public class UnwrapWebhookEventTest : TestBase
                         },
                     ],
                 },
+                PayloadStyle =
+                    Webhooks::CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Type =
                     Webhooks::CreditNoteAccountingSyncSucceededWebhookEventType.CreditNoteAccountingSyncSucceeded,
@@ -23328,6 +23456,7 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = Webhooks::CreditNoteIssuedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::CreditNoteIssuedWebhookEventType.CreditNoteIssued,
         };
@@ -23419,6 +23548,7 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                 ],
             },
+            PayloadStyle = Webhooks::CreditNoteMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::CreditNoteMarkedAsVoidWebhookEventType.CreditNoteMarkedAsVoid,
         };
@@ -23542,6 +23672,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ConnectionType = "connection_type",
@@ -23670,6 +23802,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Type =
                     Webhooks::CustomerAccountingSyncSucceededWebhookEventType.CustomerAccountingSyncSucceeded,
@@ -23780,6 +23914,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded,
                 Properties = new(
                     new Webhooks::BalanceTransaction()
                     {
@@ -23900,6 +24036,7 @@ public class UnwrapWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = Webhooks::CustomerCreatedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::CustomerCreatedWebhookEventType.CustomerCreated,
         };
@@ -24009,6 +24146,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerCreditBalanceDepletedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     AlertConfiguration = new()
@@ -24171,6 +24310,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerCreditBalanceDroppedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     AlertConfiguration = new()
@@ -24337,6 +24478,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerCreditBalanceRecoveredWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     AlertConfiguration = new()
@@ -24502,6 +24645,8 @@ public class UnwrapWebhookEventTest : TestBase
                     },
                     ReportingConfiguration = new(true),
                 },
+                PayloadStyle =
+                    Webhooks::CustomerCreditLedgerIncrementedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     Block = new()
@@ -24666,6 +24811,7 @@ public class UnwrapWebhookEventTest : TestBase
                 },
                 ReportingConfiguration = new(true),
             },
+            PayloadStyle = Webhooks::CustomerEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::CustomerEditedWebhookEventPropertiesPreviousAttributes()
                 {
@@ -24722,6 +24868,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::DataExportsTransferErrorWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -24750,6 +24897,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::DataExportsTransferSuccessWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 Description = "description",
@@ -24777,6 +24925,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::EventUnmatchedEventWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::Event()
                 {
@@ -24810,6 +24959,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::IngestionUnmatchedCustomerIdsWebhookEventPayloadStyle.Expanded,
                 Properties = new(["string"]),
                 Type =
                     Webhooks::IngestionUnmatchedCustomerIdsWebhookEventType.IngestionUnmatchedCustomerIds,
@@ -25197,6 +25348,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 ConnectionType = "connection_type",
@@ -25592,6 +25744,8 @@ public class UnwrapWebhookEventTest : TestBase
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
                 },
+                PayloadStyle =
+                    Webhooks::InvoiceAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Type =
                     Webhooks::InvoiceAccountingSyncSucceededWebhookEventType.InvoiceAccountingSyncSucceeded,
@@ -25631,6 +25785,8 @@ public class UnwrapWebhookEventTest : TestBase
                     Status = "status",
                     SubscriptionID = "subscription_id",
                 },
+                PayloadStyle =
+                    Webhooks::InvoiceAutomationScheduleStepExecutedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     Actions =
@@ -25669,6 +25825,7 @@ public class UnwrapWebhookEventTest : TestBase
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Invoice = "invoice",
+            PayloadStyle = Webhooks::InvoiceCostDataExportedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 ExportedDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -26049,6 +26206,8 @@ public class UnwrapWebhookEventTest : TestBase
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
                 },
+                PayloadStyle =
+                    Webhooks::InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     DunningSchedule = new()
@@ -26447,6 +26606,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 DunningSchedule = new()
@@ -26844,6 +27004,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceDunningScheduleResetWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 DunningSchedule = new()
@@ -27240,6 +27401,8 @@ public class UnwrapWebhookEventTest : TestBase
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
                 },
+                PayloadStyle =
+                    Webhooks::InvoiceDunningScheduleStepExecutedWebhookEventPayloadStyle.Expanded,
                 Properties = new(
                     new Webhooks::InvoiceDunningScheduleStepExecutedWebhookEventPropertiesDunningStep()
                     {
@@ -27624,6 +27787,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::InvoiceEditedWebhookEventPropertiesPreviousAttributes()
                 {
@@ -27905,6 +28069,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Status = Webhooks::InvoiceInvoiceDateElapsedWebhookEventInvoiceStatus.Issued,
                 Subscription = new("VDGsT23osdLb84KD"),
             },
+            PayloadStyle = Webhooks::InvoiceInvoiceDateElapsedWebhookEventPayloadStyle.Expanded,
             Properties = new(DateTimeOffset.Parse("2019-12-27T18:11:19.117Z")),
             Type = Webhooks::InvoiceInvoiceDateElapsedWebhookEventType.InvoiceInvoiceDateElapsed,
         };
@@ -28276,6 +28441,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceIssueFailedWebhookEventPayloadStyle.Expanded,
             Properties = new("reason"),
             Type = Webhooks::InvoiceIssueFailedWebhookEventType.InvoiceIssueFailed,
         };
@@ -28647,6 +28813,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceIssuedWebhookEventPayloadStyle.Expanded,
             Properties = new(true),
             Type = Webhooks::InvoiceIssuedWebhookEventType.InvoiceIssued,
         };
@@ -28770,6 +28937,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceIssuedSummaryWebhookEventPayloadStyle.Expanded,
             Properties = new(true),
             Type = Webhooks::InvoiceIssuedSummaryWebhookEventType.InvoiceIssuedSummary,
         };
@@ -29141,6 +29309,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceManuallyMarkedAsPaidWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 ExternalID = "external_id",
@@ -29518,6 +29687,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type =
                 Webhooks::InvoiceManuallyMarkedAsVoidWebhookEventType.InvoiceManuallyMarkedAsVoid,
@@ -29890,6 +30060,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoicePaymentFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 PaymentProvider = "payment_provider",
@@ -30266,6 +30437,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoicePaymentProcessingWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 PaymentProviderID = "payment_provider_id",
@@ -30641,6 +30813,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoicePaymentSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 PaymentProvider = "payment_provider",
@@ -31018,6 +31191,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 PaymentProvider = "payment_provider",
@@ -31393,6 +31567,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 PaymentProvider = "payment_provider",
@@ -31768,6 +31943,7 @@ public class UnwrapWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = Webhooks::InvoiceUndoMarkAsPaidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::InvoiceUndoMarkAsPaidWebhookEventType.InvoiceUndoMarkAsPaid,
         };
@@ -31788,6 +31964,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     CanceledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -31813,6 +31991,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     CompletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -31838,6 +32018,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::InvoiceDueDateRecalculationStartedWebhookEventPayloadStyle.Expanded,
                 Properties = new(DateTimeOffset.Parse("2019-12-27T18:11:19.117Z")),
                 Type =
                     Webhooks::InvoiceDueDateRecalculationStartedWebhookEventType.InvoiceDueDateRecalculationStarted,
@@ -31859,6 +32041,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::MetricEventsDroppedByWatermarkWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     Dropped = 0,
@@ -31886,6 +32070,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PaymentMethodCreatedWebhookEventPayloadStyle.Expanded,
             PaymentMethod = new()
             {
                 ID = "id",
@@ -31915,6 +32100,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PaymentMethodDeletedWebhookEventPayloadStyle.Expanded,
             PaymentMethod = new()
             {
                 ID = "id",
@@ -31945,6 +32131,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PlanCreatedWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "m2t5akQeh2obwxeU",
@@ -31970,6 +32157,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PlanDefaultVersionSetWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "m2t5akQeh2obwxeU",
@@ -31995,6 +32183,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PlanEditedWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "id",
@@ -32316,6 +32505,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PlanVersionCreatedWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "m2t5akQeh2obwxeU",
@@ -32345,6 +32535,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PriceEditedWebhookEventPayloadStyle.Expanded,
             Price = new Models::Unit()
             {
                 ID = "id",
@@ -32496,6 +32687,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::ResourceEventTestWebhookEventPayloadStyle.Expanded,
             Properties = new() { Message = "message" },
             Type = Webhooks::ResourceEventTestWebhookEventType.ResourceEventTest,
         };
@@ -32886,6 +33078,8 @@ public class UnwrapWebhookEventTest : TestBase
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
                 },
+                PayloadStyle =
+                    Webhooks::SalesOrderAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ConnectionType = "connection_type",
@@ -33281,6 +33475,8 @@ public class UnwrapWebhookEventTest : TestBase
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
                 },
+                PayloadStyle =
+                    Webhooks::SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Type =
                     Webhooks::SalesOrderAccountingSyncSucceededWebhookEventType.SalesOrderAccountingSyncSucceeded,
@@ -33317,6 +33513,8 @@ public class UnwrapWebhookEventTest : TestBase
                     SyncAction = "sync_action",
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ConnectionType = "connection_type",
@@ -34047,6 +34245,8 @@ public class UnwrapWebhookEventTest : TestBase
                     SyncAction = "sync_action",
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Subscription = new()
                 {
@@ -34757,6 +34957,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -34842,6 +35043,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionCancellationScheduledWebhookEventPayloadStyle.Expanded,
                 Properties = new("cancellation_date"),
                 Subscription = new()
                 {
@@ -35553,6 +35756,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionCancellationUnscheduledWebhookEventPayloadStyle.Expanded,
                 Properties = new("original_cancellation_date"),
                 Subscription = new()
                 {
@@ -36263,6 +36468,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionCostExceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -37012,6 +37218,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionCreatedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Subscription = new()
             {
@@ -37709,6 +37916,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
                 new Webhooks::SubscriptionEditedWebhookEventPropertiesPreviousAttributes()
                 {
@@ -38416,6 +38624,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionEndedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Subscription = new()
             {
@@ -39114,6 +39323,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     EffectiveDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -39831,6 +40042,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionGroupedCostExceededWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     AlertConfiguration = new()
@@ -39927,6 +40140,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionInvoicingThresholdExceededWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     EvaluatedAmount = "evaluated_amount",
@@ -39969,6 +40184,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionLicenseAllocationResetWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ResetAllocations =
@@ -40018,6 +40235,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     AlertConfiguration = new()
@@ -40113,6 +40332,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionPlanChangeScheduledWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ChangeDate = "change_date",
@@ -40828,6 +41049,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded,
             Properties = new("previous_plan_id"),
             Subscription = new()
             {
@@ -41526,6 +41748,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionPlanVersionChangeScheduledWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     EffectiveDate = "effective_date",
@@ -42242,6 +42466,8 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::SubscriptionPlanVersionChangedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     EffectiveDate = "effective_date",
@@ -42957,6 +43183,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionSpendExceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -43706,6 +43933,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionStartedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Subscription = new()
             {
@@ -44403,6 +44631,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionTrialEndedWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Subscription = new()
             {
@@ -45100,6 +45329,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::SubscriptionUsageExceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 AlertConfiguration = new()
@@ -45866,6 +46096,8 @@ public class UnwrapWebhookEventTest : TestBase
                     TransactionRecordID = "transaction_record_id",
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::TransactionAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
                 Properties = new()
                 {
                     ConnectionType = "connection_type",
@@ -45917,6 +46149,8 @@ public class UnwrapWebhookEventTest : TestBase
                     TransactionRecordID = "transaction_record_id",
                 },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PayloadStyle =
+                    Webhooks::TransactionAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
                 Properties = new("connection_type"),
                 Transaction = new()
                 {

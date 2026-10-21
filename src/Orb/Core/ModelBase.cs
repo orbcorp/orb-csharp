@@ -478,9 +478,12 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, UsageDiscountIntervalFilterField>(),
             new ApiEnumConverter<string, UsageDiscountIntervalFilterOperator>(),
             new ApiEnumConverter<string, Webhooks::Status>(),
+            new ApiEnumConverter<string, Webhooks::PayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::Type>(),
             new ApiEnumConverter<string, Webhooks::BackfillRevertedWebhookEventBackfillStatus>(),
+            new ApiEnumConverter<string, Webhooks::BackfillRevertedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::BackfillRevertedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::BillableMetricEditedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::BillableMetricEditedWebhookEventType>(),
             new ApiEnumConverter<string, Webhooks::RecordType>(),
             new ApiEnumConverter<string, Webhooks::CreditBlockSource>(),
@@ -489,6 +492,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Webhooks::BlockStatus>(),
             new ApiEnumConverter<string, Webhooks::CreditAllocationFilterField>(),
             new ApiEnumConverter<string, Webhooks::CreditAllocationFilterOperator>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::CreditBlockAccountingSyncFailedWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<
                 string,
                 Webhooks::CreditBlockAccountingSyncFailedWebhookEventType
@@ -523,11 +530,19 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<
                 string,
+                Webhooks::CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::CreditBlockAccountingSyncSucceededWebhookEventType
             >(),
             new ApiEnumConverter<
                 string,
                 Webhooks::CreditNoteAccountingSyncFailedWebhookEventAccountingSyncRecordRecordType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::CreditNoteAccountingSyncFailedWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<
                 string,
@@ -539,13 +554,26 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<
                 string,
+                Webhooks::CreditNoteAccountingSyncSucceededWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::CreditNoteAccountingSyncSucceededWebhookEventType
             >(),
+            new ApiEnumConverter<string, Webhooks::CreditNoteIssuedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::CreditNoteIssuedWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::CreditNoteMarkedAsVoidWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::CreditNoteMarkedAsVoidWebhookEventType>(),
             new ApiEnumConverter<
                 string,
                 Webhooks::CustomerAccountingSyncFailedWebhookEventAccountingSyncRecordRecordType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::CustomerAccountingSyncFailedWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<string, Webhooks::CustomerAccountingSyncFailedWebhookEventType>(),
             new ApiEnumConverter<
@@ -554,7 +582,15 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<
                 string,
+                Webhooks::CustomerAccountingSyncSucceededWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::CustomerAccountingSyncSucceededWebhookEventType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::CustomerBalanceTransactionCreatedWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<string, Webhooks::Action>(),
             new ApiEnumConverter<string, Webhooks::BalanceTransactionType>(),
@@ -562,11 +598,20 @@ public abstract record class ModelBase
                 string,
                 Webhooks::CustomerBalanceTransactionCreatedWebhookEventType
             >(),
+            new ApiEnumConverter<string, Webhooks::CustomerCreatedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::CustomerCreatedWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::CustomerCreditBalanceDepletedWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::AlertConfigurationType>(),
             new ApiEnumConverter<string, Webhooks::PriceFilterField>(),
             new ApiEnumConverter<string, Webhooks::PriceFilterOperator>(),
             new ApiEnumConverter<string, Webhooks::CustomerCreditBalanceDepletedWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::CustomerCreditBalanceDroppedWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<
                 string,
                 Webhooks::CustomerCreditBalanceDroppedWebhookEventPropertiesAlertConfigurationType
@@ -582,6 +627,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Webhooks::CustomerCreditBalanceDroppedWebhookEventType>(),
             new ApiEnumConverter<
                 string,
+                Webhooks::CustomerCreditBalanceRecoveredWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::CustomerCreditBalanceRecoveredWebhookEventPropertiesAlertConfigurationType
             >(),
             new ApiEnumConverter<
@@ -595,6 +644,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<
                 string,
                 Webhooks::CustomerCreditBalanceRecoveredWebhookEventType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::CustomerCreditLedgerIncrementedWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<
                 string,
@@ -624,14 +677,32 @@ public abstract record class ModelBase
                 string,
                 Webhooks::CustomerCreditLedgerIncrementedWebhookEventType
             >(),
+            new ApiEnumConverter<string, Webhooks::CustomerEditedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::CustomerEditedWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::DataExportsTransferErrorWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::DataExportsTransferErrorWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::DataExportsTransferSuccessWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::DataExportsTransferSuccessWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::EventUnmatchedEventWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::EventUnmatchedEventWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::IngestionUnmatchedCustomerIdsWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::IngestionUnmatchedCustomerIdsWebhookEventType>(),
             new ApiEnumConverter<
                 string,
                 Webhooks::InvoiceAccountingSyncFailedWebhookEventAccountingSyncRecordRecordType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoiceAccountingSyncFailedWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<string, Webhooks::InvoiceAccountingSyncFailedWebhookEventType>(),
             new ApiEnumConverter<
@@ -640,7 +711,15 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<
                 string,
+                Webhooks::InvoiceAccountingSyncSucceededWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::InvoiceAccountingSyncSucceededWebhookEventType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoiceAutomationScheduleStepExecutedWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<string, Webhooks::ActionType>(),
             new ApiEnumConverter<string, Webhooks::Outcome>(),
@@ -649,14 +728,35 @@ public abstract record class ModelBase
                 string,
                 Webhooks::InvoiceAutomationScheduleStepExecutedWebhookEventType
             >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoiceCostDataExportedWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::InvoiceCostDataExportedWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoiceDunningScheduleCreatedWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::InvoiceDunningScheduleCreatedWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoiceDunningScheduleEndedWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::InvoiceDunningScheduleEndedWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoiceDunningScheduleResetWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::InvoiceDunningScheduleResetWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoiceDunningScheduleStepExecutedWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<
                 string,
                 Webhooks::InvoiceDunningScheduleStepExecutedWebhookEventType
             >(),
+            new ApiEnumConverter<string, Webhooks::InvoiceEditedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::TieredPercentageDiscountFilterField>(),
             new ApiEnumConverter<string, Webhooks::TieredPercentageDiscountFilterOperator>(),
             new ApiEnumConverter<string, Webhooks::InvoiceEditedWebhookEventType>(),
@@ -664,26 +764,61 @@ public abstract record class ModelBase
                 string,
                 Webhooks::InvoiceInvoiceDateElapsedWebhookEventInvoiceStatus
             >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoiceInvoiceDateElapsedWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::InvoiceInvoiceDateElapsedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::InvoiceIssueFailedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::InvoiceIssueFailedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::InvoiceIssuedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::InvoiceIssuedWebhookEventType>(),
             new ApiEnumConverter<string, Webhooks::CustomerBalanceTransactionAction>(),
             new ApiEnumConverter<string, Webhooks::CustomerBalanceTransactionType>(),
             new ApiEnumConverter<string, Webhooks::InvoiceSource>(),
             new ApiEnumConverter<string, Webhooks::PaymentProvider>(),
             new ApiEnumConverter<string, Webhooks::InvoiceIssuedSummaryWebhookEventInvoiceStatus>(),
+            new ApiEnumConverter<string, Webhooks::InvoiceIssuedSummaryWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::InvoiceIssuedSummaryWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoiceManuallyMarkedAsPaidWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::InvoiceManuallyMarkedAsPaidWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::InvoiceManuallyMarkedAsVoidWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::InvoicePaymentFailedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::InvoicePaymentFailedWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoicePaymentProcessingWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::InvoicePaymentProcessingWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoicePaymentSucceededWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::InvoicePaymentSucceededWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::InvoiceSyncFailedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::InvoiceSyncFailedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::InvoiceSyncSucceededWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::InvoiceSyncSucceededWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::InvoiceUndoMarkAsPaidWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::InvoiceUndoMarkAsPaidWebhookEventType>(),
             new ApiEnumConverter<
                 string,
+                Webhooks::InvoiceDueDateRecalculationCanceledWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::InvoiceDueDateRecalculationCanceledWebhookEventType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::InvoiceDueDateRecalculationCompletedWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<
                 string,
@@ -691,32 +826,52 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<
                 string,
+                Webhooks::InvoiceDueDateRecalculationStartedWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::InvoiceDueDateRecalculationStartedWebhookEventType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::MetricEventsDroppedByWatermarkWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<
                 string,
                 Webhooks::MetricEventsDroppedByWatermarkWebhookEventType
             >(),
+            new ApiEnumConverter<string, Webhooks::PaymentMethodCreatedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::PaymentMethodType>(),
             new ApiEnumConverter<string, Webhooks::PaymentMethodCreatedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::PaymentMethodDeletedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<
                 string,
                 Webhooks::PaymentMethodDeletedWebhookEventPaymentMethodPaymentMethodType
             >(),
             new ApiEnumConverter<string, Webhooks::PaymentMethodDeletedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::PlanCreatedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::PlanCreatedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::PlanDefaultVersionSetWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::PlanDefaultVersionSetWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::PlanEditedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<
                 string,
                 Webhooks::PlanEditedWebhookEventPropertiesPreviousAttributesStatus
             >(),
             new ApiEnumConverter<string, Webhooks::PlanEditedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::PlanVersionCreatedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::PlanVersionCreatedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::PriceEditedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::PriceEditedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::ResourceEventTestWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::ResourceEventTestWebhookEventType>(),
             new ApiEnumConverter<
                 string,
                 Webhooks::SalesOrderAccountingSyncFailedWebhookEventAccountingSyncRecordRecordType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::SalesOrderAccountingSyncFailedWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<
                 string,
@@ -728,11 +883,19 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<
                 string,
+                Webhooks::SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::SalesOrderAccountingSyncSucceededWebhookEventType
             >(),
             new ApiEnumConverter<
                 string,
                 Webhooks::SubscriptionAccountingSyncFailedWebhookEventAccountingSyncRecordRecordType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::SubscriptionAccountingSyncFailedWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<
                 string,
@@ -744,7 +907,15 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<
                 string,
+                Webhooks::SubscriptionAccountingSyncSucceededWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::SubscriptionAccountingSyncSucceededWebhookEventType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::SubscriptionAlertDisabledWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<
                 string,
@@ -763,11 +934,23 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Webhooks::SubscriptionAlertDisabledWebhookEventType>(),
             new ApiEnumConverter<
                 string,
+                Webhooks::SubscriptionCancellationScheduledWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::SubscriptionCancellationScheduledWebhookEventType
             >(),
             new ApiEnumConverter<
                 string,
+                Webhooks::SubscriptionCancellationUnscheduledWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::SubscriptionCancellationUnscheduledWebhookEventType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::SubscriptionCostExceededWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<
                 string,
@@ -782,12 +965,23 @@ public abstract record class ModelBase
                 Webhooks::SubscriptionCostExceededWebhookEventPropertiesAlertConfigurationPriceFilterOperator
             >(),
             new ApiEnumConverter<string, Webhooks::SubscriptionCostExceededWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::SubscriptionCreatedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::SubscriptionCreatedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::SubscriptionEditedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::SubscriptionEditedWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::SubscriptionEndedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::SubscriptionEndedWebhookEventType>(),
             new ApiEnumConverter<
                 string,
+                Webhooks::SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::SubscriptionFixedFeeQuantityUpdatedWebhookEventType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::SubscriptionGroupedCostExceededWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<
                 string,
@@ -811,6 +1005,10 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<
                 string,
+                Webhooks::SubscriptionInvoicingThresholdExceededWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::SubscriptionInvoicingThresholdExceededWebhookEventSubscriptionStatus
             >(),
             new ApiEnumConverter<
@@ -819,11 +1017,19 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<
                 string,
+                Webhooks::SubscriptionLicenseAllocationResetWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::SubscriptionLicenseAllocationResetWebhookEventSubscriptionStatus
             >(),
             new ApiEnumConverter<
                 string,
                 Webhooks::SubscriptionLicenseAllocationResetWebhookEventType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::SubscriptionLicenseBalanceThresholdReachedWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<
                 string,
@@ -847,16 +1053,36 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<
                 string,
+                Webhooks::SubscriptionPlanChangeScheduledWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::SubscriptionPlanChangeScheduledWebhookEventType
             >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::SubscriptionPlanChangedWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::SubscriptionPlanChangedWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::SubscriptionPlanVersionChangeScheduledWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<
                 string,
                 Webhooks::SubscriptionPlanVersionChangeScheduledWebhookEventType
             >(),
             new ApiEnumConverter<
                 string,
+                Webhooks::SubscriptionPlanVersionChangedWebhookEventPayloadStyle
+            >(),
+            new ApiEnumConverter<
+                string,
                 Webhooks::SubscriptionPlanVersionChangedWebhookEventType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::SubscriptionSpendExceededWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<
                 string,
@@ -871,8 +1097,17 @@ public abstract record class ModelBase
                 Webhooks::SubscriptionSpendExceededWebhookEventPropertiesAlertConfigurationPriceFilterOperator
             >(),
             new ApiEnumConverter<string, Webhooks::SubscriptionSpendExceededWebhookEventType>(),
+            new ApiEnumConverter<string, Webhooks::SubscriptionStartedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::SubscriptionStartedWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::SubscriptionTrialEndedWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::SubscriptionTrialEndedWebhookEventType>(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::SubscriptionUsageExceededWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<
                 string,
                 Webhooks::SubscriptionUsageExceededWebhookEventPropertiesAlertConfigurationType
@@ -890,6 +1125,10 @@ public abstract record class ModelBase
                 string,
                 Webhooks::TransactionAccountingSyncFailedWebhookEventAccountingSyncRecordRecordType
             >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::TransactionAccountingSyncFailedWebhookEventPayloadStyle
+            >(),
             new ApiEnumConverter<string, Webhooks::TransactionPaymentProvider>(),
             new ApiEnumConverter<
                 string,
@@ -898,6 +1137,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<
                 string,
                 Webhooks::TransactionAccountingSyncSucceededWebhookEventAccountingSyncRecordRecordType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Webhooks::TransactionAccountingSyncSucceededWebhookEventPayloadStyle
             >(),
             new ApiEnumConverter<
                 string,

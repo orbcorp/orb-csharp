@@ -81,6 +81,7 @@ public class CreditBlockAccountingSyncSucceededWebhookEventTest : TestBase
                 CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 CreditBlockAccountingSyncSucceededWebhookEventType.CreditBlockAccountingSyncSucceeded,
@@ -152,6 +153,11 @@ public class CreditBlockAccountingSyncSucceededWebhookEventTest : TestBase
             CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded;
         CreditBlockAccountingSyncSucceededWebhookEventProperties expectedProperties = new(
             "connection_type"
         );
@@ -162,6 +168,7 @@ public class CreditBlockAccountingSyncSucceededWebhookEventTest : TestBase
         Assert.Equal(expectedAccountingSyncRecord, model.AccountingSyncRecord);
         Assert.Equal(expectedBlock, model.Block);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -237,6 +244,7 @@ public class CreditBlockAccountingSyncSucceededWebhookEventTest : TestBase
                 CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 CreditBlockAccountingSyncSucceededWebhookEventType.CreditBlockAccountingSyncSucceeded,
@@ -323,6 +331,7 @@ public class CreditBlockAccountingSyncSucceededWebhookEventTest : TestBase
                 CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 CreditBlockAccountingSyncSucceededWebhookEventType.CreditBlockAccountingSyncSucceeded,
@@ -402,6 +411,11 @@ public class CreditBlockAccountingSyncSucceededWebhookEventTest : TestBase
             CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<
+            string,
+            CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle
+        > expectedPayloadStyle =
+            CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded;
         CreditBlockAccountingSyncSucceededWebhookEventProperties expectedProperties = new(
             "connection_type"
         );
@@ -412,6 +426,7 @@ public class CreditBlockAccountingSyncSucceededWebhookEventTest : TestBase
         Assert.Equal(expectedAccountingSyncRecord, deserialized.AccountingSyncRecord);
         Assert.Equal(expectedBlock, deserialized.Block);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -487,6 +502,7 @@ public class CreditBlockAccountingSyncSucceededWebhookEventTest : TestBase
                 CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 CreditBlockAccountingSyncSucceededWebhookEventType.CreditBlockAccountingSyncSucceeded,
@@ -566,6 +582,7 @@ public class CreditBlockAccountingSyncSucceededWebhookEventTest : TestBase
                 CreditCommitment = new() { ID = "id", SubscriptionID = "subscription_id" },
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
             Type =
                 CreditBlockAccountingSyncSucceededWebhookEventType.CreditBlockAccountingSyncSucceeded,
@@ -2815,6 +2832,66 @@ public class CreditBlockAccountingSyncSucceededWebhookEventBlockCreditCommitment
         CreditBlockAccountingSyncSucceededWebhookEventBlockCreditCommitment copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class CreditBlockAccountingSyncSucceededWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded)]
+    [InlineData(CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(
+        CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle> value =
+            rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Expanded)]
+    [InlineData(CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle> value =
+            rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditBlockAccountingSyncSucceededWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

@@ -369,6 +369,7 @@ public class InvoiceDunningScheduleCreatedWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 DunningSchedule = new()
@@ -752,6 +753,10 @@ public class InvoiceDunningScheduleCreatedWebhookEventTest : TestBase
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
         };
+        ApiEnum<
+            string,
+            InvoiceDunningScheduleCreatedWebhookEventPayloadStyle
+        > expectedPayloadStyle = InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded;
         InvoiceDunningScheduleCreatedWebhookEventProperties expectedProperties = new()
         {
             DunningSchedule = new()
@@ -785,6 +790,7 @@ public class InvoiceDunningScheduleCreatedWebhookEventTest : TestBase
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedInvoice, model.Invoice);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
     }
@@ -1148,6 +1154,7 @@ public class InvoiceDunningScheduleCreatedWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 DunningSchedule = new()
@@ -1546,6 +1553,7 @@ public class InvoiceDunningScheduleCreatedWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 DunningSchedule = new()
@@ -1936,6 +1944,10 @@ public class InvoiceDunningScheduleCreatedWebhookEventTest : TestBase
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
         };
+        ApiEnum<
+            string,
+            InvoiceDunningScheduleCreatedWebhookEventPayloadStyle
+        > expectedPayloadStyle = InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded;
         InvoiceDunningScheduleCreatedWebhookEventProperties expectedProperties = new()
         {
             DunningSchedule = new()
@@ -1969,6 +1981,7 @@ public class InvoiceDunningScheduleCreatedWebhookEventTest : TestBase
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedInvoice, deserialized.Invoice);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -2332,6 +2345,7 @@ public class InvoiceDunningScheduleCreatedWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 DunningSchedule = new()
@@ -2724,6 +2738,7 @@ public class InvoiceDunningScheduleCreatedWebhookEventTest : TestBase
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
             },
+            PayloadStyle = InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded,
             Properties = new()
             {
                 DunningSchedule = new()
@@ -2757,6 +2772,62 @@ public class InvoiceDunningScheduleCreatedWebhookEventTest : TestBase
         InvoiceDunningScheduleCreatedWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class InvoiceDunningScheduleCreatedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(InvoiceDunningScheduleCreatedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, InvoiceDunningScheduleCreatedWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, InvoiceDunningScheduleCreatedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        InvoiceDunningScheduleCreatedWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, InvoiceDunningScheduleCreatedWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, InvoiceDunningScheduleCreatedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, InvoiceDunningScheduleCreatedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, InvoiceDunningScheduleCreatedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

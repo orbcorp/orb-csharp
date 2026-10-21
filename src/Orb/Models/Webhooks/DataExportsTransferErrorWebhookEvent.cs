@@ -47,6 +47,21 @@ public sealed record class DataExportsTransferErrorWebhookEvent : JsonModel
         init { this._rawData.Set("created_at", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<string, DataExportsTransferErrorWebhookEventPayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, DataExportsTransferErrorWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required DataExportsTransferErrorWebhookEventProperties Properties
     {
         get
@@ -79,6 +94,7 @@ public sealed record class DataExportsTransferErrorWebhookEvent : JsonModel
     {
         _ = this.ID;
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -122,6 +138,54 @@ class DataExportsTransferErrorWebhookEventFromRaw
     public DataExportsTransferErrorWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => DataExportsTransferErrorWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(DataExportsTransferErrorWebhookEventPayloadStyleConverter))]
+public enum DataExportsTransferErrorWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class DataExportsTransferErrorWebhookEventPayloadStyleConverter
+    : JsonConverter<DataExportsTransferErrorWebhookEventPayloadStyle>
+{
+    public override DataExportsTransferErrorWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => DataExportsTransferErrorWebhookEventPayloadStyle.Expanded,
+            "standard" => DataExportsTransferErrorWebhookEventPayloadStyle.Standard,
+            _ => (DataExportsTransferErrorWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        DataExportsTransferErrorWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                DataExportsTransferErrorWebhookEventPayloadStyle.Expanded => "expanded",
+                DataExportsTransferErrorWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(

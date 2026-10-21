@@ -20,6 +20,7 @@ public class SubscriptionPlanChangedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded,
             Properties = new("previous_plan_id"),
             Subscription = new()
             {
@@ -699,6 +700,8 @@ public class SubscriptionPlanChangedWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, SubscriptionPlanChangedWebhookEventPayloadStyle> expectedPayloadStyle =
+            SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded;
         SubscriptionPlanChangedWebhookEventProperties expectedProperties = new("previous_plan_id");
         Subscriptions::Subscription expectedSubscription = new()
         {
@@ -1371,6 +1374,7 @@ public class SubscriptionPlanChangedWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedSubscription, model.Subscription);
         Assert.Equal(expectedType, model.Type);
@@ -1383,6 +1387,7 @@ public class SubscriptionPlanChangedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded,
             Properties = new("previous_plan_id"),
             Subscription = new()
             {
@@ -2076,6 +2081,7 @@ public class SubscriptionPlanChangedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded,
             Properties = new("previous_plan_id"),
             Subscription = new()
             {
@@ -2762,6 +2768,8 @@ public class SubscriptionPlanChangedWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, SubscriptionPlanChangedWebhookEventPayloadStyle> expectedPayloadStyle =
+            SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded;
         SubscriptionPlanChangedWebhookEventProperties expectedProperties = new("previous_plan_id");
         Subscriptions::Subscription expectedSubscription = new()
         {
@@ -3434,6 +3442,7 @@ public class SubscriptionPlanChangedWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedSubscription, deserialized.Subscription);
         Assert.Equal(expectedType, deserialized.Type);
@@ -3446,6 +3455,7 @@ public class SubscriptionPlanChangedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded,
             Properties = new("previous_plan_id"),
             Subscription = new()
             {
@@ -4133,6 +4143,7 @@ public class SubscriptionPlanChangedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded,
             Properties = new("previous_plan_id"),
             Subscription = new()
             {
@@ -4813,6 +4824,62 @@ public class SubscriptionPlanChangedWebhookEventTest : TestBase
         SubscriptionPlanChangedWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class SubscriptionPlanChangedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SubscriptionPlanChangedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(SubscriptionPlanChangedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SubscriptionPlanChangedWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionPlanChangedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(SubscriptionPlanChangedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(SubscriptionPlanChangedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(
+        SubscriptionPlanChangedWebhookEventPayloadStyle rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SubscriptionPlanChangedWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionPlanChangedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionPlanChangedWebhookEventPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, SubscriptionPlanChangedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

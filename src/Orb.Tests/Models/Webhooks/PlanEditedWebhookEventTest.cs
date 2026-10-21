@@ -18,6 +18,7 @@ public class PlanEditedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PlanEditedWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "id",
@@ -324,6 +325,8 @@ public class PlanEditedWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, PlanEditedWebhookEventPayloadStyle> expectedPayloadStyle =
+            PlanEditedWebhookEventPayloadStyle.Expanded;
         Plans::Plan expectedPlan = new()
         {
             ID = "id",
@@ -624,6 +627,7 @@ public class PlanEditedWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedPlan, model.Plan);
         Assert.Equal(expectedProperties, model.Properties);
         Assert.Equal(expectedType, model.Type);
@@ -636,6 +640,7 @@ public class PlanEditedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PlanEditedWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "id",
@@ -956,6 +961,7 @@ public class PlanEditedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PlanEditedWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "id",
@@ -1269,6 +1275,8 @@ public class PlanEditedWebhookEventTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, PlanEditedWebhookEventPayloadStyle> expectedPayloadStyle =
+            PlanEditedWebhookEventPayloadStyle.Expanded;
         Plans::Plan expectedPlan = new()
         {
             ID = "id",
@@ -1569,6 +1577,7 @@ public class PlanEditedWebhookEventTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedPlan, deserialized.Plan);
         Assert.Equal(expectedProperties, deserialized.Properties);
         Assert.Equal(expectedType, deserialized.Type);
@@ -1581,6 +1590,7 @@ public class PlanEditedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PlanEditedWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "id",
@@ -1895,6 +1905,7 @@ public class PlanEditedWebhookEventTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = PlanEditedWebhookEventPayloadStyle.Expanded,
             Plan = new()
             {
                 ID = "id",
@@ -2202,6 +2213,62 @@ public class PlanEditedWebhookEventTest : TestBase
         PlanEditedWebhookEvent copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class PlanEditedWebhookEventPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(PlanEditedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(PlanEditedWebhookEventPayloadStyle.Standard)]
+    public void Validation_Works(PlanEditedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, PlanEditedWebhookEventPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, PlanEditedWebhookEventPayloadStyle>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(PlanEditedWebhookEventPayloadStyle.Expanded)]
+    [InlineData(PlanEditedWebhookEventPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(PlanEditedWebhookEventPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, PlanEditedWebhookEventPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, PlanEditedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, PlanEditedWebhookEventPayloadStyle>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, PlanEditedWebhookEventPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

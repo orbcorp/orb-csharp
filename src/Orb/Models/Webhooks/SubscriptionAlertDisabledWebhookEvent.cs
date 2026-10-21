@@ -48,6 +48,21 @@ public sealed record class SubscriptionAlertDisabledWebhookEvent : JsonModel
     }
 
     /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<string, SubscriptionAlertDisabledWebhookEventPayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, SubscriptionAlertDisabledWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
+    /// <summary>
     /// Sent when the system disables an alert on its own, currently for cardinality-limit
     /// enforcement on grouped cost alerts.
     /// </summary>
@@ -99,6 +114,7 @@ public sealed record class SubscriptionAlertDisabledWebhookEvent : JsonModel
     {
         _ = this.ID;
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Subscription.Validate();
         this.Type.Validate();
@@ -143,6 +159,54 @@ class SubscriptionAlertDisabledWebhookEventFromRaw
     public SubscriptionAlertDisabledWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => SubscriptionAlertDisabledWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(SubscriptionAlertDisabledWebhookEventPayloadStyleConverter))]
+public enum SubscriptionAlertDisabledWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class SubscriptionAlertDisabledWebhookEventPayloadStyleConverter
+    : JsonConverter<SubscriptionAlertDisabledWebhookEventPayloadStyle>
+{
+    public override SubscriptionAlertDisabledWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded,
+            "standard" => SubscriptionAlertDisabledWebhookEventPayloadStyle.Standard,
+            _ => (SubscriptionAlertDisabledWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        SubscriptionAlertDisabledWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                SubscriptionAlertDisabledWebhookEventPayloadStyle.Expanded => "expanded",
+                SubscriptionAlertDisabledWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 /// <summary>

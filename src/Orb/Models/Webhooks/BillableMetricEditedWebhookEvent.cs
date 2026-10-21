@@ -62,6 +62,21 @@ public sealed record class BillableMetricEditedWebhookEvent : JsonModel
         init { this._rawData.Set("created_at", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<string, BillableMetricEditedWebhookEventPayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, BillableMetricEditedWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required Properties Properties
     {
         get
@@ -93,6 +108,7 @@ public sealed record class BillableMetricEditedWebhookEvent : JsonModel
         _ = this.ID;
         this.BillableMetric.Validate();
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -135,6 +151,54 @@ class BillableMetricEditedWebhookEventFromRaw : IFromRawJson<BillableMetricEdite
     public BillableMetricEditedWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => BillableMetricEditedWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(BillableMetricEditedWebhookEventPayloadStyleConverter))]
+public enum BillableMetricEditedWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class BillableMetricEditedWebhookEventPayloadStyleConverter
+    : JsonConverter<BillableMetricEditedWebhookEventPayloadStyle>
+{
+    public override BillableMetricEditedWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => BillableMetricEditedWebhookEventPayloadStyle.Expanded,
+            "standard" => BillableMetricEditedWebhookEventPayloadStyle.Standard,
+            _ => (BillableMetricEditedWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        BillableMetricEditedWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                BillableMetricEditedWebhookEventPayloadStyle.Expanded => "expanded",
+                BillableMetricEditedWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(typeof(JsonModelConverter<Properties, PropertiesFromRaw>))]

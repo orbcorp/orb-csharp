@@ -47,6 +47,24 @@ public sealed record class SubscriptionFixedFeeQuantityUpdatedWebhookEvent : Jso
         init { this._rawData.Set("created_at", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<
+        string,
+        SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle
+    > PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required SubscriptionFixedFeeQuantityUpdatedWebhookEventProperties Properties
     {
         get
@@ -110,6 +128,7 @@ public sealed record class SubscriptionFixedFeeQuantityUpdatedWebhookEvent : Jso
     {
         _ = this.ID;
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Subscription.Validate();
         this.Type.Validate();
@@ -156,6 +175,54 @@ class SubscriptionFixedFeeQuantityUpdatedWebhookEventFromRaw
     public SubscriptionFixedFeeQuantityUpdatedWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => SubscriptionFixedFeeQuantityUpdatedWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyleConverter))]
+public enum SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyleConverter
+    : JsonConverter<SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle>
+{
+    public override SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded,
+            "standard" => SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Standard,
+            _ => (SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Expanded => "expanded",
+                SubscriptionFixedFeeQuantityUpdatedWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(

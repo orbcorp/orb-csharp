@@ -29,6 +29,7 @@ public class BackfillReflectedWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::Type.BackfillReflected,
         };
@@ -49,12 +50,15 @@ public class BackfillReflectedWebhookEventTest : TestBase
             DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, Webhooks::PayloadStyle> expectedPayloadStyle =
+            Webhooks::PayloadStyle.Expanded;
         JsonElement expectedProperties = JsonSerializer.Deserialize<JsonElement>("{}");
         ApiEnum<string, Webhooks::Type> expectedType = Webhooks::Type.BackfillReflected;
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedBackfill, model.Backfill);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.True(JsonElement.DeepEquals(expectedProperties, model.Properties));
         Assert.Equal(expectedType, model.Type);
     }
@@ -80,6 +84,7 @@ public class BackfillReflectedWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::Type.BackfillReflected,
         };
@@ -114,6 +119,7 @@ public class BackfillReflectedWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::Type.BackfillReflected,
         };
@@ -141,12 +147,15 @@ public class BackfillReflectedWebhookEventTest : TestBase
             DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, Webhooks::PayloadStyle> expectedPayloadStyle =
+            Webhooks::PayloadStyle.Expanded;
         JsonElement expectedProperties = JsonSerializer.Deserialize<JsonElement>("{}");
         ApiEnum<string, Webhooks::Type> expectedType = Webhooks::Type.BackfillReflected;
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedBackfill, deserialized.Backfill);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.True(JsonElement.DeepEquals(expectedProperties, deserialized.Properties));
         Assert.Equal(expectedType, deserialized.Type);
     }
@@ -172,6 +181,7 @@ public class BackfillReflectedWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::Type.BackfillReflected,
         };
@@ -200,6 +210,7 @@ public class BackfillReflectedWebhookEventTest : TestBase
                 DeprecationFilter = "my_numeric_property > 100 AND my_other_property = 'bar'",
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PayloadStyle = Webhooks::PayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::Type.BackfillReflected,
         };
@@ -519,6 +530,64 @@ public class StatusTest : TestBase
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Webhooks::Status>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class PayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(Webhooks::PayloadStyle.Expanded)]
+    [InlineData(Webhooks::PayloadStyle.Standard)]
+    public void Validation_Works(Webhooks::PayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, Webhooks::PayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, Webhooks::PayloadStyle>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(Webhooks::PayloadStyle.Expanded)]
+    [InlineData(Webhooks::PayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(Webhooks::PayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, Webhooks::PayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Webhooks::PayloadStyle>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, Webhooks::PayloadStyle>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Webhooks::PayloadStyle>>(
             json,
             ModelBase.SerializerOptions
         );

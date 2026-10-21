@@ -74,6 +74,24 @@ public sealed record class CustomerBalanceTransactionCreatedWebhookEvent : JsonM
         init { this._rawData.Set("customer", value); }
     }
 
+    /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<
+        string,
+        CustomerBalanceTransactionCreatedWebhookEventPayloadStyle
+    > PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, CustomerBalanceTransactionCreatedWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
     public required CustomerBalanceTransactionCreatedWebhookEventProperties Properties
     {
         get
@@ -107,6 +125,7 @@ public sealed record class CustomerBalanceTransactionCreatedWebhookEvent : JsonM
         _ = this.ID;
         _ = this.CreatedAt;
         this.Customer.Validate();
+        this.PayloadStyle.Validate();
         this.Properties.Validate();
         this.Type.Validate();
     }
@@ -152,6 +171,54 @@ class CustomerBalanceTransactionCreatedWebhookEventFromRaw
     public CustomerBalanceTransactionCreatedWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => CustomerBalanceTransactionCreatedWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(CustomerBalanceTransactionCreatedWebhookEventPayloadStyleConverter))]
+public enum CustomerBalanceTransactionCreatedWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class CustomerBalanceTransactionCreatedWebhookEventPayloadStyleConverter
+    : JsonConverter<CustomerBalanceTransactionCreatedWebhookEventPayloadStyle>
+{
+    public override CustomerBalanceTransactionCreatedWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded,
+            "standard" => CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Standard,
+            _ => (CustomerBalanceTransactionCreatedWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        CustomerBalanceTransactionCreatedWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Expanded => "expanded",
+                CustomerBalanceTransactionCreatedWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(

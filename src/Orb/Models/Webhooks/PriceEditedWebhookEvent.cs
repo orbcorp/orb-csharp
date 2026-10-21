@@ -42,6 +42,21 @@ public sealed record class PriceEditedWebhookEvent : JsonModel
     }
 
     /// <summary>
+    /// The serialization style this payload was rendered in, as configured on the endpoint.
+    /// </summary>
+    public required ApiEnum<string, PriceEditedWebhookEventPayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, PriceEditedWebhookEventPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
+    /// <summary>
     /// The Price resource represents a price that can be billed on a subscription,
     /// resulting in a charge on an invoice in the form of an invoice line item.
     /// Prices take a quantity and determine an amount to bill.
@@ -92,6 +107,7 @@ public sealed record class PriceEditedWebhookEvent : JsonModel
     {
         _ = this.ID;
         _ = this.CreatedAt;
+        this.PayloadStyle.Validate();
         this.Price.Validate();
         this.Properties.Validate();
         this.Type.Validate();
@@ -133,6 +149,54 @@ class PriceEditedWebhookEventFromRaw : IFromRawJson<PriceEditedWebhookEvent>
     public PriceEditedWebhookEvent FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => PriceEditedWebhookEvent.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The serialization style this payload was rendered in, as configured on the endpoint.
+/// </summary>
+[JsonConverter(typeof(PriceEditedWebhookEventPayloadStyleConverter))]
+public enum PriceEditedWebhookEventPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class PriceEditedWebhookEventPayloadStyleConverter
+    : JsonConverter<PriceEditedWebhookEventPayloadStyle>
+{
+    public override PriceEditedWebhookEventPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => PriceEditedWebhookEventPayloadStyle.Expanded,
+            "standard" => PriceEditedWebhookEventPayloadStyle.Standard,
+            _ => (PriceEditedWebhookEventPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        PriceEditedWebhookEventPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                PriceEditedWebhookEventPayloadStyle.Expanded => "expanded",
+                PriceEditedWebhookEventPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(
