@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -6,6 +5,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Orb.Core;
+using Orb.Exceptions;
+using System = System;
 
 namespace Orb.Models.WebhookEndpoints;
 
@@ -31,12 +32,12 @@ public sealed record class WebhookEndpoint : JsonModel
     /// <summary>
     /// The time the webhook endpoint was created.
     /// </summary>
-    public required DateTimeOffset CreatedAt
+    public required System::DateTimeOffset CreatedAt
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<DateTimeOffset>("created_at");
+            return this._rawData.GetNotNullStruct<System::DateTimeOffset>("created_at");
         }
         init { this._rawData.Set("created_at", value); }
     }
@@ -74,6 +75,24 @@ public sealed record class WebhookEndpoint : JsonModel
     }
 
     /// <summary>
+    /// The payload style of the webhook events sent to this endpoint. `standard`
+    /// payloads include each object's own fields and references to related objects,
+    /// without invoice line items or subscription price intervals. `expanded` payloads
+    /// include every object fully expanded.
+    /// </summary>
+    public required ApiEnum<string, WebhookEndpointPayloadStyle> PayloadStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, WebhookEndpointPayloadStyle>>(
+                "payload_style"
+            );
+        }
+        init { this._rawData.Set("payload_style", value); }
+    }
+
+    /// <summary>
     /// The HTTPS URL that Orb sends webhook events to.
     /// </summary>
     public required string Url
@@ -93,6 +112,7 @@ public sealed record class WebhookEndpoint : JsonModel
         _ = this.CreatedAt;
         _ = this.Enabled;
         _ = this.EnabledEventTypes;
+        this.PayloadStyle.Validate();
         _ = this.Url;
     }
 
@@ -129,4 +149,54 @@ class WebhookEndpointFromRaw : IFromRawJson<WebhookEndpoint>
     /// <inheritdoc/>
     public WebhookEndpoint FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         WebhookEndpoint.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The payload style of the webhook events sent to this endpoint. `standard` payloads
+/// include each object's own fields and references to related objects, without invoice
+/// line items or subscription price intervals. `expanded` payloads include every
+/// object fully expanded.
+/// </summary>
+[JsonConverter(typeof(WebhookEndpointPayloadStyleConverter))]
+public enum WebhookEndpointPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class WebhookEndpointPayloadStyleConverter : JsonConverter<WebhookEndpointPayloadStyle>
+{
+    public override WebhookEndpointPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => WebhookEndpointPayloadStyle.Expanded,
+            "standard" => WebhookEndpointPayloadStyle.Standard,
+            _ => (WebhookEndpointPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        WebhookEndpointPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                WebhookEndpointPayloadStyle.Expanded => "expanded",
+                WebhookEndpointPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }

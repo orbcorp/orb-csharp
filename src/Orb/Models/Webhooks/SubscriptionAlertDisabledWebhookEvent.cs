@@ -79,10 +79,8 @@ public sealed record class SubscriptionAlertDisabledWebhookEvent : JsonModel
     }
 
     /// <summary>
-    /// A lightweight subscription representation for webhook payloads.
-    ///
-    /// <para>This avoids the expensive to_subscription_params() call required for
-    /// full serialization.</para>
+    /// The subscription in a license or grouped cost webhook payload: its status,
+    /// dates, plan and customer.
     /// </summary>
     public required Subscription Subscription
     {
@@ -1731,9 +1729,8 @@ sealed class ReasonConverter : JsonConverter<Reason>
 }
 
 /// <summary>
-/// A lightweight subscription representation for webhook payloads.
-///
-/// <para>This avoids the expensive to_subscription_params() call required for full serialization.</para>
+/// The subscription in a license or grouped cost webhook payload: its status, dates,
+/// plan and customer.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<Subscription, SubscriptionFromRaw>))]
 public sealed record class Subscription : JsonModel

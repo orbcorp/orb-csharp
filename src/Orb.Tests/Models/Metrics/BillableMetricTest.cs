@@ -37,7 +37,7 @@ public class BillableMetricTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
             Sql = "sql",
-            Status = Status.Active,
+            Status = BillableMetricStatus.Active,
             ParameterDefinitions =
             [
                 new Dictionary<string, JsonElement>()
@@ -68,7 +68,7 @@ public class BillableMetricTest : TestBase
         Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
         string expectedName = "name";
         string expectedSql = "sql";
-        ApiEnum<string, Status> expectedStatus = Status.Active;
+        ApiEnum<string, BillableMetricStatus> expectedStatus = BillableMetricStatus.Active;
         List<Dictionary<string, JsonElement>> expectedParameterDefinitions =
         [
             new Dictionary<string, JsonElement>()
@@ -134,7 +134,7 @@ public class BillableMetricTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
             Sql = "sql",
-            Status = Status.Active,
+            Status = BillableMetricStatus.Active,
             ParameterDefinitions =
             [
                 new Dictionary<string, JsonElement>()
@@ -180,7 +180,7 @@ public class BillableMetricTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
             Sql = "sql",
-            Status = Status.Active,
+            Status = BillableMetricStatus.Active,
             ParameterDefinitions =
             [
                 new Dictionary<string, JsonElement>()
@@ -218,7 +218,7 @@ public class BillableMetricTest : TestBase
         Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
         string expectedName = "name";
         string expectedSql = "sql";
-        ApiEnum<string, Status> expectedStatus = Status.Active;
+        ApiEnum<string, BillableMetricStatus> expectedStatus = BillableMetricStatus.Active;
         List<Dictionary<string, JsonElement>> expectedParameterDefinitions =
         [
             new Dictionary<string, JsonElement>()
@@ -288,7 +288,7 @@ public class BillableMetricTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
             Sql = "sql",
-            Status = Status.Active,
+            Status = BillableMetricStatus.Active,
             ParameterDefinitions =
             [
                 new Dictionary<string, JsonElement>()
@@ -328,7 +328,7 @@ public class BillableMetricTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
             Sql = "sql",
-            Status = Status.Active,
+            Status = BillableMetricStatus.Active,
         };
 
         Assert.Null(model.ParameterDefinitions);
@@ -362,7 +362,7 @@ public class BillableMetricTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
             Sql = "sql",
-            Status = Status.Active,
+            Status = BillableMetricStatus.Active,
         };
 
         model.Validate();
@@ -395,7 +395,7 @@ public class BillableMetricTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
             Sql = "sql",
-            Status = Status.Active,
+            Status = BillableMetricStatus.Active,
 
             ParameterDefinitions = null,
         };
@@ -431,7 +431,7 @@ public class BillableMetricTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
             Sql = "sql",
-            Status = Status.Active,
+            Status = BillableMetricStatus.Active,
 
             ParameterDefinitions = null,
         };
@@ -466,7 +466,7 @@ public class BillableMetricTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
             Sql = "sql",
-            Status = Status.Active,
+            Status = BillableMetricStatus.Active,
             ParameterDefinitions =
             [
                 new Dictionary<string, JsonElement>()
@@ -482,23 +482,23 @@ public class BillableMetricTest : TestBase
     }
 }
 
-public class StatusTest : TestBase
+public class BillableMetricStatusTest : TestBase
 {
     [Theory]
-    [InlineData(Status.Active)]
-    [InlineData(Status.Draft)]
-    [InlineData(Status.Archived)]
-    public void Validation_Works(Status rawValue)
+    [InlineData(BillableMetricStatus.Active)]
+    [InlineData(BillableMetricStatus.Draft)]
+    [InlineData(BillableMetricStatus.Archived)]
+    public void Validation_Works(BillableMetricStatus rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Status> value = rawValue;
+        ApiEnum<string, BillableMetricStatus> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+        var value = JsonSerializer.Deserialize<ApiEnum<string, BillableMetricStatus>>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
@@ -508,16 +508,16 @@ public class StatusTest : TestBase
     }
 
     [Theory]
-    [InlineData(Status.Active)]
-    [InlineData(Status.Draft)]
-    [InlineData(Status.Archived)]
-    public void SerializationRoundtrip_Works(Status rawValue)
+    [InlineData(BillableMetricStatus.Active)]
+    [InlineData(BillableMetricStatus.Draft)]
+    [InlineData(BillableMetricStatus.Archived)]
+    public void SerializationRoundtrip_Works(BillableMetricStatus rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Status> value = rawValue;
+        ApiEnum<string, BillableMetricStatus> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, BillableMetricStatus>>(
             json,
             ModelBase.SerializerOptions
         );
@@ -528,12 +528,12 @@ public class StatusTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+        var value = JsonSerializer.Deserialize<ApiEnum<string, BillableMetricStatus>>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, BillableMetricStatus>>(
             json,
             ModelBase.SerializerOptions
         );

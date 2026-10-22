@@ -49,7 +49,8 @@ public sealed record class InvoiceIssuedSummaryWebhookEvent : JsonModel
     }
 
     /// <summary>
-    /// #InvoiceApiResourceWithoutLineItems
+    /// An invoice without its line items, subtotal, discounts, minimums or maximums.
+    /// Fetch the invoice for those.
     /// </summary>
     public required InvoiceIssuedSummaryWebhookEventInvoice Invoice
     {
@@ -157,7 +158,8 @@ class InvoiceIssuedSummaryWebhookEventFromRaw : IFromRawJson<InvoiceIssuedSummar
 }
 
 /// <summary>
-/// #InvoiceApiResourceWithoutLineItems
+/// An invoice without its line items, subtotal, discounts, minimums or maximums.
+/// Fetch the invoice for those.
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<

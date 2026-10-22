@@ -101,12 +101,12 @@ public sealed record class BillableMetric : JsonModel
         init { this._rawData.Set("sql", value); }
     }
 
-    public required ApiEnum<string, Status> Status
+    public required ApiEnum<string, BillableMetricStatus> Status
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, Status>>("status");
+            return this._rawData.GetNotNullClass<ApiEnum<string, BillableMetricStatus>>("status");
         }
         init { this._rawData.Set("status", value); }
     }
@@ -184,17 +184,17 @@ class BillableMetricFromRaw : IFromRawJson<BillableMetric>
         BillableMetric.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(StatusConverter))]
-public enum Status
+[JsonConverter(typeof(BillableMetricStatusConverter))]
+public enum BillableMetricStatus
 {
     Active,
     Draft,
     Archived,
 }
 
-sealed class StatusConverter : JsonConverter<Status>
+sealed class BillableMetricStatusConverter : JsonConverter<BillableMetricStatus>
 {
-    public override Status Read(
+    public override BillableMetricStatus Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -202,22 +202,26 @@ sealed class StatusConverter : JsonConverter<Status>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "active" => Status.Active,
-            "draft" => Status.Draft,
-            "archived" => Status.Archived,
-            _ => (Status)(-1),
+            "active" => BillableMetricStatus.Active,
+            "draft" => BillableMetricStatus.Draft,
+            "archived" => BillableMetricStatus.Archived,
+            _ => (BillableMetricStatus)(-1),
         };
     }
 
-    public override void Write(Utf8JsonWriter writer, Status value, JsonSerializerOptions options)
+    public override void Write(
+        Utf8JsonWriter writer,
+        BillableMetricStatus value,
+        JsonSerializerOptions options
+    )
     {
         JsonSerializer.Serialize(
             writer,
             value switch
             {
-                Status.Active => "active",
-                Status.Draft => "draft",
-                Status.Archived => "archived",
+                BillableMetricStatus.Active => "active",
+                BillableMetricStatus.Draft => "draft",
+                BillableMetricStatus.Archived => "archived",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

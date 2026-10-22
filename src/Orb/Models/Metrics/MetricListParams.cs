@@ -1,10 +1,12 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Orb.Core;
+using Orb.Exceptions;
+using System = System;
 
 namespace Orb.Models.Metrics;
 
@@ -12,48 +14,51 @@ namespace Orb.Models.Metrics;
 /// This endpoint is used to list [metrics](/core-concepts#metric). It returns information
 /// about the metrics including its name, description, and item.
 ///
+/// <para>Pass `status` to only return metrics with that status, e.g. `status=active`
+/// to leave out archived metrics.</para>
+///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
 /// cause existing derived classes to break.</para>
 /// </summary>
 public record class MetricListParams : ParamsBase
 {
-    public DateTimeOffset? CreatedAtGt
+    public System::DateTimeOffset? CreatedAtGt
     {
         get
         {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<DateTimeOffset>("created_at[gt]");
+            return this._rawQueryData.GetNullableStruct<System::DateTimeOffset>("created_at[gt]");
         }
         init { this._rawQueryData.Set("created_at[gt]", value); }
     }
 
-    public DateTimeOffset? CreatedAtGte
+    public System::DateTimeOffset? CreatedAtGte
     {
         get
         {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<DateTimeOffset>("created_at[gte]");
+            return this._rawQueryData.GetNullableStruct<System::DateTimeOffset>("created_at[gte]");
         }
         init { this._rawQueryData.Set("created_at[gte]", value); }
     }
 
-    public DateTimeOffset? CreatedAtLt
+    public System::DateTimeOffset? CreatedAtLt
     {
         get
         {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<DateTimeOffset>("created_at[lt]");
+            return this._rawQueryData.GetNullableStruct<System::DateTimeOffset>("created_at[lt]");
         }
         init { this._rawQueryData.Set("created_at[lt]", value); }
     }
 
-    public DateTimeOffset? CreatedAtLte
+    public System::DateTimeOffset? CreatedAtLte
     {
         get
         {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<DateTimeOffset>("created_at[lte]");
+            return this._rawQueryData.GetNullableStruct<System::DateTimeOffset>("created_at[lte]");
         }
         init { this._rawQueryData.Set("created_at[lte]", value); }
     }
@@ -91,6 +96,19 @@ public record class MetricListParams : ParamsBase
 
             this._rawQueryData.Set("limit", value);
         }
+    }
+
+    /// <summary>
+    /// The metric status to filter to ('active', 'archived', or 'draft').
+    /// </summary>
+    public ApiEnum<string, Status>? Status
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<ApiEnum<string, Status>>("status");
+        }
+        init { this._rawQueryData.Set("status", value); }
     }
 
     public MetricListParams() { }
@@ -160,9 +178,9 @@ public record class MetricListParams : ParamsBase
             && this._rawQueryData.Equals(other._rawQueryData);
     }
 
-    public override Uri Url(ClientOptions options)
+    public override System::Uri Url(ClientOptions options)
     {
-        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/metrics")
+        return new System::UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/metrics")
         {
             Query = this.QueryString(options),
         }.Uri;
@@ -180,5 +198,51 @@ public record class MetricListParams : ParamsBase
     public override int GetHashCode()
     {
         return 0;
+    }
+}
+
+/// <summary>
+/// The metric status to filter to ('active', 'archived', or 'draft').
+/// </summary>
+[JsonConverter(typeof(StatusConverter))]
+public enum Status
+{
+    Active,
+    Archived,
+    Draft,
+}
+
+sealed class StatusConverter : JsonConverter<Status>
+{
+    public override Status Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "active" => Status.Active,
+            "archived" => Status.Archived,
+            "draft" => Status.Draft,
+            _ => (Status)(-1),
+        };
+    }
+
+    public override void Write(Utf8JsonWriter writer, Status value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                Status.Active => "active",
+                Status.Archived => "archived",
+                Status.Draft => "draft",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
     }
 }

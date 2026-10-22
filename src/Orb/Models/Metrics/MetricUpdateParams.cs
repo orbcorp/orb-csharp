@@ -10,8 +10,10 @@ using Orb.Core;
 namespace Orb.Models.Metrics;
 
 /// <summary>
-/// This endpoint allows you to update the `metadata` property on a metric. If you
-/// pass `null` for the metadata value, it will clear any existing metadata for that invoice.
+/// This endpoint allows you to update the `name`, `description`, and `metadata` properties
+/// on a metric. Fields left out of the request are not changed, and `name` cannot
+/// be empty. If you pass `null` for the metadata value, it will clear any existing
+/// metadata for that metric.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -26,6 +28,19 @@ public record class MetricUpdateParams : ParamsBase
     }
 
     public string? MetricID { get; init; }
+
+    /// <summary>
+    /// A description of the metric.
+    /// </summary>
+    public string? Description
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("description");
+        }
+        init { this._rawBodyData.Set("description", value); }
+    }
 
     /// <summary>
     /// User-specified key/value pairs for the resource. Individual keys can be removed
@@ -48,6 +63,19 @@ public record class MetricUpdateParams : ParamsBase
                 value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
             );
         }
+    }
+
+    /// <summary>
+    /// The name of the metric.
+    /// </summary>
+    public string? Name
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("name");
+        }
+        init { this._rawBodyData.Set("name", value); }
     }
 
     public MetricUpdateParams() { }

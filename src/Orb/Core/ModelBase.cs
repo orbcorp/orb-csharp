@@ -4,6 +4,7 @@ using Orb.Models;
 using Orb.Models.Customers.Costs;
 using Orb.Models.Customers.Credits.TopUps;
 using Orb.Models.Items;
+using Orb.Models.WebhookEndpoints;
 using Alerts = Orb.Models.Alerts;
 using Backfills = Orb.Models.Events.Backfills;
 using BalanceTransactions = Orb.Models.Customers.BalanceTransactions;
@@ -1445,6 +1446,11 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Invoices::InvoiceListSummaryParamsStatus>(),
             new ApiEnumConverter<string, ItemExternalConnectionExternalConnectionName>(),
             new ApiEnumConverter<string, ExternalConnectionName>(),
+            new ApiEnumConverter<string, WebhookEndpointPayloadStyle>(),
+            new ApiEnumConverter<string, WebhookEndpointWithSecretPayloadStyle>(),
+            new ApiEnumConverter<string, PayloadStyle>(),
+            new ApiEnumConverter<string, WebhookEndpointUpdateParamsPayloadStyle>(),
+            new ApiEnumConverter<string, Metrics::BillableMetricStatus>(),
             new ApiEnumConverter<string, Metrics::Status>(),
             new ApiEnumConverter<
                 string,

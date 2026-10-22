@@ -11,7 +11,8 @@ using System = System;
 namespace Orb.Models.Invoices;
 
 /// <summary>
-/// #InvoiceApiResourceWithoutLineItems
+/// An invoice without its line items, subtotal, discounts, minimums or maximums.
+/// Fetch the invoice for those.
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<InvoiceIssueSummaryResponse, InvoiceIssueSummaryResponseFromRaw>)

@@ -4,8 +4,8 @@ using System.Text.Json;
 using Orb.Core;
 using Orb.Exceptions;
 using Orb.Models.Items;
+using Orb.Models.Metrics;
 using Orb.Models.Webhooks;
-using Metrics = Orb.Models.Metrics;
 
 namespace Orb.Tests.Models.Webhooks;
 
@@ -41,7 +41,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
                 Sql = "sql",
-                Status = Metrics::Status.Active,
+                Status = BillableMetricStatus.Active,
                 ParameterDefinitions =
                 [
                     new Dictionary<string, JsonElement>()
@@ -64,7 +64,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
         };
 
         string expectedID = "id";
-        Metrics::BillableMetric expectedBillableMetric = new()
+        BillableMetric expectedBillableMetric = new()
         {
             ID = "id",
             Description = "description",
@@ -88,7 +88,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
             Sql = "sql",
-            Status = Metrics::Status.Active,
+            Status = BillableMetricStatus.Active,
             ParameterDefinitions =
             [
                 new Dictionary<string, JsonElement>()
@@ -149,7 +149,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
                 Sql = "sql",
-                Status = Metrics::Status.Active,
+                Status = BillableMetricStatus.Active,
                 ParameterDefinitions =
                 [
                     new Dictionary<string, JsonElement>()
@@ -210,7 +210,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
                 Sql = "sql",
-                Status = Metrics::Status.Active,
+                Status = BillableMetricStatus.Active,
                 ParameterDefinitions =
                 [
                     new Dictionary<string, JsonElement>()
@@ -240,7 +240,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
-        Metrics::BillableMetric expectedBillableMetric = new()
+        BillableMetric expectedBillableMetric = new()
         {
             ID = "id",
             Description = "description",
@@ -264,7 +264,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
             Sql = "sql",
-            Status = Metrics::Status.Active,
+            Status = BillableMetricStatus.Active,
             ParameterDefinitions =
             [
                 new Dictionary<string, JsonElement>()
@@ -325,7 +325,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
                 Sql = "sql",
-                Status = Metrics::Status.Active,
+                Status = BillableMetricStatus.Active,
                 ParameterDefinitions =
                 [
                     new Dictionary<string, JsonElement>()
@@ -380,7 +380,7 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
                 Sql = "sql",
-                Status = Metrics::Status.Active,
+                Status = BillableMetricStatus.Active,
                 ParameterDefinitions =
                 [
                     new Dictionary<string, JsonElement>()

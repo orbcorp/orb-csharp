@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Orb.Core;
+using Orb.Models;
 using Orb.Models.Items;
 using Orb.Models.Metrics;
-using Models = Orb.Models;
 
 namespace Orb.Tests.Models.Metrics;
 
@@ -41,7 +41,7 @@ public class MetricListPageResponseTest : TestBase
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
                     Sql = "sql",
-                    Status = Status.Active,
+                    Status = BillableMetricStatus.Active,
                     ParameterDefinitions =
                     [
                         new Dictionary<string, JsonElement>()
@@ -80,7 +80,7 @@ public class MetricListPageResponseTest : TestBase
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
                 Sql = "sql",
-                Status = Status.Active,
+                Status = BillableMetricStatus.Active,
                 ParameterDefinitions =
                 [
                     new Dictionary<string, JsonElement>()
@@ -90,7 +90,7 @@ public class MetricListPageResponseTest : TestBase
                 ],
             },
         ];
-        Models::PaginationMetadata expectedPaginationMetadata = new()
+        PaginationMetadata expectedPaginationMetadata = new()
         {
             HasMore = true,
             NextCursor = "next_cursor",
@@ -135,7 +135,7 @@ public class MetricListPageResponseTest : TestBase
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
                     Sql = "sql",
-                    Status = Status.Active,
+                    Status = BillableMetricStatus.Active,
                     ParameterDefinitions =
                     [
                         new Dictionary<string, JsonElement>()
@@ -188,7 +188,7 @@ public class MetricListPageResponseTest : TestBase
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
                     Sql = "sql",
-                    Status = Status.Active,
+                    Status = BillableMetricStatus.Active,
                     ParameterDefinitions =
                     [
                         new Dictionary<string, JsonElement>()
@@ -234,7 +234,7 @@ public class MetricListPageResponseTest : TestBase
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
                 Sql = "sql",
-                Status = Status.Active,
+                Status = BillableMetricStatus.Active,
                 ParameterDefinitions =
                 [
                     new Dictionary<string, JsonElement>()
@@ -244,7 +244,7 @@ public class MetricListPageResponseTest : TestBase
                 ],
             },
         ];
-        Models::PaginationMetadata expectedPaginationMetadata = new()
+        PaginationMetadata expectedPaginationMetadata = new()
         {
             HasMore = true,
             NextCursor = "next_cursor",
@@ -289,7 +289,7 @@ public class MetricListPageResponseTest : TestBase
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
                     Sql = "sql",
-                    Status = Status.Active,
+                    Status = BillableMetricStatus.Active,
                     ParameterDefinitions =
                     [
                         new Dictionary<string, JsonElement>()
@@ -336,7 +336,7 @@ public class MetricListPageResponseTest : TestBase
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
                     Sql = "sql",
-                    Status = Status.Active,
+                    Status = BillableMetricStatus.Active,
                     ParameterDefinitions =
                     [
                         new Dictionary<string, JsonElement>()

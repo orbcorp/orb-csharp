@@ -15,12 +15,14 @@ public class ExternalPlanIDUpdateParamsTest : TestBase
             Description = "description",
             ExternalPlanID = "external_plan_id",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+            Name = "name",
         };
 
         string expectedOtherExternalPlanID = "external_plan_id";
         string expectedDescription = "description";
         string expectedExternalPlanID = "external_plan_id";
         Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
+        string expectedName = "name";
 
         Assert.Equal(expectedOtherExternalPlanID, parameters.OtherExternalPlanID);
         Assert.Equal(expectedDescription, parameters.Description);
@@ -33,6 +35,7 @@ public class ExternalPlanIDUpdateParamsTest : TestBase
 
             Assert.Equal(value, parameters.Metadata[item.Key]);
         }
+        Assert.Equal(expectedName, parameters.Name);
     }
 
     [Fact]
@@ -49,6 +52,8 @@ public class ExternalPlanIDUpdateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("external_plan_id"));
         Assert.Null(parameters.Metadata);
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
+        Assert.Null(parameters.Name);
+        Assert.False(parameters.RawBodyData.ContainsKey("name"));
     }
 
     [Fact]
@@ -61,6 +66,7 @@ public class ExternalPlanIDUpdateParamsTest : TestBase
             Description = null,
             ExternalPlanID = null,
             Metadata = null,
+            Name = null,
         };
 
         Assert.Null(parameters.Description);
@@ -69,6 +75,8 @@ public class ExternalPlanIDUpdateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("external_plan_id"));
         Assert.Null(parameters.Metadata);
         Assert.True(parameters.RawBodyData.ContainsKey("metadata"));
+        Assert.Null(parameters.Name);
+        Assert.True(parameters.RawBodyData.ContainsKey("name"));
     }
 
     [Fact]
@@ -95,6 +103,7 @@ public class ExternalPlanIDUpdateParamsTest : TestBase
             Description = "description",
             ExternalPlanID = "external_plan_id",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+            Name = "name",
         };
 
         ExternalPlanIDUpdateParams copied = new(parameters);

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Orb.Core;
+using Orb.Exceptions;
 using Orb.Models.WebhookEndpoints;
 
 namespace Orb.Tests.Models.WebhookEndpoints;
@@ -17,6 +18,7 @@ public class WebhookEndpointWithSecretTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Enabled = true,
             EnabledEventTypes = ["string"],
+            PayloadStyle = WebhookEndpointWithSecretPayloadStyle.Expanded,
             Secret = "secret",
             Url = "url",
         };
@@ -25,6 +27,8 @@ public class WebhookEndpointWithSecretTest : TestBase
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedEnabled = true;
         List<string> expectedEnabledEventTypes = ["string"];
+        ApiEnum<string, WebhookEndpointWithSecretPayloadStyle> expectedPayloadStyle =
+            WebhookEndpointWithSecretPayloadStyle.Expanded;
         string expectedSecret = "secret";
         string expectedUrl = "url";
 
@@ -37,6 +41,7 @@ public class WebhookEndpointWithSecretTest : TestBase
         {
             Assert.Equal(expectedEnabledEventTypes[i], model.EnabledEventTypes[i]);
         }
+        Assert.Equal(expectedPayloadStyle, model.PayloadStyle);
         Assert.Equal(expectedSecret, model.Secret);
         Assert.Equal(expectedUrl, model.Url);
     }
@@ -50,6 +55,7 @@ public class WebhookEndpointWithSecretTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Enabled = true,
             EnabledEventTypes = ["string"],
+            PayloadStyle = WebhookEndpointWithSecretPayloadStyle.Expanded,
             Secret = "secret",
             Url = "url",
         };
@@ -72,6 +78,7 @@ public class WebhookEndpointWithSecretTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Enabled = true,
             EnabledEventTypes = ["string"],
+            PayloadStyle = WebhookEndpointWithSecretPayloadStyle.Expanded,
             Secret = "secret",
             Url = "url",
         };
@@ -87,6 +94,8 @@ public class WebhookEndpointWithSecretTest : TestBase
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedEnabled = true;
         List<string> expectedEnabledEventTypes = ["string"];
+        ApiEnum<string, WebhookEndpointWithSecretPayloadStyle> expectedPayloadStyle =
+            WebhookEndpointWithSecretPayloadStyle.Expanded;
         string expectedSecret = "secret";
         string expectedUrl = "url";
 
@@ -99,6 +108,7 @@ public class WebhookEndpointWithSecretTest : TestBase
         {
             Assert.Equal(expectedEnabledEventTypes[i], deserialized.EnabledEventTypes[i]);
         }
+        Assert.Equal(expectedPayloadStyle, deserialized.PayloadStyle);
         Assert.Equal(expectedSecret, deserialized.Secret);
         Assert.Equal(expectedUrl, deserialized.Url);
     }
@@ -112,6 +122,7 @@ public class WebhookEndpointWithSecretTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Enabled = true,
             EnabledEventTypes = ["string"],
+            PayloadStyle = WebhookEndpointWithSecretPayloadStyle.Expanded,
             Secret = "secret",
             Url = "url",
         };
@@ -128,6 +139,7 @@ public class WebhookEndpointWithSecretTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Enabled = true,
             EnabledEventTypes = ["string"],
+            PayloadStyle = WebhookEndpointWithSecretPayloadStyle.Expanded,
             Secret = "secret",
             Url = "url",
         };
@@ -135,5 +147,59 @@ public class WebhookEndpointWithSecretTest : TestBase
         WebhookEndpointWithSecret copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class WebhookEndpointWithSecretPayloadStyleTest : TestBase
+{
+    [Theory]
+    [InlineData(WebhookEndpointWithSecretPayloadStyle.Expanded)]
+    [InlineData(WebhookEndpointWithSecretPayloadStyle.Standard)]
+    public void Validation_Works(WebhookEndpointWithSecretPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, WebhookEndpointWithSecretPayloadStyle> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, WebhookEndpointWithSecretPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(WebhookEndpointWithSecretPayloadStyle.Expanded)]
+    [InlineData(WebhookEndpointWithSecretPayloadStyle.Standard)]
+    public void SerializationRoundtrip_Works(WebhookEndpointWithSecretPayloadStyle rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, WebhookEndpointWithSecretPayloadStyle> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, WebhookEndpointWithSecretPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, WebhookEndpointWithSecretPayloadStyle>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, WebhookEndpointWithSecretPayloadStyle>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }

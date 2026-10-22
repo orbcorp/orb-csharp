@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -6,7 +5,10 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Orb.Core;
+using Orb.Exceptions;
+using System = System;
 
 namespace Orb.Models.WebhookEndpoints;
 
@@ -47,6 +49,22 @@ public record class WebhookEndpointUpdateParams : ParamsBase
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
         }
+    }
+
+    /// <summary>
+    /// The payload style of the webhook events sent to this endpoint. Applies to
+    /// events created after the change; omit to leave it unchanged.
+    /// </summary>
+    public ApiEnum<string, WebhookEndpointUpdateParamsPayloadStyle>? PayloadStyle
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<
+                ApiEnum<string, WebhookEndpointUpdateParamsPayloadStyle>
+            >("payload_style");
+        }
+        init { this._rawBodyData.Set("payload_style", value); }
     }
 
     /// <summary>
@@ -153,9 +171,9 @@ public record class WebhookEndpointUpdateParams : ParamsBase
             && this._rawBodyData.Equals(other._rawBodyData);
     }
 
-    public override Uri Url(ClientOptions options)
+    public override System::Uri Url(ClientOptions options)
     {
-        return new UriBuilder(
+        return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format("/webhook_endpoints/{0}", this.WebhookEndpointID)
         )
@@ -185,5 +203,54 @@ public record class WebhookEndpointUpdateParams : ParamsBase
     public override int GetHashCode()
     {
         return 0;
+    }
+}
+
+/// <summary>
+/// The payload style of the webhook events sent to this endpoint. Applies to events
+/// created after the change; omit to leave it unchanged.
+/// </summary>
+[JsonConverter(typeof(WebhookEndpointUpdateParamsPayloadStyleConverter))]
+public enum WebhookEndpointUpdateParamsPayloadStyle
+{
+    Expanded,
+    Standard,
+}
+
+sealed class WebhookEndpointUpdateParamsPayloadStyleConverter
+    : JsonConverter<WebhookEndpointUpdateParamsPayloadStyle>
+{
+    public override WebhookEndpointUpdateParamsPayloadStyle Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "expanded" => WebhookEndpointUpdateParamsPayloadStyle.Expanded,
+            "standard" => WebhookEndpointUpdateParamsPayloadStyle.Standard,
+            _ => (WebhookEndpointUpdateParamsPayloadStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        WebhookEndpointUpdateParamsPayloadStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                WebhookEndpointUpdateParamsPayloadStyle.Expanded => "expanded",
+                WebhookEndpointUpdateParamsPayloadStyle.Standard => "standard",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
     }
 }

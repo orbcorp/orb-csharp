@@ -41,9 +41,10 @@ public interface IMetricService
     );
 
     /// <summary>
-    /// This endpoint allows you to update the `metadata` property on a metric. If you
-    /// pass `null` for the metadata value, it will clear any existing metadata for that
-    /// invoice.
+    /// This endpoint allows you to update the `name`, `description`, and `metadata`
+    /// properties on a metric. Fields left out of the request are not changed, and
+    /// `name` cannot be empty. If you pass `null` for the metadata value, it will clear
+    /// any existing metadata for that metric.
     /// </summary>
     Task<BillableMetric> Update(
         MetricUpdateParams parameters,
@@ -60,6 +61,9 @@ public interface IMetricService
     /// <summary>
     /// This endpoint is used to list [metrics](/core-concepts#metric). It returns
     /// information about the metrics including its name, description, and item.
+    ///
+    /// <para>Pass `status` to only return metrics with that status, e.g.
+    /// `status=active` to leave out archived metrics.</para>
     /// </summary>
     Task<MetricListPage> List(
         MetricListParams? parameters = null,

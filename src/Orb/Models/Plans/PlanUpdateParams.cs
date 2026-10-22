@@ -10,8 +10,8 @@ using Orb.Core;
 namespace Orb.Models.Plans;
 
 /// <summary>
-/// This endpoint can be used to update the `external_plan_id`, `description`, and
-/// `metadata` of an existing plan.
+/// This endpoint can be used to update the `name`, `external_plan_id`, `description`,
+/// and `metadata` of an existing plan. A plan's `name` cannot be empty.
 ///
 /// <para>Other fields on a plan are currently immutable.</para>
 ///
@@ -78,6 +78,19 @@ public record class PlanUpdateParams : ParamsBase
                 value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
             );
         }
+    }
+
+    /// <summary>
+    /// The name of the plan.
+    /// </summary>
+    public string? Name
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("name");
+        }
+        init { this._rawBodyData.Set("name", value); }
     }
 
     public PlanUpdateParams() { }

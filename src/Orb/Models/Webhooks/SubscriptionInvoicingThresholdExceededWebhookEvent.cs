@@ -78,10 +78,8 @@ public sealed record class SubscriptionInvoicingThresholdExceededWebhookEvent : 
     }
 
     /// <summary>
-    /// A lightweight subscription representation for webhook payloads.
-    ///
-    /// <para>This avoids the expensive to_subscription_params() call required for
-    /// full serialization.</para>
+    /// The subscription in a license or grouped cost webhook payload: its status,
+    /// dates, plan and customer.
     /// </summary>
     public required SubscriptionInvoicingThresholdExceededWebhookEventSubscription Subscription
     {
@@ -319,9 +317,8 @@ class SubscriptionInvoicingThresholdExceededWebhookEventPropertiesFromRaw
 }
 
 /// <summary>
-/// A lightweight subscription representation for webhook payloads.
-///
-/// <para>This avoids the expensive to_subscription_params() call required for full serialization.</para>
+/// The subscription in a license or grouped cost webhook payload: its status, dates,
+/// plan and customer.
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<
