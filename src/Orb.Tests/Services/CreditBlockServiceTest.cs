@@ -16,6 +16,17 @@ public class CreditBlockServiceTest : TestBase
     }
 
     [Fact]
+    public async Task Update_Works()
+    {
+        var creditBlock = await this.client.CreditBlocks.Update(
+            "block_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        creditBlock.Validate();
+    }
+
+    [Fact]
     public async Task Delete_Works()
     {
         await this.client.CreditBlocks.Delete(

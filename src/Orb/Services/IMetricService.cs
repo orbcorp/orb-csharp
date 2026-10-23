@@ -71,6 +71,27 @@ public interface IMetricService
     );
 
     /// <summary>
+    /// This endpoint archives a [metric](/core-concepts#metric). Archived metrics are
+    /// left out of `GET /v1/metrics` when filtering with `status=active`, and can't be
+    /// chosen when creating new plans in the Orb dashboard.
+    ///
+    /// <para>Archiving does not change existing prices, plans, or subscriptions that
+    /// use the metric, and usage on those prices continues to be billed. A metric that
+    /// is already archived cannot be archived again.</para>
+    /// </summary>
+    Task<BillableMetric> Archive(
+        MetricArchiveParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Archive(MetricArchiveParams, CancellationToken)"/>
+    Task<BillableMetric> Archive(
+        string metricID,
+        MetricArchiveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// This endpoint is used to fetch [metric](/core-concepts#metric) details given a
     /// metric identifier. It returns information about the metrics including its name,
     /// description, and item.
@@ -84,6 +105,23 @@ public interface IMetricService
     Task<BillableMetric> Fetch(
         string metricID,
         MetricFetchParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// This endpoint restores an archived [metric](/core-concepts#metric) to `active`,
+    /// so it can be chosen for new plans again. Only archived metrics can be
+    /// unarchived.
+    /// </summary>
+    Task<BillableMetric> Unarchive(
+        MetricUnarchiveParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Unarchive(MetricUnarchiveParams, CancellationToken)"/>
+    Task<BillableMetric> Unarchive(
+        string metricID,
+        MetricUnarchiveParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }
@@ -136,6 +174,22 @@ public interface IMetricServiceWithRawResponse
     );
 
     /// <summary>
+    /// Returns a raw HTTP response for <c>post /metrics/{metric_id}/archive</c>, but is otherwise the
+    /// same as <see cref="IMetricService.Archive(MetricArchiveParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<BillableMetric>> Archive(
+        MetricArchiveParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Archive(MetricArchiveParams, CancellationToken)"/>
+    Task<HttpResponse<BillableMetric>> Archive(
+        string metricID,
+        MetricArchiveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Returns a raw HTTP response for <c>get /metrics/{metric_id}</c>, but is otherwise the
     /// same as <see cref="IMetricService.Fetch(MetricFetchParams, CancellationToken)"/>.
     /// </summary>
@@ -148,6 +202,22 @@ public interface IMetricServiceWithRawResponse
     Task<HttpResponse<BillableMetric>> Fetch(
         string metricID,
         MetricFetchParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /metrics/{metric_id}/unarchive</c>, but is otherwise the
+    /// same as <see cref="IMetricService.Unarchive(MetricUnarchiveParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<BillableMetric>> Unarchive(
+        MetricUnarchiveParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Unarchive(MetricUnarchiveParams, CancellationToken)"/>
+    Task<HttpResponse<BillableMetric>> Unarchive(
+        string metricID,
+        MetricUnarchiveParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }

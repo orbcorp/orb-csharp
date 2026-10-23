@@ -83,6 +83,30 @@ public sealed class MetricService : IMetricService
     }
 
     /// <inheritdoc/>
+    public async Task<BillableMetric> Archive(
+        MetricArchiveParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Archive(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<BillableMetric> Archive(
+        string metricID,
+        MetricArchiveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Archive(parameters with { MetricID = metricID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public async Task<BillableMetric> Fetch(
         MetricFetchParams parameters,
         CancellationToken cancellationToken = default
@@ -104,6 +128,30 @@ public sealed class MetricService : IMetricService
         parameters ??= new();
 
         return this.Fetch(parameters with { MetricID = metricID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<BillableMetric> Unarchive(
+        MetricUnarchiveParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Unarchive(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<BillableMetric> Unarchive(
+        string metricID,
+        MetricUnarchiveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Unarchive(parameters with { MetricID = metricID }, cancellationToken);
     }
 }
 
@@ -227,6 +275,51 @@ public sealed class MetricServiceWithRawResponse : IMetricServiceWithRawResponse
     }
 
     /// <inheritdoc/>
+    public async Task<HttpResponse<BillableMetric>> Archive(
+        MetricArchiveParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.MetricID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.MetricID' cannot be null");
+        }
+
+        HttpRequest<MetricArchiveParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var billableMetric = await response
+                    .Deserialize<BillableMetric>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    billableMetric.Validate();
+                }
+                return billableMetric;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<BillableMetric>> Archive(
+        string metricID,
+        MetricArchiveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Archive(parameters with { MetricID = metricID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public async Task<HttpResponse<BillableMetric>> Fetch(
         MetricFetchParams parameters,
         CancellationToken cancellationToken = default
@@ -269,5 +362,50 @@ public sealed class MetricServiceWithRawResponse : IMetricServiceWithRawResponse
         parameters ??= new();
 
         return this.Fetch(parameters with { MetricID = metricID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<BillableMetric>> Unarchive(
+        MetricUnarchiveParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.MetricID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.MetricID' cannot be null");
+        }
+
+        HttpRequest<MetricUnarchiveParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var billableMetric = await response
+                    .Deserialize<BillableMetric>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    billableMetric.Validate();
+                }
+                return billableMetric;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<BillableMetric>> Unarchive(
+        string metricID,
+        MetricUnarchiveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Unarchive(parameters with { MetricID = metricID }, cancellationToken);
     }
 }

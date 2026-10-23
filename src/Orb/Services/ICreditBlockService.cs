@@ -45,6 +45,29 @@ public interface ICreditBlockService
     );
 
     /// <summary>
+    /// This endpoint updates the `metadata` of a credit block. Keys you pass are added
+    /// to the block's existing metadata or overwrite the value already stored for that
+    /// key, and setting a key to `null` removes it. Passing `null` for `metadata`
+    /// clears all of the block's metadata. The block's `increment` entry in the
+    /// [credits ledger](fetch-customer-credits-ledger) reports the block's metadata, so
+    /// it shows the update too.
+    ///
+    /// <para>Other fields on a credit block cannot be changed through this endpoint.
+    /// Deleted credit blocks return a 404.</para>
+    /// </summary>
+    Task<CreditBlockUpdateResponse> Update(
+        CreditBlockUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Update(CreditBlockUpdateParams, CancellationToken)"/>
+    Task<CreditBlockUpdateResponse> Update(
+        string blockID,
+        CreditBlockUpdateParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// This endpoint deletes a credit block by its ID.
     ///
     /// <para>When a credit block is deleted: - The block is removed from the customer's
@@ -124,6 +147,22 @@ public interface ICreditBlockServiceWithRawResponse
     Task<HttpResponse<CreditBlockRetrieveResponse>> Retrieve(
         string blockID,
         CreditBlockRetrieveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>put /credit_blocks/{block_id}</c>, but is otherwise the
+    /// same as <see cref="ICreditBlockService.Update(CreditBlockUpdateParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<CreditBlockUpdateResponse>> Update(
+        CreditBlockUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Update(CreditBlockUpdateParams, CancellationToken)"/>
+    Task<HttpResponse<CreditBlockUpdateResponse>> Update(
+        string blockID,
+        CreditBlockUpdateParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 

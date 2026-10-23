@@ -2011,6 +2011,21 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, CreditBlocks::Status>(),
             new ApiEnumConverter<string, CreditBlocks::CreditAllocationFilterField>(),
             new ApiEnumConverter<string, CreditBlocks::CreditAllocationFilterOperator>(),
+            new ApiEnumConverter<
+                string,
+                CreditBlocks::CreditBlockUpdateResponseCreditBlockSource
+            >(),
+            new ApiEnumConverter<string, CreditBlocks::CreditBlockUpdateResponseFilterField>(),
+            new ApiEnumConverter<string, CreditBlocks::CreditBlockUpdateResponseFilterOperator>(),
+            new ApiEnumConverter<string, CreditBlocks::CreditBlockUpdateResponseStatus>(),
+            new ApiEnumConverter<
+                string,
+                CreditBlocks::CreditBlockUpdateResponseCreditAllocationFilterField
+            >(),
+            new ApiEnumConverter<
+                string,
+                CreditBlocks::CreditBlockUpdateResponseCreditAllocationFilterOperator
+            >(),
             new ApiEnumConverter<string, CreditBlocks::BlockCreditBlockSource>(),
             new ApiEnumConverter<string, CreditBlocks::BlockFilterField>(),
             new ApiEnumConverter<string, CreditBlocks::BlockFilterOperator>(),

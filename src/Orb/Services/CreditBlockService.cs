@@ -59,6 +59,30 @@ public sealed class CreditBlockService : ICreditBlockService
     }
 
     /// <inheritdoc/>
+    public async Task<CreditBlockUpdateResponse> Update(
+        CreditBlockUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Update(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<CreditBlockUpdateResponse> Update(
+        string blockID,
+        CreditBlockUpdateParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Update(parameters with { BlockID = blockID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public Task Delete(
         CreditBlockDeleteParams parameters,
         CancellationToken cancellationToken = default
@@ -166,6 +190,51 @@ public sealed class CreditBlockServiceWithRawResponse : ICreditBlockServiceWithR
         parameters ??= new();
 
         return this.Retrieve(parameters with { BlockID = blockID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<CreditBlockUpdateResponse>> Update(
+        CreditBlockUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.BlockID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.BlockID' cannot be null");
+        }
+
+        HttpRequest<CreditBlockUpdateParams> request = new()
+        {
+            Method = HttpMethod.Put,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var creditBlock = await response
+                    .Deserialize<CreditBlockUpdateResponse>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    creditBlock.Validate();
+                }
+                return creditBlock;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<CreditBlockUpdateResponse>> Update(
+        string blockID,
+        CreditBlockUpdateParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Update(parameters with { BlockID = blockID }, cancellationToken);
     }
 
     /// <inheritdoc/>

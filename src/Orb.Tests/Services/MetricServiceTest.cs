@@ -39,9 +39,31 @@ public class MetricServiceTest : TestBase
     }
 
     [Fact]
+    public async Task Archive_Works()
+    {
+        var billableMetric = await this.client.Metrics.Archive(
+            "metric_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        billableMetric.Validate();
+    }
+
+    [Fact]
     public async Task Fetch_Works()
     {
         var billableMetric = await this.client.Metrics.Fetch(
+            "metric_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        billableMetric.Validate();
+    }
+
+    [Fact]
+    public async Task Unarchive_Works()
+    {
+        var billableMetric = await this.client.Metrics.Unarchive(
             "metric_id",
             new(),
             TestContext.Current.CancellationToken
