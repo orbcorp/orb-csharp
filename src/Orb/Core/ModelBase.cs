@@ -1725,6 +1725,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Subscriptions::SubscriptionStatus>(),
             new ApiEnumConverter<string, Subscriptions::DataViewMode>(),
             new ApiEnumConverter<string, Subscriptions::GroupedSubscriptionUsageDataViewMode>(),
+            new ApiEnumConverter<string, Subscriptions::SubscriptionListSummaryResponseStatus>(),
             new ApiEnumConverter<bool, Subscriptions::AppliesToAll>(),
             new ApiEnumConverter<string, Subscriptions::Field>(),
             new ApiEnumConverter<string, Subscriptions::Operator>(),
@@ -1794,6 +1795,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Subscriptions::ViewMode>(),
             new ApiEnumConverter<string, Subscriptions::Granularity>(),
             new ApiEnumConverter<string, Subscriptions::SubscriptionFetchUsageParamsViewMode>(),
+            new ApiEnumConverter<string, Subscriptions::SubscriptionListSummaryParamsStatus>(),
             new ApiEnumConverter<string, Subscriptions::PriceModelBulkWithFiltersCadence>(),
             new ApiEnumConverter<string, Subscriptions::PriceModelGroupedTieredMatrixCadence>(),
             new ApiEnumConverter<

@@ -568,6 +568,22 @@ public interface ISubscriptionService
     );
 
     /// <summary>
+    /// This is a lighter-weight version of [List
+    /// subscriptions](/api-reference/subscription/list-subscriptions), with the same
+    /// filters, pagination and order. It returns each subscription's own fields, with
+    /// its plan and customer as references, and leaves out price intervals, billing
+    /// periods, plan phases and other derived fields, making it faster to respond.
+    /// Fetch a subscription for those.
+    ///
+    /// <para>This is the same summary of a subscription that standard [webhook
+    /// payloads](/integrations-and-exports/webhook-payload-styles) carry.</para>
+    /// </summary>
+    Task<SubscriptionListSummaryPage> ListSummary(
+        SubscriptionListSummaryParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// This endpoint is used to add and edit subscription [price
     /// intervals](/api-reference/price-interval/add-or-edit-price-intervals). By making
     /// modifications to a subscription’s price intervals, you can [flexibly and
@@ -1160,6 +1176,15 @@ public interface ISubscriptionServiceWithRawResponse
     Task<HttpResponse<SubscriptionUsage>> FetchUsage(
         string subscriptionID,
         SubscriptionFetchUsageParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>get /subscriptions/summary</c>, but is otherwise the
+    /// same as <see cref="ISubscriptionService.ListSummary(SubscriptionListSummaryParams?, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<SubscriptionListSummaryPage>> ListSummary(
+        SubscriptionListSummaryParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 

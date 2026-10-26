@@ -92,6 +92,16 @@ public class SubscriptionServiceTest : TestBase
         subscriptionUsage.Validate();
     }
 
+    [Fact]
+    public async Task ListSummary_Works()
+    {
+        var page = await this.client.Subscriptions.ListSummary(
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        page.Validate();
+    }
+
     [Fact(Skip = "Incorrect example breaks Prism")]
     public async Task PriceIntervals_Works()
     {
