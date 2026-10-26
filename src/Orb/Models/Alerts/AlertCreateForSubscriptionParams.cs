@@ -25,7 +25,9 @@ namespace Orb.Models.Alerts;
 /// before invoice-level adjustments and credits) denominated in the alert's currency
 /// exceeds predefined thresholds during the current billing cycle; `price_filters`
 /// can scope which prices contribute. Each subscription can have one `cost_exceeded`
-/// alert and one `usage_exceeded` alert per metric that is a part of the subscription.</para>
+/// alert, one `usage_exceeded` alert per metric that is a part of the subscription,
+/// and up to 50 `spend_exceeded` alerts, one per combination of currency and `price_filters`,
+/// so separate products can each have their own spend alert.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
