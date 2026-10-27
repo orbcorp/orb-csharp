@@ -74,6 +74,60 @@ public sealed class CreditService : ICreditService
     }
 
     /// <inheritdoc/>
+    public async Task<CreditFetchBalanceResponse> FetchBalance(
+        CreditFetchBalanceParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.FetchBalance(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<CreditFetchBalanceResponse> FetchBalance(
+        string customerID,
+        CreditFetchBalanceParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.FetchBalance(parameters with { CustomerID = customerID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<CreditFetchBalanceByExternalIDResponse> FetchBalanceByExternalID(
+        CreditFetchBalanceByExternalIDParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.FetchBalanceByExternalID(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<CreditFetchBalanceByExternalIDResponse> FetchBalanceByExternalID(
+        string externalCustomerID,
+        CreditFetchBalanceByExternalIDParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.FetchBalanceByExternalID(
+            parameters with
+            {
+                ExternalCustomerID = externalCustomerID,
+            },
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
     public async Task<CreditListByExternalIDPage> ListByExternalID(
         CreditListByExternalIDParams parameters,
         CancellationToken cancellationToken = default
@@ -178,6 +232,104 @@ public sealed class CreditServiceWithRawResponse : ICreditServiceWithRawResponse
         parameters ??= new();
 
         return this.List(parameters with { CustomerID = customerID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<CreditFetchBalanceResponse>> FetchBalance(
+        CreditFetchBalanceParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.CustomerID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.CustomerID' cannot be null");
+        }
+
+        HttpRequest<CreditFetchBalanceParams> request = new()
+        {
+            Method = HttpMethod.Get,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var deserializedResponse = await response
+                    .Deserialize<CreditFetchBalanceResponse>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    deserializedResponse.Validate();
+                }
+                return deserializedResponse;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<CreditFetchBalanceResponse>> FetchBalance(
+        string customerID,
+        CreditFetchBalanceParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.FetchBalance(parameters with { CustomerID = customerID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<
+        HttpResponse<CreditFetchBalanceByExternalIDResponse>
+    > FetchBalanceByExternalID(
+        CreditFetchBalanceByExternalIDParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.ExternalCustomerID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.ExternalCustomerID' cannot be null");
+        }
+
+        HttpRequest<CreditFetchBalanceByExternalIDParams> request = new()
+        {
+            Method = HttpMethod.Get,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var deserializedResponse = await response
+                    .Deserialize<CreditFetchBalanceByExternalIDResponse>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    deserializedResponse.Validate();
+                }
+                return deserializedResponse;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<CreditFetchBalanceByExternalIDResponse>> FetchBalanceByExternalID(
+        string externalCustomerID,
+        CreditFetchBalanceByExternalIDParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.FetchBalanceByExternalID(
+            parameters with
+            {
+                ExternalCustomerID = externalCustomerID,
+            },
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
