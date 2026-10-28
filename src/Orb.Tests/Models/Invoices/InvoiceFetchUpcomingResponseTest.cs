@@ -345,6 +345,8 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
             PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00"),
+            ServicePeriodStart = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
             ShippingAddress = new()
             {
                 City = "city",
@@ -697,6 +699,10 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
         DateTimeOffset expectedPaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedPaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00");
+        DateTimeOffset expectedServicePeriodStart = DateTimeOffset.Parse(
+            "2022-05-01T07:00:00+00:00"
+        );
         Address expectedShippingAddress = new()
         {
             City = "city",
@@ -782,6 +788,8 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
         Assert.Equal(expectedPaymentReceivedAt, model.PaymentReceivedAt);
         Assert.Equal(expectedPaymentStartedAt, model.PaymentStartedAt);
         Assert.Equal(expectedScheduledIssueAt, model.ScheduledIssueAt);
+        Assert.Equal(expectedServicePeriodEnd, model.ServicePeriodEnd);
+        Assert.Equal(expectedServicePeriodStart, model.ServicePeriodStart);
         Assert.Equal(expectedShippingAddress, model.ShippingAddress);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedSubscription, model.Subscription);
@@ -1128,6 +1136,8 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
             PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00"),
+            ServicePeriodStart = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
             ShippingAddress = new()
             {
                 City = "city",
@@ -1491,6 +1501,8 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
             PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00"),
+            ServicePeriodStart = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
             ShippingAddress = new()
             {
                 City = "city",
@@ -1850,6 +1862,10 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
         DateTimeOffset expectedPaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedPaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00");
+        DateTimeOffset expectedServicePeriodStart = DateTimeOffset.Parse(
+            "2022-05-01T07:00:00+00:00"
+        );
         Address expectedShippingAddress = new()
         {
             City = "city",
@@ -1935,6 +1951,8 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
         Assert.Equal(expectedPaymentReceivedAt, deserialized.PaymentReceivedAt);
         Assert.Equal(expectedPaymentStartedAt, deserialized.PaymentStartedAt);
         Assert.Equal(expectedScheduledIssueAt, deserialized.ScheduledIssueAt);
+        Assert.Equal(expectedServicePeriodEnd, deserialized.ServicePeriodEnd);
+        Assert.Equal(expectedServicePeriodStart, deserialized.ServicePeriodStart);
         Assert.Equal(expectedShippingAddress, deserialized.ShippingAddress);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedSubscription, deserialized.Subscription);
@@ -2281,6 +2299,8 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
             PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00"),
+            ServicePeriodStart = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
             ShippingAddress = new()
             {
                 City = "city",
@@ -2638,6 +2658,8 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
             PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00"),
+            ServicePeriodStart = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
             ShippingAddress = new()
             {
                 City = "city",

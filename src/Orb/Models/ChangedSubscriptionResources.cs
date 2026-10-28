@@ -771,6 +771,36 @@ public sealed record class CreatedInvoice : JsonModel
         init { this._rawData.Set("scheduled_issue_at", value); }
     }
 
+    /// <summary>
+    /// The latest `end_date` of the invoice's line items, including any line items
+    /// hidden because they have zero quantity. This is `null` when the invoice has
+    /// no line items.
+    /// </summary>
+    public required System::DateTimeOffset? ServicePeriodEnd
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<System::DateTimeOffset>("service_period_end");
+        }
+        init { this._rawData.Set("service_period_end", value); }
+    }
+
+    /// <summary>
+    /// The earliest `start_date` of the invoice's line items, including any line
+    /// items hidden because they have zero quantity. This is `null` when the invoice
+    /// has no line items.
+    /// </summary>
+    public required System::DateTimeOffset? ServicePeriodStart
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<System::DateTimeOffset>("service_period_start");
+        }
+        init { this._rawData.Set("service_period_start", value); }
+    }
+
     public required Address? ShippingAddress
     {
         get
@@ -924,6 +954,8 @@ public sealed record class CreatedInvoice : JsonModel
         _ = this.PaymentReceivedAt;
         _ = this.PaymentStartedAt;
         _ = this.ScheduledIssueAt;
+        _ = this.ServicePeriodEnd;
+        _ = this.ServicePeriodStart;
         this.ShippingAddress?.Validate();
         this.Status.Validate();
         this.Subscription?.Validate();

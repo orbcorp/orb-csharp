@@ -379,6 +379,8 @@ public class IncrementLedgerEntryTest : TestBase
                     PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    ServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00"),
+                    ServicePeriodStart = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     ShippingAddress = new()
                     {
                         City = "city",
@@ -767,6 +769,8 @@ public class IncrementLedgerEntryTest : TestBase
                 PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00"),
+                ServicePeriodStart = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                 ShippingAddress = new()
                 {
                     City = "city",
@@ -1182,6 +1186,8 @@ public class IncrementLedgerEntryTest : TestBase
                     PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    ServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00"),
+                    ServicePeriodStart = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     ShippingAddress = new()
                     {
                         City = "city",
@@ -1580,6 +1586,8 @@ public class IncrementLedgerEntryTest : TestBase
                     PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    ServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00"),
+                    ServicePeriodStart = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     ShippingAddress = new()
                     {
                         City = "city",
@@ -1975,6 +1983,8 @@ public class IncrementLedgerEntryTest : TestBase
                 PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00"),
+                ServicePeriodStart = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                 ShippingAddress = new()
                 {
                     City = "city",
@@ -2390,6 +2400,8 @@ public class IncrementLedgerEntryTest : TestBase
                     PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    ServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00"),
+                    ServicePeriodStart = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     ShippingAddress = new()
                     {
                         City = "city",
@@ -2936,6 +2948,8 @@ public class IncrementLedgerEntryTest : TestBase
                     PaymentReceivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ScheduledIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    ServicePeriodEnd = DateTimeOffset.Parse("2022-06-01T07:00:00+00:00"),
+                    ServicePeriodStart = DateTimeOffset.Parse("2022-05-01T07:00:00+00:00"),
                     ShippingAddress = new()
                     {
                         City = "city",
