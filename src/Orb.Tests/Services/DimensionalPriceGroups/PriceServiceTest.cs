@@ -21,7 +21,7 @@ public class PriceServiceTest : TestBase
                     new()
                     {
                         Amounts = [0],
-                        DimensionValues = ["string"],
+                        DimensionValues = ["x"],
                         Name = "name",
                     },
                 ],

@@ -24,7 +24,7 @@ public class PriceCreateParamsTest : TestBase
                 new()
                 {
                     Amounts = [0],
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     Name = "name",
                 },
             ],
@@ -41,7 +41,7 @@ public class PriceCreateParamsTest : TestBase
             new()
             {
                 Amounts = [0],
-                DimensionValues = ["string"],
+                DimensionValues = ["x"],
                 Name = "name",
             },
         ];
@@ -80,7 +80,7 @@ public class PriceCreateParamsTest : TestBase
                 new()
                 {
                     Amounts = [0],
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     Name = "name",
                 },
             ],
@@ -105,7 +105,7 @@ public class PriceCreateParamsTest : TestBase
                 new()
                 {
                     Amounts = [0],
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     Name = "name",
                 },
             ],
@@ -132,7 +132,7 @@ public class PriceCreateParamsTest : TestBase
                 new()
                 {
                     Amounts = [0],
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     Name = "name",
                 },
             ],
@@ -165,7 +165,7 @@ public class PriceCreateParamsTest : TestBase
                 new()
                 {
                     Amounts = [0],
-                    DimensionValues = ["string"],
+                    DimensionValues = ["x"],
                     Name = "name",
                 },
             ],
@@ -308,12 +308,12 @@ public class PriceTest : TestBase
         var model = new Price
         {
             Amounts = [0],
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             Name = "name",
         };
 
         List<double> expectedAmounts = [0];
-        List<string> expectedDimensionValues = ["string"];
+        List<string> expectedDimensionValues = ["x"];
         string expectedName = "name";
 
         Assert.Equal(expectedAmounts.Count, model.Amounts.Count);
@@ -335,7 +335,7 @@ public class PriceTest : TestBase
         var model = new Price
         {
             Amounts = [0],
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             Name = "name",
         };
 
@@ -351,7 +351,7 @@ public class PriceTest : TestBase
         var model = new Price
         {
             Amounts = [0],
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             Name = "name",
         };
 
@@ -360,7 +360,7 @@ public class PriceTest : TestBase
         Assert.NotNull(deserialized);
 
         List<double> expectedAmounts = [0];
-        List<string> expectedDimensionValues = ["string"];
+        List<string> expectedDimensionValues = ["x"];
         string expectedName = "name";
 
         Assert.Equal(expectedAmounts.Count, deserialized.Amounts.Count);
@@ -382,7 +382,7 @@ public class PriceTest : TestBase
         var model = new Price
         {
             Amounts = [0],
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             Name = "name",
         };
 
@@ -392,7 +392,7 @@ public class PriceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Price { Amounts = [0], DimensionValues = ["string"] };
+        var model = new Price { Amounts = [0], DimensionValues = ["x"] };
 
         Assert.Null(model.Name);
         Assert.False(model.RawData.ContainsKey("name"));
@@ -401,7 +401,7 @@ public class PriceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Price { Amounts = [0], DimensionValues = ["string"] };
+        var model = new Price { Amounts = [0], DimensionValues = ["x"] };
 
         model.Validate();
     }
@@ -412,7 +412,7 @@ public class PriceTest : TestBase
         var model = new Price
         {
             Amounts = [0],
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
 
             Name = null,
         };
@@ -427,7 +427,7 @@ public class PriceTest : TestBase
         var model = new Price
         {
             Amounts = [0],
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
 
             Name = null,
         };
@@ -441,7 +441,7 @@ public class PriceTest : TestBase
         var model = new Price
         {
             Amounts = [0],
-            DimensionValues = ["string"],
+            DimensionValues = ["x"],
             Name = "name",
         };
 
