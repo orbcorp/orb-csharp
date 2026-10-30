@@ -567,6 +567,10 @@ public sealed record class CreditBlockAccountingSyncSucceededWebhookEventBlock :
         init { this._rawData.Set("per_unit_cost_basis", value); }
     }
 
+    /// <summary>
+    /// `void` means the credit block was deleted. A voided block's `balance` is
+    /// always 0.
+    /// </summary>
     public required ApiEnum<
         string,
         CreditBlockAccountingSyncSucceededWebhookEventBlockStatus
@@ -975,11 +979,15 @@ sealed class CreditBlockAccountingSyncSucceededWebhookEventBlockFilterOperatorCo
     }
 }
 
+/// <summary>
+/// `void` means the credit block was deleted. A voided block's `balance` is always 0.
+/// </summary>
 [JsonConverter(typeof(CreditBlockAccountingSyncSucceededWebhookEventBlockStatusConverter))]
 public enum CreditBlockAccountingSyncSucceededWebhookEventBlockStatus
 {
     Active,
     PendingPayment,
+    Void,
 }
 
 sealed class CreditBlockAccountingSyncSucceededWebhookEventBlockStatusConverter
@@ -996,6 +1004,7 @@ sealed class CreditBlockAccountingSyncSucceededWebhookEventBlockStatusConverter
             "active" => CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Active,
             "pending_payment" =>
                 CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.PendingPayment,
+            "void" => CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Void,
             _ => (CreditBlockAccountingSyncSucceededWebhookEventBlockStatus)(-1),
         };
     }
@@ -1013,6 +1022,7 @@ sealed class CreditBlockAccountingSyncSucceededWebhookEventBlockStatusConverter
                 CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Active => "active",
                 CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.PendingPayment =>
                     "pending_payment",
+                CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Void => "void",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

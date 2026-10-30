@@ -2604,6 +2604,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatusTes
     [Theory]
     [InlineData(CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Active)]
     [InlineData(CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.PendingPayment)]
+    [InlineData(CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Void)]
     public void Validation_Works(
         CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus rawValue
     )
@@ -2628,6 +2629,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatusTes
     [Theory]
     [InlineData(CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Active)]
     [InlineData(CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.PendingPayment)]
+    [InlineData(CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Void)]
     public void SerializationRoundtrip_Works(
         CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus rawValue
     )

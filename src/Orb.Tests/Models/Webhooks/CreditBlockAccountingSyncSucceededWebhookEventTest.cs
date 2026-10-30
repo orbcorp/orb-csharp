@@ -1886,6 +1886,7 @@ public class CreditBlockAccountingSyncSucceededWebhookEventBlockStatusTest : Tes
     [Theory]
     [InlineData(CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Active)]
     [InlineData(CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.PendingPayment)]
+    [InlineData(CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Void)]
     public void Validation_Works(CreditBlockAccountingSyncSucceededWebhookEventBlockStatus rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -1907,6 +1908,7 @@ public class CreditBlockAccountingSyncSucceededWebhookEventBlockStatusTest : Tes
     [Theory]
     [InlineData(CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Active)]
     [InlineData(CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.PendingPayment)]
+    [InlineData(CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Void)]
     public void SerializationRoundtrip_Works(
         CreditBlockAccountingSyncSucceededWebhookEventBlockStatus rawValue
     )

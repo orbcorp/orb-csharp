@@ -220,6 +220,10 @@ public sealed record class Block : JsonModel
         init { this._rawData.Set("per_unit_cost_basis", value); }
     }
 
+    /// <summary>
+    /// `void` means the credit block was deleted. A voided block's `balance` is
+    /// always 0.
+    /// </summary>
     public required ApiEnum<string, BlockStatus> Status
     {
         get
@@ -563,11 +567,15 @@ sealed class BlockFilterOperatorConverter : JsonConverter<BlockFilterOperator>
     }
 }
 
+/// <summary>
+/// `void` means the credit block was deleted. A voided block's `balance` is always 0.
+/// </summary>
 [JsonConverter(typeof(BlockStatusConverter))]
 public enum BlockStatus
 {
     Active,
     PendingPayment,
+    Void,
 }
 
 sealed class BlockStatusConverter : JsonConverter<BlockStatus>
@@ -582,6 +590,7 @@ sealed class BlockStatusConverter : JsonConverter<BlockStatus>
         {
             "active" => BlockStatus.Active,
             "pending_payment" => BlockStatus.PendingPayment,
+            "void" => BlockStatus.Void,
             _ => (BlockStatus)(-1),
         };
     }
@@ -598,6 +607,7 @@ sealed class BlockStatusConverter : JsonConverter<BlockStatus>
             {
                 BlockStatus.Active => "active",
                 BlockStatus.PendingPayment => "pending_payment",
+                BlockStatus.Void => "void",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

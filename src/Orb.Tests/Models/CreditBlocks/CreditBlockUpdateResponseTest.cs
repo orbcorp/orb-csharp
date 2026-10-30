@@ -820,6 +820,7 @@ public class CreditBlockUpdateResponseStatusTest : TestBase
     [Theory]
     [InlineData(CreditBlockUpdateResponseStatus.Active)]
     [InlineData(CreditBlockUpdateResponseStatus.PendingPayment)]
+    [InlineData(CreditBlockUpdateResponseStatus.Void)]
     public void Validation_Works(CreditBlockUpdateResponseStatus rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -842,6 +843,7 @@ public class CreditBlockUpdateResponseStatusTest : TestBase
     [Theory]
     [InlineData(CreditBlockUpdateResponseStatus.Active)]
     [InlineData(CreditBlockUpdateResponseStatus.PendingPayment)]
+    [InlineData(CreditBlockUpdateResponseStatus.Void)]
     public void SerializationRoundtrip_Works(CreditBlockUpdateResponseStatus rawValue)
     {
         // force implicit conversion because Theory can't do that for us

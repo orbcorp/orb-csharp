@@ -447,6 +447,10 @@ public sealed record class CustomerCreditLedgerIncrementedWebhookEventProperties
         init { this._rawData.Set("per_unit_cost_basis", value); }
     }
 
+    /// <summary>
+    /// `void` means the credit block was deleted. A voided block's `balance` is
+    /// always 0.
+    /// </summary>
     public required ApiEnum<
         string,
         CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus
@@ -872,11 +876,15 @@ sealed class CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockFilterOpe
     }
 }
 
+/// <summary>
+/// `void` means the credit block was deleted. A voided block's `balance` is always 0.
+/// </summary>
 [JsonConverter(typeof(CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatusConverter))]
 public enum CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus
 {
     Active,
     PendingPayment,
+    Void,
 }
 
 sealed class CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatusConverter
@@ -893,6 +901,7 @@ sealed class CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatusCon
             "active" => CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Active,
             "pending_payment" =>
                 CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.PendingPayment,
+            "void" => CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Void,
             _ => (CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus)(-1),
         };
     }
@@ -910,6 +919,7 @@ sealed class CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatusCon
                 CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Active => "active",
                 CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.PendingPayment =>
                     "pending_payment",
+                CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Void => "void",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

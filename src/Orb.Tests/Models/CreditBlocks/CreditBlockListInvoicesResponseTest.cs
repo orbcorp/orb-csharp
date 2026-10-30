@@ -1278,6 +1278,7 @@ public class BlockStatusTest : TestBase
     [Theory]
     [InlineData(BlockStatus.Active)]
     [InlineData(BlockStatus.PendingPayment)]
+    [InlineData(BlockStatus.Void)]
     public void Validation_Works(BlockStatus rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -1300,6 +1301,7 @@ public class BlockStatusTest : TestBase
     [Theory]
     [InlineData(BlockStatus.Active)]
     [InlineData(BlockStatus.PendingPayment)]
+    [InlineData(BlockStatus.Void)]
     public void SerializationRoundtrip_Works(BlockStatus rawValue)
     {
         // force implicit conversion because Theory can't do that for us
