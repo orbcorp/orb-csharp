@@ -51,6 +51,7 @@ public class PlanVersionTest : TestBase
                     DurationUnit = DurationUnit.Daily,
                     Name = "name",
                     Order = 0,
+                    PriceIds = ["string"],
                 },
             ],
             Prices =
@@ -221,6 +222,7 @@ public class PlanVersionTest : TestBase
                 DurationUnit = DurationUnit.Daily,
                 Name = "name",
                 Order = 0,
+                PriceIds = ["string"],
             },
         ];
         List<Models::Price> expectedPrices =
@@ -416,6 +418,7 @@ public class PlanVersionTest : TestBase
                     DurationUnit = DurationUnit.Daily,
                     Name = "name",
                     Order = 0,
+                    PriceIds = ["string"],
                 },
             ],
             Prices =
@@ -601,6 +604,7 @@ public class PlanVersionTest : TestBase
                     DurationUnit = DurationUnit.Daily,
                     Name = "name",
                     Order = 0,
+                    PriceIds = ["string"],
                 },
             ],
             Prices =
@@ -778,6 +782,7 @@ public class PlanVersionTest : TestBase
                 DurationUnit = DurationUnit.Daily,
                 Name = "name",
                 Order = 0,
+                PriceIds = ["string"],
             },
         ];
         List<Models::Price> expectedPrices =
@@ -973,6 +978,7 @@ public class PlanVersionTest : TestBase
                     DurationUnit = DurationUnit.Daily,
                     Name = "name",
                     Order = 0,
+                    PriceIds = ["string"],
                 },
             ],
             Prices =
@@ -1152,6 +1158,7 @@ public class PlanVersionTest : TestBase
                     DurationUnit = DurationUnit.Daily,
                     Name = "name",
                     Order = 0,
+                    PriceIds = ["string"],
                 },
             ],
             Prices =

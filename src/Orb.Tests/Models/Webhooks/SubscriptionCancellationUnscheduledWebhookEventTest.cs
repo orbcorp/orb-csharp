@@ -380,6 +380,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                             MinimumAmount = "minimum_amount",
                             Name = "name",
                             Order = 0,
+                            PriceIds = ["string"],
                         },
                     ],
                     Prices =
@@ -1062,6 +1063,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                         MinimumAmount = "minimum_amount",
                         Name = "name",
                         Order = 0,
+                        PriceIds = ["string"],
                     },
                 ],
                 Prices =
@@ -1753,6 +1755,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                             MinimumAmount = "minimum_amount",
                             Name = "name",
                             Order = 0,
+                            PriceIds = ["string"],
                         },
                     ],
                     Prices =
@@ -2449,6 +2452,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                             MinimumAmount = "minimum_amount",
                             Name = "name",
                             Order = 0,
+                            PriceIds = ["string"],
                         },
                     ],
                     Prices =
@@ -3139,6 +3143,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                         MinimumAmount = "minimum_amount",
                         Name = "name",
                         Order = 0,
+                        PriceIds = ["string"],
                     },
                 ],
                 Prices =
@@ -3830,6 +3835,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                             MinimumAmount = "minimum_amount",
                             Name = "name",
                             Order = 0,
+                            PriceIds = ["string"],
                         },
                     ],
                     Prices =
@@ -4519,6 +4525,7 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                             MinimumAmount = "minimum_amount",
                             Name = "name",
                             Order = 0,
+                            PriceIds = ["string"],
                         },
                     ],
                     Prices =

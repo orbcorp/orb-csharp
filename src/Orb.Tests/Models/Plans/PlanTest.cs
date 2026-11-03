@@ -159,6 +159,7 @@ public class PlanTest : TestBase
                     MinimumAmount = "minimum_amount",
                     Name = "name",
                     Order = 0,
+                    PriceIds = ["string"],
                 },
             ],
             Prices =
@@ -445,6 +446,7 @@ public class PlanTest : TestBase
                 MinimumAmount = "minimum_amount",
                 Name = "name",
                 Order = 0,
+                PriceIds = ["string"],
             },
         ];
         List<Models::Price> expectedPrices =
@@ -785,6 +787,7 @@ public class PlanTest : TestBase
                     MinimumAmount = "minimum_amount",
                     Name = "name",
                     Order = 0,
+                    PriceIds = ["string"],
                 },
             ],
             Prices =
@@ -1083,6 +1086,7 @@ public class PlanTest : TestBase
                     MinimumAmount = "minimum_amount",
                     Name = "name",
                     Order = 0,
+                    PriceIds = ["string"],
                 },
             ],
             Prices =
@@ -1373,6 +1377,7 @@ public class PlanTest : TestBase
                 MinimumAmount = "minimum_amount",
                 Name = "name",
                 Order = 0,
+                PriceIds = ["string"],
             },
         ];
         List<Models::Price> expectedPrices =
@@ -1713,6 +1718,7 @@ public class PlanTest : TestBase
                     MinimumAmount = "minimum_amount",
                     Name = "name",
                     Order = 0,
+                    PriceIds = ["string"],
                 },
             ],
             Prices =
@@ -2008,6 +2014,7 @@ public class PlanTest : TestBase
                     MinimumAmount = "minimum_amount",
                     Name = "name",
                     Order = 0,
+                    PriceIds = ["string"],
                 },
             ],
             Prices =
@@ -3335,6 +3342,7 @@ public class PlanPlanPhaseTest : TestBase
             MinimumAmount = "minimum_amount",
             Name = "name",
             Order = 0,
+            PriceIds = ["string"],
         };
 
         string expectedID = "id";
@@ -3390,6 +3398,7 @@ public class PlanPlanPhaseTest : TestBase
         string expectedMinimumAmount = "minimum_amount";
         string expectedName = "name";
         long expectedOrder = 0;
+        List<string> expectedPriceIds = ["string"];
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedDescription, model.Description);
@@ -3402,6 +3411,11 @@ public class PlanPlanPhaseTest : TestBase
         Assert.Equal(expectedMinimumAmount, model.MinimumAmount);
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedOrder, model.Order);
+        Assert.Equal(expectedPriceIds.Count, model.PriceIds.Count);
+        for (int i = 0; i < expectedPriceIds.Count; i++)
+        {
+            Assert.Equal(expectedPriceIds[i], model.PriceIds[i]);
+        }
     }
 
     [Fact]
@@ -3461,6 +3475,7 @@ public class PlanPlanPhaseTest : TestBase
             MinimumAmount = "minimum_amount",
             Name = "name",
             Order = 0,
+            PriceIds = ["string"],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -3529,6 +3544,7 @@ public class PlanPlanPhaseTest : TestBase
             MinimumAmount = "minimum_amount",
             Name = "name",
             Order = 0,
+            PriceIds = ["string"],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -3591,6 +3607,7 @@ public class PlanPlanPhaseTest : TestBase
         string expectedMinimumAmount = "minimum_amount";
         string expectedName = "name";
         long expectedOrder = 0;
+        List<string> expectedPriceIds = ["string"];
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedDescription, deserialized.Description);
@@ -3603,6 +3620,11 @@ public class PlanPlanPhaseTest : TestBase
         Assert.Equal(expectedMinimumAmount, deserialized.MinimumAmount);
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedOrder, deserialized.Order);
+        Assert.Equal(expectedPriceIds.Count, deserialized.PriceIds.Count);
+        for (int i = 0; i < expectedPriceIds.Count; i++)
+        {
+            Assert.Equal(expectedPriceIds[i], deserialized.PriceIds[i]);
+        }
     }
 
     [Fact]
@@ -3662,6 +3684,7 @@ public class PlanPlanPhaseTest : TestBase
             MinimumAmount = "minimum_amount",
             Name = "name",
             Order = 0,
+            PriceIds = ["string"],
         };
 
         model.Validate();
@@ -3724,6 +3747,7 @@ public class PlanPlanPhaseTest : TestBase
             MinimumAmount = "minimum_amount",
             Name = "name",
             Order = 0,
+            PriceIds = ["string"],
         };
 
         PlanPlanPhase copied = new(model);

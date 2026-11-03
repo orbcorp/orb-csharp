@@ -1805,6 +1805,25 @@ public sealed record class PlanPlanPhase : JsonModel
         init { this._rawData.Set("order", value); }
     }
 
+    /// <summary>
+    /// The IDs of the prices active in this phase.
+    /// </summary>
+    public required IReadOnlyList<string> PriceIds
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<string>>("price_ids");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>>(
+                "price_ids",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -1819,6 +1838,7 @@ public sealed record class PlanPlanPhase : JsonModel
         _ = this.MinimumAmount;
         _ = this.Name;
         _ = this.Order;
+        _ = this.PriceIds;
     }
 
     public PlanPlanPhase() { }

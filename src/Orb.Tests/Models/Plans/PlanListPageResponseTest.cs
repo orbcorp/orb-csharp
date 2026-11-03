@@ -164,6 +164,7 @@ public class PlanListPageResponseTest : TestBase
                             MinimumAmount = "minimum_amount",
                             Name = "name",
                             Order = 0,
+                            PriceIds = ["string"],
                         },
                     ],
                     Prices =
@@ -459,6 +460,7 @@ public class PlanListPageResponseTest : TestBase
                         MinimumAmount = "minimum_amount",
                         Name = "name",
                         Order = 0,
+                        PriceIds = ["string"],
                     },
                 ],
                 Prices =
@@ -771,6 +773,7 @@ public class PlanListPageResponseTest : TestBase
                             MinimumAmount = "minimum_amount",
                             Name = "name",
                             Order = 0,
+                            PriceIds = ["string"],
                         },
                     ],
                     Prices =
@@ -1082,6 +1085,7 @@ public class PlanListPageResponseTest : TestBase
                             MinimumAmount = "minimum_amount",
                             Name = "name",
                             Order = 0,
+                            PriceIds = ["string"],
                         },
                     ],
                     Prices =
@@ -1384,6 +1388,7 @@ public class PlanListPageResponseTest : TestBase
                         MinimumAmount = "minimum_amount",
                         Name = "name",
                         Order = 0,
+                        PriceIds = ["string"],
                     },
                 ],
                 Prices =
@@ -1696,6 +1701,7 @@ public class PlanListPageResponseTest : TestBase
                             MinimumAmount = "minimum_amount",
                             Name = "name",
                             Order = 0,
+                            PriceIds = ["string"],
                         },
                     ],
                     Prices =
@@ -2001,6 +2007,7 @@ public class PlanListPageResponseTest : TestBase
                             MinimumAmount = "minimum_amount",
                             Name = "name",
                             Order = 0,
+                            PriceIds = ["string"],
                         },
                     ],
                     Prices =

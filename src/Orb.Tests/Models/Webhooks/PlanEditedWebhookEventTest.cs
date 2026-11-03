@@ -164,6 +164,7 @@ public class PlanEditedWebhookEventTest : TestBase
                         MinimumAmount = "minimum_amount",
                         Name = "name",
                         Order = 0,
+                        PriceIds = ["string"],
                     },
                 ],
                 Prices =
@@ -471,6 +472,7 @@ public class PlanEditedWebhookEventTest : TestBase
                     MinimumAmount = "minimum_amount",
                     Name = "name",
                     Order = 0,
+                    PriceIds = ["string"],
                 },
             ],
             Prices =
@@ -786,6 +788,7 @@ public class PlanEditedWebhookEventTest : TestBase
                         MinimumAmount = "minimum_amount",
                         Name = "name",
                         Order = 0,
+                        PriceIds = ["string"],
                     },
                 ],
                 Prices =
@@ -1107,6 +1110,7 @@ public class PlanEditedWebhookEventTest : TestBase
                         MinimumAmount = "minimum_amount",
                         Name = "name",
                         Order = 0,
+                        PriceIds = ["string"],
                     },
                 ],
                 Prices =
@@ -1421,6 +1425,7 @@ public class PlanEditedWebhookEventTest : TestBase
                     MinimumAmount = "minimum_amount",
                     Name = "name",
                     Order = 0,
+                    PriceIds = ["string"],
                 },
             ],
             Prices =
@@ -1736,6 +1741,7 @@ public class PlanEditedWebhookEventTest : TestBase
                         MinimumAmount = "minimum_amount",
                         Name = "name",
                         Order = 0,
+                        PriceIds = ["string"],
                     },
                 ],
                 Prices =
@@ -2051,6 +2057,7 @@ public class PlanEditedWebhookEventTest : TestBase
                         MinimumAmount = "minimum_amount",
                         Name = "name",
                         Order = 0,
+                        PriceIds = ["string"],
                     },
                 ],
                 Prices =
