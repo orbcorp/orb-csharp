@@ -131,6 +131,30 @@ public sealed class MetricService : IMetricService
     }
 
     /// <inheritdoc/>
+    public async Task<BillableMetric> Publish(
+        MetricPublishParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Publish(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<BillableMetric> Publish(
+        string metricID,
+        MetricPublishParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Publish(parameters with { MetricID = metricID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public async Task<BillableMetric> Unarchive(
         MetricUnarchiveParams parameters,
         CancellationToken cancellationToken = default
@@ -362,6 +386,51 @@ public sealed class MetricServiceWithRawResponse : IMetricServiceWithRawResponse
         parameters ??= new();
 
         return this.Fetch(parameters with { MetricID = metricID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<BillableMetric>> Publish(
+        MetricPublishParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.MetricID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.MetricID' cannot be null");
+        }
+
+        HttpRequest<MetricPublishParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var billableMetric = await response
+                    .Deserialize<BillableMetric>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    billableMetric.Validate();
+                }
+                return billableMetric;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<BillableMetric>> Publish(
+        string metricID,
+        MetricPublishParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Publish(parameters with { MetricID = metricID }, cancellationToken);
     }
 
     /// <inheritdoc/>

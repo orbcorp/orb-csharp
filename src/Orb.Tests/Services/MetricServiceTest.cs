@@ -61,6 +61,17 @@ public class MetricServiceTest : TestBase
     }
 
     [Fact]
+    public async Task Publish_Works()
+    {
+        var billableMetric = await this.client.Metrics.Publish(
+            "metric_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        billableMetric.Validate();
+    }
+
+    [Fact]
     public async Task Unarchive_Works()
     {
         var billableMetric = await this.client.Metrics.Unarchive(
