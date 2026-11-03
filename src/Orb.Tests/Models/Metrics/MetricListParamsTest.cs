@@ -19,7 +19,7 @@ public class MetricListParamsTest : TestBase
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Cursor = "cursor",
             Limit = 1,
-            Status = Status.Active,
+            Status = MetricListParamsStatus.Active,
         };
 
         DateTimeOffset expectedCreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -28,7 +28,7 @@ public class MetricListParamsTest : TestBase
         DateTimeOffset expectedCreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCursor = "cursor";
         long expectedLimit = 1;
-        ApiEnum<string, Status> expectedStatus = Status.Active;
+        ApiEnum<string, MetricListParamsStatus> expectedStatus = MetricListParamsStatus.Active;
 
         Assert.Equal(expectedCreatedAtGt, parameters.CreatedAtGt);
         Assert.Equal(expectedCreatedAtGte, parameters.CreatedAtGte);
@@ -49,7 +49,7 @@ public class MetricListParamsTest : TestBase
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Cursor = "cursor",
-            Status = Status.Active,
+            Status = MetricListParamsStatus.Active,
         };
 
         Assert.Null(parameters.Limit);
@@ -66,7 +66,7 @@ public class MetricListParamsTest : TestBase
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Cursor = "cursor",
-            Status = Status.Active,
+            Status = MetricListParamsStatus.Active,
 
             // Null should be interpreted as omitted for these properties
             Limit = null,
@@ -135,7 +135,7 @@ public class MetricListParamsTest : TestBase
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             Cursor = "cursor",
             Limit = 1,
-            Status = Status.Active,
+            Status = MetricListParamsStatus.Active,
         };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
@@ -161,7 +161,7 @@ public class MetricListParamsTest : TestBase
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Cursor = "cursor",
             Limit = 1,
-            Status = Status.Active,
+            Status = MetricListParamsStatus.Active,
         };
 
         MetricListParams copied = new(parameters);
@@ -170,23 +170,23 @@ public class MetricListParamsTest : TestBase
     }
 }
 
-public class StatusTest : TestBase
+public class MetricListParamsStatusTest : TestBase
 {
     [Theory]
-    [InlineData(Status.Active)]
-    [InlineData(Status.Archived)]
-    [InlineData(Status.Draft)]
-    public void Validation_Works(Status rawValue)
+    [InlineData(MetricListParamsStatus.Active)]
+    [InlineData(MetricListParamsStatus.Draft)]
+    [InlineData(MetricListParamsStatus.Archived)]
+    public void Validation_Works(MetricListParamsStatus rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Status> value = rawValue;
+        ApiEnum<string, MetricListParamsStatus> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+        var value = JsonSerializer.Deserialize<ApiEnum<string, MetricListParamsStatus>>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
@@ -196,16 +196,16 @@ public class StatusTest : TestBase
     }
 
     [Theory]
-    [InlineData(Status.Active)]
-    [InlineData(Status.Archived)]
-    [InlineData(Status.Draft)]
-    public void SerializationRoundtrip_Works(Status rawValue)
+    [InlineData(MetricListParamsStatus.Active)]
+    [InlineData(MetricListParamsStatus.Draft)]
+    [InlineData(MetricListParamsStatus.Archived)]
+    public void SerializationRoundtrip_Works(MetricListParamsStatus rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Status> value = rawValue;
+        ApiEnum<string, MetricListParamsStatus> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MetricListParamsStatus>>(
             json,
             ModelBase.SerializerOptions
         );
@@ -216,12 +216,12 @@ public class StatusTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+        var value = JsonSerializer.Deserialize<ApiEnum<string, MetricListParamsStatus>>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MetricListParamsStatus>>(
             json,
             ModelBase.SerializerOptions
         );

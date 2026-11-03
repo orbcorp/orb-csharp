@@ -1,11 +1,13 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Orb.Core;
+using Orb.Exceptions;
+using System = System;
 
 namespace Orb.Models.Metrics;
 
@@ -101,6 +103,29 @@ public record class MetricCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// The status of the metric to create (either active or draft). If not specified,
+    /// this defaults to active. A draft metric's `sql` and `item_id` can be changed
+    /// until it's published.
+    /// </summary>
+    public ApiEnum<string, Status>? Status
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, Status>>("status");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawBodyData.Set("status", value);
+        }
+    }
+
     public MetricCreateParams() { }
 
 #pragma warning disable CS8618
@@ -179,9 +204,9 @@ public record class MetricCreateParams : ParamsBase
             && this._rawBodyData.Equals(other._rawBodyData);
     }
 
-    public override Uri Url(ClientOptions options)
+    public override System::Uri Url(ClientOptions options)
     {
-        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/metrics")
+        return new System::UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/metrics")
         {
             Query = this.QueryString(options),
         }.Uri;
@@ -208,5 +233,50 @@ public record class MetricCreateParams : ParamsBase
     public override int GetHashCode()
     {
         return 0;
+    }
+}
+
+/// <summary>
+/// The status of the metric to create (either active or draft). If not specified,
+/// this defaults to active. A draft metric's `sql` and `item_id` can be changed until
+/// it's published.
+/// </summary>
+[JsonConverter(typeof(StatusConverter))]
+public enum Status
+{
+    Active,
+    Draft,
+}
+
+sealed class StatusConverter : JsonConverter<Status>
+{
+    public override Status Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "active" => Status.Active,
+            "draft" => Status.Draft,
+            _ => (Status)(-1),
+        };
+    }
+
+    public override void Write(Utf8JsonWriter writer, Status value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                Status.Active => "active",
+                Status.Draft => "draft",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
     }
 }

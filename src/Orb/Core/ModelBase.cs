@@ -485,6 +485,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Webhooks::BackfillRevertedWebhookEventPayloadStyle>(),
             new ApiEnumConverter<string, Webhooks::BackfillRevertedWebhookEventType>(),
             new ApiEnumConverter<string, Webhooks::BillableMetricEditedWebhookEventPayloadStyle>(),
+            new ApiEnumConverter<string, Webhooks::PreviousAttributesStatus>(),
             new ApiEnumConverter<string, Webhooks::BillableMetricEditedWebhookEventType>(),
             new ApiEnumConverter<string, Webhooks::RecordType>(),
             new ApiEnumConverter<string, Webhooks::CreditBlockSource>(),
@@ -1452,6 +1453,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, WebhookEndpointUpdateParamsPayloadStyle>(),
             new ApiEnumConverter<string, Metrics::BillableMetricStatus>(),
             new ApiEnumConverter<string, Metrics::Status>(),
+            new ApiEnumConverter<string, Metrics::MetricListParamsStatus>(),
             new ApiEnumConverter<
                 string,
                 Plans::PlanAdjustmentTieredPercentageDiscountFilterField

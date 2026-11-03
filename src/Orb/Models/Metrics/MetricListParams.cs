@@ -101,12 +101,14 @@ public record class MetricListParams : ParamsBase
     /// <summary>
     /// The metric status to filter to ('active', 'archived', or 'draft').
     /// </summary>
-    public ApiEnum<string, Status>? Status
+    public ApiEnum<string, MetricListParamsStatus>? Status
     {
         get
         {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableClass<ApiEnum<string, Status>>("status");
+            return this._rawQueryData.GetNullableClass<ApiEnum<string, MetricListParamsStatus>>(
+                "status"
+            );
         }
         init { this._rawQueryData.Set("status", value); }
     }
@@ -204,17 +206,17 @@ public record class MetricListParams : ParamsBase
 /// <summary>
 /// The metric status to filter to ('active', 'archived', or 'draft').
 /// </summary>
-[JsonConverter(typeof(StatusConverter))]
-public enum Status
+[JsonConverter(typeof(MetricListParamsStatusConverter))]
+public enum MetricListParamsStatus
 {
     Active,
-    Archived,
     Draft,
+    Archived,
 }
 
-sealed class StatusConverter : JsonConverter<Status>
+sealed class MetricListParamsStatusConverter : JsonConverter<MetricListParamsStatus>
 {
-    public override Status Read(
+    public override MetricListParamsStatus Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -222,22 +224,26 @@ sealed class StatusConverter : JsonConverter<Status>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "active" => Status.Active,
-            "archived" => Status.Archived,
-            "draft" => Status.Draft,
-            _ => (Status)(-1),
+            "active" => MetricListParamsStatus.Active,
+            "draft" => MetricListParamsStatus.Draft,
+            "archived" => MetricListParamsStatus.Archived,
+            _ => (MetricListParamsStatus)(-1),
         };
     }
 
-    public override void Write(Utf8JsonWriter writer, Status value, JsonSerializerOptions options)
+    public override void Write(
+        Utf8JsonWriter writer,
+        MetricListParamsStatus value,
+        JsonSerializerOptions options
+    )
     {
         JsonSerializer.Serialize(
             writer,
             value switch
             {
-                Status.Active => "active",
-                Status.Archived => "archived",
-                Status.Draft => "draft",
+                MetricListParamsStatus.Active => "active",
+                MetricListParamsStatus.Draft => "draft",
+                MetricListParamsStatus.Archived => "archived",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

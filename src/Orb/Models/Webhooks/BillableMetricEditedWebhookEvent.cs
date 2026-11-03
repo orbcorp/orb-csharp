@@ -281,6 +281,16 @@ public sealed record class PreviousAttributes : JsonModel
         init { this._rawData.Set("description", value); }
     }
 
+    public string? ItemID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("item_id");
+        }
+        init { this._rawData.Set("item_id", value); }
+    }
+
     public IReadOnlyDictionary<string, string>? Metadata
     {
         get
@@ -307,12 +317,37 @@ public sealed record class PreviousAttributes : JsonModel
         init { this._rawData.Set("name", value); }
     }
 
+    public string? Sql
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("sql");
+        }
+        init { this._rawData.Set("sql", value); }
+    }
+
+    public ApiEnum<string, PreviousAttributesStatus>? Status
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, PreviousAttributesStatus>>(
+                "status"
+            );
+        }
+        init { this._rawData.Set("status", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.Description;
+        _ = this.ItemID;
         _ = this.Metadata;
         _ = this.Name;
+        _ = this.Sql;
+        this.Status?.Validate();
     }
 
     public PreviousAttributes() { }
@@ -350,6 +385,53 @@ class PreviousAttributesFromRaw : IFromRawJson<PreviousAttributes>
     /// <inheritdoc/>
     public PreviousAttributes FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         PreviousAttributes.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(PreviousAttributesStatusConverter))]
+public enum PreviousAttributesStatus
+{
+    Active,
+    Archived,
+    Draft,
+}
+
+sealed class PreviousAttributesStatusConverter : JsonConverter<PreviousAttributesStatus>
+{
+    public override PreviousAttributesStatus Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "active" => PreviousAttributesStatus.Active,
+            "archived" => PreviousAttributesStatus.Archived,
+            "draft" => PreviousAttributesStatus.Draft,
+            _ => (PreviousAttributesStatus)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        PreviousAttributesStatus value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                PreviousAttributesStatus.Active => "active",
+                PreviousAttributesStatus.Archived => "archived",
+                PreviousAttributesStatus.Draft => "draft",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 /// <summary>

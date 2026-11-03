@@ -15,6 +15,10 @@ namespace Orb.Models.Metrics;
 /// be empty. If you pass `null` for the metadata value, it will clear any existing
 /// metadata for that metric.
 ///
+/// <para>While a metric is in `draft` status, its `sql` and `item_id` can also be
+/// changed. Use [publish metric](/api-reference/metric/publish-metric) to make a
+/// draft metric active.</para>
+///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
 /// cause existing derived classes to break.</para>
@@ -40,6 +44,20 @@ public record class MetricUpdateParams : ParamsBase
             return this._rawBodyData.GetNullableClass<string>("description");
         }
         init { this._rawBodyData.Set("description", value); }
+    }
+
+    /// <summary>
+    /// The id of the item to associate the metric with. Can only be changed while
+    /// the metric is in `draft` status.
+    /// </summary>
+    public string? ItemID
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("item_id");
+        }
+        init { this._rawBodyData.Set("item_id", value); }
     }
 
     /// <summary>
@@ -76,6 +94,21 @@ public record class MetricUpdateParams : ParamsBase
             return this._rawBodyData.GetNullableClass<string>("name");
         }
         init { this._rawBodyData.Set("name", value); }
+    }
+
+    /// <summary>
+    /// A new sql string defining the metric. Can only be changed while the metric
+    /// is in `draft` status and no price uses it. If the metric has parameters,
+    /// the new sql must use the same ones.
+    /// </summary>
+    public string? Sql
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("sql");
+        }
+        init { this._rawBodyData.Set("sql", value); }
     }
 
     public MetricUpdateParams() { }

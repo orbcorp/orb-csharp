@@ -56,8 +56,11 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 new PreviousAttributes()
                 {
                     Description = "description",
+                    ItemID = "item_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    Sql = "sql",
+                    Status = PreviousAttributesStatus.Active,
                 }
             ),
             Type = BillableMetricEditedWebhookEventType.BillableMetricEdited,
@@ -104,8 +107,11 @@ public class BillableMetricEditedWebhookEventTest : TestBase
             new PreviousAttributes()
             {
                 Description = "description",
+                ItemID = "item_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
+                Sql = "sql",
+                Status = PreviousAttributesStatus.Active,
             }
         );
         ApiEnum<string, BillableMetricEditedWebhookEventType> expectedType =
@@ -164,8 +170,11 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 new PreviousAttributes()
                 {
                     Description = "description",
+                    ItemID = "item_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    Sql = "sql",
+                    Status = PreviousAttributesStatus.Active,
                 }
             ),
             Type = BillableMetricEditedWebhookEventType.BillableMetricEdited,
@@ -225,8 +234,11 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 new PreviousAttributes()
                 {
                     Description = "description",
+                    ItemID = "item_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    Sql = "sql",
+                    Status = PreviousAttributesStatus.Active,
                 }
             ),
             Type = BillableMetricEditedWebhookEventType.BillableMetricEdited,
@@ -280,8 +292,11 @@ public class BillableMetricEditedWebhookEventTest : TestBase
             new PreviousAttributes()
             {
                 Description = "description",
+                ItemID = "item_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
+                Sql = "sql",
+                Status = PreviousAttributesStatus.Active,
             }
         );
         ApiEnum<string, BillableMetricEditedWebhookEventType> expectedType =
@@ -340,8 +355,11 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 new PreviousAttributes()
                 {
                     Description = "description",
+                    ItemID = "item_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    Sql = "sql",
+                    Status = PreviousAttributesStatus.Active,
                 }
             ),
             Type = BillableMetricEditedWebhookEventType.BillableMetricEdited,
@@ -395,8 +413,11 @@ public class BillableMetricEditedWebhookEventTest : TestBase
                 new PreviousAttributes()
                 {
                     Description = "description",
+                    ItemID = "item_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    Sql = "sql",
+                    Status = PreviousAttributesStatus.Active,
                 }
             ),
             Type = BillableMetricEditedWebhookEventType.BillableMetricEdited,
@@ -472,16 +493,22 @@ public class PropertiesTest : TestBase
             PreviousAttributes = new()
             {
                 Description = "description",
+                ItemID = "item_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
+                Sql = "sql",
+                Status = PreviousAttributesStatus.Active,
             },
         };
 
         PreviousAttributes expectedPreviousAttributes = new()
         {
             Description = "description",
+            ItemID = "item_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
+            Status = PreviousAttributesStatus.Active,
         };
 
         Assert.Equal(expectedPreviousAttributes, model.PreviousAttributes);
@@ -495,8 +522,11 @@ public class PropertiesTest : TestBase
             PreviousAttributes = new()
             {
                 Description = "description",
+                ItemID = "item_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
+                Sql = "sql",
+                Status = PreviousAttributesStatus.Active,
             },
         };
 
@@ -517,8 +547,11 @@ public class PropertiesTest : TestBase
             PreviousAttributes = new()
             {
                 Description = "description",
+                ItemID = "item_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
+                Sql = "sql",
+                Status = PreviousAttributesStatus.Active,
             },
         };
 
@@ -532,8 +565,11 @@ public class PropertiesTest : TestBase
         PreviousAttributes expectedPreviousAttributes = new()
         {
             Description = "description",
+            ItemID = "item_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
+            Status = PreviousAttributesStatus.Active,
         };
 
         Assert.Equal(expectedPreviousAttributes, deserialized.PreviousAttributes);
@@ -547,8 +583,11 @@ public class PropertiesTest : TestBase
             PreviousAttributes = new()
             {
                 Description = "description",
+                ItemID = "item_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
+                Sql = "sql",
+                Status = PreviousAttributesStatus.Active,
             },
         };
 
@@ -563,8 +602,11 @@ public class PropertiesTest : TestBase
             PreviousAttributes = new()
             {
                 Description = "description",
+                ItemID = "item_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                 Name = "name",
+                Sql = "sql",
+                Status = PreviousAttributesStatus.Active,
             },
         };
 
@@ -582,15 +624,22 @@ public class PreviousAttributesTest : TestBase
         var model = new PreviousAttributes
         {
             Description = "description",
+            ItemID = "item_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
+            Status = PreviousAttributesStatus.Active,
         };
 
         string expectedDescription = "description";
+        string expectedItemID = "item_id";
         Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
         string expectedName = "name";
+        string expectedSql = "sql";
+        ApiEnum<string, PreviousAttributesStatus> expectedStatus = PreviousAttributesStatus.Active;
 
         Assert.Equal(expectedDescription, model.Description);
+        Assert.Equal(expectedItemID, model.ItemID);
         Assert.NotNull(model.Metadata);
         Assert.Equal(expectedMetadata.Count, model.Metadata.Count);
         foreach (var item in expectedMetadata)
@@ -600,6 +649,8 @@ public class PreviousAttributesTest : TestBase
             Assert.Equal(value, model.Metadata[item.Key]);
         }
         Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedSql, model.Sql);
+        Assert.Equal(expectedStatus, model.Status);
     }
 
     [Fact]
@@ -608,8 +659,11 @@ public class PreviousAttributesTest : TestBase
         var model = new PreviousAttributes
         {
             Description = "description",
+            ItemID = "item_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
+            Status = PreviousAttributesStatus.Active,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -627,8 +681,11 @@ public class PreviousAttributesTest : TestBase
         var model = new PreviousAttributes
         {
             Description = "description",
+            ItemID = "item_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
+            Status = PreviousAttributesStatus.Active,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -639,10 +696,14 @@ public class PreviousAttributesTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedDescription = "description";
+        string expectedItemID = "item_id";
         Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
         string expectedName = "name";
+        string expectedSql = "sql";
+        ApiEnum<string, PreviousAttributesStatus> expectedStatus = PreviousAttributesStatus.Active;
 
         Assert.Equal(expectedDescription, deserialized.Description);
+        Assert.Equal(expectedItemID, deserialized.ItemID);
         Assert.NotNull(deserialized.Metadata);
         Assert.Equal(expectedMetadata.Count, deserialized.Metadata.Count);
         foreach (var item in expectedMetadata)
@@ -652,6 +713,8 @@ public class PreviousAttributesTest : TestBase
             Assert.Equal(value, deserialized.Metadata[item.Key]);
         }
         Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedSql, deserialized.Sql);
+        Assert.Equal(expectedStatus, deserialized.Status);
     }
 
     [Fact]
@@ -660,8 +723,11 @@ public class PreviousAttributesTest : TestBase
         var model = new PreviousAttributes
         {
             Description = "description",
+            ItemID = "item_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
+            Status = PreviousAttributesStatus.Active,
         };
 
         model.Validate();
@@ -674,10 +740,16 @@ public class PreviousAttributesTest : TestBase
 
         Assert.Null(model.Description);
         Assert.False(model.RawData.ContainsKey("description"));
+        Assert.Null(model.ItemID);
+        Assert.False(model.RawData.ContainsKey("item_id"));
         Assert.Null(model.Metadata);
         Assert.False(model.RawData.ContainsKey("metadata"));
         Assert.Null(model.Name);
         Assert.False(model.RawData.ContainsKey("name"));
+        Assert.Null(model.Sql);
+        Assert.False(model.RawData.ContainsKey("sql"));
+        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));
     }
 
     [Fact]
@@ -694,16 +766,25 @@ public class PreviousAttributesTest : TestBase
         var model = new PreviousAttributes
         {
             Description = null,
+            ItemID = null,
             Metadata = null,
             Name = null,
+            Sql = null,
+            Status = null,
         };
 
         Assert.Null(model.Description);
         Assert.True(model.RawData.ContainsKey("description"));
+        Assert.Null(model.ItemID);
+        Assert.True(model.RawData.ContainsKey("item_id"));
         Assert.Null(model.Metadata);
         Assert.True(model.RawData.ContainsKey("metadata"));
         Assert.Null(model.Name);
         Assert.True(model.RawData.ContainsKey("name"));
+        Assert.Null(model.Sql);
+        Assert.True(model.RawData.ContainsKey("sql"));
+        Assert.Null(model.Status);
+        Assert.True(model.RawData.ContainsKey("status"));
     }
 
     [Fact]
@@ -712,8 +793,11 @@ public class PreviousAttributesTest : TestBase
         var model = new PreviousAttributes
         {
             Description = null,
+            ItemID = null,
             Metadata = null,
             Name = null,
+            Sql = null,
+            Status = null,
         };
 
         model.Validate();
@@ -725,13 +809,76 @@ public class PreviousAttributesTest : TestBase
         var model = new PreviousAttributes
         {
             Description = "description",
+            ItemID = "item_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "name",
+            Sql = "sql",
+            Status = PreviousAttributesStatus.Active,
         };
 
         PreviousAttributes copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class PreviousAttributesStatusTest : TestBase
+{
+    [Theory]
+    [InlineData(PreviousAttributesStatus.Active)]
+    [InlineData(PreviousAttributesStatus.Archived)]
+    [InlineData(PreviousAttributesStatus.Draft)]
+    public void Validation_Works(PreviousAttributesStatus rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, PreviousAttributesStatus> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, PreviousAttributesStatus>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(PreviousAttributesStatus.Active)]
+    [InlineData(PreviousAttributesStatus.Archived)]
+    [InlineData(PreviousAttributesStatus.Draft)]
+    public void SerializationRoundtrip_Works(PreviousAttributesStatus rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, PreviousAttributesStatus> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, PreviousAttributesStatus>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, PreviousAttributesStatus>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, PreviousAttributesStatus>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
     }
 }
 

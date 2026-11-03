@@ -45,6 +45,10 @@ public interface IMetricService
     /// properties on a metric. Fields left out of the request are not changed, and
     /// `name` cannot be empty. If you pass `null` for the metadata value, it will clear
     /// any existing metadata for that metric.
+    ///
+    /// <para>While a metric is in `draft` status, its `sql` and `item_id` can also be
+    /// changed. Use [publish metric](/api-reference/metric/publish-metric) to make a
+    /// draft metric active.</para>
     /// </summary>
     Task<BillableMetric> Update(
         MetricUpdateParams parameters,

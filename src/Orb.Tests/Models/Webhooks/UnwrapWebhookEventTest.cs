@@ -115,8 +115,11 @@ public class UnwrapWebhookEventTest : TestBase
                 new Webhooks::PreviousAttributes()
                 {
                     Description = "description",
+                    ItemID = "item_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    Sql = "sql",
+                    Status = Webhooks::PreviousAttributesStatus.Active,
                 }
             ),
             Type = Webhooks::BillableMetricEditedWebhookEventType.BillableMetricEdited,
@@ -22855,8 +22858,11 @@ public class UnwrapWebhookEventTest : TestBase
                 new Webhooks::PreviousAttributes()
                 {
                     Description = "description",
+                    ItemID = "item_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
                     Name = "name",
+                    Sql = "sql",
+                    Status = Webhooks::PreviousAttributesStatus.Active,
                 }
             ),
             Type = Webhooks::BillableMetricEditedWebhookEventType.BillableMetricEdited,
