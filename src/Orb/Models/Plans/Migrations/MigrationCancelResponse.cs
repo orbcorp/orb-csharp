@@ -43,6 +43,19 @@ public sealed record class MigrationCancelResponse : JsonModel
     }
 
     /// <summary>
+    /// When the migration completed or was canceled, or null if it is still in progress.
+    /// </summary>
+    public required System::DateTimeOffset? EndedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<System::DateTimeOffset>("ended_at");
+        }
+        init { this._rawData.Set("ended_at", value); }
+    }
+
+    /// <summary>
     /// The ID of the plan being migrated.
     /// </summary>
     public required string PlanID
@@ -53,6 +66,20 @@ public sealed record class MigrationCancelResponse : JsonModel
             return this._rawData.GetNotNullClass<string>("plan_id");
         }
         init { this._rawData.Set("plan_id", value); }
+    }
+
+    /// <summary>
+    /// When Orb began migrating the plan's subscriptions. Null if the migration has
+    /// not begun, or was canceled before it began.
+    /// </summary>
+    public required System::DateTimeOffset? StartedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<System::DateTimeOffset>("started_at");
+        }
+        init { this._rawData.Set("started_at", value); }
     }
 
     /// <summary>
@@ -76,7 +103,9 @@ public sealed record class MigrationCancelResponse : JsonModel
     {
         _ = this.ID;
         this.EffectiveTime?.Validate();
+        _ = this.EndedAt;
         _ = this.PlanID;
+        _ = this.StartedAt;
         this.Status.Validate();
     }
 

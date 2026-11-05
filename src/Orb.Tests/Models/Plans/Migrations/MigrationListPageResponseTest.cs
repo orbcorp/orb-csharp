@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Orb.Core;
@@ -19,7 +20,9 @@ public class MigrationListPageResponseTest : TestBase
                 {
                     ID = "id",
                     EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                    EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PlanID = "plan_id",
+                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = MigrationListResponseStatus.NotStarted,
                 },
             ],
@@ -32,7 +35,9 @@ public class MigrationListPageResponseTest : TestBase
             {
                 ID = "id",
                 EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PlanID = "plan_id",
+                StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = MigrationListResponseStatus.NotStarted,
             },
         ];
@@ -61,7 +66,9 @@ public class MigrationListPageResponseTest : TestBase
                 {
                     ID = "id",
                     EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                    EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PlanID = "plan_id",
+                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = MigrationListResponseStatus.NotStarted,
                 },
             ],
@@ -88,7 +95,9 @@ public class MigrationListPageResponseTest : TestBase
                 {
                     ID = "id",
                     EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                    EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PlanID = "plan_id",
+                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = MigrationListResponseStatus.NotStarted,
                 },
             ],
@@ -108,7 +117,9 @@ public class MigrationListPageResponseTest : TestBase
             {
                 ID = "id",
                 EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PlanID = "plan_id",
+                StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = MigrationListResponseStatus.NotStarted,
             },
         ];
@@ -137,7 +148,9 @@ public class MigrationListPageResponseTest : TestBase
                 {
                     ID = "id",
                     EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                    EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PlanID = "plan_id",
+                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = MigrationListResponseStatus.NotStarted,
                 },
             ],
@@ -158,7 +171,9 @@ public class MigrationListPageResponseTest : TestBase
                 {
                     ID = "id",
                     EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                    EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PlanID = "plan_id",
+                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = MigrationListResponseStatus.NotStarted,
                 },
             ],

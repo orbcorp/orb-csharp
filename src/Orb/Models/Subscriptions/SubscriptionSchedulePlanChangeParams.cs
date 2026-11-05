@@ -16595,6 +16595,19 @@ public sealed record class SubscriptionSchedulePlanChangeParamsRemovePrice : Jso
     }
 
     /// <summary>
+    /// The phase to remove this price from.
+    /// </summary>
+    public long? PlanPhaseOrder
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("plan_phase_order");
+        }
+        init { this._rawData.Set("plan_phase_order", value); }
+    }
+
+    /// <summary>
     /// The id of the price to remove on the subscription.
     /// </summary>
     public string? PriceID
@@ -16611,6 +16624,7 @@ public sealed record class SubscriptionSchedulePlanChangeParamsRemovePrice : Jso
     public override void Validate()
     {
         _ = this.ExternalPriceID;
+        _ = this.PlanPhaseOrder;
         _ = this.PriceID;
     }
 
@@ -18225,6 +18239,19 @@ public sealed record class SubscriptionSchedulePlanChangeParamsReplacePrice : Js
     }
 
     /// <summary>
+    /// The phase to replace this price in.
+    /// </summary>
+    public long? PlanPhaseOrder
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("plan_phase_order");
+        }
+        init { this._rawData.Set("plan_phase_order", value); }
+    }
+
+    /// <summary>
     /// New subscription price request body params.
     /// </summary>
     public SubscriptionSchedulePlanChangeParamsReplacePricePrice? Price
@@ -18266,6 +18293,7 @@ public sealed record class SubscriptionSchedulePlanChangeParamsReplacePrice : Js
         _ = this.MaximumAmount;
         _ = this.MetricParameterOverrides;
         _ = this.MinimumAmount;
+        _ = this.PlanPhaseOrder;
         this.Price?.Validate();
         _ = this.PriceID;
     }

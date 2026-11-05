@@ -15,18 +15,24 @@ public class MigrationRetrieveResponseTest : TestBase
         {
             ID = "id",
             EffectiveTime = UnionMember2.EndOfTerm,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PlanID = "plan_id",
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = Status.NotStarted,
         };
 
         string expectedID = "id";
         EffectiveTime expectedEffectiveTime = UnionMember2.EndOfTerm;
+        DateTimeOffset expectedEndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPlanID = "plan_id";
+        DateTimeOffset expectedStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, Status> expectedStatus = Status.NotStarted;
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedEffectiveTime, model.EffectiveTime);
+        Assert.Equal(expectedEndedAt, model.EndedAt);
         Assert.Equal(expectedPlanID, model.PlanID);
+        Assert.Equal(expectedStartedAt, model.StartedAt);
         Assert.Equal(expectedStatus, model.Status);
     }
 
@@ -37,7 +43,9 @@ public class MigrationRetrieveResponseTest : TestBase
         {
             ID = "id",
             EffectiveTime = UnionMember2.EndOfTerm,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PlanID = "plan_id",
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = Status.NotStarted,
         };
 
@@ -57,7 +65,9 @@ public class MigrationRetrieveResponseTest : TestBase
         {
             ID = "id",
             EffectiveTime = UnionMember2.EndOfTerm,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PlanID = "plan_id",
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = Status.NotStarted,
         };
 
@@ -70,12 +80,16 @@ public class MigrationRetrieveResponseTest : TestBase
 
         string expectedID = "id";
         EffectiveTime expectedEffectiveTime = UnionMember2.EndOfTerm;
+        DateTimeOffset expectedEndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPlanID = "plan_id";
+        DateTimeOffset expectedStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, Status> expectedStatus = Status.NotStarted;
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedEffectiveTime, deserialized.EffectiveTime);
+        Assert.Equal(expectedEndedAt, deserialized.EndedAt);
         Assert.Equal(expectedPlanID, deserialized.PlanID);
+        Assert.Equal(expectedStartedAt, deserialized.StartedAt);
         Assert.Equal(expectedStatus, deserialized.Status);
     }
 
@@ -86,7 +100,9 @@ public class MigrationRetrieveResponseTest : TestBase
         {
             ID = "id",
             EffectiveTime = UnionMember2.EndOfTerm,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PlanID = "plan_id",
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = Status.NotStarted,
         };
 
@@ -100,7 +116,9 @@ public class MigrationRetrieveResponseTest : TestBase
         {
             ID = "id",
             EffectiveTime = UnionMember2.EndOfTerm,
+            EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PlanID = "plan_id",
+            StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = Status.NotStarted,
         };
 

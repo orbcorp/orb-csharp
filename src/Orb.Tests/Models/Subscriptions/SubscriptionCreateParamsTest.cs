@@ -174,7 +174,12 @@ public class SubscriptionCreateParamsTest : TestBase
             RemoveAdjustments = [new("h74gfhdjvn7ujokd")],
             RemovePrices =
             [
-                new() { ExternalPriceID = "external_price_id", PriceID = "h74gfhdjvn7ujokd" },
+                new()
+                {
+                    ExternalPriceID = "external_price_id",
+                    PlanPhaseOrder = 0,
+                    PriceID = "h74gfhdjvn7ujokd",
+                },
             ],
             ReplaceAdjustments =
             [
@@ -251,6 +256,7 @@ public class SubscriptionCreateParamsTest : TestBase
                         { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     MinimumAmount = "1.23",
+                    PlanPhaseOrder = 0,
                     Price = new Subscriptions::NewSubscriptionUnitPrice()
                     {
                         Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
@@ -463,7 +469,12 @@ public class SubscriptionCreateParamsTest : TestBase
         List<Subscriptions::RemoveAdjustment> expectedRemoveAdjustments = [new("h74gfhdjvn7ujokd")];
         List<Subscriptions::RemovePrice> expectedRemovePrices =
         [
-            new() { ExternalPriceID = "external_price_id", PriceID = "h74gfhdjvn7ujokd" },
+            new()
+            {
+                ExternalPriceID = "external_price_id",
+                PlanPhaseOrder = 0,
+                PriceID = "h74gfhdjvn7ujokd",
+            },
         ];
         List<Subscriptions::ReplaceAdjustment> expectedReplaceAdjustments =
         [
@@ -540,6 +551,7 @@ public class SubscriptionCreateParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
                 MinimumAmount = "1.23",
+                PlanPhaseOrder = 0,
                 Price = new Subscriptions::NewSubscriptionUnitPrice()
                 {
                     Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
@@ -848,7 +860,12 @@ public class SubscriptionCreateParamsTest : TestBase
             RemoveAdjustments = [new("h74gfhdjvn7ujokd")],
             RemovePrices =
             [
-                new() { ExternalPriceID = "external_price_id", PriceID = "h74gfhdjvn7ujokd" },
+                new()
+                {
+                    ExternalPriceID = "external_price_id",
+                    PlanPhaseOrder = 0,
+                    PriceID = "h74gfhdjvn7ujokd",
+                },
             ],
             ReplaceAdjustments =
             [
@@ -925,6 +942,7 @@ public class SubscriptionCreateParamsTest : TestBase
                         { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     MinimumAmount = "1.23",
+                    PlanPhaseOrder = 0,
                     Price = new Subscriptions::NewSubscriptionUnitPrice()
                     {
                         Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
@@ -1147,7 +1165,12 @@ public class SubscriptionCreateParamsTest : TestBase
             RemoveAdjustments = [new("h74gfhdjvn7ujokd")],
             RemovePrices =
             [
-                new() { ExternalPriceID = "external_price_id", PriceID = "h74gfhdjvn7ujokd" },
+                new()
+                {
+                    ExternalPriceID = "external_price_id",
+                    PlanPhaseOrder = 0,
+                    PriceID = "h74gfhdjvn7ujokd",
+                },
             ],
             ReplaceAdjustments =
             [
@@ -1224,6 +1247,7 @@ public class SubscriptionCreateParamsTest : TestBase
                         { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     MinimumAmount = "1.23",
+                    PlanPhaseOrder = 0,
                     Price = new Subscriptions::NewSubscriptionUnitPrice()
                     {
                         Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
@@ -1646,7 +1670,12 @@ public class SubscriptionCreateParamsTest : TestBase
             RemoveAdjustments = [new("h74gfhdjvn7ujokd")],
             RemovePrices =
             [
-                new() { ExternalPriceID = "external_price_id", PriceID = "h74gfhdjvn7ujokd" },
+                new()
+                {
+                    ExternalPriceID = "external_price_id",
+                    PlanPhaseOrder = 0,
+                    PriceID = "h74gfhdjvn7ujokd",
+                },
             ],
             ReplaceAdjustments =
             [
@@ -1723,6 +1752,7 @@ public class SubscriptionCreateParamsTest : TestBase
                         { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                     MinimumAmount = "1.23",
+                    PlanPhaseOrder = 0,
                     Price = new Subscriptions::NewSubscriptionUnitPrice()
                     {
                         Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
@@ -20072,13 +20102,16 @@ public class RemovePriceTest : TestBase
         var model = new Subscriptions::RemovePrice
         {
             ExternalPriceID = "external_price_id",
+            PlanPhaseOrder = 0,
             PriceID = "h74gfhdjvn7ujokd",
         };
 
         string expectedExternalPriceID = "external_price_id";
+        long expectedPlanPhaseOrder = 0;
         string expectedPriceID = "h74gfhdjvn7ujokd";
 
         Assert.Equal(expectedExternalPriceID, model.ExternalPriceID);
+        Assert.Equal(expectedPlanPhaseOrder, model.PlanPhaseOrder);
         Assert.Equal(expectedPriceID, model.PriceID);
     }
 
@@ -20088,6 +20121,7 @@ public class RemovePriceTest : TestBase
         var model = new Subscriptions::RemovePrice
         {
             ExternalPriceID = "external_price_id",
+            PlanPhaseOrder = 0,
             PriceID = "h74gfhdjvn7ujokd",
         };
 
@@ -20106,6 +20140,7 @@ public class RemovePriceTest : TestBase
         var model = new Subscriptions::RemovePrice
         {
             ExternalPriceID = "external_price_id",
+            PlanPhaseOrder = 0,
             PriceID = "h74gfhdjvn7ujokd",
         };
 
@@ -20117,9 +20152,11 @@ public class RemovePriceTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedExternalPriceID = "external_price_id";
+        long expectedPlanPhaseOrder = 0;
         string expectedPriceID = "h74gfhdjvn7ujokd";
 
         Assert.Equal(expectedExternalPriceID, deserialized.ExternalPriceID);
+        Assert.Equal(expectedPlanPhaseOrder, deserialized.PlanPhaseOrder);
         Assert.Equal(expectedPriceID, deserialized.PriceID);
     }
 
@@ -20129,6 +20166,7 @@ public class RemovePriceTest : TestBase
         var model = new Subscriptions::RemovePrice
         {
             ExternalPriceID = "external_price_id",
+            PlanPhaseOrder = 0,
             PriceID = "h74gfhdjvn7ujokd",
         };
 
@@ -20142,6 +20180,8 @@ public class RemovePriceTest : TestBase
 
         Assert.Null(model.ExternalPriceID);
         Assert.False(model.RawData.ContainsKey("external_price_id"));
+        Assert.Null(model.PlanPhaseOrder);
+        Assert.False(model.RawData.ContainsKey("plan_phase_order"));
         Assert.Null(model.PriceID);
         Assert.False(model.RawData.ContainsKey("price_id"));
     }
@@ -20157,10 +20197,17 @@ public class RemovePriceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new Subscriptions::RemovePrice { ExternalPriceID = null, PriceID = null };
+        var model = new Subscriptions::RemovePrice
+        {
+            ExternalPriceID = null,
+            PlanPhaseOrder = null,
+            PriceID = null,
+        };
 
         Assert.Null(model.ExternalPriceID);
         Assert.True(model.RawData.ContainsKey("external_price_id"));
+        Assert.Null(model.PlanPhaseOrder);
+        Assert.True(model.RawData.ContainsKey("plan_phase_order"));
         Assert.Null(model.PriceID);
         Assert.True(model.RawData.ContainsKey("price_id"));
     }
@@ -20168,7 +20215,12 @@ public class RemovePriceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Subscriptions::RemovePrice { ExternalPriceID = null, PriceID = null };
+        var model = new Subscriptions::RemovePrice
+        {
+            ExternalPriceID = null,
+            PlanPhaseOrder = null,
+            PriceID = null,
+        };
 
         model.Validate();
     }
@@ -20179,6 +20231,7 @@ public class RemovePriceTest : TestBase
         var model = new Subscriptions::RemovePrice
         {
             ExternalPriceID = "external_price_id",
+            PlanPhaseOrder = 0,
             PriceID = "h74gfhdjvn7ujokd",
         };
 
@@ -22191,6 +22244,7 @@ public class ReplacePriceTest : TestBase
                 { "foo", JsonSerializer.SerializeToElement("bar") },
             },
             MinimumAmount = "1.23",
+            PlanPhaseOrder = 0,
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
                 Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
@@ -22282,6 +22336,7 @@ public class ReplacePriceTest : TestBase
             { "foo", JsonSerializer.SerializeToElement("bar") },
         };
         string expectedMinimumAmount = "1.23";
+        long expectedPlanPhaseOrder = 0;
         Subscriptions::ReplacePricePrice expectedPrice =
             new Subscriptions::NewSubscriptionUnitPrice()
             {
@@ -22349,6 +22404,7 @@ public class ReplacePriceTest : TestBase
             Assert.True(JsonElement.DeepEquals(value, model.MetricParameterOverrides[item.Key]));
         }
         Assert.Equal(expectedMinimumAmount, model.MinimumAmount);
+        Assert.Equal(expectedPlanPhaseOrder, model.PlanPhaseOrder);
         Assert.Equal(expectedPrice, model.Price);
         Assert.Equal(expectedPriceID, model.PriceID);
     }
@@ -22402,6 +22458,7 @@ public class ReplacePriceTest : TestBase
                 { "foo", JsonSerializer.SerializeToElement("bar") },
             },
             MinimumAmount = "1.23",
+            PlanPhaseOrder = 0,
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
                 Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
@@ -22507,6 +22564,7 @@ public class ReplacePriceTest : TestBase
                 { "foo", JsonSerializer.SerializeToElement("bar") },
             },
             MinimumAmount = "1.23",
+            PlanPhaseOrder = 0,
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
                 Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
@@ -22605,6 +22663,7 @@ public class ReplacePriceTest : TestBase
             { "foo", JsonSerializer.SerializeToElement("bar") },
         };
         string expectedMinimumAmount = "1.23";
+        long expectedPlanPhaseOrder = 0;
         Subscriptions::ReplacePricePrice expectedPrice =
             new Subscriptions::NewSubscriptionUnitPrice()
             {
@@ -22677,6 +22736,7 @@ public class ReplacePriceTest : TestBase
             );
         }
         Assert.Equal(expectedMinimumAmount, deserialized.MinimumAmount);
+        Assert.Equal(expectedPlanPhaseOrder, deserialized.PlanPhaseOrder);
         Assert.Equal(expectedPrice, deserialized.Price);
         Assert.Equal(expectedPriceID, deserialized.PriceID);
     }
@@ -22730,6 +22790,7 @@ public class ReplacePriceTest : TestBase
                 { "foo", JsonSerializer.SerializeToElement("bar") },
             },
             MinimumAmount = "1.23",
+            PlanPhaseOrder = 0,
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
                 Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
@@ -22799,6 +22860,8 @@ public class ReplacePriceTest : TestBase
         Assert.False(model.RawData.ContainsKey("metric_parameter_overrides"));
         Assert.Null(model.MinimumAmount);
         Assert.False(model.RawData.ContainsKey("minimum_amount"));
+        Assert.Null(model.PlanPhaseOrder);
+        Assert.False(model.RawData.ContainsKey("plan_phase_order"));
         Assert.Null(model.Price);
         Assert.False(model.RawData.ContainsKey("price"));
         Assert.Null(model.PriceID);
@@ -22827,6 +22890,7 @@ public class ReplacePriceTest : TestBase
             MaximumAmount = null,
             MetricParameterOverrides = null,
             MinimumAmount = null,
+            PlanPhaseOrder = null,
             Price = null,
             PriceID = null,
         };
@@ -22845,6 +22909,8 @@ public class ReplacePriceTest : TestBase
         Assert.True(model.RawData.ContainsKey("metric_parameter_overrides"));
         Assert.Null(model.MinimumAmount);
         Assert.True(model.RawData.ContainsKey("minimum_amount"));
+        Assert.Null(model.PlanPhaseOrder);
+        Assert.True(model.RawData.ContainsKey("plan_phase_order"));
         Assert.Null(model.Price);
         Assert.True(model.RawData.ContainsKey("price"));
         Assert.Null(model.PriceID);
@@ -22865,6 +22931,7 @@ public class ReplacePriceTest : TestBase
             MaximumAmount = null,
             MetricParameterOverrides = null,
             MinimumAmount = null,
+            PlanPhaseOrder = null,
             Price = null,
             PriceID = null,
         };
@@ -22921,6 +22988,7 @@ public class ReplacePriceTest : TestBase
                 { "foo", JsonSerializer.SerializeToElement("bar") },
             },
             MinimumAmount = "1.23",
+            PlanPhaseOrder = 0,
             Price = new Subscriptions::NewSubscriptionUnitPrice()
             {
                 Cadence = Subscriptions::NewSubscriptionUnitPriceCadence.OneTime,
