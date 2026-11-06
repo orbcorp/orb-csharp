@@ -10,7 +10,7 @@ namespace Orb.Models.CreditBlocks;
 
 /// <summary>
 /// This endpoint returns a credit block identified by its block_id. A deleted credit
-/// block is returned with a `status` of `void` and a `balance` of 0.
+/// block is returned with a `status` of `deleted` and a `balance` of 0.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

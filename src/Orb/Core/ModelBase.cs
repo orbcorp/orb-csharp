@@ -465,6 +465,11 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, EventOutputCompositePriceFilterField>(),
             new ApiEnumConverter<string, EventOutputCompositePriceFilterOperator>(),
             new ApiEnumConverter<string, EventOutputPriceType>(),
+            new ApiEnumConverter<string, UnitWithMultiplierBillingMode>(),
+            new ApiEnumConverter<string, UnitWithMultiplierCadence>(),
+            new ApiEnumConverter<string, UnitWithMultiplierCompositePriceFilterField>(),
+            new ApiEnumConverter<string, UnitWithMultiplierCompositePriceFilterOperator>(),
+            new ApiEnumConverter<string, UnitWithMultiplierPriceType>(),
             new ApiEnumConverter<string, TaxReason>(),
             new ApiEnumConverter<string, TierSubLineItemType>(),
             new ApiEnumConverter<string, ConversionRateType>(),
@@ -1178,6 +1183,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Beta::MeteredAllowanceCadence>(),
             new ApiEnumConverter<string, Beta::PercentCadence>(),
             new ApiEnumConverter<string, Beta::EventOutputCadence>(),
+            new ApiEnumConverter<string, Beta::UnitWithMultiplierCadence>(),
             new ApiEnumConverter<
                 bool,
                 Beta::ReplaceAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
@@ -1219,6 +1225,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Beta::ReplacePricePriceMeteredAllowanceCadence>(),
             new ApiEnumConverter<string, Beta::ReplacePricePricePercentCadence>(),
             new ApiEnumConverter<string, Beta::ReplacePricePriceEventOutputCadence>(),
+            new ApiEnumConverter<string, Beta::ReplacePricePriceUnitWithMultiplierCadence>(),
             new ApiEnumConverter<bool, ExternalPlanID::AppliesToAll>(),
             new ApiEnumConverter<string, ExternalPlanID::Field>(),
             new ApiEnumConverter<string, ExternalPlanID::Operator>(),
@@ -1236,6 +1243,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, ExternalPlanID::MeteredAllowanceCadence>(),
             new ApiEnumConverter<string, ExternalPlanID::PercentCadence>(),
             new ApiEnumConverter<string, ExternalPlanID::EventOutputCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::UnitWithMultiplierCadence>(),
             new ApiEnumConverter<
                 bool,
                 ExternalPlanID::ReplaceAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
@@ -1295,6 +1303,10 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<string, ExternalPlanID::ReplacePricePricePercentCadence>(),
             new ApiEnumConverter<string, ExternalPlanID::ReplacePricePriceEventOutputCadence>(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePricePriceUnitWithMultiplierCadence
+            >(),
             new ApiEnumConverter<string, CreditNotes::Reason>(),
             new ApiEnumConverter<string, Customers::AccountingProviderConfigProviderType>(),
             new ApiEnumConverter<string, Customers::CustomerPaymentProvider>(),
@@ -1478,6 +1490,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Plans::MeteredAllowanceCadence>(),
             new ApiEnumConverter<string, Plans::PercentCadence>(),
             new ApiEnumConverter<string, Plans::EventOutputCadence>(),
+            new ApiEnumConverter<string, Plans::UnitWithMultiplierCadence>(),
             new ApiEnumConverter<bool, Plans::AppliesToAll>(),
             new ApiEnumConverter<string, Plans::Field>(),
             new ApiEnumConverter<string, Plans::Operator>(),
@@ -1507,6 +1520,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Prices::MeteredAllowanceCadence>(),
             new ApiEnumConverter<string, Prices::PercentCadence>(),
             new ApiEnumConverter<string, Prices::EventOutputCadence>(),
+            new ApiEnumConverter<string, Prices::UnitWithMultiplierCadence>(),
             new ApiEnumConverter<string, Prices::PriceBulkWithFiltersCadence>(),
             new ApiEnumConverter<string, Prices::PriceGroupedTieredMatrixCadence>(),
             new ApiEnumConverter<string, Prices::PriceTieredMatrixWithAllocationCadence>(),
@@ -1517,6 +1531,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Prices::PriceMeteredAllowanceCadence>(),
             new ApiEnumConverter<string, Prices::PricePercentCadence>(),
             new ApiEnumConverter<string, Prices::PriceEventOutputCadence>(),
+            new ApiEnumConverter<string, Prices::PriceUnitWithMultiplierCadence>(),
             new ApiEnumConverter<
                 string,
                 Prices::PriceEvaluatePreviewEventsParamsPriceEvaluationPriceBulkWithFiltersCadence
@@ -1556,6 +1571,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<
                 string,
                 Prices::PriceEvaluatePreviewEventsParamsPriceEvaluationPriceEventOutputCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                Prices::PriceEvaluatePreviewEventsParamsPriceEvaluationPriceUnitWithMultiplierCadence
             >(),
             new ApiEnumConverter<string, Subscriptions::DiscountType>(),
             new ApiEnumConverter<string, Subscriptions::NewSubscriptionBulkPriceCadence>(),
@@ -1743,6 +1762,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Subscriptions::MeteredAllowanceCadence>(),
             new ApiEnumConverter<string, Subscriptions::PercentCadence>(),
             new ApiEnumConverter<string, Subscriptions::EventOutputCadence>(),
+            new ApiEnumConverter<string, Subscriptions::UnitWithMultiplierCadence>(),
             new ApiEnumConverter<string, Subscriptions::ExternalMarketplace>(),
             new ApiEnumConverter<
                 bool,
@@ -1792,6 +1812,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Subscriptions::ReplacePricePriceMeteredAllowanceCadence>(),
             new ApiEnumConverter<string, Subscriptions::ReplacePricePricePercentCadence>(),
             new ApiEnumConverter<string, Subscriptions::ReplacePricePriceEventOutputCadence>(),
+            new ApiEnumConverter<
+                string,
+                Subscriptions::ReplacePricePriceUnitWithMultiplierCadence
+            >(),
             new ApiEnumConverter<string, Subscriptions::Status>(),
             new ApiEnumConverter<string, Subscriptions::CancelOption>(),
             new ApiEnumConverter<string, Subscriptions::ViewMode>(),
@@ -1820,6 +1844,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Subscriptions::PriceModelMeteredAllowanceCadence>(),
             new ApiEnumConverter<string, Subscriptions::PriceModelPercentCadence>(),
             new ApiEnumConverter<string, Subscriptions::PriceModelEventOutputCadence>(),
+            new ApiEnumConverter<string, Subscriptions::PriceModelUnitWithMultiplierCadence>(),
             new ApiEnumConverter<
                 bool,
                 Subscriptions::SubscriptionPriceIntervalsParamsAddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
@@ -1901,6 +1926,10 @@ public abstract record class ModelBase
                 string,
                 Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence
             >(),
+            new ApiEnumConverter<
+                string,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence
+            >(),
             new ApiEnumConverter<string, Subscriptions::BillingCycleAlignment>(),
             new ApiEnumConverter<
                 bool,
@@ -1961,6 +1990,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<
                 string,
                 Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence
             >(),
             new ApiEnumConverter<
                 string,

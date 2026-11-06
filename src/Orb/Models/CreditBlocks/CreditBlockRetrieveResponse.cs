@@ -136,7 +136,7 @@ public sealed record class CreditBlockRetrieveResponse : JsonModel
     }
 
     /// <summary>
-    /// `void` means the credit block was deleted. A voided block's `balance` is
+    /// A deleted credit block keeps its historical fields, and its `balance` is
     /// always 0.
     /// </summary>
     public required ApiEnum<string, Status> Status
@@ -478,14 +478,14 @@ sealed class OperatorConverter : JsonConverter<Operator>
 }
 
 /// <summary>
-/// `void` means the credit block was deleted. A voided block's `balance` is always 0.
+/// A deleted credit block keeps its historical fields, and its `balance` is always 0.
 /// </summary>
 [JsonConverter(typeof(StatusConverter))]
 public enum Status
 {
     Active,
     PendingPayment,
-    Void,
+    Deleted,
 }
 
 sealed class StatusConverter : JsonConverter<Status>
@@ -500,7 +500,7 @@ sealed class StatusConverter : JsonConverter<Status>
         {
             "active" => Status.Active,
             "pending_payment" => Status.PendingPayment,
-            "void" => Status.Void,
+            "deleted" => Status.Deleted,
             _ => (Status)(-1),
         };
     }
@@ -513,7 +513,7 @@ sealed class StatusConverter : JsonConverter<Status>
             {
                 Status.Active => "active",
                 Status.PendingPayment => "pending_payment",
-                Status.Void => "void",
+                Status.Deleted => "deleted",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

@@ -568,7 +568,7 @@ public sealed record class CreditBlockAccountingSyncSucceededWebhookEventBlock :
     }
 
     /// <summary>
-    /// `void` means the credit block was deleted. A voided block's `balance` is
+    /// A deleted credit block keeps its historical fields, and its `balance` is
     /// always 0.
     /// </summary>
     public required ApiEnum<
@@ -980,14 +980,14 @@ sealed class CreditBlockAccountingSyncSucceededWebhookEventBlockFilterOperatorCo
 }
 
 /// <summary>
-/// `void` means the credit block was deleted. A voided block's `balance` is always 0.
+/// A deleted credit block keeps its historical fields, and its `balance` is always 0.
 /// </summary>
 [JsonConverter(typeof(CreditBlockAccountingSyncSucceededWebhookEventBlockStatusConverter))]
 public enum CreditBlockAccountingSyncSucceededWebhookEventBlockStatus
 {
     Active,
     PendingPayment,
-    Void,
+    Deleted,
 }
 
 sealed class CreditBlockAccountingSyncSucceededWebhookEventBlockStatusConverter
@@ -1004,7 +1004,7 @@ sealed class CreditBlockAccountingSyncSucceededWebhookEventBlockStatusConverter
             "active" => CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Active,
             "pending_payment" =>
                 CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.PendingPayment,
-            "void" => CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Void,
+            "deleted" => CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Deleted,
             _ => (CreditBlockAccountingSyncSucceededWebhookEventBlockStatus)(-1),
         };
     }
@@ -1022,7 +1022,7 @@ sealed class CreditBlockAccountingSyncSucceededWebhookEventBlockStatusConverter
                 CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Active => "active",
                 CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.PendingPayment =>
                     "pending_payment",
-                CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Void => "void",
+                CreditBlockAccountingSyncSucceededWebhookEventBlockStatus.Deleted => "deleted",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

@@ -448,7 +448,7 @@ public sealed record class CustomerCreditLedgerIncrementedWebhookEventProperties
     }
 
     /// <summary>
-    /// `void` means the credit block was deleted. A voided block's `balance` is
+    /// A deleted credit block keeps its historical fields, and its `balance` is
     /// always 0.
     /// </summary>
     public required ApiEnum<
@@ -877,14 +877,14 @@ sealed class CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockFilterOpe
 }
 
 /// <summary>
-/// `void` means the credit block was deleted. A voided block's `balance` is always 0.
+/// A deleted credit block keeps its historical fields, and its `balance` is always 0.
 /// </summary>
 [JsonConverter(typeof(CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatusConverter))]
 public enum CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus
 {
     Active,
     PendingPayment,
-    Void,
+    Deleted,
 }
 
 sealed class CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatusConverter
@@ -901,7 +901,7 @@ sealed class CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatusCon
             "active" => CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Active,
             "pending_payment" =>
                 CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.PendingPayment,
-            "void" => CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Void,
+            "deleted" => CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Deleted,
             _ => (CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus)(-1),
         };
     }
@@ -919,7 +919,8 @@ sealed class CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatusCon
                 CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Active => "active",
                 CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.PendingPayment =>
                     "pending_payment",
-                CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Void => "void",
+                CustomerCreditLedgerIncrementedWebhookEventPropertiesBlockStatus.Deleted =>
+                    "deleted",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

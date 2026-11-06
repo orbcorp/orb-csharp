@@ -31,7 +31,7 @@ public interface ICreditBlockService
 
     /// <summary>
     /// This endpoint returns a credit block identified by its block_id. A deleted
-    /// credit block is returned with a `status` of `void` and a `balance` of 0.
+    /// credit block is returned with a `status` of `deleted` and a `balance` of 0.
     /// </summary>
     Task<CreditBlockRetrieveResponse> Retrieve(
         CreditBlockRetrieveParams parameters,

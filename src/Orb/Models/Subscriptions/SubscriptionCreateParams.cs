@@ -2399,7 +2399,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.ItemID,
                 newSubscriptionMinimumComposite: (x) => x.ItemID,
                 percent: (x) => x.ItemID,
-                eventOutput: (x) => x.ItemID
+                eventOutput: (x) => x.ItemID,
+                unitWithMultiplier: (x) => x.ItemID
             );
         }
     }
@@ -2444,7 +2445,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.Name,
                 newSubscriptionMinimumComposite: (x) => x.Name,
                 percent: (x) => x.Name,
-                eventOutput: (x) => x.Name
+                eventOutput: (x) => x.Name,
+                unitWithMultiplier: (x) => x.Name
             );
         }
     }
@@ -2489,7 +2491,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.BillableMetricID,
                 newSubscriptionMinimumComposite: (x) => x.BillableMetricID,
                 percent: (x) => x.BillableMetricID,
-                eventOutput: (x) => x.BillableMetricID
+                eventOutput: (x) => x.BillableMetricID,
+                unitWithMultiplier: (x) => x.BillableMetricID
             );
         }
     }
@@ -2534,7 +2537,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.BilledInAdvance,
                 newSubscriptionMinimumComposite: (x) => x.BilledInAdvance,
                 percent: (x) => x.BilledInAdvance,
-                eventOutput: (x) => x.BilledInAdvance
+                eventOutput: (x) => x.BilledInAdvance,
+                unitWithMultiplier: (x) => x.BilledInAdvance
             );
         }
     }
@@ -2579,7 +2583,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.BillingCycleConfiguration,
                 newSubscriptionMinimumComposite: (x) => x.BillingCycleConfiguration,
                 percent: (x) => x.BillingCycleConfiguration,
-                eventOutput: (x) => x.BillingCycleConfiguration
+                eventOutput: (x) => x.BillingCycleConfiguration,
+                unitWithMultiplier: (x) => x.BillingCycleConfiguration
             );
         }
     }
@@ -2624,7 +2629,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.ConversionRate,
                 newSubscriptionMinimumComposite: (x) => x.ConversionRate,
                 percent: (x) => x.ConversionRate,
-                eventOutput: (x) => x.ConversionRate
+                eventOutput: (x) => x.ConversionRate,
+                unitWithMultiplier: (x) => x.ConversionRate
             );
         }
     }
@@ -2669,7 +2675,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.Currency,
                 newSubscriptionMinimumComposite: (x) => x.Currency,
                 percent: (x) => x.Currency,
-                eventOutput: (x) => x.Currency
+                eventOutput: (x) => x.Currency,
+                unitWithMultiplier: (x) => x.Currency
             );
         }
     }
@@ -2716,7 +2723,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.DimensionalPriceConfiguration,
                 newSubscriptionMinimumComposite: (x) => x.DimensionalPriceConfiguration,
                 percent: (x) => x.DimensionalPriceConfiguration,
-                eventOutput: (x) => x.DimensionalPriceConfiguration
+                eventOutput: (x) => x.DimensionalPriceConfiguration,
+                unitWithMultiplier: (x) => x.DimensionalPriceConfiguration
             );
         }
     }
@@ -2761,7 +2769,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.ExternalPriceID,
                 newSubscriptionMinimumComposite: (x) => x.ExternalPriceID,
                 percent: (x) => x.ExternalPriceID,
-                eventOutput: (x) => x.ExternalPriceID
+                eventOutput: (x) => x.ExternalPriceID,
+                unitWithMultiplier: (x) => x.ExternalPriceID
             );
         }
     }
@@ -2806,7 +2815,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.FixedPriceQuantity,
                 newSubscriptionMinimumComposite: (x) => x.FixedPriceQuantity,
                 percent: (x) => x.FixedPriceQuantity,
-                eventOutput: (x) => x.FixedPriceQuantity
+                eventOutput: (x) => x.FixedPriceQuantity,
+                unitWithMultiplier: (x) => x.FixedPriceQuantity
             );
         }
     }
@@ -2851,7 +2861,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.InvoiceGroupingKey,
                 newSubscriptionMinimumComposite: (x) => x.InvoiceGroupingKey,
                 percent: (x) => x.InvoiceGroupingKey,
-                eventOutput: (x) => x.InvoiceGroupingKey
+                eventOutput: (x) => x.InvoiceGroupingKey,
+                unitWithMultiplier: (x) => x.InvoiceGroupingKey
             );
         }
     }
@@ -2897,7 +2908,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.InvoicingCycleConfiguration,
                 newSubscriptionMinimumComposite: (x) => x.InvoicingCycleConfiguration,
                 percent: (x) => x.InvoicingCycleConfiguration,
-                eventOutput: (x) => x.InvoicingCycleConfiguration
+                eventOutput: (x) => x.InvoicingCycleConfiguration,
+                unitWithMultiplier: (x) => x.InvoicingCycleConfiguration
             );
         }
     }
@@ -2942,7 +2954,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.LicenseTypeID,
                 newSubscriptionMinimumComposite: (x) => x.LicenseTypeID,
                 percent: (x) => x.LicenseTypeID,
-                eventOutput: (x) => x.LicenseTypeID
+                eventOutput: (x) => x.LicenseTypeID,
+                unitWithMultiplier: (x) => x.LicenseTypeID
             );
         }
     }
@@ -2987,7 +3000,8 @@ public record class Price : ModelBase
                 meteredAllowance: (x) => x.ReferenceID,
                 newSubscriptionMinimumComposite: (x) => x.ReferenceID,
                 percent: (x) => x.ReferenceID,
-                eventOutput: (x) => x.ReferenceID
+                eventOutput: (x) => x.ReferenceID,
+                unitWithMultiplier: (x) => x.ReferenceID
             );
         }
     }
@@ -3209,6 +3223,12 @@ public record class Price : ModelBase
     }
 
     public Price(EventOutput value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Price(UnitWithMultiplier value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -4030,6 +4050,27 @@ public record class Price : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="UnitWithMultiplier"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickUnitWithMultiplier(out var value)) {
+    ///     // `value` is of type `UnitWithMultiplier`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickUnitWithMultiplier([NotNullWhen(true)] out UnitWithMultiplier? value)
+    {
+        value = this.Value as UnitWithMultiplier;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -4078,7 +4119,8 @@ public record class Price : ModelBase
     ///     (MeteredAllowance value) =&gt; {...},
     ///     (NewSubscriptionMinimumCompositePrice value) =&gt; {...},
     ///     (Percent value) =&gt; {...},
-    ///     (EventOutput value) =&gt; {...}
+    ///     (EventOutput value) =&gt; {...},
+    ///     (UnitWithMultiplier value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -4119,7 +4161,8 @@ public record class Price : ModelBase
         System::Action<MeteredAllowance> meteredAllowance,
         System::Action<NewSubscriptionMinimumCompositePrice> newSubscriptionMinimumComposite,
         System::Action<Percent> percent,
-        System::Action<EventOutput> eventOutput
+        System::Action<EventOutput> eventOutput,
+        System::Action<UnitWithMultiplier> unitWithMultiplier
     )
     {
         switch (this.Value)
@@ -4232,6 +4275,9 @@ public record class Price : ModelBase
             case EventOutput value:
                 eventOutput(value);
                 break;
+            case UnitWithMultiplier value:
+                unitWithMultiplier(value);
+                break;
             default:
                 throw new OrbInvalidDataException("Data did not match any variant of Price");
         }
@@ -4287,7 +4333,8 @@ public record class Price : ModelBase
     ///     (MeteredAllowance value) =&gt; {...},
     ///     (NewSubscriptionMinimumCompositePrice value) =&gt; {...},
     ///     (Percent value) =&gt; {...},
-    ///     (EventOutput value) =&gt; {...}
+    ///     (EventOutput value) =&gt; {...},
+    ///     (UnitWithMultiplier value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -4364,7 +4411,8 @@ public record class Price : ModelBase
         System::Func<MeteredAllowance, T> meteredAllowance,
         System::Func<NewSubscriptionMinimumCompositePrice, T> newSubscriptionMinimumComposite,
         System::Func<Percent, T> percent,
-        System::Func<EventOutput, T> eventOutput
+        System::Func<EventOutput, T> eventOutput,
+        System::Func<UnitWithMultiplier, T> unitWithMultiplier
     )
     {
         return this.Value switch
@@ -4424,6 +4472,7 @@ public record class Price : ModelBase
             NewSubscriptionMinimumCompositePrice value => newSubscriptionMinimumComposite(value),
             Percent value => percent(value),
             EventOutput value => eventOutput(value),
+            UnitWithMultiplier value => unitWithMultiplier(value),
             _ => throw new OrbInvalidDataException("Data did not match any variant of Price"),
         };
     }
@@ -4518,6 +4567,8 @@ public record class Price : ModelBase
 
     public static implicit operator Price(EventOutput value) => new(value);
 
+    public static implicit operator Price(UnitWithMultiplier value) => new(value);
+
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -4579,7 +4630,8 @@ public record class Price : ModelBase
             (meteredAllowance) => meteredAllowance.Validate(),
             (newSubscriptionMinimumComposite) => newSubscriptionMinimumComposite.Validate(),
             (percent) => percent.Validate(),
-            (eventOutput) => eventOutput.Validate()
+            (eventOutput) => eventOutput.Validate(),
+            (unitWithMultiplier) => unitWithMultiplier.Validate()
         );
     }
 
@@ -4639,6 +4691,7 @@ public record class Price : ModelBase
             NewSubscriptionMinimumCompositePrice _ => 33,
             Percent _ => 34,
             EventOutput _ => 35,
+            UnitWithMultiplier _ => 36,
             _ => -1,
         };
     }
@@ -5387,6 +5440,26 @@ sealed class PriceConverter : JsonConverter<Price?>
                 try
                 {
                     var deserialized = JsonSerializer.Deserialize<EventOutput>(element, options);
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "unit_with_multiplier":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<UnitWithMultiplier>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -15184,6 +15257,822 @@ sealed class EventOutputConversionRateConfigConverter
     }
 }
 
+[JsonConverter(typeof(JsonModelConverter<UnitWithMultiplier, UnitWithMultiplierFromRaw>))]
+public sealed record class UnitWithMultiplier : JsonModel
+{
+    /// <summary>
+    /// The cadence to bill for this price on.
+    /// </summary>
+    public required ApiEnum<string, UnitWithMultiplierCadence> Cadence
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, UnitWithMultiplierCadence>>(
+                "cadence"
+            );
+        }
+        init { this._rawData.Set("cadence", value); }
+    }
+
+    /// <summary>
+    /// The id of the item the price will be associated with.
+    /// </summary>
+    public required string ItemID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("item_id");
+        }
+        init { this._rawData.Set("item_id", value); }
+    }
+
+    /// <summary>
+    /// The pricing model type
+    /// </summary>
+    public JsonElement ModelType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("model_type");
+        }
+        init { this._rawData.Set("model_type", value); }
+    }
+
+    /// <summary>
+    /// The name of the price.
+    /// </summary>
+    public required string Name
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("name");
+        }
+        init { this._rawData.Set("name", value); }
+    }
+
+    /// <summary>
+    /// Configuration for unit_with_multiplier pricing
+    /// </summary>
+    public required UnitWithMultiplierConfig UnitWithMultiplierConfig
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<UnitWithMultiplierConfig>(
+                "unit_with_multiplier_config"
+            );
+        }
+        init { this._rawData.Set("unit_with_multiplier_config", value); }
+    }
+
+    /// <summary>
+    /// The id of the billable metric for the price. Only needed if the price is usage-based.
+    /// </summary>
+    public string? BillableMetricID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billable_metric_id");
+        }
+        init { this._rawData.Set("billable_metric_id", value); }
+    }
+
+    /// <summary>
+    /// If the Price represents a fixed cost, the price will be billed in-advance
+    /// if this is true, and in-arrears if this is false.
+    /// </summary>
+    public bool? BilledInAdvance
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("billed_in_advance");
+        }
+        init { this._rawData.Set("billed_in_advance", value); }
+    }
+
+    /// <summary>
+    /// For custom cadence: specifies the duration of the billing period in days
+    /// or months.
+    /// </summary>
+    public NewBillingCycleConfiguration? BillingCycleConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewBillingCycleConfiguration>(
+                "billing_cycle_configuration"
+            );
+        }
+        init { this._rawData.Set("billing_cycle_configuration", value); }
+    }
+
+    /// <summary>
+    /// The per unit conversion rate of the price currency to the invoicing currency.
+    /// </summary>
+    public double? ConversionRate
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("conversion_rate");
+        }
+        init { this._rawData.Set("conversion_rate", value); }
+    }
+
+    /// <summary>
+    /// The configuration for the rate of the price currency to the invoicing currency.
+    /// </summary>
+    public UnitWithMultiplierConversionRateConfig? ConversionRateConfig
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<UnitWithMultiplierConversionRateConfig>(
+                "conversion_rate_config"
+            );
+        }
+        init { this._rawData.Set("conversion_rate_config", value); }
+    }
+
+    /// <summary>
+    /// An ISO 4217 currency string, or custom pricing unit identifier, in which
+    /// this price is billed.
+    /// </summary>
+    public string? Currency
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("currency");
+        }
+        init { this._rawData.Set("currency", value); }
+    }
+
+    /// <summary>
+    /// For dimensional price: specifies a price group and dimension values
+    /// </summary>
+    public NewDimensionalPriceConfiguration? DimensionalPriceConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewDimensionalPriceConfiguration>(
+                "dimensional_price_configuration"
+            );
+        }
+        init { this._rawData.Set("dimensional_price_configuration", value); }
+    }
+
+    /// <summary>
+    /// An alias for the price.
+    /// </summary>
+    public string? ExternalPriceID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("external_price_id");
+        }
+        init { this._rawData.Set("external_price_id", value); }
+    }
+
+    /// <summary>
+    /// If the Price represents a fixed cost, this represents the quantity of units applied.
+    /// </summary>
+    public double? FixedPriceQuantity
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("fixed_price_quantity");
+        }
+        init { this._rawData.Set("fixed_price_quantity", value); }
+    }
+
+    /// <summary>
+    /// The property used to group this price on an invoice
+    /// </summary>
+    public string? InvoiceGroupingKey
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("invoice_grouping_key");
+        }
+        init { this._rawData.Set("invoice_grouping_key", value); }
+    }
+
+    /// <summary>
+    /// Within each billing cycle, specifies the cadence at which invoices are produced.
+    /// If unspecified, a single invoice is produced per billing cycle.
+    /// </summary>
+    public NewBillingCycleConfiguration? InvoicingCycleConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewBillingCycleConfiguration>(
+                "invoicing_cycle_configuration"
+            );
+        }
+        init { this._rawData.Set("invoicing_cycle_configuration", value); }
+    }
+
+    /// <summary>
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
+    /// </summary>
+    public string? LicenseTypeID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("license_type_id");
+        }
+        init { this._rawData.Set("license_type_id", value); }
+    }
+
+    /// <summary>
+    /// User-specified key/value pairs for the resource. Individual keys can be removed
+    /// by setting the value to `null`, and the entire metadata mapping can be cleared
+    /// by setting `metadata` to `null`.
+    /// </summary>
+    public IReadOnlyDictionary<string, string?>? Metadata
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FrozenDictionary<string, string?>>("metadata");
+        }
+        init
+        {
+            this._rawData.Set<FrozenDictionary<string, string?>?>(
+                "metadata",
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// A transient ID that can be used to reference this price when adding adjustments
+    /// in the same API call.
+    /// </summary>
+    public string? ReferenceID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("reference_id");
+        }
+        init { this._rawData.Set("reference_id", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        this.Cadence.Validate();
+        _ = this.ItemID;
+        if (
+            !JsonElement.DeepEquals(
+                this.ModelType,
+                JsonSerializer.SerializeToElement("unit_with_multiplier")
+            )
+        )
+        {
+            throw new OrbInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.Name;
+        this.UnitWithMultiplierConfig.Validate();
+        _ = this.BillableMetricID;
+        _ = this.BilledInAdvance;
+        this.BillingCycleConfiguration?.Validate();
+        _ = this.ConversionRate;
+        this.ConversionRateConfig?.Validate();
+        _ = this.Currency;
+        this.DimensionalPriceConfiguration?.Validate();
+        _ = this.ExternalPriceID;
+        _ = this.FixedPriceQuantity;
+        _ = this.InvoiceGroupingKey;
+        this.InvoicingCycleConfiguration?.Validate();
+        _ = this.LicenseTypeID;
+        _ = this.Metadata;
+        _ = this.ReferenceID;
+    }
+
+    public UnitWithMultiplier()
+    {
+        this.ModelType = JsonSerializer.SerializeToElement("unit_with_multiplier");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public UnitWithMultiplier(UnitWithMultiplier unitWithMultiplier)
+        : base(unitWithMultiplier) { }
+#pragma warning restore CS8618
+
+    public UnitWithMultiplier(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.ModelType = JsonSerializer.SerializeToElement("unit_with_multiplier");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    UnitWithMultiplier(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="UnitWithMultiplierFromRaw.FromRawUnchecked"/>
+    public static UnitWithMultiplier FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class UnitWithMultiplierFromRaw : IFromRawJson<UnitWithMultiplier>
+{
+    /// <inheritdoc/>
+    public UnitWithMultiplier FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        UnitWithMultiplier.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The cadence to bill for this price on.
+/// </summary>
+[JsonConverter(typeof(UnitWithMultiplierCadenceConverter))]
+public enum UnitWithMultiplierCadence
+{
+    OneTime,
+    Monthly,
+    Quarterly,
+    SemiAnnual,
+    Annual,
+    Custom,
+}
+
+sealed class UnitWithMultiplierCadenceConverter : JsonConverter<UnitWithMultiplierCadence>
+{
+    public override UnitWithMultiplierCadence Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "one_time" => UnitWithMultiplierCadence.OneTime,
+            "monthly" => UnitWithMultiplierCadence.Monthly,
+            "quarterly" => UnitWithMultiplierCadence.Quarterly,
+            "semi_annual" => UnitWithMultiplierCadence.SemiAnnual,
+            "annual" => UnitWithMultiplierCadence.Annual,
+            "custom" => UnitWithMultiplierCadence.Custom,
+            _ => (UnitWithMultiplierCadence)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        UnitWithMultiplierCadence value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                UnitWithMultiplierCadence.OneTime => "one_time",
+                UnitWithMultiplierCadence.Monthly => "monthly",
+                UnitWithMultiplierCadence.Quarterly => "quarterly",
+                UnitWithMultiplierCadence.SemiAnnual => "semi_annual",
+                UnitWithMultiplierCadence.Annual => "annual",
+                UnitWithMultiplierCadence.Custom => "custom",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// Configuration for unit_with_multiplier pricing
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<UnitWithMultiplierConfig, UnitWithMultiplierConfigFromRaw>)
+)]
+public sealed record class UnitWithMultiplierConfig : JsonModel
+{
+    /// <summary>
+    /// Sub-line label for list-price events that don't set display_name_key. Unlabeled
+    /// events with another multiplier are labeled by their multiplier (e.g. '0.8× rate').
+    /// </summary>
+    public required string DefaultDisplayName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("default_display_name");
+        }
+        init { this._rawData.Set("default_display_name", value); }
+    }
+
+    /// <summary>
+    /// Event property holding the sub-line label for the event's rate (e.g. 'Off-peak').
+    /// </summary>
+    public required string DisplayNameKey
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("display_name_key");
+        }
+        init { this._rawData.Set("display_name_key", value); }
+    }
+
+    /// <summary>
+    /// Event property holding the multiplier applied to unit_amount (e.g. 0.8 for
+    /// a 20% discount). Events without a number between 0 and 1000 with at most 12
+    /// decimal places are charged at unit_amount.
+    /// </summary>
+    public required string MultiplierKey
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("multiplier_key");
+        }
+        init { this._rawData.Set("multiplier_key", value); }
+    }
+
+    /// <summary>
+    /// List price per unit, before the event's multiplier is applied.
+    /// </summary>
+    public required string UnitAmount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("unit_amount");
+        }
+        init { this._rawData.Set("unit_amount", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.DefaultDisplayName;
+        _ = this.DisplayNameKey;
+        _ = this.MultiplierKey;
+        _ = this.UnitAmount;
+    }
+
+    public UnitWithMultiplierConfig() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public UnitWithMultiplierConfig(UnitWithMultiplierConfig unitWithMultiplierConfig)
+        : base(unitWithMultiplierConfig) { }
+#pragma warning restore CS8618
+
+    public UnitWithMultiplierConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    UnitWithMultiplierConfig(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="UnitWithMultiplierConfigFromRaw.FromRawUnchecked"/>
+    public static UnitWithMultiplierConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class UnitWithMultiplierConfigFromRaw : IFromRawJson<UnitWithMultiplierConfig>
+{
+    /// <inheritdoc/>
+    public UnitWithMultiplierConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => UnitWithMultiplierConfig.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(UnitWithMultiplierConversionRateConfigConverter))]
+public record class UnitWithMultiplierConversionRateConfig : ModelBase
+{
+    public object? Value { get; } = null;
+
+    JsonElement? _element = null;
+
+    public JsonElement Json
+    {
+        get
+        {
+            return this._element ??= JsonSerializer.SerializeToElement(
+                this.Value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public UnitWithMultiplierConversionRateConfig(
+        SharedUnitConversionRateConfig value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public UnitWithMultiplierConversionRateConfig(
+        SharedTieredConversionRateConfig value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public UnitWithMultiplierConversionRateConfig(JsonElement element)
+    {
+        this._element = element;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="SharedUnitConversionRateConfig"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickUnit(out var value)) {
+    ///     // `value` is of type `SharedUnitConversionRateConfig`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickUnit([NotNullWhen(true)] out SharedUnitConversionRateConfig? value)
+    {
+        value = this.Value as SharedUnitConversionRateConfig;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="SharedTieredConversionRateConfig"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickTiered(out var value)) {
+    ///     // `value` is of type `SharedTieredConversionRateConfig`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickTiered([NotNullWhen(true)] out SharedTieredConversionRateConfig? value)
+    {
+        value = this.Value as SharedTieredConversionRateConfig;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
+    /// if you need your function parameters to return something.</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// instance.Switch(
+    ///     (SharedUnitConversionRateConfig value) =&gt; {...},
+    ///     (SharedTieredConversionRateConfig value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public void Switch(
+        System::Action<SharedUnitConversionRateConfig> unit,
+        System::Action<SharedTieredConversionRateConfig> tiered
+    )
+    {
+        switch (this.Value)
+        {
+            case SharedUnitConversionRateConfig value:
+                unit(value);
+                break;
+            case SharedTieredConversionRateConfig value:
+                tiered(value);
+                break;
+            default:
+                throw new OrbInvalidDataException(
+                    "Data did not match any variant of UnitWithMultiplierConversionRateConfig"
+                );
+        }
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with and
+    /// returns its result.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
+    /// if you don't need your function parameters to return a value.</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// var result = instance.Match(
+    ///     (SharedUnitConversionRateConfig value) =&gt; {...},
+    ///     (SharedTieredConversionRateConfig value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public T Match<T>(
+        System::Func<SharedUnitConversionRateConfig, T> unit,
+        System::Func<SharedTieredConversionRateConfig, T> tiered
+    )
+    {
+        return this.Value switch
+        {
+            SharedUnitConversionRateConfig value => unit(value),
+            SharedTieredConversionRateConfig value => tiered(value),
+            _ => throw new OrbInvalidDataException(
+                "Data did not match any variant of UnitWithMultiplierConversionRateConfig"
+            ),
+        };
+    }
+
+    public static implicit operator UnitWithMultiplierConversionRateConfig(
+        SharedUnitConversionRateConfig value
+    ) => new(value);
+
+    public static implicit operator UnitWithMultiplierConversionRateConfig(
+        SharedTieredConversionRateConfig value
+    ) => new(value);
+
+    /// <summary>
+    /// Validates that the instance was constructed with a known variant and that this variant is valid
+    /// (based on its own <c>Validate</c> method).
+    ///
+    /// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance does not pass validation.
+    /// </exception>
+    /// </summary>
+    public override void Validate()
+    {
+        if (this.Value == null)
+        {
+            throw new OrbInvalidDataException(
+                "Data did not match any variant of UnitWithMultiplierConversionRateConfig"
+            );
+        }
+        this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
+    }
+
+    public virtual bool Equals(UnitWithMultiplierConversionRateConfig? other) =>
+        other != null
+        && this.VariantIndex() == other.VariantIndex()
+        && JsonElement.DeepEquals(this.Json, other.Json);
+
+    public override int GetHashCode()
+    {
+        return 0;
+    }
+
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(this.Json),
+            ModelBase.ToStringSerializerOptions
+        );
+
+    int VariantIndex()
+    {
+        return this.Value switch
+        {
+            SharedUnitConversionRateConfig _ => 0,
+            SharedTieredConversionRateConfig _ => 1,
+            _ => -1,
+        };
+    }
+}
+
+sealed class UnitWithMultiplierConversionRateConfigConverter
+    : JsonConverter<UnitWithMultiplierConversionRateConfig>
+{
+    public override UnitWithMultiplierConversionRateConfig? Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        string? conversionRateType;
+        try
+        {
+            conversionRateType = element.GetProperty("conversion_rate_type").GetString();
+        }
+        catch
+        {
+            conversionRateType = null;
+        }
+
+        switch (conversionRateType)
+        {
+            case "unit":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<SharedUnitConversionRateConfig>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "tiered":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<SharedTieredConversionRateConfig>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            default:
+            {
+                return new UnitWithMultiplierConversionRateConfig(element);
+            }
+        }
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        UnitWithMultiplierConversionRateConfig value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(writer, value.Json, options);
+    }
+}
+
 [System::Obsolete("deprecated")]
 [JsonConverter(typeof(ExternalMarketplaceConverter))]
 public enum ExternalMarketplace
@@ -16997,7 +17886,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.ItemID,
                 newSubscriptionMinimumComposite: (x) => x.ItemID,
                 percent: (x) => x.ItemID,
-                eventOutput: (x) => x.ItemID
+                eventOutput: (x) => x.ItemID,
+                unitWithMultiplier: (x) => x.ItemID
             );
         }
     }
@@ -17042,7 +17932,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.Name,
                 newSubscriptionMinimumComposite: (x) => x.Name,
                 percent: (x) => x.Name,
-                eventOutput: (x) => x.Name
+                eventOutput: (x) => x.Name,
+                unitWithMultiplier: (x) => x.Name
             );
         }
     }
@@ -17087,7 +17978,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.BillableMetricID,
                 newSubscriptionMinimumComposite: (x) => x.BillableMetricID,
                 percent: (x) => x.BillableMetricID,
-                eventOutput: (x) => x.BillableMetricID
+                eventOutput: (x) => x.BillableMetricID,
+                unitWithMultiplier: (x) => x.BillableMetricID
             );
         }
     }
@@ -17132,7 +18024,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.BilledInAdvance,
                 newSubscriptionMinimumComposite: (x) => x.BilledInAdvance,
                 percent: (x) => x.BilledInAdvance,
-                eventOutput: (x) => x.BilledInAdvance
+                eventOutput: (x) => x.BilledInAdvance,
+                unitWithMultiplier: (x) => x.BilledInAdvance
             );
         }
     }
@@ -17177,7 +18070,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.BillingCycleConfiguration,
                 newSubscriptionMinimumComposite: (x) => x.BillingCycleConfiguration,
                 percent: (x) => x.BillingCycleConfiguration,
-                eventOutput: (x) => x.BillingCycleConfiguration
+                eventOutput: (x) => x.BillingCycleConfiguration,
+                unitWithMultiplier: (x) => x.BillingCycleConfiguration
             );
         }
     }
@@ -17222,7 +18116,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.ConversionRate,
                 newSubscriptionMinimumComposite: (x) => x.ConversionRate,
                 percent: (x) => x.ConversionRate,
-                eventOutput: (x) => x.ConversionRate
+                eventOutput: (x) => x.ConversionRate,
+                unitWithMultiplier: (x) => x.ConversionRate
             );
         }
     }
@@ -17267,7 +18162,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.Currency,
                 newSubscriptionMinimumComposite: (x) => x.Currency,
                 percent: (x) => x.Currency,
-                eventOutput: (x) => x.Currency
+                eventOutput: (x) => x.Currency,
+                unitWithMultiplier: (x) => x.Currency
             );
         }
     }
@@ -17314,7 +18210,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.DimensionalPriceConfiguration,
                 newSubscriptionMinimumComposite: (x) => x.DimensionalPriceConfiguration,
                 percent: (x) => x.DimensionalPriceConfiguration,
-                eventOutput: (x) => x.DimensionalPriceConfiguration
+                eventOutput: (x) => x.DimensionalPriceConfiguration,
+                unitWithMultiplier: (x) => x.DimensionalPriceConfiguration
             );
         }
     }
@@ -17359,7 +18256,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.ExternalPriceID,
                 newSubscriptionMinimumComposite: (x) => x.ExternalPriceID,
                 percent: (x) => x.ExternalPriceID,
-                eventOutput: (x) => x.ExternalPriceID
+                eventOutput: (x) => x.ExternalPriceID,
+                unitWithMultiplier: (x) => x.ExternalPriceID
             );
         }
     }
@@ -17404,7 +18302,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.FixedPriceQuantity,
                 newSubscriptionMinimumComposite: (x) => x.FixedPriceQuantity,
                 percent: (x) => x.FixedPriceQuantity,
-                eventOutput: (x) => x.FixedPriceQuantity
+                eventOutput: (x) => x.FixedPriceQuantity,
+                unitWithMultiplier: (x) => x.FixedPriceQuantity
             );
         }
     }
@@ -17449,7 +18348,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.InvoiceGroupingKey,
                 newSubscriptionMinimumComposite: (x) => x.InvoiceGroupingKey,
                 percent: (x) => x.InvoiceGroupingKey,
-                eventOutput: (x) => x.InvoiceGroupingKey
+                eventOutput: (x) => x.InvoiceGroupingKey,
+                unitWithMultiplier: (x) => x.InvoiceGroupingKey
             );
         }
     }
@@ -17495,7 +18395,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.InvoicingCycleConfiguration,
                 newSubscriptionMinimumComposite: (x) => x.InvoicingCycleConfiguration,
                 percent: (x) => x.InvoicingCycleConfiguration,
-                eventOutput: (x) => x.InvoicingCycleConfiguration
+                eventOutput: (x) => x.InvoicingCycleConfiguration,
+                unitWithMultiplier: (x) => x.InvoicingCycleConfiguration
             );
         }
     }
@@ -17540,7 +18441,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.LicenseTypeID,
                 newSubscriptionMinimumComposite: (x) => x.LicenseTypeID,
                 percent: (x) => x.LicenseTypeID,
-                eventOutput: (x) => x.LicenseTypeID
+                eventOutput: (x) => x.LicenseTypeID,
+                unitWithMultiplier: (x) => x.LicenseTypeID
             );
         }
     }
@@ -17585,7 +18487,8 @@ public record class ReplacePricePrice : ModelBase
                 meteredAllowance: (x) => x.ReferenceID,
                 newSubscriptionMinimumComposite: (x) => x.ReferenceID,
                 percent: (x) => x.ReferenceID,
-                eventOutput: (x) => x.ReferenceID
+                eventOutput: (x) => x.ReferenceID,
+                unitWithMultiplier: (x) => x.ReferenceID
             );
         }
     }
@@ -17873,6 +18776,12 @@ public record class ReplacePricePrice : ModelBase
     }
 
     public ReplacePricePrice(ReplacePricePriceEventOutput value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ReplacePricePrice(ReplacePricePriceUnitWithMultiplier value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -18704,6 +19613,29 @@ public record class ReplacePricePrice : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="ReplacePricePriceUnitWithMultiplier"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickUnitWithMultiplier(out var value)) {
+    ///     // `value` is of type `ReplacePricePriceUnitWithMultiplier`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickUnitWithMultiplier(
+        [NotNullWhen(true)] out ReplacePricePriceUnitWithMultiplier? value
+    )
+    {
+        value = this.Value as ReplacePricePriceUnitWithMultiplier;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -18752,7 +19684,8 @@ public record class ReplacePricePrice : ModelBase
     ///     (ReplacePricePriceMeteredAllowance value) =&gt; {...},
     ///     (NewSubscriptionMinimumCompositePrice value) =&gt; {...},
     ///     (ReplacePricePricePercent value) =&gt; {...},
-    ///     (ReplacePricePriceEventOutput value) =&gt; {...}
+    ///     (ReplacePricePriceEventOutput value) =&gt; {...},
+    ///     (ReplacePricePriceUnitWithMultiplier value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -18793,7 +19726,8 @@ public record class ReplacePricePrice : ModelBase
         System::Action<ReplacePricePriceMeteredAllowance> meteredAllowance,
         System::Action<NewSubscriptionMinimumCompositePrice> newSubscriptionMinimumComposite,
         System::Action<ReplacePricePricePercent> percent,
-        System::Action<ReplacePricePriceEventOutput> eventOutput
+        System::Action<ReplacePricePriceEventOutput> eventOutput,
+        System::Action<ReplacePricePriceUnitWithMultiplier> unitWithMultiplier
     )
     {
         switch (this.Value)
@@ -18906,6 +19840,9 @@ public record class ReplacePricePrice : ModelBase
             case ReplacePricePriceEventOutput value:
                 eventOutput(value);
                 break;
+            case ReplacePricePriceUnitWithMultiplier value:
+                unitWithMultiplier(value);
+                break;
             default:
                 throw new OrbInvalidDataException(
                     "Data did not match any variant of ReplacePricePrice"
@@ -18963,7 +19900,8 @@ public record class ReplacePricePrice : ModelBase
     ///     (ReplacePricePriceMeteredAllowance value) =&gt; {...},
     ///     (NewSubscriptionMinimumCompositePrice value) =&gt; {...},
     ///     (ReplacePricePricePercent value) =&gt; {...},
-    ///     (ReplacePricePriceEventOutput value) =&gt; {...}
+    ///     (ReplacePricePriceEventOutput value) =&gt; {...},
+    ///     (ReplacePricePriceUnitWithMultiplier value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -19040,7 +19978,8 @@ public record class ReplacePricePrice : ModelBase
         System::Func<ReplacePricePriceMeteredAllowance, T> meteredAllowance,
         System::Func<NewSubscriptionMinimumCompositePrice, T> newSubscriptionMinimumComposite,
         System::Func<ReplacePricePricePercent, T> percent,
-        System::Func<ReplacePricePriceEventOutput, T> eventOutput
+        System::Func<ReplacePricePriceEventOutput, T> eventOutput,
+        System::Func<ReplacePricePriceUnitWithMultiplier, T> unitWithMultiplier
     )
     {
         return this.Value switch
@@ -19106,6 +20045,7 @@ public record class ReplacePricePrice : ModelBase
             NewSubscriptionMinimumCompositePrice value => newSubscriptionMinimumComposite(value),
             ReplacePricePricePercent value => percent(value),
             ReplacePricePriceEventOutput value => eventOutput(value),
+            ReplacePricePriceUnitWithMultiplier value => unitWithMultiplier(value),
             _ => throw new OrbInvalidDataException(
                 "Data did not match any variant of ReplacePricePrice"
             ),
@@ -19238,6 +20178,9 @@ public record class ReplacePricePrice : ModelBase
     public static implicit operator ReplacePricePrice(ReplacePricePriceEventOutput value) =>
         new(value);
 
+    public static implicit operator ReplacePricePrice(ReplacePricePriceUnitWithMultiplier value) =>
+        new(value);
+
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -19301,7 +20244,8 @@ public record class ReplacePricePrice : ModelBase
             (meteredAllowance) => meteredAllowance.Validate(),
             (newSubscriptionMinimumComposite) => newSubscriptionMinimumComposite.Validate(),
             (percent) => percent.Validate(),
-            (eventOutput) => eventOutput.Validate()
+            (eventOutput) => eventOutput.Validate(),
+            (unitWithMultiplier) => unitWithMultiplier.Validate()
         );
     }
 
@@ -19361,6 +20305,7 @@ public record class ReplacePricePrice : ModelBase
             NewSubscriptionMinimumCompositePrice _ => 33,
             ReplacePricePricePercent _ => 34,
             ReplacePricePriceEventOutput _ => 35,
+            ReplacePricePriceUnitWithMultiplier _ => 36,
             _ => -1,
         };
     }
@@ -20123,6 +21068,27 @@ sealed class ReplacePricePriceConverter : JsonConverter<ReplacePricePrice?>
                         element,
                         options
                     );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "unit_with_multiplier":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<ReplacePricePriceUnitWithMultiplier>(
+                            element,
+                            options
+                        );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -30259,6 +31225,841 @@ sealed class ReplacePricePriceEventOutputConversionRateConfigConverter
     public override void Write(
         Utf8JsonWriter writer,
         ReplacePricePriceEventOutputConversionRateConfig value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(writer, value.Json, options);
+    }
+}
+
+[JsonConverter(
+    typeof(JsonModelConverter<
+        ReplacePricePriceUnitWithMultiplier,
+        ReplacePricePriceUnitWithMultiplierFromRaw
+    >)
+)]
+public sealed record class ReplacePricePriceUnitWithMultiplier : JsonModel
+{
+    /// <summary>
+    /// The cadence to bill for this price on.
+    /// </summary>
+    public required ApiEnum<string, ReplacePricePriceUnitWithMultiplierCadence> Cadence
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, ReplacePricePriceUnitWithMultiplierCadence>
+            >("cadence");
+        }
+        init { this._rawData.Set("cadence", value); }
+    }
+
+    /// <summary>
+    /// The id of the item the price will be associated with.
+    /// </summary>
+    public required string ItemID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("item_id");
+        }
+        init { this._rawData.Set("item_id", value); }
+    }
+
+    /// <summary>
+    /// The pricing model type
+    /// </summary>
+    public JsonElement ModelType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("model_type");
+        }
+        init { this._rawData.Set("model_type", value); }
+    }
+
+    /// <summary>
+    /// The name of the price.
+    /// </summary>
+    public required string Name
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("name");
+        }
+        init { this._rawData.Set("name", value); }
+    }
+
+    /// <summary>
+    /// Configuration for unit_with_multiplier pricing
+    /// </summary>
+    public required ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig UnitWithMultiplierConfig
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig>(
+                "unit_with_multiplier_config"
+            );
+        }
+        init { this._rawData.Set("unit_with_multiplier_config", value); }
+    }
+
+    /// <summary>
+    /// The id of the billable metric for the price. Only needed if the price is usage-based.
+    /// </summary>
+    public string? BillableMetricID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billable_metric_id");
+        }
+        init { this._rawData.Set("billable_metric_id", value); }
+    }
+
+    /// <summary>
+    /// If the Price represents a fixed cost, the price will be billed in-advance
+    /// if this is true, and in-arrears if this is false.
+    /// </summary>
+    public bool? BilledInAdvance
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("billed_in_advance");
+        }
+        init { this._rawData.Set("billed_in_advance", value); }
+    }
+
+    /// <summary>
+    /// For custom cadence: specifies the duration of the billing period in days
+    /// or months.
+    /// </summary>
+    public NewBillingCycleConfiguration? BillingCycleConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewBillingCycleConfiguration>(
+                "billing_cycle_configuration"
+            );
+        }
+        init { this._rawData.Set("billing_cycle_configuration", value); }
+    }
+
+    /// <summary>
+    /// The per unit conversion rate of the price currency to the invoicing currency.
+    /// </summary>
+    public double? ConversionRate
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("conversion_rate");
+        }
+        init { this._rawData.Set("conversion_rate", value); }
+    }
+
+    /// <summary>
+    /// The configuration for the rate of the price currency to the invoicing currency.
+    /// </summary>
+    public ReplacePricePriceUnitWithMultiplierConversionRateConfig? ConversionRateConfig
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ReplacePricePriceUnitWithMultiplierConversionRateConfig>(
+                "conversion_rate_config"
+            );
+        }
+        init { this._rawData.Set("conversion_rate_config", value); }
+    }
+
+    /// <summary>
+    /// An ISO 4217 currency string, or custom pricing unit identifier, in which
+    /// this price is billed.
+    /// </summary>
+    public string? Currency
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("currency");
+        }
+        init { this._rawData.Set("currency", value); }
+    }
+
+    /// <summary>
+    /// For dimensional price: specifies a price group and dimension values
+    /// </summary>
+    public NewDimensionalPriceConfiguration? DimensionalPriceConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewDimensionalPriceConfiguration>(
+                "dimensional_price_configuration"
+            );
+        }
+        init { this._rawData.Set("dimensional_price_configuration", value); }
+    }
+
+    /// <summary>
+    /// An alias for the price.
+    /// </summary>
+    public string? ExternalPriceID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("external_price_id");
+        }
+        init { this._rawData.Set("external_price_id", value); }
+    }
+
+    /// <summary>
+    /// If the Price represents a fixed cost, this represents the quantity of units applied.
+    /// </summary>
+    public double? FixedPriceQuantity
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("fixed_price_quantity");
+        }
+        init { this._rawData.Set("fixed_price_quantity", value); }
+    }
+
+    /// <summary>
+    /// The property used to group this price on an invoice
+    /// </summary>
+    public string? InvoiceGroupingKey
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("invoice_grouping_key");
+        }
+        init { this._rawData.Set("invoice_grouping_key", value); }
+    }
+
+    /// <summary>
+    /// Within each billing cycle, specifies the cadence at which invoices are produced.
+    /// If unspecified, a single invoice is produced per billing cycle.
+    /// </summary>
+    public NewBillingCycleConfiguration? InvoicingCycleConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<NewBillingCycleConfiguration>(
+                "invoicing_cycle_configuration"
+            );
+        }
+        init { this._rawData.Set("invoicing_cycle_configuration", value); }
+    }
+
+    /// <summary>
+    /// The ID of the license type to associate with this price. On a usage price
+    /// this also marks the price as eligible to draw down from that license type's
+    /// allocation; a usage price created without it is billed normally. Usage prices
+    /// with a license type must use the `unit` model, and only draw down when their
+    /// currency matches the allocation's.
+    /// </summary>
+    public string? LicenseTypeID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("license_type_id");
+        }
+        init { this._rawData.Set("license_type_id", value); }
+    }
+
+    /// <summary>
+    /// User-specified key/value pairs for the resource. Individual keys can be removed
+    /// by setting the value to `null`, and the entire metadata mapping can be cleared
+    /// by setting `metadata` to `null`.
+    /// </summary>
+    public IReadOnlyDictionary<string, string?>? Metadata
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FrozenDictionary<string, string?>>("metadata");
+        }
+        init
+        {
+            this._rawData.Set<FrozenDictionary<string, string?>?>(
+                "metadata",
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// A transient ID that can be used to reference this price when adding adjustments
+    /// in the same API call.
+    /// </summary>
+    public string? ReferenceID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("reference_id");
+        }
+        init { this._rawData.Set("reference_id", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        this.Cadence.Validate();
+        _ = this.ItemID;
+        if (
+            !JsonElement.DeepEquals(
+                this.ModelType,
+                JsonSerializer.SerializeToElement("unit_with_multiplier")
+            )
+        )
+        {
+            throw new OrbInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.Name;
+        this.UnitWithMultiplierConfig.Validate();
+        _ = this.BillableMetricID;
+        _ = this.BilledInAdvance;
+        this.BillingCycleConfiguration?.Validate();
+        _ = this.ConversionRate;
+        this.ConversionRateConfig?.Validate();
+        _ = this.Currency;
+        this.DimensionalPriceConfiguration?.Validate();
+        _ = this.ExternalPriceID;
+        _ = this.FixedPriceQuantity;
+        _ = this.InvoiceGroupingKey;
+        this.InvoicingCycleConfiguration?.Validate();
+        _ = this.LicenseTypeID;
+        _ = this.Metadata;
+        _ = this.ReferenceID;
+    }
+
+    public ReplacePricePriceUnitWithMultiplier()
+    {
+        this.ModelType = JsonSerializer.SerializeToElement("unit_with_multiplier");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public ReplacePricePriceUnitWithMultiplier(
+        ReplacePricePriceUnitWithMultiplier replacePricePriceUnitWithMultiplier
+    )
+        : base(replacePricePriceUnitWithMultiplier) { }
+#pragma warning restore CS8618
+
+    public ReplacePricePriceUnitWithMultiplier(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.ModelType = JsonSerializer.SerializeToElement("unit_with_multiplier");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    ReplacePricePriceUnitWithMultiplier(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="ReplacePricePriceUnitWithMultiplierFromRaw.FromRawUnchecked"/>
+    public static ReplacePricePriceUnitWithMultiplier FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class ReplacePricePriceUnitWithMultiplierFromRaw : IFromRawJson<ReplacePricePriceUnitWithMultiplier>
+{
+    /// <inheritdoc/>
+    public ReplacePricePriceUnitWithMultiplier FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => ReplacePricePriceUnitWithMultiplier.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The cadence to bill for this price on.
+/// </summary>
+[JsonConverter(typeof(ReplacePricePriceUnitWithMultiplierCadenceConverter))]
+public enum ReplacePricePriceUnitWithMultiplierCadence
+{
+    OneTime,
+    Monthly,
+    Quarterly,
+    SemiAnnual,
+    Annual,
+    Custom,
+}
+
+sealed class ReplacePricePriceUnitWithMultiplierCadenceConverter
+    : JsonConverter<ReplacePricePriceUnitWithMultiplierCadence>
+{
+    public override ReplacePricePriceUnitWithMultiplierCadence Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "one_time" => ReplacePricePriceUnitWithMultiplierCadence.OneTime,
+            "monthly" => ReplacePricePriceUnitWithMultiplierCadence.Monthly,
+            "quarterly" => ReplacePricePriceUnitWithMultiplierCadence.Quarterly,
+            "semi_annual" => ReplacePricePriceUnitWithMultiplierCadence.SemiAnnual,
+            "annual" => ReplacePricePriceUnitWithMultiplierCadence.Annual,
+            "custom" => ReplacePricePriceUnitWithMultiplierCadence.Custom,
+            _ => (ReplacePricePriceUnitWithMultiplierCadence)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        ReplacePricePriceUnitWithMultiplierCadence value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                ReplacePricePriceUnitWithMultiplierCadence.OneTime => "one_time",
+                ReplacePricePriceUnitWithMultiplierCadence.Monthly => "monthly",
+                ReplacePricePriceUnitWithMultiplierCadence.Quarterly => "quarterly",
+                ReplacePricePriceUnitWithMultiplierCadence.SemiAnnual => "semi_annual",
+                ReplacePricePriceUnitWithMultiplierCadence.Annual => "annual",
+                ReplacePricePriceUnitWithMultiplierCadence.Custom => "custom",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// Configuration for unit_with_multiplier pricing
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<
+        ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig,
+        ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfigFromRaw
+    >)
+)]
+public sealed record class ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig : JsonModel
+{
+    /// <summary>
+    /// Sub-line label for list-price events that don't set display_name_key. Unlabeled
+    /// events with another multiplier are labeled by their multiplier (e.g. '0.8× rate').
+    /// </summary>
+    public required string DefaultDisplayName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("default_display_name");
+        }
+        init { this._rawData.Set("default_display_name", value); }
+    }
+
+    /// <summary>
+    /// Event property holding the sub-line label for the event's rate (e.g. 'Off-peak').
+    /// </summary>
+    public required string DisplayNameKey
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("display_name_key");
+        }
+        init { this._rawData.Set("display_name_key", value); }
+    }
+
+    /// <summary>
+    /// Event property holding the multiplier applied to unit_amount (e.g. 0.8 for
+    /// a 20% discount). Events without a number between 0 and 1000 with at most 12
+    /// decimal places are charged at unit_amount.
+    /// </summary>
+    public required string MultiplierKey
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("multiplier_key");
+        }
+        init { this._rawData.Set("multiplier_key", value); }
+    }
+
+    /// <summary>
+    /// List price per unit, before the event's multiplier is applied.
+    /// </summary>
+    public required string UnitAmount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("unit_amount");
+        }
+        init { this._rawData.Set("unit_amount", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.DefaultDisplayName;
+        _ = this.DisplayNameKey;
+        _ = this.MultiplierKey;
+        _ = this.UnitAmount;
+    }
+
+    public ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig(
+        ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig replacePricePriceUnitWithMultiplierUnitWithMultiplierConfig
+    )
+        : base(replacePricePriceUnitWithMultiplierUnitWithMultiplierConfig) { }
+#pragma warning restore CS8618
+
+    public ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig(
+        FrozenDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfigFromRaw.FromRawUnchecked"/>
+    public static ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfigFromRaw
+    : IFromRawJson<ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig>
+{
+    /// <inheritdoc/>
+    public ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => ReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(ReplacePricePriceUnitWithMultiplierConversionRateConfigConverter))]
+public record class ReplacePricePriceUnitWithMultiplierConversionRateConfig : ModelBase
+{
+    public object? Value { get; } = null;
+
+    JsonElement? _element = null;
+
+    public JsonElement Json
+    {
+        get
+        {
+            return this._element ??= JsonSerializer.SerializeToElement(
+                this.Value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public ReplacePricePriceUnitWithMultiplierConversionRateConfig(
+        SharedUnitConversionRateConfig value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ReplacePricePriceUnitWithMultiplierConversionRateConfig(
+        SharedTieredConversionRateConfig value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ReplacePricePriceUnitWithMultiplierConversionRateConfig(JsonElement element)
+    {
+        this._element = element;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="SharedUnitConversionRateConfig"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickUnit(out var value)) {
+    ///     // `value` is of type `SharedUnitConversionRateConfig`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickUnit([NotNullWhen(true)] out SharedUnitConversionRateConfig? value)
+    {
+        value = this.Value as SharedUnitConversionRateConfig;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="SharedTieredConversionRateConfig"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickTiered(out var value)) {
+    ///     // `value` is of type `SharedTieredConversionRateConfig`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickTiered([NotNullWhen(true)] out SharedTieredConversionRateConfig? value)
+    {
+        value = this.Value as SharedTieredConversionRateConfig;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
+    /// if you need your function parameters to return something.</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// instance.Switch(
+    ///     (SharedUnitConversionRateConfig value) =&gt; {...},
+    ///     (SharedTieredConversionRateConfig value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public void Switch(
+        System::Action<SharedUnitConversionRateConfig> unit,
+        System::Action<SharedTieredConversionRateConfig> tiered
+    )
+    {
+        switch (this.Value)
+        {
+            case SharedUnitConversionRateConfig value:
+                unit(value);
+                break;
+            case SharedTieredConversionRateConfig value:
+                tiered(value);
+                break;
+            default:
+                throw new OrbInvalidDataException(
+                    "Data did not match any variant of ReplacePricePriceUnitWithMultiplierConversionRateConfig"
+                );
+        }
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with and
+    /// returns its result.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
+    /// if you don't need your function parameters to return a value.</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// var result = instance.Match(
+    ///     (SharedUnitConversionRateConfig value) =&gt; {...},
+    ///     (SharedTieredConversionRateConfig value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public T Match<T>(
+        System::Func<SharedUnitConversionRateConfig, T> unit,
+        System::Func<SharedTieredConversionRateConfig, T> tiered
+    )
+    {
+        return this.Value switch
+        {
+            SharedUnitConversionRateConfig value => unit(value),
+            SharedTieredConversionRateConfig value => tiered(value),
+            _ => throw new OrbInvalidDataException(
+                "Data did not match any variant of ReplacePricePriceUnitWithMultiplierConversionRateConfig"
+            ),
+        };
+    }
+
+    public static implicit operator ReplacePricePriceUnitWithMultiplierConversionRateConfig(
+        SharedUnitConversionRateConfig value
+    ) => new(value);
+
+    public static implicit operator ReplacePricePriceUnitWithMultiplierConversionRateConfig(
+        SharedTieredConversionRateConfig value
+    ) => new(value);
+
+    /// <summary>
+    /// Validates that the instance was constructed with a known variant and that this variant is valid
+    /// (based on its own <c>Validate</c> method).
+    ///
+    /// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance does not pass validation.
+    /// </exception>
+    /// </summary>
+    public override void Validate()
+    {
+        if (this.Value == null)
+        {
+            throw new OrbInvalidDataException(
+                "Data did not match any variant of ReplacePricePriceUnitWithMultiplierConversionRateConfig"
+            );
+        }
+        this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
+    }
+
+    public virtual bool Equals(ReplacePricePriceUnitWithMultiplierConversionRateConfig? other) =>
+        other != null
+        && this.VariantIndex() == other.VariantIndex()
+        && JsonElement.DeepEquals(this.Json, other.Json);
+
+    public override int GetHashCode()
+    {
+        return 0;
+    }
+
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(this.Json),
+            ModelBase.ToStringSerializerOptions
+        );
+
+    int VariantIndex()
+    {
+        return this.Value switch
+        {
+            SharedUnitConversionRateConfig _ => 0,
+            SharedTieredConversionRateConfig _ => 1,
+            _ => -1,
+        };
+    }
+}
+
+sealed class ReplacePricePriceUnitWithMultiplierConversionRateConfigConverter
+    : JsonConverter<ReplacePricePriceUnitWithMultiplierConversionRateConfig>
+{
+    public override ReplacePricePriceUnitWithMultiplierConversionRateConfig? Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        string? conversionRateType;
+        try
+        {
+            conversionRateType = element.GetProperty("conversion_rate_type").GetString();
+        }
+        catch
+        {
+            conversionRateType = null;
+        }
+
+        switch (conversionRateType)
+        {
+            case "unit":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<SharedUnitConversionRateConfig>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "tiered":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<SharedTieredConversionRateConfig>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            default:
+            {
+                return new ReplacePricePriceUnitWithMultiplierConversionRateConfig(element);
+            }
+        }
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        ReplacePricePriceUnitWithMultiplierConversionRateConfig value,
         JsonSerializerOptions options
     )
     {

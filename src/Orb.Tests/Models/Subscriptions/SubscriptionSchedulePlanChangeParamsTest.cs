@@ -6257,6 +6257,58 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
     }
 
     [Fact]
+    public void UnitWithMultiplierValidationWorks()
+    {
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier()
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+        value.Validate();
+    }
+
+    [Fact]
     public void NewSubscriptionUnitSerializationRoundtripWorks()
     {
         Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
@@ -8475,6 +8527,65 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceTest : TestBase
                 },
                 ItemID = "item_id",
                 Name = "Annual fee",
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice>(
+                element,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void UnitWithMultiplierSerializationRoundtripWorks()
+    {
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePrice value =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier()
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -20884,6 +20995,921 @@ public class SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputConvers
     }
 }
 
+public class SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+
+        ApiEnum<
+            string,
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence
+        > expectedCadence =
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime;
+        string expectedItemID = "item_id";
+        JsonElement expectedModelType = JsonSerializer.SerializeToElement("unit_with_multiplier");
+        string expectedName = "Annual fee";
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierUnitWithMultiplierConfig expectedUnitWithMultiplierConfig =
+            new()
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+        string expectedBillableMetricID = "billable_metric_id";
+        bool expectedBilledInAdvance = true;
+        NewBillingCycleConfiguration expectedBillingCycleConfiguration = new()
+        {
+            Duration = 0,
+            DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+        };
+        double expectedConversionRate = 0;
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierConversionRateConfig expectedConversionRateConfig =
+            new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
+        string expectedCurrency = "currency";
+        NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
+        {
+            DimensionValues = ["x"],
+            DimensionalPriceGroupID = "dimensional_price_group_id",
+            ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+        };
+        string expectedExternalPriceID = "external_price_id";
+        double expectedFixedPriceQuantity = 0;
+        string expectedInvoiceGroupingKey = "x";
+        NewBillingCycleConfiguration expectedInvoicingCycleConfiguration = new()
+        {
+            Duration = 0,
+            DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+        };
+        string expectedLicenseTypeID = "license_type_id";
+        Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
+        string expectedReferenceID = "reference_id";
+
+        Assert.Equal(expectedCadence, model.Cadence);
+        Assert.Equal(expectedItemID, model.ItemID);
+        Assert.True(JsonElement.DeepEquals(expectedModelType, model.ModelType));
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedUnitWithMultiplierConfig, model.UnitWithMultiplierConfig);
+        Assert.Equal(expectedBillableMetricID, model.BillableMetricID);
+        Assert.Equal(expectedBilledInAdvance, model.BilledInAdvance);
+        Assert.Equal(expectedBillingCycleConfiguration, model.BillingCycleConfiguration);
+        Assert.Equal(expectedConversionRate, model.ConversionRate);
+        Assert.Equal(expectedConversionRateConfig, model.ConversionRateConfig);
+        Assert.Equal(expectedCurrency, model.Currency);
+        Assert.Equal(expectedDimensionalPriceConfiguration, model.DimensionalPriceConfiguration);
+        Assert.Equal(expectedExternalPriceID, model.ExternalPriceID);
+        Assert.Equal(expectedFixedPriceQuantity, model.FixedPriceQuantity);
+        Assert.Equal(expectedInvoiceGroupingKey, model.InvoiceGroupingKey);
+        Assert.Equal(expectedInvoicingCycleConfiguration, model.InvoicingCycleConfiguration);
+        Assert.Equal(expectedLicenseTypeID, model.LicenseTypeID);
+        Assert.NotNull(model.Metadata);
+        Assert.Equal(expectedMetadata.Count, model.Metadata.Count);
+        foreach (var item in expectedMetadata)
+        {
+            Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, model.Metadata[item.Key]);
+        }
+        Assert.Equal(expectedReferenceID, model.ReferenceID);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        ApiEnum<
+            string,
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence
+        > expectedCadence =
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime;
+        string expectedItemID = "item_id";
+        JsonElement expectedModelType = JsonSerializer.SerializeToElement("unit_with_multiplier");
+        string expectedName = "Annual fee";
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierUnitWithMultiplierConfig expectedUnitWithMultiplierConfig =
+            new()
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+        string expectedBillableMetricID = "billable_metric_id";
+        bool expectedBilledInAdvance = true;
+        NewBillingCycleConfiguration expectedBillingCycleConfiguration = new()
+        {
+            Duration = 0,
+            DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+        };
+        double expectedConversionRate = 0;
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierConversionRateConfig expectedConversionRateConfig =
+            new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
+        string expectedCurrency = "currency";
+        NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
+        {
+            DimensionValues = ["x"],
+            DimensionalPriceGroupID = "dimensional_price_group_id",
+            ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+        };
+        string expectedExternalPriceID = "external_price_id";
+        double expectedFixedPriceQuantity = 0;
+        string expectedInvoiceGroupingKey = "x";
+        NewBillingCycleConfiguration expectedInvoicingCycleConfiguration = new()
+        {
+            Duration = 0,
+            DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+        };
+        string expectedLicenseTypeID = "license_type_id";
+        Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
+        string expectedReferenceID = "reference_id";
+
+        Assert.Equal(expectedCadence, deserialized.Cadence);
+        Assert.Equal(expectedItemID, deserialized.ItemID);
+        Assert.True(JsonElement.DeepEquals(expectedModelType, deserialized.ModelType));
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedUnitWithMultiplierConfig, deserialized.UnitWithMultiplierConfig);
+        Assert.Equal(expectedBillableMetricID, deserialized.BillableMetricID);
+        Assert.Equal(expectedBilledInAdvance, deserialized.BilledInAdvance);
+        Assert.Equal(expectedBillingCycleConfiguration, deserialized.BillingCycleConfiguration);
+        Assert.Equal(expectedConversionRate, deserialized.ConversionRate);
+        Assert.Equal(expectedConversionRateConfig, deserialized.ConversionRateConfig);
+        Assert.Equal(expectedCurrency, deserialized.Currency);
+        Assert.Equal(
+            expectedDimensionalPriceConfiguration,
+            deserialized.DimensionalPriceConfiguration
+        );
+        Assert.Equal(expectedExternalPriceID, deserialized.ExternalPriceID);
+        Assert.Equal(expectedFixedPriceQuantity, deserialized.FixedPriceQuantity);
+        Assert.Equal(expectedInvoiceGroupingKey, deserialized.InvoiceGroupingKey);
+        Assert.Equal(expectedInvoicingCycleConfiguration, deserialized.InvoicingCycleConfiguration);
+        Assert.Equal(expectedLicenseTypeID, deserialized.LicenseTypeID);
+        Assert.NotNull(deserialized.Metadata);
+        Assert.Equal(expectedMetadata.Count, deserialized.Metadata.Count);
+        foreach (var item in expectedMetadata)
+        {
+            Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, deserialized.Metadata[item.Key]);
+        }
+        Assert.Equal(expectedReferenceID, deserialized.ReferenceID);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+            };
+
+        Assert.Null(model.BillableMetricID);
+        Assert.False(model.RawData.ContainsKey("billable_metric_id"));
+        Assert.Null(model.BilledInAdvance);
+        Assert.False(model.RawData.ContainsKey("billed_in_advance"));
+        Assert.Null(model.BillingCycleConfiguration);
+        Assert.False(model.RawData.ContainsKey("billing_cycle_configuration"));
+        Assert.Null(model.ConversionRate);
+        Assert.False(model.RawData.ContainsKey("conversion_rate"));
+        Assert.Null(model.ConversionRateConfig);
+        Assert.False(model.RawData.ContainsKey("conversion_rate_config"));
+        Assert.Null(model.Currency);
+        Assert.False(model.RawData.ContainsKey("currency"));
+        Assert.Null(model.DimensionalPriceConfiguration);
+        Assert.False(model.RawData.ContainsKey("dimensional_price_configuration"));
+        Assert.Null(model.ExternalPriceID);
+        Assert.False(model.RawData.ContainsKey("external_price_id"));
+        Assert.Null(model.FixedPriceQuantity);
+        Assert.False(model.RawData.ContainsKey("fixed_price_quantity"));
+        Assert.Null(model.InvoiceGroupingKey);
+        Assert.False(model.RawData.ContainsKey("invoice_grouping_key"));
+        Assert.Null(model.InvoicingCycleConfiguration);
+        Assert.False(model.RawData.ContainsKey("invoicing_cycle_configuration"));
+        Assert.Null(model.LicenseTypeID);
+        Assert.False(model.RawData.ContainsKey("license_type_id"));
+        Assert.Null(model.Metadata);
+        Assert.False(model.RawData.ContainsKey("metadata"));
+        Assert.Null(model.ReferenceID);
+        Assert.False(model.RawData.ContainsKey("reference_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+
+                BillableMetricID = null,
+                BilledInAdvance = null,
+                BillingCycleConfiguration = null,
+                ConversionRate = null,
+                ConversionRateConfig = null,
+                Currency = null,
+                DimensionalPriceConfiguration = null,
+                ExternalPriceID = null,
+                FixedPriceQuantity = null,
+                InvoiceGroupingKey = null,
+                InvoicingCycleConfiguration = null,
+                LicenseTypeID = null,
+                Metadata = null,
+                ReferenceID = null,
+            };
+
+        Assert.Null(model.BillableMetricID);
+        Assert.True(model.RawData.ContainsKey("billable_metric_id"));
+        Assert.Null(model.BilledInAdvance);
+        Assert.True(model.RawData.ContainsKey("billed_in_advance"));
+        Assert.Null(model.BillingCycleConfiguration);
+        Assert.True(model.RawData.ContainsKey("billing_cycle_configuration"));
+        Assert.Null(model.ConversionRate);
+        Assert.True(model.RawData.ContainsKey("conversion_rate"));
+        Assert.Null(model.ConversionRateConfig);
+        Assert.True(model.RawData.ContainsKey("conversion_rate_config"));
+        Assert.Null(model.Currency);
+        Assert.True(model.RawData.ContainsKey("currency"));
+        Assert.Null(model.DimensionalPriceConfiguration);
+        Assert.True(model.RawData.ContainsKey("dimensional_price_configuration"));
+        Assert.Null(model.ExternalPriceID);
+        Assert.True(model.RawData.ContainsKey("external_price_id"));
+        Assert.Null(model.FixedPriceQuantity);
+        Assert.True(model.RawData.ContainsKey("fixed_price_quantity"));
+        Assert.Null(model.InvoiceGroupingKey);
+        Assert.True(model.RawData.ContainsKey("invoice_grouping_key"));
+        Assert.Null(model.InvoicingCycleConfiguration);
+        Assert.True(model.RawData.ContainsKey("invoicing_cycle_configuration"));
+        Assert.Null(model.LicenseTypeID);
+        Assert.True(model.RawData.ContainsKey("license_type_id"));
+        Assert.Null(model.Metadata);
+        Assert.True(model.RawData.ContainsKey("metadata"));
+        Assert.Null(model.ReferenceID);
+        Assert.True(model.RawData.ContainsKey("reference_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+
+                BillableMetricID = null,
+                BilledInAdvance = null,
+                BillingCycleConfiguration = null,
+                ConversionRate = null,
+                ConversionRateConfig = null,
+                Currency = null,
+                DimensionalPriceConfiguration = null,
+                ExternalPriceID = null,
+                FixedPriceQuantity = null,
+                InvoiceGroupingKey = null,
+                InvoicingCycleConfiguration = null,
+                LicenseTypeID = null,
+                Metadata = null,
+                ReferenceID = null,
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplier copied =
+            new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadenceTest
+    : TestBase
+{
+    [Theory]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.Monthly
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.Quarterly
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.Annual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.Custom
+    )]
+    public void Validation_Works(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<
+            string,
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence
+        > value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<
+                string,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence
+            >
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.OneTime
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.Monthly
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.Quarterly
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.Annual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence.Custom
+    )]
+    public void SerializationRoundtrip_Works(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<
+            string,
+            Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence
+        > value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<
+                string,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence
+            >
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<
+                string,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence
+            >
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<
+                string,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence
+            >
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierUnitWithMultiplierConfigTest
+    : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierUnitWithMultiplierConfig
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+
+        string expectedDefaultDisplayName = "x";
+        string expectedDisplayNameKey = "x";
+        string expectedMultiplierKey = "x";
+        string expectedUnitAmount = "unit_amount";
+
+        Assert.Equal(expectedDefaultDisplayName, model.DefaultDisplayName);
+        Assert.Equal(expectedDisplayNameKey, model.DisplayNameKey);
+        Assert.Equal(expectedMultiplierKey, model.MultiplierKey);
+        Assert.Equal(expectedUnitAmount, model.UnitAmount);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierUnitWithMultiplierConfig
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierUnitWithMultiplierConfig>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierUnitWithMultiplierConfig
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierUnitWithMultiplierConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        string expectedDefaultDisplayName = "x";
+        string expectedDisplayNameKey = "x";
+        string expectedMultiplierKey = "x";
+        string expectedUnitAmount = "unit_amount";
+
+        Assert.Equal(expectedDefaultDisplayName, deserialized.DefaultDisplayName);
+        Assert.Equal(expectedDisplayNameKey, deserialized.DisplayNameKey);
+        Assert.Equal(expectedMultiplierKey, deserialized.MultiplierKey);
+        Assert.Equal(expectedUnitAmount, deserialized.UnitAmount);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierUnitWithMultiplierConfig
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierUnitWithMultiplierConfig
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierUnitWithMultiplierConfig copied =
+            new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierConversionRateConfigTest
+    : TestBase
+{
+    [Fact]
+    public void UnitValidationWorks()
+    {
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierConversionRateConfig value =
+            new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
+        value.Validate();
+    }
+
+    [Fact]
+    public void TieredValidationWorks()
+    {
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierConversionRateConfig value =
+            new SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
+        value.Validate();
+    }
+
+    [Fact]
+    public void UnitSerializationRoundtripWorks()
+    {
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierConversionRateConfig value =
+            new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void TieredSerializationRoundtripWorks()
+    {
+        Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierConversionRateConfig value =
+            new SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
 public class BillingCycleAlignmentTest : TestBase
 {
     [Theory]
@@ -26052,6 +27078,58 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
     }
 
     [Fact]
+    public void UnitWithMultiplierValidationWorks()
+    {
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier()
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+        value.Validate();
+    }
+
+    [Fact]
     public void NewSubscriptionUnitSerializationRoundtripWorks()
     {
         Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
@@ -28270,6 +29348,65 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceTest : TestBas
                 },
                 ItemID = "item_id",
                 Name = "Annual fee",
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice>(
+                element,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void UnitWithMultiplierSerializationRoundtripWorks()
+    {
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePrice value =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier()
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
                 BillableMetricID = "billable_metric_id",
                 BilledInAdvance = true,
                 BillingCycleConfiguration = new()
@@ -40685,6 +41822,921 @@ public class SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCon
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
             JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+
+        ApiEnum<
+            string,
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence
+        > expectedCadence =
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime;
+        string expectedItemID = "item_id";
+        JsonElement expectedModelType = JsonSerializer.SerializeToElement("unit_with_multiplier");
+        string expectedName = "Annual fee";
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig expectedUnitWithMultiplierConfig =
+            new()
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+        string expectedBillableMetricID = "billable_metric_id";
+        bool expectedBilledInAdvance = true;
+        NewBillingCycleConfiguration expectedBillingCycleConfiguration = new()
+        {
+            Duration = 0,
+            DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+        };
+        double expectedConversionRate = 0;
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierConversionRateConfig expectedConversionRateConfig =
+            new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
+        string expectedCurrency = "currency";
+        NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
+        {
+            DimensionValues = ["x"],
+            DimensionalPriceGroupID = "dimensional_price_group_id",
+            ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+        };
+        string expectedExternalPriceID = "external_price_id";
+        double expectedFixedPriceQuantity = 0;
+        string expectedInvoiceGroupingKey = "x";
+        NewBillingCycleConfiguration expectedInvoicingCycleConfiguration = new()
+        {
+            Duration = 0,
+            DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+        };
+        string expectedLicenseTypeID = "license_type_id";
+        Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
+        string expectedReferenceID = "reference_id";
+
+        Assert.Equal(expectedCadence, model.Cadence);
+        Assert.Equal(expectedItemID, model.ItemID);
+        Assert.True(JsonElement.DeepEquals(expectedModelType, model.ModelType));
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedUnitWithMultiplierConfig, model.UnitWithMultiplierConfig);
+        Assert.Equal(expectedBillableMetricID, model.BillableMetricID);
+        Assert.Equal(expectedBilledInAdvance, model.BilledInAdvance);
+        Assert.Equal(expectedBillingCycleConfiguration, model.BillingCycleConfiguration);
+        Assert.Equal(expectedConversionRate, model.ConversionRate);
+        Assert.Equal(expectedConversionRateConfig, model.ConversionRateConfig);
+        Assert.Equal(expectedCurrency, model.Currency);
+        Assert.Equal(expectedDimensionalPriceConfiguration, model.DimensionalPriceConfiguration);
+        Assert.Equal(expectedExternalPriceID, model.ExternalPriceID);
+        Assert.Equal(expectedFixedPriceQuantity, model.FixedPriceQuantity);
+        Assert.Equal(expectedInvoiceGroupingKey, model.InvoiceGroupingKey);
+        Assert.Equal(expectedInvoicingCycleConfiguration, model.InvoicingCycleConfiguration);
+        Assert.Equal(expectedLicenseTypeID, model.LicenseTypeID);
+        Assert.NotNull(model.Metadata);
+        Assert.Equal(expectedMetadata.Count, model.Metadata.Count);
+        foreach (var item in expectedMetadata)
+        {
+            Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, model.Metadata[item.Key]);
+        }
+        Assert.Equal(expectedReferenceID, model.ReferenceID);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        ApiEnum<
+            string,
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence
+        > expectedCadence =
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime;
+        string expectedItemID = "item_id";
+        JsonElement expectedModelType = JsonSerializer.SerializeToElement("unit_with_multiplier");
+        string expectedName = "Annual fee";
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig expectedUnitWithMultiplierConfig =
+            new()
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+        string expectedBillableMetricID = "billable_metric_id";
+        bool expectedBilledInAdvance = true;
+        NewBillingCycleConfiguration expectedBillingCycleConfiguration = new()
+        {
+            Duration = 0,
+            DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+        };
+        double expectedConversionRate = 0;
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierConversionRateConfig expectedConversionRateConfig =
+            new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
+        string expectedCurrency = "currency";
+        NewDimensionalPriceConfiguration expectedDimensionalPriceConfiguration = new()
+        {
+            DimensionValues = ["x"],
+            DimensionalPriceGroupID = "dimensional_price_group_id",
+            ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+        };
+        string expectedExternalPriceID = "external_price_id";
+        double expectedFixedPriceQuantity = 0;
+        string expectedInvoiceGroupingKey = "x";
+        NewBillingCycleConfiguration expectedInvoicingCycleConfiguration = new()
+        {
+            Duration = 0,
+            DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+        };
+        string expectedLicenseTypeID = "license_type_id";
+        Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
+        string expectedReferenceID = "reference_id";
+
+        Assert.Equal(expectedCadence, deserialized.Cadence);
+        Assert.Equal(expectedItemID, deserialized.ItemID);
+        Assert.True(JsonElement.DeepEquals(expectedModelType, deserialized.ModelType));
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedUnitWithMultiplierConfig, deserialized.UnitWithMultiplierConfig);
+        Assert.Equal(expectedBillableMetricID, deserialized.BillableMetricID);
+        Assert.Equal(expectedBilledInAdvance, deserialized.BilledInAdvance);
+        Assert.Equal(expectedBillingCycleConfiguration, deserialized.BillingCycleConfiguration);
+        Assert.Equal(expectedConversionRate, deserialized.ConversionRate);
+        Assert.Equal(expectedConversionRateConfig, deserialized.ConversionRateConfig);
+        Assert.Equal(expectedCurrency, deserialized.Currency);
+        Assert.Equal(
+            expectedDimensionalPriceConfiguration,
+            deserialized.DimensionalPriceConfiguration
+        );
+        Assert.Equal(expectedExternalPriceID, deserialized.ExternalPriceID);
+        Assert.Equal(expectedFixedPriceQuantity, deserialized.FixedPriceQuantity);
+        Assert.Equal(expectedInvoiceGroupingKey, deserialized.InvoiceGroupingKey);
+        Assert.Equal(expectedInvoicingCycleConfiguration, deserialized.InvoicingCycleConfiguration);
+        Assert.Equal(expectedLicenseTypeID, deserialized.LicenseTypeID);
+        Assert.NotNull(deserialized.Metadata);
+        Assert.Equal(expectedMetadata.Count, deserialized.Metadata.Count);
+        foreach (var item in expectedMetadata)
+        {
+            Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, deserialized.Metadata[item.Key]);
+        }
+        Assert.Equal(expectedReferenceID, deserialized.ReferenceID);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+            };
+
+        Assert.Null(model.BillableMetricID);
+        Assert.False(model.RawData.ContainsKey("billable_metric_id"));
+        Assert.Null(model.BilledInAdvance);
+        Assert.False(model.RawData.ContainsKey("billed_in_advance"));
+        Assert.Null(model.BillingCycleConfiguration);
+        Assert.False(model.RawData.ContainsKey("billing_cycle_configuration"));
+        Assert.Null(model.ConversionRate);
+        Assert.False(model.RawData.ContainsKey("conversion_rate"));
+        Assert.Null(model.ConversionRateConfig);
+        Assert.False(model.RawData.ContainsKey("conversion_rate_config"));
+        Assert.Null(model.Currency);
+        Assert.False(model.RawData.ContainsKey("currency"));
+        Assert.Null(model.DimensionalPriceConfiguration);
+        Assert.False(model.RawData.ContainsKey("dimensional_price_configuration"));
+        Assert.Null(model.ExternalPriceID);
+        Assert.False(model.RawData.ContainsKey("external_price_id"));
+        Assert.Null(model.FixedPriceQuantity);
+        Assert.False(model.RawData.ContainsKey("fixed_price_quantity"));
+        Assert.Null(model.InvoiceGroupingKey);
+        Assert.False(model.RawData.ContainsKey("invoice_grouping_key"));
+        Assert.Null(model.InvoicingCycleConfiguration);
+        Assert.False(model.RawData.ContainsKey("invoicing_cycle_configuration"));
+        Assert.Null(model.LicenseTypeID);
+        Assert.False(model.RawData.ContainsKey("license_type_id"));
+        Assert.Null(model.Metadata);
+        Assert.False(model.RawData.ContainsKey("metadata"));
+        Assert.Null(model.ReferenceID);
+        Assert.False(model.RawData.ContainsKey("reference_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+
+                BillableMetricID = null,
+                BilledInAdvance = null,
+                BillingCycleConfiguration = null,
+                ConversionRate = null,
+                ConversionRateConfig = null,
+                Currency = null,
+                DimensionalPriceConfiguration = null,
+                ExternalPriceID = null,
+                FixedPriceQuantity = null,
+                InvoiceGroupingKey = null,
+                InvoicingCycleConfiguration = null,
+                LicenseTypeID = null,
+                Metadata = null,
+                ReferenceID = null,
+            };
+
+        Assert.Null(model.BillableMetricID);
+        Assert.True(model.RawData.ContainsKey("billable_metric_id"));
+        Assert.Null(model.BilledInAdvance);
+        Assert.True(model.RawData.ContainsKey("billed_in_advance"));
+        Assert.Null(model.BillingCycleConfiguration);
+        Assert.True(model.RawData.ContainsKey("billing_cycle_configuration"));
+        Assert.Null(model.ConversionRate);
+        Assert.True(model.RawData.ContainsKey("conversion_rate"));
+        Assert.Null(model.ConversionRateConfig);
+        Assert.True(model.RawData.ContainsKey("conversion_rate_config"));
+        Assert.Null(model.Currency);
+        Assert.True(model.RawData.ContainsKey("currency"));
+        Assert.Null(model.DimensionalPriceConfiguration);
+        Assert.True(model.RawData.ContainsKey("dimensional_price_configuration"));
+        Assert.Null(model.ExternalPriceID);
+        Assert.True(model.RawData.ContainsKey("external_price_id"));
+        Assert.Null(model.FixedPriceQuantity);
+        Assert.True(model.RawData.ContainsKey("fixed_price_quantity"));
+        Assert.Null(model.InvoiceGroupingKey);
+        Assert.True(model.RawData.ContainsKey("invoice_grouping_key"));
+        Assert.Null(model.InvoicingCycleConfiguration);
+        Assert.True(model.RawData.ContainsKey("invoicing_cycle_configuration"));
+        Assert.Null(model.LicenseTypeID);
+        Assert.True(model.RawData.ContainsKey("license_type_id"));
+        Assert.Null(model.Metadata);
+        Assert.True(model.RawData.ContainsKey("metadata"));
+        Assert.Null(model.ReferenceID);
+        Assert.True(model.RawData.ContainsKey("reference_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+
+                BillableMetricID = null,
+                BilledInAdvance = null,
+                BillingCycleConfiguration = null,
+                ConversionRate = null,
+                ConversionRateConfig = null,
+                Currency = null,
+                DimensionalPriceConfiguration = null,
+                ExternalPriceID = null,
+                FixedPriceQuantity = null,
+                InvoiceGroupingKey = null,
+                InvoicingCycleConfiguration = null,
+                LicenseTypeID = null,
+                Metadata = null,
+                ReferenceID = null,
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier
+            {
+                Cadence =
+                    Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime,
+                ItemID = "item_id",
+                Name = "Annual fee",
+                UnitWithMultiplierConfig = new()
+                {
+                    DefaultDisplayName = "x",
+                    DisplayNameKey = "x",
+                    MultiplierKey = "x",
+                    UnitAmount = "unit_amount",
+                },
+                BillableMetricID = "billable_metric_id",
+                BilledInAdvance = true,
+                BillingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                ConversionRate = 0,
+                ConversionRateConfig = new SharedUnitConversionRateConfig()
+                {
+                    ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                    UnitConfig = new("unit_amount"),
+                },
+                Currency = "currency",
+                DimensionalPriceConfiguration = new()
+                {
+                    DimensionValues = ["x"],
+                    DimensionalPriceGroupID = "dimensional_price_group_id",
+                    ExternalDimensionalPriceGroupID = "external_dimensional_price_group_id",
+                },
+                ExternalPriceID = "external_price_id",
+                FixedPriceQuantity = 0,
+                InvoiceGroupingKey = "x",
+                InvoicingCycleConfiguration = new()
+                {
+                    Duration = 0,
+                    DurationUnit = NewBillingCycleConfigurationDurationUnit.Day,
+                },
+                LicenseTypeID = "license_type_id",
+                Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+                ReferenceID = "reference_id",
+            };
+
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplier copied =
+            new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadenceTest
+    : TestBase
+{
+    [Theory]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.Monthly
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.Quarterly
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.Annual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.Custom
+    )]
+    public void Validation_Works(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<
+            string,
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence
+        > value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<
+                string,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence
+            >
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.OneTime
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.Monthly
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.Quarterly
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.SemiAnnual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.Annual
+    )]
+    [InlineData(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence.Custom
+    )]
+    public void SerializationRoundtrip_Works(
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<
+            string,
+            Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence
+        > value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<
+                string,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence
+            >
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<
+                string,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence
+            >
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<
+                string,
+                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence
+            >
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfigTest
+    : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+
+        string expectedDefaultDisplayName = "x";
+        string expectedDisplayNameKey = "x";
+        string expectedMultiplierKey = "x";
+        string expectedUnitAmount = "unit_amount";
+
+        Assert.Equal(expectedDefaultDisplayName, model.DefaultDisplayName);
+        Assert.Equal(expectedDisplayNameKey, model.DisplayNameKey);
+        Assert.Equal(expectedMultiplierKey, model.MultiplierKey);
+        Assert.Equal(expectedUnitAmount, model.UnitAmount);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        string expectedDefaultDisplayName = "x";
+        string expectedDisplayNameKey = "x";
+        string expectedMultiplierKey = "x";
+        string expectedUnitAmount = "unit_amount";
+
+        Assert.Equal(expectedDefaultDisplayName, deserialized.DefaultDisplayName);
+        Assert.Equal(expectedDisplayNameKey, deserialized.DisplayNameKey);
+        Assert.Equal(expectedMultiplierKey, deserialized.MultiplierKey);
+        Assert.Equal(expectedUnitAmount, deserialized.UnitAmount);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model =
+            new Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
+
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierUnitWithMultiplierConfig copied =
+            new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierConversionRateConfigTest
+    : TestBase
+{
+    [Fact]
+    public void UnitValidationWorks()
+    {
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierConversionRateConfig value =
+            new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
+        value.Validate();
+    }
+
+    [Fact]
+    public void TieredValidationWorks()
+    {
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierConversionRateConfig value =
+            new SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
+        value.Validate();
+    }
+
+    [Fact]
+    public void UnitSerializationRoundtripWorks()
+    {
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierConversionRateConfig value =
+            new SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void TieredSerializationRoundtripWorks()
+    {
+        Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierConversionRateConfig value =
+            new SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierConversionRateConfig>(
                 element,
                 ModelBase.SerializerOptions
             );
