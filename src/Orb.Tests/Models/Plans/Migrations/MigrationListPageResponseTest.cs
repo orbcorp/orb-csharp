@@ -19,11 +19,12 @@ public class MigrationListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
-                    EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                    EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.StartOfTerm,
                     EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PlanID = "plan_id",
                     StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = MigrationListResponseStatus.NotStarted,
+                    TargetPlanVersionNumber = 0,
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -34,11 +35,12 @@ public class MigrationListPageResponseTest : TestBase
             new()
             {
                 ID = "id",
-                EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.StartOfTerm,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PlanID = "plan_id",
                 StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = MigrationListResponseStatus.NotStarted,
+                TargetPlanVersionNumber = 0,
             },
         ];
         PaginationMetadata expectedPaginationMetadata = new()
@@ -65,11 +67,12 @@ public class MigrationListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
-                    EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                    EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.StartOfTerm,
                     EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PlanID = "plan_id",
                     StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = MigrationListResponseStatus.NotStarted,
+                    TargetPlanVersionNumber = 0,
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -94,11 +97,12 @@ public class MigrationListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
-                    EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                    EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.StartOfTerm,
                     EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PlanID = "plan_id",
                     StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = MigrationListResponseStatus.NotStarted,
+                    TargetPlanVersionNumber = 0,
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -116,11 +120,12 @@ public class MigrationListPageResponseTest : TestBase
             new()
             {
                 ID = "id",
-                EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.StartOfTerm,
                 EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PlanID = "plan_id",
                 StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = MigrationListResponseStatus.NotStarted,
+                TargetPlanVersionNumber = 0,
             },
         ];
         PaginationMetadata expectedPaginationMetadata = new()
@@ -147,11 +152,12 @@ public class MigrationListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
-                    EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                    EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.StartOfTerm,
                     EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PlanID = "plan_id",
                     StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = MigrationListResponseStatus.NotStarted,
+                    TargetPlanVersionNumber = 0,
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -170,11 +176,12 @@ public class MigrationListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
-                    EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.EndOfTerm,
+                    EffectiveTime = MigrationListResponseEffectiveTimeUnionMember2.StartOfTerm,
                     EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PlanID = "plan_id",
                     StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status = MigrationListResponseStatus.NotStarted,
+                    TargetPlanVersionNumber = 0,
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },

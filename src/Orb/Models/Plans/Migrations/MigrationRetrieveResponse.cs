@@ -28,9 +28,10 @@ public sealed record class MigrationRetrieveResponse : JsonModel
     }
 
     /// <summary>
-    /// When the migration takes effect. Can be a specific date/time, 'end_of_term'
-    /// when scheduled to be at the end of the current billing period, or 'end_of_invoice'
-    /// when scheduled to be at the start of the next invoice.
+    /// When the migration takes effect. Can be a specific date/time, 'start_of_term'
+    /// or 'end_of_term' when scheduled to be at the start or end of the current billing
+    /// period, or 'start_of_invoice' or 'end_of_invoice' when scheduled to be at
+    /// the start of the current or next invoice.
     /// </summary>
     public required EffectiveTime? EffectiveTime
     {
@@ -96,6 +97,19 @@ public sealed record class MigrationRetrieveResponse : JsonModel
         init { this._rawData.Set("status", value); }
     }
 
+    /// <summary>
+    /// The plan version subscriptions are migrated to.
+    /// </summary>
+    public required long TargetPlanVersionNumber
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<long>("target_plan_version_number");
+        }
+        init { this._rawData.Set("target_plan_version_number", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -105,6 +119,7 @@ public sealed record class MigrationRetrieveResponse : JsonModel
         _ = this.PlanID;
         _ = this.StartedAt;
         this.Status.Validate();
+        _ = this.TargetPlanVersionNumber;
     }
 
     public MigrationRetrieveResponse() { }
@@ -146,9 +161,10 @@ class MigrationRetrieveResponseFromRaw : IFromRawJson<MigrationRetrieveResponse>
 }
 
 /// <summary>
-/// When the migration takes effect. Can be a specific date/time, 'end_of_term' when
-/// scheduled to be at the end of the current billing period, or 'end_of_invoice'
-/// when scheduled to be at the start of the next invoice.
+/// When the migration takes effect. Can be a specific date/time, 'start_of_term'
+/// or 'end_of_term' when scheduled to be at the start or end of the current billing
+/// period, or 'start_of_invoice' or 'end_of_invoice' when scheduled to be at the
+/// start of the current or next invoice.
 /// </summary>
 [JsonConverter(typeof(EffectiveTimeConverter))]
 public record class EffectiveTime : ModelBase
@@ -472,7 +488,9 @@ sealed class EffectiveTimeConverter : JsonConverter<EffectiveTime?>
 [JsonConverter(typeof(UnionMember2Converter))]
 public enum UnionMember2
 {
+    StartOfTerm,
     EndOfTerm,
+    StartOfInvoice,
     EndOfInvoice,
 }
 
@@ -486,7 +504,9 @@ sealed class UnionMember2Converter : JsonConverter<UnionMember2>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
+            "start_of_term" => UnionMember2.StartOfTerm,
             "end_of_term" => UnionMember2.EndOfTerm,
+            "start_of_invoice" => UnionMember2.StartOfInvoice,
             "end_of_invoice" => UnionMember2.EndOfInvoice,
             _ => (UnionMember2)(-1),
         };
@@ -502,7 +522,9 @@ sealed class UnionMember2Converter : JsonConverter<UnionMember2>
             writer,
             value switch
             {
+                UnionMember2.StartOfTerm => "start_of_term",
                 UnionMember2.EndOfTerm => "end_of_term",
+                UnionMember2.StartOfInvoice => "start_of_invoice",
                 UnionMember2.EndOfInvoice => "end_of_invoice",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

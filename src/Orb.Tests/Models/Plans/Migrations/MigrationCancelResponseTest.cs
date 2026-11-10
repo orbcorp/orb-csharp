@@ -14,21 +14,23 @@ public class MigrationCancelResponseTest : TestBase
         var model = new MigrationCancelResponse
         {
             ID = "id",
-            EffectiveTime = MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm,
+            EffectiveTime = MigrationCancelResponseEffectiveTimeUnionMember2.StartOfTerm,
             EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PlanID = "plan_id",
             StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = MigrationCancelResponseStatus.NotStarted,
+            TargetPlanVersionNumber = 0,
         };
 
         string expectedID = "id";
         MigrationCancelResponseEffectiveTime expectedEffectiveTime =
-            MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm;
+            MigrationCancelResponseEffectiveTimeUnionMember2.StartOfTerm;
         DateTimeOffset expectedEndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPlanID = "plan_id";
         DateTimeOffset expectedStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, MigrationCancelResponseStatus> expectedStatus =
             MigrationCancelResponseStatus.NotStarted;
+        long expectedTargetPlanVersionNumber = 0;
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedEffectiveTime, model.EffectiveTime);
@@ -36,6 +38,7 @@ public class MigrationCancelResponseTest : TestBase
         Assert.Equal(expectedPlanID, model.PlanID);
         Assert.Equal(expectedStartedAt, model.StartedAt);
         Assert.Equal(expectedStatus, model.Status);
+        Assert.Equal(expectedTargetPlanVersionNumber, model.TargetPlanVersionNumber);
     }
 
     [Fact]
@@ -44,11 +47,12 @@ public class MigrationCancelResponseTest : TestBase
         var model = new MigrationCancelResponse
         {
             ID = "id",
-            EffectiveTime = MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm,
+            EffectiveTime = MigrationCancelResponseEffectiveTimeUnionMember2.StartOfTerm,
             EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PlanID = "plan_id",
             StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = MigrationCancelResponseStatus.NotStarted,
+            TargetPlanVersionNumber = 0,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -66,11 +70,12 @@ public class MigrationCancelResponseTest : TestBase
         var model = new MigrationCancelResponse
         {
             ID = "id",
-            EffectiveTime = MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm,
+            EffectiveTime = MigrationCancelResponseEffectiveTimeUnionMember2.StartOfTerm,
             EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PlanID = "plan_id",
             StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = MigrationCancelResponseStatus.NotStarted,
+            TargetPlanVersionNumber = 0,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -82,12 +87,13 @@ public class MigrationCancelResponseTest : TestBase
 
         string expectedID = "id";
         MigrationCancelResponseEffectiveTime expectedEffectiveTime =
-            MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm;
+            MigrationCancelResponseEffectiveTimeUnionMember2.StartOfTerm;
         DateTimeOffset expectedEndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPlanID = "plan_id";
         DateTimeOffset expectedStartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, MigrationCancelResponseStatus> expectedStatus =
             MigrationCancelResponseStatus.NotStarted;
+        long expectedTargetPlanVersionNumber = 0;
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedEffectiveTime, deserialized.EffectiveTime);
@@ -95,6 +101,7 @@ public class MigrationCancelResponseTest : TestBase
         Assert.Equal(expectedPlanID, deserialized.PlanID);
         Assert.Equal(expectedStartedAt, deserialized.StartedAt);
         Assert.Equal(expectedStatus, deserialized.Status);
+        Assert.Equal(expectedTargetPlanVersionNumber, deserialized.TargetPlanVersionNumber);
     }
 
     [Fact]
@@ -103,11 +110,12 @@ public class MigrationCancelResponseTest : TestBase
         var model = new MigrationCancelResponse
         {
             ID = "id",
-            EffectiveTime = MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm,
+            EffectiveTime = MigrationCancelResponseEffectiveTimeUnionMember2.StartOfTerm,
             EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PlanID = "plan_id",
             StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = MigrationCancelResponseStatus.NotStarted,
+            TargetPlanVersionNumber = 0,
         };
 
         model.Validate();
@@ -119,11 +127,12 @@ public class MigrationCancelResponseTest : TestBase
         var model = new MigrationCancelResponse
         {
             ID = "id",
-            EffectiveTime = MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm,
+            EffectiveTime = MigrationCancelResponseEffectiveTimeUnionMember2.StartOfTerm,
             EndedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PlanID = "plan_id",
             StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = MigrationCancelResponseStatus.NotStarted,
+            TargetPlanVersionNumber = 0,
         };
 
         MigrationCancelResponse copied = new(model);
@@ -154,7 +163,7 @@ public class MigrationCancelResponseEffectiveTimeTest : TestBase
     public void MigrationCancelResponseEffectiveTimeUnionMember2ValidationWorks()
     {
         MigrationCancelResponseEffectiveTime value =
-            MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm;
+            MigrationCancelResponseEffectiveTimeUnionMember2.StartOfTerm;
         value.Validate();
     }
 
@@ -190,7 +199,7 @@ public class MigrationCancelResponseEffectiveTimeTest : TestBase
     public void MigrationCancelResponseEffectiveTimeUnionMember2SerializationRoundtripWorks()
     {
         MigrationCancelResponseEffectiveTime value =
-            MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm;
+            MigrationCancelResponseEffectiveTimeUnionMember2.StartOfTerm;
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<MigrationCancelResponseEffectiveTime>(
             element,
@@ -204,7 +213,9 @@ public class MigrationCancelResponseEffectiveTimeTest : TestBase
 public class MigrationCancelResponseEffectiveTimeUnionMember2Test : TestBase
 {
     [Theory]
+    [InlineData(MigrationCancelResponseEffectiveTimeUnionMember2.StartOfTerm)]
     [InlineData(MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm)]
+    [InlineData(MigrationCancelResponseEffectiveTimeUnionMember2.StartOfInvoice)]
     [InlineData(MigrationCancelResponseEffectiveTimeUnionMember2.EndOfInvoice)]
     public void Validation_Works(MigrationCancelResponseEffectiveTimeUnionMember2 rawValue)
     {
@@ -225,7 +236,9 @@ public class MigrationCancelResponseEffectiveTimeUnionMember2Test : TestBase
     }
 
     [Theory]
+    [InlineData(MigrationCancelResponseEffectiveTimeUnionMember2.StartOfTerm)]
     [InlineData(MigrationCancelResponseEffectiveTimeUnionMember2.EndOfTerm)]
+    [InlineData(MigrationCancelResponseEffectiveTimeUnionMember2.StartOfInvoice)]
     [InlineData(MigrationCancelResponseEffectiveTimeUnionMember2.EndOfInvoice)]
     public void SerializationRoundtrip_Works(
         MigrationCancelResponseEffectiveTimeUnionMember2 rawValue
