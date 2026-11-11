@@ -157,6 +157,12 @@ public sealed class OrbClient : IOrbClient
         get { return _plans.Value; }
     }
 
+    readonly Lazy<IMigrationService> _migrations;
+    public IMigrationService Migrations
+    {
+        get { return _migrations.Value; }
+    }
+
     readonly Lazy<IPriceService> _prices;
     public IPriceService Prices
     {
@@ -225,6 +231,7 @@ public sealed class OrbClient : IOrbClient
         _webhookEndpoints = new(() => new WebhookEndpointService(this));
         _metrics = new(() => new MetricService(this));
         _plans = new(() => new PlanService(this));
+        _migrations = new(() => new MigrationService(this));
         _prices = new(() => new PriceService(this));
         _subscriptions = new(() => new SubscriptionService(this));
         _alerts = new(() => new AlertService(this));
@@ -389,6 +396,12 @@ public sealed class OrbClientWithRawResponse : IOrbClientWithRawResponse
     public IPlanServiceWithRawResponse Plans
     {
         get { return _plans.Value; }
+    }
+
+    readonly Lazy<IMigrationServiceWithRawResponse> _migrations;
+    public IMigrationServiceWithRawResponse Migrations
+    {
+        get { return _migrations.Value; }
     }
 
     readonly Lazy<IPriceServiceWithRawResponse> _prices;
@@ -661,6 +674,7 @@ public sealed class OrbClientWithRawResponse : IOrbClientWithRawResponse
         _webhookEndpoints = new(() => new WebhookEndpointServiceWithRawResponse(this));
         _metrics = new(() => new MetricServiceWithRawResponse(this));
         _plans = new(() => new PlanServiceWithRawResponse(this));
+        _migrations = new(() => new MigrationServiceWithRawResponse(this));
         _prices = new(() => new PriceServiceWithRawResponse(this));
         _subscriptions = new(() => new SubscriptionServiceWithRawResponse(this));
         _alerts = new(() => new AlertServiceWithRawResponse(this));

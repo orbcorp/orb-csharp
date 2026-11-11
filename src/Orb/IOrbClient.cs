@@ -79,6 +79,8 @@ public interface IOrbClient : IDisposable
 
     IPlanService Plans { get; }
 
+    IMigrationService Migrations { get; }
+
     IPriceService Prices { get; }
 
     ISubscriptionService Subscriptions { get; }
@@ -152,6 +154,8 @@ public interface IOrbClientWithRawResponse : IDisposable
     IMetricServiceWithRawResponse Metrics { get; }
 
     IPlanServiceWithRawResponse Plans { get; }
+
+    IMigrationServiceWithRawResponse Migrations { get; }
 
     IPriceServiceWithRawResponse Prices { get; }
 

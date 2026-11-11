@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Orb.Core;
 using Orb.Exceptions;
 using Orb.Models.Plans;
-using Orb.Services.Plans;
+using Plans = Orb.Services.Plans;
 
 namespace Orb.Services;
 
@@ -33,18 +33,18 @@ public sealed class PlanService : IPlanService
         _client = client;
 
         _withRawResponse = new(() => new PlanServiceWithRawResponse(client.WithRawResponse));
-        _externalPlanID = new(() => new ExternalPlanIDService(client));
-        _migrations = new(() => new MigrationService(client));
+        _externalPlanID = new(() => new Plans::ExternalPlanIDService(client));
+        _migrations = new(() => new Plans::MigrationService(client));
     }
 
-    readonly Lazy<IExternalPlanIDService> _externalPlanID;
-    public IExternalPlanIDService ExternalPlanID
+    readonly Lazy<Plans::IExternalPlanIDService> _externalPlanID;
+    public Plans::IExternalPlanIDService ExternalPlanID
     {
         get { return _externalPlanID.Value; }
     }
 
-    readonly Lazy<IMigrationService> _migrations;
-    public IMigrationService Migrations
+    readonly Lazy<Plans::IMigrationService> _migrations;
+    public Plans::IMigrationService Migrations
     {
         get { return _migrations.Value; }
     }
@@ -137,18 +137,18 @@ public sealed class PlanServiceWithRawResponse : IPlanServiceWithRawResponse
     {
         _client = client;
 
-        _externalPlanID = new(() => new ExternalPlanIDServiceWithRawResponse(client));
-        _migrations = new(() => new MigrationServiceWithRawResponse(client));
+        _externalPlanID = new(() => new Plans::ExternalPlanIDServiceWithRawResponse(client));
+        _migrations = new(() => new Plans::MigrationServiceWithRawResponse(client));
     }
 
-    readonly Lazy<IExternalPlanIDServiceWithRawResponse> _externalPlanID;
-    public IExternalPlanIDServiceWithRawResponse ExternalPlanID
+    readonly Lazy<Plans::IExternalPlanIDServiceWithRawResponse> _externalPlanID;
+    public Plans::IExternalPlanIDServiceWithRawResponse ExternalPlanID
     {
         get { return _externalPlanID.Value; }
     }
 
-    readonly Lazy<IMigrationServiceWithRawResponse> _migrations;
-    public IMigrationServiceWithRawResponse Migrations
+    readonly Lazy<Plans::IMigrationServiceWithRawResponse> _migrations;
+    public Plans::IMigrationServiceWithRawResponse Migrations
     {
         get { return _migrations.Value; }
     }

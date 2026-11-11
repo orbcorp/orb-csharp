@@ -3,7 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Orb.Core;
 using Orb.Models.Plans;
-using Orb.Services.Plans;
+using Plans = Orb.Services.Plans;
 
 namespace Orb.Services;
 
@@ -31,9 +31,9 @@ public interface IPlanService
     /// </summary>
     IPlanService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
-    IExternalPlanIDService ExternalPlanID { get; }
+    Plans::IExternalPlanIDService ExternalPlanID { get; }
 
-    IMigrationService Migrations { get; }
+    Plans::IMigrationService Migrations { get; }
 
     /// <summary>
     /// This endpoint allows creation of plans including their prices.
@@ -106,9 +106,9 @@ public interface IPlanServiceWithRawResponse
     /// </summary>
     IPlanServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
-    IExternalPlanIDServiceWithRawResponse ExternalPlanID { get; }
+    Plans::IExternalPlanIDServiceWithRawResponse ExternalPlanID { get; }
 
-    IMigrationServiceWithRawResponse Migrations { get; }
+    Plans::IMigrationServiceWithRawResponse Migrations { get; }
 
     /// <summary>
     /// Returns a raw HTTP response for <c>post /plans</c>, but is otherwise the
