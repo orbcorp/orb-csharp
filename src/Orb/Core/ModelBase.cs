@@ -21,10 +21,12 @@ using Ledger = Orb.Models.Customers.Credits.Ledger;
 using Licenses = Orb.Models.Licenses;
 using Metrics = Orb.Models.Metrics;
 using Migrations = Orb.Models.Plans.Migrations;
+using ModelsMigrations = Orb.Models.Migrations;
+using ModelsSubscriptions = Orb.Models.Subscriptions;
 using Plans = Orb.Models.Plans;
 using Prices = Orb.Models.Prices;
 using SubscriptionChanges = Orb.Models.SubscriptionChanges;
-using Subscriptions = Orb.Models.Subscriptions;
+using Subscriptions = Orb.Models.Migrations.Subscriptions;
 using Webhooks = Orb.Models.Webhooks;
 
 namespace Orb.Core;
@@ -1510,6 +1512,27 @@ public abstract record class ModelBase
                 Migrations::MigrationCancelResponseEffectiveTimeUnionMember2
             >(),
             new ApiEnumConverter<string, Migrations::MigrationCancelResponseStatus>(),
+            new ApiEnumConverter<string, ModelsMigrations::MigrationSubscriptionStatus>(),
+            new ApiEnumConverter<string, ModelsMigrations::UnionMember2>(),
+            new ApiEnumConverter<string, ModelsMigrations::MigrationCreateResponseStatus>(),
+            new ApiEnumConverter<
+                string,
+                ModelsMigrations::MigrationRetrieveResponseEffectiveTimeUnionMember2
+            >(),
+            new ApiEnumConverter<string, ModelsMigrations::MigrationRetrieveResponseStatus>(),
+            new ApiEnumConverter<
+                string,
+                ModelsMigrations::MigrationListResponseEffectiveTimeUnionMember2
+            >(),
+            new ApiEnumConverter<string, ModelsMigrations::MigrationListResponseStatus>(),
+            new ApiEnumConverter<
+                string,
+                ModelsMigrations::MigrationCancelResponseEffectiveTimeUnionMember2
+            >(),
+            new ApiEnumConverter<string, ModelsMigrations::MigrationCancelResponseStatus>(),
+            new ApiEnumConverter<string, ModelsMigrations::EffectiveTime>(),
+            new ApiEnumConverter<string, ModelsMigrations::Status>(),
+            new ApiEnumConverter<string, Subscriptions::Status>(),
             new ApiEnumConverter<string, Prices::Cadence>(),
             new ApiEnumConverter<string, Prices::GroupedTieredMatrixCadence>(),
             new ApiEnumConverter<string, Prices::TieredMatrixWithAllocationCadence>(),
@@ -1576,430 +1599,478 @@ public abstract record class ModelBase
                 string,
                 Prices::PriceEvaluatePreviewEventsParamsPriceEvaluationPriceUnitWithMultiplierCadence
             >(),
-            new ApiEnumConverter<string, Subscriptions::DiscountType>(),
-            new ApiEnumConverter<string, Subscriptions::NewSubscriptionBulkPriceCadence>(),
-            new ApiEnumConverter<string, Subscriptions::ModelType>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::DiscountType>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::NewSubscriptionBulkPriceCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::ModelType>(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionBulkWithProrationPriceCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::NewSubscriptionBulkWithProrationPriceModelType
+                ModelsSubscriptions::NewSubscriptionBulkWithProrationPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence
+                ModelsSubscriptions::NewSubscriptionBulkWithProrationPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionCumulativeGroupedBulkPriceModelType
+                ModelsSubscriptions::NewSubscriptionCumulativeGroupedBulkPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionGroupedAllocationPriceCadence
+                ModelsSubscriptions::NewSubscriptionCumulativeGroupedBulkPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionGroupedAllocationPriceModelType
+                ModelsSubscriptions::NewSubscriptionGroupedAllocationPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionGroupedTieredPackagePriceCadence
+                ModelsSubscriptions::NewSubscriptionGroupedAllocationPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionGroupedTieredPackagePriceModelType
-            >(),
-            new ApiEnumConverter<string, Subscriptions::NewSubscriptionGroupedTieredPriceCadence>(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::NewSubscriptionGroupedTieredPriceModelType
+                ModelsSubscriptions::NewSubscriptionGroupedTieredPackagePriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPriceCadence
+                ModelsSubscriptions::NewSubscriptionGroupedTieredPackagePriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionGroupedWithMeteredMinimumPriceModelType
+                ModelsSubscriptions::NewSubscriptionGroupedTieredPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence
+                ModelsSubscriptions::NewSubscriptionGroupedTieredPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionGroupedWithProratedMinimumPriceModelType
-            >(),
-            new ApiEnumConverter<string, Subscriptions::NewSubscriptionMatrixPriceCadence>(),
-            new ApiEnumConverter<string, Subscriptions::NewSubscriptionMatrixPriceModelType>(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::NewSubscriptionMatrixWithAllocationPriceCadence
+                ModelsSubscriptions::NewSubscriptionGroupedWithMeteredMinimumPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionMatrixWithAllocationPriceModelType
+                ModelsSubscriptions::NewSubscriptionGroupedWithMeteredMinimumPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence
+                ModelsSubscriptions::NewSubscriptionGroupedWithProratedMinimumPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionMatrixWithDisplayNamePriceModelType
+                ModelsSubscriptions::NewSubscriptionGroupedWithProratedMinimumPriceModelType
+            >(),
+            new ApiEnumConverter<string, ModelsSubscriptions::NewSubscriptionMatrixPriceCadence>(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::NewSubscriptionMatrixPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence
+                ModelsSubscriptions::NewSubscriptionMatrixWithAllocationPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionMaxGroupTieredPackagePriceModelType
+                ModelsSubscriptions::NewSubscriptionMatrixWithAllocationPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionMinimumCompositePriceCadence
+                ModelsSubscriptions::NewSubscriptionMatrixWithDisplayNamePriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionMinimumCompositePriceModelType
-            >(),
-            new ApiEnumConverter<string, Subscriptions::NewSubscriptionPackagePriceCadence>(),
-            new ApiEnumConverter<string, Subscriptions::NewSubscriptionPackagePriceModelType>(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::NewSubscriptionPackageWithAllocationPriceCadence
+                ModelsSubscriptions::NewSubscriptionMatrixWithDisplayNamePriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionPackageWithAllocationPriceModelType
+                ModelsSubscriptions::NewSubscriptionMaxGroupTieredPackagePriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceCadence
+                ModelsSubscriptions::NewSubscriptionMaxGroupTieredPackagePriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceModelType
+                ModelsSubscriptions::NewSubscriptionMinimumCompositePriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence
+                ModelsSubscriptions::NewSubscriptionMinimumCompositePriceModelType
+            >(),
+            new ApiEnumConverter<string, ModelsSubscriptions::NewSubscriptionPackagePriceCadence>(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::NewSubscriptionPackagePriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType
+                ModelsSubscriptions::NewSubscriptionPackageWithAllocationPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionThresholdTotalAmountPriceCadence
+                ModelsSubscriptions::NewSubscriptionPackageWithAllocationPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionThresholdTotalAmountPriceModelType
-            >(),
-            new ApiEnumConverter<string, Subscriptions::NewSubscriptionTieredPackagePriceCadence>(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::NewSubscriptionTieredPackagePriceModelType
+                ModelsSubscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceCadence
+                ModelsSubscriptions::NewSubscriptionScalableMatrixWithTieredPricingPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionTieredPackageWithMinimumPriceModelType
-            >(),
-            new ApiEnumConverter<string, Subscriptions::NewSubscriptionTieredPriceCadence>(),
-            new ApiEnumConverter<string, Subscriptions::NewSubscriptionTieredPriceModelType>(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::NewSubscriptionTieredWithMinimumPriceCadence
+                ModelsSubscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionTieredWithMinimumPriceModelType
-            >(),
-            new ApiEnumConverter<string, Subscriptions::NewSubscriptionUnitPriceCadence>(),
-            new ApiEnumConverter<string, Subscriptions::NewSubscriptionUnitPriceModelType>(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::NewSubscriptionUnitWithPercentPriceCadence
+                ModelsSubscriptions::NewSubscriptionScalableMatrixWithUnitPricingPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionUnitWithPercentPriceModelType
+                ModelsSubscriptions::NewSubscriptionThresholdTotalAmountPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionUnitWithProrationPriceCadence
+                ModelsSubscriptions::NewSubscriptionThresholdTotalAmountPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::NewSubscriptionUnitWithProrationPriceModelType
-            >(),
-            new ApiEnumConverter<string, Subscriptions::TieredPercentageFilterField>(),
-            new ApiEnumConverter<string, Subscriptions::TieredPercentageFilterOperator>(),
-            new ApiEnumConverter<string, Subscriptions::SubscriptionStatus>(),
-            new ApiEnumConverter<string, Subscriptions::DataViewMode>(),
-            new ApiEnumConverter<string, Subscriptions::GroupedSubscriptionUsageDataViewMode>(),
-            new ApiEnumConverter<string, Subscriptions::SubscriptionListSummaryResponseStatus>(),
-            new ApiEnumConverter<bool, Subscriptions::AppliesToAll>(),
-            new ApiEnumConverter<string, Subscriptions::Field>(),
-            new ApiEnumConverter<string, Subscriptions::Operator>(),
-            new ApiEnumConverter<string, Subscriptions::PriceType>(),
-            new ApiEnumConverter<string, Subscriptions::Cadence>(),
-            new ApiEnumConverter<string, Subscriptions::GroupedTieredMatrixCadence>(),
-            new ApiEnumConverter<string, Subscriptions::TieredMatrixWithAllocationCadence>(),
-            new ApiEnumConverter<string, Subscriptions::MatrixWithThresholdDiscountsCadence>(),
-            new ApiEnumConverter<string, Subscriptions::TieredWithProrationCadence>(),
-            new ApiEnumConverter<string, Subscriptions::GroupedWithMinMaxThresholdsCadence>(),
-            new ApiEnumConverter<string, Subscriptions::CumulativeGroupedAllocationCadence>(),
-            new ApiEnumConverter<string, Subscriptions::DailyCreditAllowanceCadence>(),
-            new ApiEnumConverter<string, Subscriptions::MeteredAllowanceCadence>(),
-            new ApiEnumConverter<string, Subscriptions::PercentCadence>(),
-            new ApiEnumConverter<string, Subscriptions::EventOutputCadence>(),
-            new ApiEnumConverter<string, Subscriptions::UnitWithMultiplierCadence>(),
-            new ApiEnumConverter<string, Subscriptions::ExternalMarketplace>(),
-            new ApiEnumConverter<
-                bool,
-                Subscriptions::ReplaceAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
+                ModelsSubscriptions::NewSubscriptionTieredPackagePriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::ReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterField
+                ModelsSubscriptions::NewSubscriptionTieredPackagePriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::ReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
+                ModelsSubscriptions::NewSubscriptionTieredPackageWithMinimumPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::ReplaceAdjustmentAdjustmentTieredPercentageDiscountPriceType
+                ModelsSubscriptions::NewSubscriptionTieredPackageWithMinimumPriceModelType
             >(),
-            new ApiEnumConverter<string, Subscriptions::ReplacePricePriceBulkWithFiltersCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::NewSubscriptionTieredPriceCadence>(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::ReplacePricePriceGroupedTieredMatrixCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::ReplacePricePriceTieredMatrixWithAllocationCadence
+                ModelsSubscriptions::NewSubscriptionTieredPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::ReplacePricePriceMatrixWithThresholdDiscountsCadence
+                ModelsSubscriptions::NewSubscriptionTieredWithMinimumPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::ReplacePricePriceTieredWithProrationCadence
+                ModelsSubscriptions::NewSubscriptionTieredWithMinimumPriceModelType
+            >(),
+            new ApiEnumConverter<string, ModelsSubscriptions::NewSubscriptionUnitPriceCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::NewSubscriptionUnitPriceModelType>(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::NewSubscriptionUnitWithPercentPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::ReplacePricePriceGroupedWithMinMaxThresholdsCadence
+                ModelsSubscriptions::NewSubscriptionUnitWithPercentPriceModelType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::ReplacePricePriceCumulativeGroupedAllocationCadence
+                ModelsSubscriptions::NewSubscriptionUnitWithProrationPriceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::ReplacePricePriceDailyCreditAllowanceCadence
+                ModelsSubscriptions::NewSubscriptionUnitWithProrationPriceModelType
             >(),
-            new ApiEnumConverter<string, Subscriptions::ReplacePricePriceMeteredAllowanceCadence>(),
-            new ApiEnumConverter<string, Subscriptions::ReplacePricePricePercentCadence>(),
-            new ApiEnumConverter<string, Subscriptions::ReplacePricePriceEventOutputCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::TieredPercentageFilterField>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::TieredPercentageFilterOperator>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::SubscriptionStatus>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::DataViewMode>(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::ReplacePricePriceUnitWithMultiplierCadence
-            >(),
-            new ApiEnumConverter<string, Subscriptions::Status>(),
-            new ApiEnumConverter<string, Subscriptions::CancelOption>(),
-            new ApiEnumConverter<string, Subscriptions::ViewMode>(),
-            new ApiEnumConverter<string, Subscriptions::Granularity>(),
-            new ApiEnumConverter<string, Subscriptions::SubscriptionFetchUsageParamsViewMode>(),
-            new ApiEnumConverter<string, Subscriptions::SubscriptionListSummaryParamsStatus>(),
-            new ApiEnumConverter<string, Subscriptions::PriceModelBulkWithFiltersCadence>(),
-            new ApiEnumConverter<string, Subscriptions::PriceModelGroupedTieredMatrixCadence>(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::PriceModelTieredMatrixWithAllocationCadence
+                ModelsSubscriptions::GroupedSubscriptionUsageDataViewMode
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::PriceModelMatrixWithThresholdDiscountsCadence
+                ModelsSubscriptions::SubscriptionListSummaryResponseStatus
             >(),
+            new ApiEnumConverter<bool, ModelsSubscriptions::AppliesToAll>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::Field>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::Operator>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::PriceType>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::Cadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::GroupedTieredMatrixCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::TieredMatrixWithAllocationCadence>(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::PriceModelGroupedWithMinMaxThresholdsCadence
+                ModelsSubscriptions::MatrixWithThresholdDiscountsCadence
             >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::PriceModelCumulativeGroupedAllocationCadence
-            >(),
-            new ApiEnumConverter<string, Subscriptions::PriceModelDailyCreditAllowanceCadence>(),
-            new ApiEnumConverter<string, Subscriptions::PriceModelMeteredAllowanceCadence>(),
-            new ApiEnumConverter<string, Subscriptions::PriceModelPercentCadence>(),
-            new ApiEnumConverter<string, Subscriptions::PriceModelEventOutputCadence>(),
-            new ApiEnumConverter<string, Subscriptions::PriceModelUnitWithMultiplierCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::TieredWithProrationCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::GroupedWithMinMaxThresholdsCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::CumulativeGroupedAllocationCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::DailyCreditAllowanceCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::MeteredAllowanceCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::PercentCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::EventOutputCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::UnitWithMultiplierCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::ExternalMarketplace>(),
             new ApiEnumConverter<
                 bool,
-                Subscriptions::SubscriptionPriceIntervalsParamsAddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
+                ModelsSubscriptions::ReplaceAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionPriceIntervalsParamsAddAdjustmentAdjustmentTieredPercentageDiscountFilterField
+                ModelsSubscriptions::ReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterField
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionPriceIntervalsParamsAddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
+                ModelsSubscriptions::ReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionPriceIntervalsParamsAddAdjustmentAdjustmentTieredPercentageDiscountPriceType
+                ModelsSubscriptions::ReplaceAdjustmentAdjustmentTieredPercentageDiscountPriceType
             >(),
-            new ApiEnumConverter<string, Subscriptions::ChangeOption>(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsChangeOption
+                ModelsSubscriptions::ReplacePricePriceBulkWithFiltersCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::ReplacePricePriceGroupedTieredMatrixCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::ReplacePricePriceTieredMatrixWithAllocationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::ReplacePricePriceMatrixWithThresholdDiscountsCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::ReplacePricePriceTieredWithProrationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::ReplacePricePriceGroupedWithMinMaxThresholdsCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::ReplacePricePriceCumulativeGroupedAllocationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::ReplacePricePriceDailyCreditAllowanceCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::ReplacePricePriceMeteredAllowanceCadence
+            >(),
+            new ApiEnumConverter<string, ModelsSubscriptions::ReplacePricePricePercentCadence>(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::ReplacePricePriceEventOutputCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::ReplacePricePriceUnitWithMultiplierCadence
+            >(),
+            new ApiEnumConverter<string, ModelsSubscriptions::Status>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::CancelOption>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::ViewMode>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::Granularity>(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionFetchUsageParamsViewMode
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionListSummaryParamsStatus
+            >(),
+            new ApiEnumConverter<string, ModelsSubscriptions::PriceModelBulkWithFiltersCadence>(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::PriceModelGroupedTieredMatrixCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::PriceModelTieredMatrixWithAllocationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::PriceModelMatrixWithThresholdDiscountsCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::PriceModelGroupedWithMinMaxThresholdsCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::PriceModelCumulativeGroupedAllocationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::PriceModelDailyCreditAllowanceCadence
+            >(),
+            new ApiEnumConverter<string, ModelsSubscriptions::PriceModelMeteredAllowanceCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::PriceModelPercentCadence>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::PriceModelEventOutputCadence>(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::PriceModelUnitWithMultiplierCadence
             >(),
             new ApiEnumConverter<
                 bool,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
+                ModelsSubscriptions::SubscriptionPriceIntervalsParamsAddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddAdjustmentAdjustmentTieredPercentageDiscountFilterField
+                ModelsSubscriptions::SubscriptionPriceIntervalsParamsAddAdjustmentAdjustmentTieredPercentageDiscountFilterField
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
+                ModelsSubscriptions::SubscriptionPriceIntervalsParamsAddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddAdjustmentAdjustmentTieredPercentageDiscountPriceType
+                ModelsSubscriptions::SubscriptionPriceIntervalsParamsAddAdjustmentAdjustmentTieredPercentageDiscountPriceType
             >(),
+            new ApiEnumConverter<string, ModelsSubscriptions::ChangeOption>(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsChangeOption
             >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence
-            >(),
-            new ApiEnumConverter<string, Subscriptions::BillingCycleAlignment>(),
             new ApiEnumConverter<
                 bool,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplaceAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterField
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddAdjustmentAdjustmentTieredPercentageDiscountFilterField
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplaceAdjustmentAdjustmentTieredPercentageDiscountPriceType
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddAdjustmentAdjustmentTieredPercentageDiscountPriceType
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceBulkWithFiltersCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedTieredMatrixCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredMatrixWithAllocationCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMatrixWithThresholdDiscountsCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceTieredWithProrationCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceGroupedWithMinMaxThresholdsCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceCumulativeGroupedAllocationCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceDailyCreditAllowanceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceMeteredAllowanceCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddPricePricePercentCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceEventOutputCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsAddPricePriceUnitWithMultiplierCadence
+            >(),
+            new ApiEnumConverter<string, ModelsSubscriptions::BillingCycleAlignment>(),
+            new ApiEnumConverter<
+                bool,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplaceAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
             >(),
             new ApiEnumConverter<
                 string,
-                Subscriptions::SubscriptionUpdateFixedFeeQuantityParamsChangeOption
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterField
             >(),
-            new ApiEnumConverter<string, Subscriptions::UnionMember1>(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplaceAdjustmentAdjustmentTieredPercentageDiscountPriceType
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceBulkWithFiltersCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedTieredMatrixCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredMatrixWithAllocationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMatrixWithThresholdDiscountsCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceTieredWithProrationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceGroupedWithMinMaxThresholdsCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceCumulativeGroupedAllocationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceDailyCreditAllowanceCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceMeteredAllowanceCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePricePercentCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceEventOutputCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionSchedulePlanChangeParamsReplacePricePriceUnitWithMultiplierCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ModelsSubscriptions::SubscriptionUpdateFixedFeeQuantityParamsChangeOption
+            >(),
+            new ApiEnumConverter<string, ModelsSubscriptions::UnionMember1>(),
             new ApiEnumConverter<string, Alerts::AlertType>(),
             new ApiEnumConverter<string, Alerts::AlertPriceFilterField>(),
             new ApiEnumConverter<string, Alerts::AlertPriceFilterOperator>(),
