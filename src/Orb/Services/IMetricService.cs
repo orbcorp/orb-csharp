@@ -41,14 +41,16 @@ public interface IMetricService
     );
 
     /// <summary>
-    /// This endpoint allows you to update the `name`, `description`, and `metadata`
-    /// properties on a metric. Fields left out of the request are not changed, and
-    /// `name` cannot be empty. If you pass `null` for the metadata value, it will clear
-    /// any existing metadata for that metric.
+    /// This endpoint allows you to update the `name`, `description`, `item_id`, and
+    /// `metadata` properties on a metric. Fields left out of the request are not
+    /// changed, and `name` cannot be empty. If you pass `null` for the metadata value,
+    /// it will clear any existing metadata for that metric. Changing `item_id` applies
+    /// to prices created on the metric afterwards; existing prices keep the item they
+    /// were created with.
     ///
-    /// <para>While a metric is in `draft` status, its `sql` and `item_id` can also be
-    /// changed. Use [publish metric](/api-reference/metric/publish-metric) to make a
-    /// draft metric active.</para>
+    /// <para>While a metric is in `draft` status, its `sql` can also be changed. Use
+    /// [publish metric](/api-reference/metric/publish-metric) to make a draft metric
+    /// active.</para>
     /// </summary>
     Task<BillableMetric> Update(
         MetricUpdateParams parameters,
@@ -115,8 +117,7 @@ public interface IMetricService
     /// <summary>
     /// This endpoint publishes a [metric](/core-concepts#metric) in `draft` status,
     /// making it `active`. Only draft metrics can be published, and an active metric
-    /// can't be moved back into `draft`, so its `sql` and `item_id` can no longer be
-    /// changed.
+    /// can't be moved back into `draft`, so its `sql` can no longer be changed.
     /// </summary>
     Task<BillableMetric> Publish(
         MetricPublishParams parameters,

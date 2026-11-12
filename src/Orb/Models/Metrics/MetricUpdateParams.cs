@@ -10,14 +10,14 @@ using Orb.Core;
 namespace Orb.Models.Metrics;
 
 /// <summary>
-/// This endpoint allows you to update the `name`, `description`, and `metadata` properties
-/// on a metric. Fields left out of the request are not changed, and `name` cannot
-/// be empty. If you pass `null` for the metadata value, it will clear any existing
-/// metadata for that metric.
+/// This endpoint allows you to update the `name`, `description`, `item_id`, and `metadata`
+/// properties on a metric. Fields left out of the request are not changed, and `name`
+/// cannot be empty. If you pass `null` for the metadata value, it will clear any
+/// existing metadata for that metric. Changing `item_id` applies to prices created
+/// on the metric afterwards; existing prices keep the item they were created with.
 ///
-/// <para>While a metric is in `draft` status, its `sql` and `item_id` can also be
-/// changed. Use [publish metric](/api-reference/metric/publish-metric) to make a
-/// draft metric active.</para>
+/// <para>While a metric is in `draft` status, its `sql` can also be changed. Use
+/// [publish metric](/api-reference/metric/publish-metric) to make a draft metric active.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -47,8 +47,8 @@ public record class MetricUpdateParams : ParamsBase
     }
 
     /// <summary>
-    /// The id of the item to associate the metric with. Can only be changed while
-    /// the metric is in `draft` status.
+    /// The id of the item to associate the metric with. Prices created on the metric
+    /// afterwards use the new item; existing prices keep the item they were created with.
     /// </summary>
     public string? ItemID
     {

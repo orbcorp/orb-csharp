@@ -11,7 +11,7 @@ namespace Orb.Models.Metrics;
 /// <summary>
 /// This endpoint publishes a [metric](/core-concepts#metric) in `draft` status,
 /// making it `active`. Only draft metrics can be published, and an active metric
-/// can't be moved back into `draft`, so its `sql` and `item_id` can no longer be changed.
+/// can't be moved back into `draft`, so its `sql` can no longer be changed.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
