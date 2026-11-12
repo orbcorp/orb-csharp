@@ -8,9 +8,9 @@ using Migrations = Orb.Services.Migrations;
 namespace Orb.Services;
 
 /// <summary>
-/// The [Plan](/core-concepts#plan-and-price) resource represents a plan that can
-/// be subscribed to by a customer. Plans define the billing behavior of the subscription.
-/// You can see more about how to configure prices in the [Price resource](/reference/price).
+/// A migration moves a plan's subscriptions onto one of the plan's versions. Each
+/// subscription is migrated asynchronously, either immediately or at a scheduled
+/// time, and the migration reports its overall status as it progresses.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
