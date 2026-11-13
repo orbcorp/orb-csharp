@@ -69,6 +69,7 @@ public class PlanTest : TestBase
                 Reason = "reason",
             },
             ExternalPlanID = "external_plan_id",
+            HasDraft = true,
             InvoicingCurrency = "invoicing_currency",
             Maximum = new()
             {
@@ -356,6 +357,7 @@ public class PlanTest : TestBase
             Reason = "reason",
         };
         string expectedExternalPlanID = "external_plan_id";
+        bool expectedHasDraft = true;
         string expectedInvoicingCurrency = "invoicing_currency";
         Models::Maximum expectedMaximum = new()
         {
@@ -607,6 +609,7 @@ public class PlanTest : TestBase
         Assert.Equal(expectedDescription, model.Description);
         Assert.Equal(expectedDiscount, model.Discount);
         Assert.Equal(expectedExternalPlanID, model.ExternalPlanID);
+        Assert.Equal(expectedHasDraft, model.HasDraft);
         Assert.Equal(expectedInvoicingCurrency, model.InvoicingCurrency);
         Assert.Equal(expectedMaximum, model.Maximum);
         Assert.Equal(expectedMaximumAmount, model.MaximumAmount);
@@ -697,6 +700,7 @@ public class PlanTest : TestBase
                 Reason = "reason",
             },
             ExternalPlanID = "external_plan_id",
+            HasDraft = true,
             InvoicingCurrency = "invoicing_currency",
             Maximum = new()
             {
@@ -996,6 +1000,7 @@ public class PlanTest : TestBase
                 Reason = "reason",
             },
             ExternalPlanID = "external_plan_id",
+            HasDraft = true,
             InvoicingCurrency = "invoicing_currency",
             Maximum = new()
             {
@@ -1287,6 +1292,7 @@ public class PlanTest : TestBase
             Reason = "reason",
         };
         string expectedExternalPlanID = "external_plan_id";
+        bool expectedHasDraft = true;
         string expectedInvoicingCurrency = "invoicing_currency";
         Models::Maximum expectedMaximum = new()
         {
@@ -1538,6 +1544,7 @@ public class PlanTest : TestBase
         Assert.Equal(expectedDescription, deserialized.Description);
         Assert.Equal(expectedDiscount, deserialized.Discount);
         Assert.Equal(expectedExternalPlanID, deserialized.ExternalPlanID);
+        Assert.Equal(expectedHasDraft, deserialized.HasDraft);
         Assert.Equal(expectedInvoicingCurrency, deserialized.InvoicingCurrency);
         Assert.Equal(expectedMaximum, deserialized.Maximum);
         Assert.Equal(expectedMaximumAmount, deserialized.MaximumAmount);
@@ -1628,6 +1635,7 @@ public class PlanTest : TestBase
                 Reason = "reason",
             },
             ExternalPlanID = "external_plan_id",
+            HasDraft = true,
             InvoicingCurrency = "invoicing_currency",
             Maximum = new()
             {
@@ -1924,6 +1932,7 @@ public class PlanTest : TestBase
                 Reason = "reason",
             },
             ExternalPlanID = "external_plan_id",
+            HasDraft = true,
             InvoicingCurrency = "invoicing_currency",
             Maximum = new()
             {

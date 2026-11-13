@@ -278,6 +278,7 @@ public class SubscriptionTest : TestBase
                     Reason = "reason",
                 },
                 ExternalPlanID = "external_plan_id",
+                HasDraft = true,
                 InvoicingCurrency = "invoicing_currency",
                 Maximum = new()
                 {
@@ -946,6 +947,7 @@ public class SubscriptionTest : TestBase
                 Reason = "reason",
             },
             ExternalPlanID = "external_plan_id",
+            HasDraft = true,
             InvoicingCurrency = "invoicing_currency",
             Maximum = new()
             {
@@ -1674,6 +1676,7 @@ public class SubscriptionTest : TestBase
                     Reason = "reason",
                 },
                 ExternalPlanID = "external_plan_id",
+                HasDraft = true,
                 InvoicingCurrency = "invoicing_currency",
                 Maximum = new()
                 {
@@ -2354,6 +2357,7 @@ public class SubscriptionTest : TestBase
                     Reason = "reason",
                 },
                 ExternalPlanID = "external_plan_id",
+                HasDraft = true,
                 InvoicingCurrency = "invoicing_currency",
                 Maximum = new()
                 {
@@ -3029,6 +3033,7 @@ public class SubscriptionTest : TestBase
                 Reason = "reason",
             },
             ExternalPlanID = "external_plan_id",
+            HasDraft = true,
             InvoicingCurrency = "invoicing_currency",
             Maximum = new()
             {
@@ -3766,6 +3771,7 @@ public class SubscriptionTest : TestBase
                     Reason = "reason",
                 },
                 ExternalPlanID = "external_plan_id",
+                HasDraft = true,
                 InvoicingCurrency = "invoicing_currency",
                 Maximum = new()
                 {
@@ -4440,6 +4446,7 @@ public class SubscriptionTest : TestBase
                     Reason = "reason",
                 },
                 ExternalPlanID = "external_plan_id",
+                HasDraft = true,
                 InvoicingCurrency = "invoicing_currency",
                 Maximum = new()
                 {

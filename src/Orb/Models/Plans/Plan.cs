@@ -154,6 +154,19 @@ public sealed record class Plan : JsonModel
     }
 
     /// <summary>
+    /// Whether the plan has an unpublished draft version.
+    /// </summary>
+    public required bool HasDraft
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("has_draft");
+        }
+        init { this._rawData.Set("has_draft", value); }
+    }
+
+    /// <summary>
     /// An ISO 4217 currency string for which this plan is billed in. Matches `currency`
     /// unless `currency` is a custom pricing unit.
     /// </summary>
@@ -352,6 +365,7 @@ public sealed record class Plan : JsonModel
         _ = this.Description;
         this.Discount?.Validate();
         _ = this.ExternalPlanID;
+        _ = this.HasDraft;
         _ = this.InvoicingCurrency;
         this.Maximum?.Validate();
         _ = this.MaximumAmount;

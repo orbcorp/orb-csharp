@@ -342,6 +342,7 @@ public class SubscriptionSpendExceededWebhookEventTest : TestBase
                         Reason = "reason",
                     },
                     ExternalPlanID = "external_plan_id",
+                    HasDraft = true,
                     InvoicingCurrency = "invoicing_currency",
                     Maximum = new()
                     {
@@ -1068,6 +1069,7 @@ public class SubscriptionSpendExceededWebhookEventTest : TestBase
                     Reason = "reason",
                 },
                 ExternalPlanID = "external_plan_id",
+                HasDraft = true,
                 InvoicingCurrency = "invoicing_currency",
                 Maximum = new()
                 {
@@ -1812,6 +1814,7 @@ public class SubscriptionSpendExceededWebhookEventTest : TestBase
                         Reason = "reason",
                     },
                     ExternalPlanID = "external_plan_id",
+                    HasDraft = true,
                     InvoicingCurrency = "invoicing_currency",
                     Maximum = new()
                     {
@@ -2559,6 +2562,7 @@ public class SubscriptionSpendExceededWebhookEventTest : TestBase
                         Reason = "reason",
                     },
                     ExternalPlanID = "external_plan_id",
+                    HasDraft = true,
                     InvoicingCurrency = "invoicing_currency",
                     Maximum = new()
                     {
@@ -3292,6 +3296,7 @@ public class SubscriptionSpendExceededWebhookEventTest : TestBase
                     Reason = "reason",
                 },
                 ExternalPlanID = "external_plan_id",
+                HasDraft = true,
                 InvoicingCurrency = "invoicing_currency",
                 Maximum = new()
                 {
@@ -4036,6 +4041,7 @@ public class SubscriptionSpendExceededWebhookEventTest : TestBase
                         Reason = "reason",
                     },
                     ExternalPlanID = "external_plan_id",
+                    HasDraft = true,
                     InvoicingCurrency = "invoicing_currency",
                     Maximum = new()
                     {
@@ -4777,6 +4783,7 @@ public class SubscriptionSpendExceededWebhookEventTest : TestBase
                         Reason = "reason",
                     },
                     ExternalPlanID = "external_plan_id",
+                    HasDraft = true,
                     InvoicingCurrency = "invoicing_currency",
                     Maximum = new()
                     {

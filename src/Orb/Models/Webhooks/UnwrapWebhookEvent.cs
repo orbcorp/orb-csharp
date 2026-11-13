@@ -4881,6 +4881,20 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
 
         try
         {
+            var deserialized = JsonSerializer.Deserialize<PlanEditedWebhookEvent>(element, options);
+            if (deserialized != null)
+            {
+                deserialized.Validate();
+                return new(deserialized, element);
+            }
+        }
+        catch (System::Exception e) when (e is JsonException || e is OrbInvalidDataException)
+        {
+            // ignore
+        }
+
+        try
+        {
             var deserialized =
                 JsonSerializer.Deserialize<CustomerCreditBalanceDepletedWebhookEvent>(
                     element,
@@ -4904,20 +4918,6 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                     element,
                     options
                 );
-            if (deserialized != null)
-            {
-                deserialized.Validate();
-                return new(deserialized, element);
-            }
-        }
-        catch (System::Exception e) when (e is JsonException || e is OrbInvalidDataException)
-        {
-            // ignore
-        }
-
-        try
-        {
-            var deserialized = JsonSerializer.Deserialize<PlanEditedWebhookEvent>(element, options);
             if (deserialized != null)
             {
                 deserialized.Validate();
