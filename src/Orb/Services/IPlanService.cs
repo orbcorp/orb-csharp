@@ -33,6 +33,8 @@ public interface IPlanService
 
     Plans::IExternalPlanIDService ExternalPlanID { get; }
 
+    Plans::IDraftService Draft { get; }
+
     Plans::IMigrationService Migrations { get; }
 
     /// <summary>
@@ -107,6 +109,8 @@ public interface IPlanServiceWithRawResponse
     IPlanServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     Plans::IExternalPlanIDServiceWithRawResponse ExternalPlanID { get; }
+
+    Plans::IDraftServiceWithRawResponse Draft { get; }
 
     Plans::IMigrationServiceWithRawResponse Migrations { get; }
 

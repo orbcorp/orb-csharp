@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Orb.Core;
 using Orb.Models.Plans;
 using Orb.Models.Plans.ExternalPlanID;
+using ExternalPlanID = Orb.Services.Plans.ExternalPlanID;
 
 namespace Orb.Services.Plans;
 
@@ -30,6 +31,8 @@ public interface IExternalPlanIDService
     /// <para>The original service is not modified.</para>
     /// </summary>
     IExternalPlanIDService WithOptions(Func<ClientOptions, ClientOptions> modifier);
+
+    ExternalPlanID::IDraftService Draft { get; }
 
     /// <summary>
     /// This endpoint can be used to update the `name`, `external_plan_id`,
@@ -91,6 +94,8 @@ public interface IExternalPlanIDServiceWithRawResponse
     /// <para>The original service is not modified.</para>
     /// </summary>
     IExternalPlanIDServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
+
+    ExternalPlanID::IDraftServiceWithRawResponse Draft { get; }
 
     /// <summary>
     /// Returns a raw HTTP response for <c>put /plans/external_plan_id/{external_plan_id}</c>, but is otherwise the

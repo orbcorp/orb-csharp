@@ -6,6 +6,7 @@ using Orb.Core;
 using Orb.Exceptions;
 using Orb.Models.Plans;
 using Orb.Models.Plans.ExternalPlanID;
+using ExternalPlanID = Orb.Services.Plans.ExternalPlanID;
 
 namespace Orb.Services.Plans;
 
@@ -35,6 +36,13 @@ public sealed class ExternalPlanIDService : IExternalPlanIDService
         _withRawResponse = new(() =>
             new ExternalPlanIDServiceWithRawResponse(client.WithRawResponse)
         );
+        _draft = new(() => new ExternalPlanID::DraftService(client));
+    }
+
+    readonly Lazy<ExternalPlanID::IDraftService> _draft;
+    public ExternalPlanID::IDraftService Draft
+    {
+        get { return _draft.Value; }
     }
 
     /// <inheritdoc/>
@@ -108,6 +116,14 @@ public sealed class ExternalPlanIDServiceWithRawResponse : IExternalPlanIDServic
     public ExternalPlanIDServiceWithRawResponse(IOrbClientWithRawResponse client)
     {
         _client = client;
+
+        _draft = new(() => new ExternalPlanID::DraftServiceWithRawResponse(client));
+    }
+
+    readonly Lazy<ExternalPlanID::IDraftServiceWithRawResponse> _draft;
+    public ExternalPlanID::IDraftServiceWithRawResponse Draft
+    {
+        get { return _draft.Value; }
     }
 
     /// <inheritdoc/>

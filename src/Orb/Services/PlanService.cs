@@ -34,6 +34,7 @@ public sealed class PlanService : IPlanService
 
         _withRawResponse = new(() => new PlanServiceWithRawResponse(client.WithRawResponse));
         _externalPlanID = new(() => new Plans::ExternalPlanIDService(client));
+        _draft = new(() => new Plans::DraftService(client));
         _migrations = new(() => new Plans::MigrationService(client));
     }
 
@@ -41,6 +42,12 @@ public sealed class PlanService : IPlanService
     public Plans::IExternalPlanIDService ExternalPlanID
     {
         get { return _externalPlanID.Value; }
+    }
+
+    readonly Lazy<Plans::IDraftService> _draft;
+    public Plans::IDraftService Draft
+    {
+        get { return _draft.Value; }
     }
 
     readonly Lazy<Plans::IMigrationService> _migrations;
@@ -138,6 +145,7 @@ public sealed class PlanServiceWithRawResponse : IPlanServiceWithRawResponse
         _client = client;
 
         _externalPlanID = new(() => new Plans::ExternalPlanIDServiceWithRawResponse(client));
+        _draft = new(() => new Plans::DraftServiceWithRawResponse(client));
         _migrations = new(() => new Plans::MigrationServiceWithRawResponse(client));
     }
 
@@ -145,6 +153,12 @@ public sealed class PlanServiceWithRawResponse : IPlanServiceWithRawResponse
     public Plans::IExternalPlanIDServiceWithRawResponse ExternalPlanID
     {
         get { return _externalPlanID.Value; }
+    }
+
+    readonly Lazy<Plans::IDraftServiceWithRawResponse> _draft;
+    public Plans::IDraftServiceWithRawResponse Draft
+    {
+        get { return _draft.Value; }
     }
 
     readonly Lazy<Plans::IMigrationServiceWithRawResponse> _migrations;
