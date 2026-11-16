@@ -91,12 +91,6 @@ public sealed class OrbClient : IOrbClient
         get { return _topLevel.Value; }
     }
 
-    readonly Lazy<IBetaService> _beta;
-    public IBetaService Beta
-    {
-        get { return _beta.Value; }
-    }
-
     readonly Lazy<ICouponService> _coupons;
     public ICouponService Coupons
     {
@@ -220,7 +214,6 @@ public sealed class OrbClient : IOrbClient
         _withRawResponse = new(() => new OrbClientWithRawResponse(this._options));
         _webhooks = new(() => new WebhookService(this));
         _topLevel = new(() => new TopLevelService(this));
-        _beta = new(() => new BetaService(this));
         _coupons = new(() => new CouponService(this));
         _creditNotes = new(() => new CreditNoteService(this));
         _customers = new(() => new CustomerService(this));
@@ -330,12 +323,6 @@ public sealed class OrbClientWithRawResponse : IOrbClientWithRawResponse
     public ITopLevelServiceWithRawResponse TopLevel
     {
         get { return _topLevel.Value; }
-    }
-
-    readonly Lazy<IBetaServiceWithRawResponse> _beta;
-    public IBetaServiceWithRawResponse Beta
-    {
-        get { return _beta.Value; }
     }
 
     readonly Lazy<ICouponServiceWithRawResponse> _coupons;
@@ -663,7 +650,6 @@ public sealed class OrbClientWithRawResponse : IOrbClientWithRawResponse
 
         _webhooks = new(() => new WebhookServiceWithRawResponse(this));
         _topLevel = new(() => new TopLevelServiceWithRawResponse(this));
-        _beta = new(() => new BetaServiceWithRawResponse(this));
         _coupons = new(() => new CouponServiceWithRawResponse(this));
         _creditNotes = new(() => new CreditNoteServiceWithRawResponse(this));
         _customers = new(() => new CustomerServiceWithRawResponse(this));

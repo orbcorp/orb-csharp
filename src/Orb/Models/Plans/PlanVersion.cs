@@ -9,7 +9,7 @@ using Orb.Exceptions;
 using Models = Orb.Models;
 using System = System;
 
-namespace Orb.Models.Beta;
+namespace Orb.Models.Plans;
 
 /// <summary>
 /// The PlanVersion resource represents the prices and adjustments present on a specific

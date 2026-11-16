@@ -8,14 +8,13 @@ using Orb.Models.WebhookEndpoints;
 using Alerts = Orb.Models.Alerts;
 using Backfills = Orb.Models.Events.Backfills;
 using BalanceTransactions = Orb.Models.Customers.BalanceTransactions;
-using Beta = Orb.Models.Beta;
 using CreditBlocks = Orb.Models.CreditBlocks;
 using CreditNotes = Orb.Models.CreditNotes;
 using Credits = Orb.Models.Customers.Credits;
 using Customers = Orb.Models.Customers;
 using DimensionalPriceGroupsPrices = Orb.Models.DimensionalPriceGroups.Prices;
 using Draft = Orb.Models.Plans.ExternalPlanID.Draft;
-using ExternalPlanID = Orb.Models.Beta.ExternalPlanID;
+using ExternalPlanID = Orb.Models.Plans.ExternalPlanID;
 using InvoiceLineItems = Orb.Models.InvoiceLineItems;
 using Invoices = Orb.Models.Invoices;
 using Ledger = Orb.Models.Customers.Credits.Ledger;
@@ -1161,156 +1160,6 @@ public abstract record class ModelBase
                 string,
                 Webhooks::TransactionAccountingSyncSucceededWebhookEventType
             >(),
-            new ApiEnumConverter<
-                string,
-                Beta::PlanVersionAdjustmentTieredPercentageDiscountFilterField
-            >(),
-            new ApiEnumConverter<
-                string,
-                Beta::PlanVersionAdjustmentTieredPercentageDiscountFilterOperator
-            >(),
-            new ApiEnumConverter<string, Beta::DurationUnit>(),
-            new ApiEnumConverter<bool, Beta::AppliesToAll>(),
-            new ApiEnumConverter<string, Beta::Field>(),
-            new ApiEnumConverter<string, Beta::Operator>(),
-            new ApiEnumConverter<string, Beta::PriceType>(),
-            new ApiEnumConverter<string, Beta::Cadence>(),
-            new ApiEnumConverter<string, Beta::ModelType>(),
-            new ApiEnumConverter<string, Beta::BulkWithFiltersCadence>(),
-            new ApiEnumConverter<string, Beta::GroupedTieredMatrixCadence>(),
-            new ApiEnumConverter<string, Beta::TieredMatrixWithAllocationCadence>(),
-            new ApiEnumConverter<string, Beta::MatrixWithThresholdDiscountsCadence>(),
-            new ApiEnumConverter<string, Beta::TieredWithProrationCadence>(),
-            new ApiEnumConverter<string, Beta::GroupedWithMinMaxThresholdsCadence>(),
-            new ApiEnumConverter<string, Beta::CumulativeGroupedAllocationCadence>(),
-            new ApiEnumConverter<string, Beta::DailyCreditAllowanceCadence>(),
-            new ApiEnumConverter<string, Beta::MeteredAllowanceCadence>(),
-            new ApiEnumConverter<string, Beta::PercentCadence>(),
-            new ApiEnumConverter<string, Beta::EventOutputCadence>(),
-            new ApiEnumConverter<string, Beta::UnitWithMultiplierCadence>(),
-            new ApiEnumConverter<
-                bool,
-                Beta::ReplaceAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
-            >(),
-            new ApiEnumConverter<
-                string,
-                Beta::ReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterField
-            >(),
-            new ApiEnumConverter<
-                string,
-                Beta::ReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
-            >(),
-            new ApiEnumConverter<
-                string,
-                Beta::ReplaceAdjustmentAdjustmentTieredPercentageDiscountPriceType
-            >(),
-            new ApiEnumConverter<string, Beta::ReplacePriceLicenseAllocationPriceCadence>(),
-            new ApiEnumConverter<string, Beta::ReplacePriceLicenseAllocationPriceModelType>(),
-            new ApiEnumConverter<string, Beta::ReplacePricePriceBulkWithFiltersCadence>(),
-            new ApiEnumConverter<string, Beta::ReplacePricePriceGroupedTieredMatrixCadence>(),
-            new ApiEnumConverter<
-                string,
-                Beta::ReplacePricePriceTieredMatrixWithAllocationCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Beta::ReplacePricePriceMatrixWithThresholdDiscountsCadence
-            >(),
-            new ApiEnumConverter<string, Beta::ReplacePricePriceTieredWithProrationCadence>(),
-            new ApiEnumConverter<
-                string,
-                Beta::ReplacePricePriceGroupedWithMinMaxThresholdsCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                Beta::ReplacePricePriceCumulativeGroupedAllocationCadence
-            >(),
-            new ApiEnumConverter<string, Beta::ReplacePricePriceDailyCreditAllowanceCadence>(),
-            new ApiEnumConverter<string, Beta::ReplacePricePriceMeteredAllowanceCadence>(),
-            new ApiEnumConverter<string, Beta::ReplacePricePricePercentCadence>(),
-            new ApiEnumConverter<string, Beta::ReplacePricePriceEventOutputCadence>(),
-            new ApiEnumConverter<string, Beta::ReplacePricePriceUnitWithMultiplierCadence>(),
-            new ApiEnumConverter<bool, ExternalPlanID::AppliesToAll>(),
-            new ApiEnumConverter<string, ExternalPlanID::Field>(),
-            new ApiEnumConverter<string, ExternalPlanID::Operator>(),
-            new ApiEnumConverter<string, ExternalPlanID::PriceType>(),
-            new ApiEnumConverter<string, ExternalPlanID::Cadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::ModelType>(),
-            new ApiEnumConverter<string, ExternalPlanID::BulkWithFiltersCadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::GroupedTieredMatrixCadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::TieredMatrixWithAllocationCadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::MatrixWithThresholdDiscountsCadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::TieredWithProrationCadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::GroupedWithMinMaxThresholdsCadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::CumulativeGroupedAllocationCadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::DailyCreditAllowanceCadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::MeteredAllowanceCadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::PercentCadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::EventOutputCadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::UnitWithMultiplierCadence>(),
-            new ApiEnumConverter<
-                bool,
-                ExternalPlanID::ReplaceAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
-            >(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterField
-            >(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
-            >(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplaceAdjustmentAdjustmentTieredPercentageDiscountPriceType
-            >(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplacePriceLicenseAllocationPriceCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplacePriceLicenseAllocationPriceModelType
-            >(),
-            new ApiEnumConverter<string, ExternalPlanID::ReplacePricePriceBulkWithFiltersCadence>(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplacePricePriceGroupedTieredMatrixCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplacePricePriceTieredMatrixWithAllocationCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplacePricePriceMatrixWithThresholdDiscountsCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplacePricePriceTieredWithProrationCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplacePricePriceGroupedWithMinMaxThresholdsCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplacePricePriceCumulativeGroupedAllocationCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplacePricePriceDailyCreditAllowanceCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplacePricePriceMeteredAllowanceCadence
-            >(),
-            new ApiEnumConverter<string, ExternalPlanID::ReplacePricePricePercentCadence>(),
-            new ApiEnumConverter<string, ExternalPlanID::ReplacePricePriceEventOutputCadence>(),
-            new ApiEnumConverter<
-                string,
-                ExternalPlanID::ReplacePricePriceUnitWithMultiplierCadence
-            >(),
             new ApiEnumConverter<string, CreditNotes::Reason>(),
             new ApiEnumConverter<string, Customers::AccountingProviderConfigProviderType>(),
             new ApiEnumConverter<string, Customers::CustomerPaymentProvider>(),
@@ -1481,6 +1330,15 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Plans::PlanPlanPhaseDurationUnit>(),
             new ApiEnumConverter<string, Plans::PlanStatus>(),
             new ApiEnumConverter<string, Plans::TrialPeriodUnit>(),
+            new ApiEnumConverter<
+                string,
+                Plans::PlanVersionAdjustmentTieredPercentageDiscountFilterField
+            >(),
+            new ApiEnumConverter<
+                string,
+                Plans::PlanVersionAdjustmentTieredPercentageDiscountFilterOperator
+            >(),
+            new ApiEnumConverter<string, Plans::PlanVersionPhaseDurationUnit>(),
             new ApiEnumConverter<string, Plans::Cadence>(),
             new ApiEnumConverter<string, Plans::ModelType>(),
             new ApiEnumConverter<string, Plans::BulkWithFiltersCadence>(),
@@ -1502,6 +1360,159 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Plans::DurationUnit>(),
             new ApiEnumConverter<string, Plans::Status>(),
             new ApiEnumConverter<string, Plans::PlanListParamsStatus>(),
+            new ApiEnumConverter<
+                bool,
+                Plans::AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
+            >(),
+            new ApiEnumConverter<
+                string,
+                Plans::AddAdjustmentAdjustmentTieredPercentageDiscountFilterField
+            >(),
+            new ApiEnumConverter<
+                string,
+                Plans::AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
+            >(),
+            new ApiEnumConverter<
+                string,
+                Plans::AddAdjustmentAdjustmentTieredPercentageDiscountPriceType
+            >(),
+            new ApiEnumConverter<string, Plans::AddPriceLicenseAllocationPriceCadence>(),
+            new ApiEnumConverter<string, Plans::AddPriceLicenseAllocationPriceModelType>(),
+            new ApiEnumConverter<string, Plans::AddPricePriceBulkWithFiltersCadence>(),
+            new ApiEnumConverter<string, Plans::AddPricePriceGroupedTieredMatrixCadence>(),
+            new ApiEnumConverter<string, Plans::AddPricePriceTieredMatrixWithAllocationCadence>(),
+            new ApiEnumConverter<string, Plans::AddPricePriceMatrixWithThresholdDiscountsCadence>(),
+            new ApiEnumConverter<string, Plans::AddPricePriceTieredWithProrationCadence>(),
+            new ApiEnumConverter<string, Plans::AddPricePriceGroupedWithMinMaxThresholdsCadence>(),
+            new ApiEnumConverter<string, Plans::AddPricePriceCumulativeGroupedAllocationCadence>(),
+            new ApiEnumConverter<string, Plans::AddPricePriceDailyCreditAllowanceCadence>(),
+            new ApiEnumConverter<string, Plans::AddPricePriceMeteredAllowanceCadence>(),
+            new ApiEnumConverter<string, Plans::AddPricePricePercentCadence>(),
+            new ApiEnumConverter<string, Plans::AddPricePriceEventOutputCadence>(),
+            new ApiEnumConverter<string, Plans::AddPricePriceUnitWithMultiplierCadence>(),
+            new ApiEnumConverter<
+                bool,
+                Plans::ReplaceAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
+            >(),
+            new ApiEnumConverter<
+                string,
+                Plans::ReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterField
+            >(),
+            new ApiEnumConverter<
+                string,
+                Plans::ReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
+            >(),
+            new ApiEnumConverter<
+                string,
+                Plans::ReplaceAdjustmentAdjustmentTieredPercentageDiscountPriceType
+            >(),
+            new ApiEnumConverter<string, Plans::ReplacePriceLicenseAllocationPriceCadence>(),
+            new ApiEnumConverter<string, Plans::ReplacePriceLicenseAllocationPriceModelType>(),
+            new ApiEnumConverter<string, Plans::ReplacePricePriceBulkWithFiltersCadence>(),
+            new ApiEnumConverter<string, Plans::ReplacePricePriceGroupedTieredMatrixCadence>(),
+            new ApiEnumConverter<
+                string,
+                Plans::ReplacePricePriceTieredMatrixWithAllocationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                Plans::ReplacePricePriceMatrixWithThresholdDiscountsCadence
+            >(),
+            new ApiEnumConverter<string, Plans::ReplacePricePriceTieredWithProrationCadence>(),
+            new ApiEnumConverter<
+                string,
+                Plans::ReplacePricePriceGroupedWithMinMaxThresholdsCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                Plans::ReplacePricePriceCumulativeGroupedAllocationCadence
+            >(),
+            new ApiEnumConverter<string, Plans::ReplacePricePriceDailyCreditAllowanceCadence>(),
+            new ApiEnumConverter<string, Plans::ReplacePricePriceMeteredAllowanceCadence>(),
+            new ApiEnumConverter<string, Plans::ReplacePricePricePercentCadence>(),
+            new ApiEnumConverter<string, Plans::ReplacePricePriceEventOutputCadence>(),
+            new ApiEnumConverter<string, Plans::ReplacePricePriceUnitWithMultiplierCadence>(),
+            new ApiEnumConverter<bool, ExternalPlanID::AppliesToAll>(),
+            new ApiEnumConverter<string, ExternalPlanID::Field>(),
+            new ApiEnumConverter<string, ExternalPlanID::Operator>(),
+            new ApiEnumConverter<string, ExternalPlanID::PriceType>(),
+            new ApiEnumConverter<string, ExternalPlanID::Cadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::ModelType>(),
+            new ApiEnumConverter<string, ExternalPlanID::BulkWithFiltersCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::GroupedTieredMatrixCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::TieredMatrixWithAllocationCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::MatrixWithThresholdDiscountsCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::TieredWithProrationCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::GroupedWithMinMaxThresholdsCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::CumulativeGroupedAllocationCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::DailyCreditAllowanceCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::MeteredAllowanceCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::PercentCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::EventOutputCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::UnitWithMultiplierCadence>(),
+            new ApiEnumConverter<
+                bool,
+                ExternalPlanID::ReplaceAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterField
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplaceAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplaceAdjustmentAdjustmentTieredPercentageDiscountPriceType
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePriceLicenseAllocationPriceCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePriceLicenseAllocationPriceModelType
+            >(),
+            new ApiEnumConverter<string, ExternalPlanID::ReplacePricePriceBulkWithFiltersCadence>(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePricePriceGroupedTieredMatrixCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePricePriceTieredMatrixWithAllocationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePricePriceMatrixWithThresholdDiscountsCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePricePriceTieredWithProrationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePricePriceGroupedWithMinMaxThresholdsCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePricePriceCumulativeGroupedAllocationCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePricePriceDailyCreditAllowanceCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePricePriceMeteredAllowanceCadence
+            >(),
+            new ApiEnumConverter<string, ExternalPlanID::ReplacePricePricePercentCadence>(),
+            new ApiEnumConverter<string, ExternalPlanID::ReplacePricePriceEventOutputCadence>(),
+            new ApiEnumConverter<
+                string,
+                ExternalPlanID::ReplacePricePriceUnitWithMultiplierCadence
+            >(),
             new ApiEnumConverter<bool, Draft::AppliesToAll>(),
             new ApiEnumConverter<string, Draft::Field>(),
             new ApiEnumConverter<string, Draft::Operator>(),

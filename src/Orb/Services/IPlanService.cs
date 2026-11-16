@@ -71,6 +71,21 @@ public interface IPlanService
     );
 
     /// <summary>
+    /// This endpoint allows the creation of a new plan version for an existing plan.
+    /// </summary>
+    Task<PlanVersion> CreatePlanVersion(
+        PlanCreatePlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CreatePlanVersion(PlanCreatePlanVersionParams, CancellationToken)"/>
+    Task<PlanVersion> CreatePlanVersion(
+        string planID,
+        PlanCreatePlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// This endpoint is used to fetch [plan](/core-concepts#plan-and-price) details
     /// given a plan identifier. It returns information about the prices included in the
     /// plan and their configuration, as well as the product that the plan is attached
@@ -91,6 +106,37 @@ public interface IPlanService
     Task<Plan> Fetch(
         string planID,
         PlanFetchParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// This endpoint is used to fetch a plan version. It returns the phases, prices,
+    /// and adjustments present on this version of the plan.
+    /// </summary>
+    Task<PlanVersion> FetchPlanVersion(
+        PlanFetchPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="FetchPlanVersion(PlanFetchPlanVersionParams, CancellationToken)"/>
+    Task<PlanVersion> FetchPlanVersion(
+        string version,
+        PlanFetchPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// This endpoint allows setting the default version of a plan.
+    /// </summary>
+    Task<Plan> SetDefaultPlanVersion(
+        PlanSetDefaultPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="SetDefaultPlanVersion(PlanSetDefaultPlanVersionParams, CancellationToken)"/>
+    Task<Plan> SetDefaultPlanVersion(
+        string planID,
+        PlanSetDefaultPlanVersionParams parameters,
         CancellationToken cancellationToken = default
     );
 }
@@ -149,6 +195,22 @@ public interface IPlanServiceWithRawResponse
     );
 
     /// <summary>
+    /// Returns a raw HTTP response for <c>post /plans/{plan_id}/versions</c>, but is otherwise the
+    /// same as <see cref="IPlanService.CreatePlanVersion(PlanCreatePlanVersionParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<PlanVersion>> CreatePlanVersion(
+        PlanCreatePlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CreatePlanVersion(PlanCreatePlanVersionParams, CancellationToken)"/>
+    Task<HttpResponse<PlanVersion>> CreatePlanVersion(
+        string planID,
+        PlanCreatePlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Returns a raw HTTP response for <c>get /plans/{plan_id}</c>, but is otherwise the
     /// same as <see cref="IPlanService.Fetch(PlanFetchParams, CancellationToken)"/>.
     /// </summary>
@@ -161,6 +223,38 @@ public interface IPlanServiceWithRawResponse
     Task<HttpResponse<Plan>> Fetch(
         string planID,
         PlanFetchParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>get /plans/{plan_id}/versions/{version}</c>, but is otherwise the
+    /// same as <see cref="IPlanService.FetchPlanVersion(PlanFetchPlanVersionParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<PlanVersion>> FetchPlanVersion(
+        PlanFetchPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="FetchPlanVersion(PlanFetchPlanVersionParams, CancellationToken)"/>
+    Task<HttpResponse<PlanVersion>> FetchPlanVersion(
+        string version,
+        PlanFetchPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /plans/{plan_id}/set_default_version</c>, but is otherwise the
+    /// same as <see cref="IPlanService.SetDefaultPlanVersion(PlanSetDefaultPlanVersionParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<Plan>> SetDefaultPlanVersion(
+        PlanSetDefaultPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="SetDefaultPlanVersion(PlanSetDefaultPlanVersionParams, CancellationToken)"/>
+    Task<HttpResponse<Plan>> SetDefaultPlanVersion(
+        string planID,
+        PlanSetDefaultPlanVersionParams parameters,
         CancellationToken cancellationToken = default
     );
 }

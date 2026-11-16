@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.Json;
 using Orb.Core;
 
-namespace Orb.Models.Beta;
+namespace Orb.Models.Plans.ExternalPlanID;
 
 /// <summary>
 /// This endpoint allows setting the default version of a plan.
@@ -16,7 +16,7 @@ namespace Orb.Models.Beta;
 /// breaking changes in non-major versions. We may add new methods in the future that
 /// cause existing derived classes to break.</para>
 /// </summary>
-public record class BetaSetDefaultPlanVersionParams : ParamsBase
+public record class ExternalPlanIDSetDefaultPlanVersionParams : ParamsBase
 {
     readonly JsonDictionary _rawBodyData = new();
     public IReadOnlyDictionary<string, JsonElement> RawBodyData
@@ -24,7 +24,7 @@ public record class BetaSetDefaultPlanVersionParams : ParamsBase
         get { return this._rawBodyData.Freeze(); }
     }
 
-    public string? PlanID { get; init; }
+    public string? ExternalPlanID { get; init; }
 
     /// <summary>
     /// Plan version to set as the default.
@@ -39,22 +39,22 @@ public record class BetaSetDefaultPlanVersionParams : ParamsBase
         init { this._rawBodyData.Set("version", value); }
     }
 
-    public BetaSetDefaultPlanVersionParams() { }
+    public ExternalPlanIDSetDefaultPlanVersionParams() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BetaSetDefaultPlanVersionParams(
-        BetaSetDefaultPlanVersionParams betaSetDefaultPlanVersionParams
+    public ExternalPlanIDSetDefaultPlanVersionParams(
+        ExternalPlanIDSetDefaultPlanVersionParams externalPlanIDSetDefaultPlanVersionParams
     )
-        : base(betaSetDefaultPlanVersionParams)
+        : base(externalPlanIDSetDefaultPlanVersionParams)
     {
-        this.PlanID = betaSetDefaultPlanVersionParams.PlanID;
+        this.ExternalPlanID = externalPlanIDSetDefaultPlanVersionParams.ExternalPlanID;
 
-        this._rawBodyData = new(betaSetDefaultPlanVersionParams._rawBodyData);
+        this._rawBodyData = new(externalPlanIDSetDefaultPlanVersionParams._rawBodyData);
     }
 #pragma warning restore CS8618
 
-    public BetaSetDefaultPlanVersionParams(
+    public ExternalPlanIDSetDefaultPlanVersionParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -67,33 +67,33 @@ public record class BetaSetDefaultPlanVersionParams : ParamsBase
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    BetaSetDefaultPlanVersionParams(
+    ExternalPlanIDSetDefaultPlanVersionParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
-        string planID
+        string externalPlanID
     )
     {
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
         this._rawBodyData = new(rawBodyData);
-        this.PlanID = planID;
+        this.ExternalPlanID = externalPlanID;
     }
 #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
-    public static BetaSetDefaultPlanVersionParams FromRawUnchecked(
+    public static ExternalPlanIDSetDefaultPlanVersionParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData,
-        string planID
+        string externalPlanID
     )
     {
         return new(
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
             FrozenDictionary.ToFrozenDictionary(rawBodyData),
-            planID
+            externalPlanID
         );
     }
 
@@ -102,7 +102,7 @@ public record class BetaSetDefaultPlanVersionParams : ParamsBase
             FriendlyJsonPrinter.PrintValue(
                 new Dictionary<string, JsonElement>()
                 {
-                    ["PlanID"] = JsonSerializer.SerializeToElement(this.PlanID),
+                    ["ExternalPlanID"] = JsonSerializer.SerializeToElement(this.ExternalPlanID),
                     ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
                         JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
                     ),
@@ -115,13 +115,13 @@ public record class BetaSetDefaultPlanVersionParams : ParamsBase
             ModelBase.ToStringSerializerOptions
         );
 
-    public virtual bool Equals(BetaSetDefaultPlanVersionParams? other)
+    public virtual bool Equals(ExternalPlanIDSetDefaultPlanVersionParams? other)
     {
         if (other == null)
         {
             return false;
         }
-        return (this.PlanID?.Equals(other.PlanID) ?? other.PlanID == null)
+        return (this.ExternalPlanID?.Equals(other.ExternalPlanID) ?? other.ExternalPlanID == null)
             && this._rawHeaderData.Equals(other._rawHeaderData)
             && this._rawQueryData.Equals(other._rawQueryData)
             && this._rawBodyData.Equals(other._rawBodyData);
@@ -131,7 +131,10 @@ public record class BetaSetDefaultPlanVersionParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/plans/{0}/set_default_version", this.PlanID)
+                + string.Format(
+                    "/plans/external_plan_id/{0}/set_default_version",
+                    this.ExternalPlanID
+                )
         )
         {
             Query = this.QueryString(options),

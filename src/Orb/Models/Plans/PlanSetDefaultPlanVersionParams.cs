@@ -3,75 +3,97 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
+using System.Text;
 using System.Text.Json;
 using Orb.Core;
 
-namespace Orb.Models.Beta;
+namespace Orb.Models.Plans;
 
 /// <summary>
-/// This endpoint is used to fetch a plan version. It returns the phases, prices,
-/// and adjustments present on this version of the plan.
+/// This endpoint allows setting the default version of a plan.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
 /// cause existing derived classes to break.</para>
 /// </summary>
-public record class BetaFetchPlanVersionParams : ParamsBase
+public record class PlanSetDefaultPlanVersionParams : ParamsBase
 {
-    public required string PlanID { get; init; }
+    readonly JsonDictionary _rawBodyData = new();
+    public IReadOnlyDictionary<string, JsonElement> RawBodyData
+    {
+        get { return this._rawBodyData.Freeze(); }
+    }
 
-    public string? Version { get; init; }
+    public string? PlanID { get; init; }
 
-    public BetaFetchPlanVersionParams() { }
+    /// <summary>
+    /// Plan version to set as the default.
+    /// </summary>
+    public required long Version
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNotNullStruct<long>("version");
+        }
+        init { this._rawBodyData.Set("version", value); }
+    }
+
+    public PlanSetDefaultPlanVersionParams() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BetaFetchPlanVersionParams(BetaFetchPlanVersionParams betaFetchPlanVersionParams)
-        : base(betaFetchPlanVersionParams)
+    public PlanSetDefaultPlanVersionParams(
+        PlanSetDefaultPlanVersionParams planSetDefaultPlanVersionParams
+    )
+        : base(planSetDefaultPlanVersionParams)
     {
-        this.PlanID = betaFetchPlanVersionParams.PlanID;
-        this.Version = betaFetchPlanVersionParams.Version;
+        this.PlanID = planSetDefaultPlanVersionParams.PlanID;
+
+        this._rawBodyData = new(planSetDefaultPlanVersionParams._rawBodyData);
     }
 #pragma warning restore CS8618
 
-    public BetaFetchPlanVersionParams(
+    public PlanSetDefaultPlanVersionParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
-        IReadOnlyDictionary<string, JsonElement> rawQueryData
+        IReadOnlyDictionary<string, JsonElement> rawQueryData,
+        IReadOnlyDictionary<string, JsonElement> rawBodyData
     )
     {
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
+        this._rawBodyData = new(rawBodyData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    BetaFetchPlanVersionParams(
+    PlanSetDefaultPlanVersionParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
-        string planID,
-        string version
+        FrozenDictionary<string, JsonElement> rawBodyData,
+        string planID
     )
     {
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
+        this._rawBodyData = new(rawBodyData);
         this.PlanID = planID;
-        this.Version = version;
     }
 #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
-    public static BetaFetchPlanVersionParams FromRawUnchecked(
+    public static PlanSetDefaultPlanVersionParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        string planID,
-        string version
+        IReadOnlyDictionary<string, JsonElement> rawBodyData,
+        string planID
     )
     {
         return new(
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
-            planID,
-            version
+            FrozenDictionary.ToFrozenDictionary(rawBodyData),
+            planID
         );
     }
 
@@ -81,39 +103,48 @@ public record class BetaFetchPlanVersionParams : ParamsBase
                 new Dictionary<string, JsonElement>()
                 {
                     ["PlanID"] = JsonSerializer.SerializeToElement(this.PlanID),
-                    ["Version"] = JsonSerializer.SerializeToElement(this.Version),
                     ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
                         JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
                     ),
                     ["QueryData"] = FriendlyJsonPrinter.PrintValue(
                         JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
                     ),
+                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
                 }
             ),
             ModelBase.ToStringSerializerOptions
         );
 
-    public virtual bool Equals(BetaFetchPlanVersionParams? other)
+    public virtual bool Equals(PlanSetDefaultPlanVersionParams? other)
     {
         if (other == null)
         {
             return false;
         }
-        return this.PlanID.Equals(other.PlanID)
-            && (this.Version?.Equals(other.Version) ?? other.Version == null)
+        return (this.PlanID?.Equals(other.PlanID) ?? other.PlanID == null)
             && this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData);
+            && this._rawQueryData.Equals(other._rawQueryData)
+            && this._rawBodyData.Equals(other._rawBodyData);
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/plans/{0}/versions/{1}", this.PlanID, this.Version)
+                + string.Format("/plans/{0}/set_default_version", this.PlanID)
         )
         {
             Query = this.QueryString(options),
         }.Uri;
+    }
+
+    internal override HttpContent? BodyContent()
+    {
+        return new StringContent(
+            JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
+            Encoding.UTF8,
+            "application/json"
+        );
     }
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)

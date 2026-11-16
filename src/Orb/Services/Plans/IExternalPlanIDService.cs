@@ -54,6 +54,21 @@ public interface IExternalPlanIDService
     );
 
     /// <summary>
+    /// This endpoint allows the creation of a new plan version for an existing plan.
+    /// </summary>
+    Task<PlanVersion> CreatePlanVersion(
+        ExternalPlanIDCreatePlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CreatePlanVersion(ExternalPlanIDCreatePlanVersionParams, CancellationToken)"/>
+    Task<PlanVersion> CreatePlanVersion(
+        string externalPlanID,
+        ExternalPlanIDCreatePlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// This endpoint is used to fetch [plan](/core-concepts##plan-and-price) details
     /// given an external_plan_id identifier. It returns information about the prices
     /// included in the plan and their configuration, as well as the product that the
@@ -78,6 +93,37 @@ public interface IExternalPlanIDService
     Task<Plan> Fetch(
         string externalPlanID,
         ExternalPlanIDFetchParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// This endpoint is used to fetch a plan version. It returns the phases, prices,
+    /// and adjustments present on this version of the plan.
+    /// </summary>
+    Task<PlanVersion> FetchPlanVersion(
+        ExternalPlanIDFetchPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="FetchPlanVersion(ExternalPlanIDFetchPlanVersionParams, CancellationToken)"/>
+    Task<PlanVersion> FetchPlanVersion(
+        string version,
+        ExternalPlanIDFetchPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// This endpoint allows setting the default version of a plan.
+    /// </summary>
+    Task<Plan> SetDefaultPlanVersion(
+        ExternalPlanIDSetDefaultPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="SetDefaultPlanVersion(ExternalPlanIDSetDefaultPlanVersionParams, CancellationToken)"/>
+    Task<Plan> SetDefaultPlanVersion(
+        string externalPlanID,
+        ExternalPlanIDSetDefaultPlanVersionParams parameters,
         CancellationToken cancellationToken = default
     );
 }
@@ -114,6 +160,22 @@ public interface IExternalPlanIDServiceWithRawResponse
     );
 
     /// <summary>
+    /// Returns a raw HTTP response for <c>post /plans/external_plan_id/{external_plan_id}/versions</c>, but is otherwise the
+    /// same as <see cref="IExternalPlanIDService.CreatePlanVersion(ExternalPlanIDCreatePlanVersionParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<PlanVersion>> CreatePlanVersion(
+        ExternalPlanIDCreatePlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="CreatePlanVersion(ExternalPlanIDCreatePlanVersionParams, CancellationToken)"/>
+    Task<HttpResponse<PlanVersion>> CreatePlanVersion(
+        string externalPlanID,
+        ExternalPlanIDCreatePlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Returns a raw HTTP response for <c>get /plans/external_plan_id/{external_plan_id}</c>, but is otherwise the
     /// same as <see cref="IExternalPlanIDService.Fetch(ExternalPlanIDFetchParams, CancellationToken)"/>.
     /// </summary>
@@ -126,6 +188,38 @@ public interface IExternalPlanIDServiceWithRawResponse
     Task<HttpResponse<Plan>> Fetch(
         string externalPlanID,
         ExternalPlanIDFetchParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>get /plans/external_plan_id/{external_plan_id}/versions/{version}</c>, but is otherwise the
+    /// same as <see cref="IExternalPlanIDService.FetchPlanVersion(ExternalPlanIDFetchPlanVersionParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<PlanVersion>> FetchPlanVersion(
+        ExternalPlanIDFetchPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="FetchPlanVersion(ExternalPlanIDFetchPlanVersionParams, CancellationToken)"/>
+    Task<HttpResponse<PlanVersion>> FetchPlanVersion(
+        string version,
+        ExternalPlanIDFetchPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /plans/external_plan_id/{external_plan_id}/set_default_version</c>, but is otherwise the
+    /// same as <see cref="IExternalPlanIDService.SetDefaultPlanVersion(ExternalPlanIDSetDefaultPlanVersionParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<Plan>> SetDefaultPlanVersion(
+        ExternalPlanIDSetDefaultPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="SetDefaultPlanVersion(ExternalPlanIDSetDefaultPlanVersionParams, CancellationToken)"/>
+    Task<HttpResponse<Plan>> SetDefaultPlanVersion(
+        string externalPlanID,
+        ExternalPlanIDSetDefaultPlanVersionParams parameters,
         CancellationToken cancellationToken = default
     );
 }

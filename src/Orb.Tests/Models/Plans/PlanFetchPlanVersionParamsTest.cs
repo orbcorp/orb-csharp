@@ -1,14 +1,14 @@
 using System;
-using Orb.Models.Beta;
+using Orb.Models.Plans;
 
-namespace Orb.Tests.Models.Beta;
+namespace Orb.Tests.Models.Plans;
 
-public class BetaFetchPlanVersionParamsTest : TestBase
+public class PlanFetchPlanVersionParamsTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var parameters = new BetaFetchPlanVersionParams { PlanID = "plan_id", Version = "version" };
+        var parameters = new PlanFetchPlanVersionParams { PlanID = "plan_id", Version = "version" };
 
         string expectedPlanID = "plan_id";
         string expectedVersion = "version";
@@ -20,7 +20,7 @@ public class BetaFetchPlanVersionParamsTest : TestBase
     [Fact]
     public void Url_Works()
     {
-        BetaFetchPlanVersionParams parameters = new() { PlanID = "plan_id", Version = "version" };
+        PlanFetchPlanVersionParams parameters = new() { PlanID = "plan_id", Version = "version" };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
 
@@ -35,9 +35,9 @@ public class BetaFetchPlanVersionParamsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var parameters = new BetaFetchPlanVersionParams { PlanID = "plan_id", Version = "version" };
+        var parameters = new PlanFetchPlanVersionParams { PlanID = "plan_id", Version = "version" };
 
-        BetaFetchPlanVersionParams copied = new(parameters);
+        PlanFetchPlanVersionParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
     }

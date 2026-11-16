@@ -105,6 +105,28 @@ public sealed class PlanService : IPlanService
     }
 
     /// <inheritdoc/>
+    public async Task<PlanVersion> CreatePlanVersion(
+        PlanCreatePlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.CreatePlanVersion(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<PlanVersion> CreatePlanVersion(
+        string planID,
+        PlanCreatePlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.CreatePlanVersion(parameters with { PlanID = planID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public async Task<Plan> Fetch(
         PlanFetchParams parameters,
         CancellationToken cancellationToken = default
@@ -126,6 +148,50 @@ public sealed class PlanService : IPlanService
         parameters ??= new();
 
         return this.Fetch(parameters with { PlanID = planID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<PlanVersion> FetchPlanVersion(
+        PlanFetchPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.FetchPlanVersion(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<PlanVersion> FetchPlanVersion(
+        string version,
+        PlanFetchPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.FetchPlanVersion(parameters with { Version = version }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<Plan> SetDefaultPlanVersion(
+        PlanSetDefaultPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.SetDefaultPlanVersion(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<Plan> SetDefaultPlanVersion(
+        string planID,
+        PlanSetDefaultPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.SetDefaultPlanVersion(parameters with { PlanID = planID }, cancellationToken);
     }
 }
 
@@ -267,6 +333,49 @@ public sealed class PlanServiceWithRawResponse : IPlanServiceWithRawResponse
     }
 
     /// <inheritdoc/>
+    public async Task<HttpResponse<PlanVersion>> CreatePlanVersion(
+        PlanCreatePlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.PlanID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.PlanID' cannot be null");
+        }
+
+        HttpRequest<PlanCreatePlanVersionParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var planVersion = await response
+                    .Deserialize<PlanVersion>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    planVersion.Validate();
+                }
+                return planVersion;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<PlanVersion>> CreatePlanVersion(
+        string planID,
+        PlanCreatePlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.CreatePlanVersion(parameters with { PlanID = planID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public async Task<HttpResponse<Plan>> Fetch(
         PlanFetchParams parameters,
         CancellationToken cancellationToken = default
@@ -307,5 +416,89 @@ public sealed class PlanServiceWithRawResponse : IPlanServiceWithRawResponse
         parameters ??= new();
 
         return this.Fetch(parameters with { PlanID = planID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<PlanVersion>> FetchPlanVersion(
+        PlanFetchPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.Version == null)
+        {
+            throw new OrbInvalidDataException("'parameters.Version' cannot be null");
+        }
+
+        HttpRequest<PlanFetchPlanVersionParams> request = new()
+        {
+            Method = HttpMethod.Get,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var planVersion = await response
+                    .Deserialize<PlanVersion>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    planVersion.Validate();
+                }
+                return planVersion;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<PlanVersion>> FetchPlanVersion(
+        string version,
+        PlanFetchPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.FetchPlanVersion(parameters with { Version = version }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<Plan>> SetDefaultPlanVersion(
+        PlanSetDefaultPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.PlanID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.PlanID' cannot be null");
+        }
+
+        HttpRequest<PlanSetDefaultPlanVersionParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var plan = await response.Deserialize<Plan>(token).ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    plan.Validate();
+                }
+                return plan;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<Plan>> SetDefaultPlanVersion(
+        string planID,
+        PlanSetDefaultPlanVersionParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.SetDefaultPlanVersion(parameters with { PlanID = planID }, cancellationToken);
     }
 }

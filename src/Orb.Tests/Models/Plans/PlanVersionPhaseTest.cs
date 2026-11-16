@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Orb.Core;
 using Orb.Exceptions;
-using Orb.Models.Beta;
+using Orb.Models.Plans;
 
-namespace Orb.Tests.Models.Beta;
+namespace Orb.Tests.Models.Plans;
 
 public class PlanVersionPhaseTest : TestBase
 {
@@ -16,7 +16,7 @@ public class PlanVersionPhaseTest : TestBase
             ID = "id",
             Description = "description",
             Duration = 0,
-            DurationUnit = DurationUnit.Daily,
+            DurationUnit = PlanVersionPhaseDurationUnit.Daily,
             Name = "name",
             Order = 0,
             PriceIds = ["string"],
@@ -25,7 +25,8 @@ public class PlanVersionPhaseTest : TestBase
         string expectedID = "id";
         string expectedDescription = "description";
         long expectedDuration = 0;
-        ApiEnum<string, DurationUnit> expectedDurationUnit = DurationUnit.Daily;
+        ApiEnum<string, PlanVersionPhaseDurationUnit> expectedDurationUnit =
+            PlanVersionPhaseDurationUnit.Daily;
         string expectedName = "name";
         long expectedOrder = 0;
         List<string> expectedPriceIds = ["string"];
@@ -51,7 +52,7 @@ public class PlanVersionPhaseTest : TestBase
             ID = "id",
             Description = "description",
             Duration = 0,
-            DurationUnit = DurationUnit.Daily,
+            DurationUnit = PlanVersionPhaseDurationUnit.Daily,
             Name = "name",
             Order = 0,
             PriceIds = ["string"],
@@ -74,7 +75,7 @@ public class PlanVersionPhaseTest : TestBase
             ID = "id",
             Description = "description",
             Duration = 0,
-            DurationUnit = DurationUnit.Daily,
+            DurationUnit = PlanVersionPhaseDurationUnit.Daily,
             Name = "name",
             Order = 0,
             PriceIds = ["string"],
@@ -90,7 +91,8 @@ public class PlanVersionPhaseTest : TestBase
         string expectedID = "id";
         string expectedDescription = "description";
         long expectedDuration = 0;
-        ApiEnum<string, DurationUnit> expectedDurationUnit = DurationUnit.Daily;
+        ApiEnum<string, PlanVersionPhaseDurationUnit> expectedDurationUnit =
+            PlanVersionPhaseDurationUnit.Daily;
         string expectedName = "name";
         long expectedOrder = 0;
         List<string> expectedPriceIds = ["string"];
@@ -116,7 +118,7 @@ public class PlanVersionPhaseTest : TestBase
             ID = "id",
             Description = "description",
             Duration = 0,
-            DurationUnit = DurationUnit.Daily,
+            DurationUnit = PlanVersionPhaseDurationUnit.Daily,
             Name = "name",
             Order = 0,
             PriceIds = ["string"],
@@ -133,7 +135,7 @@ public class PlanVersionPhaseTest : TestBase
             ID = "id",
             Description = "description",
             Duration = 0,
-            DurationUnit = DurationUnit.Daily,
+            DurationUnit = PlanVersionPhaseDurationUnit.Daily,
             Name = "name",
             Order = 0,
             PriceIds = ["string"],
@@ -145,25 +147,25 @@ public class PlanVersionPhaseTest : TestBase
     }
 }
 
-public class DurationUnitTest : TestBase
+public class PlanVersionPhaseDurationUnitTest : TestBase
 {
     [Theory]
-    [InlineData(DurationUnit.Daily)]
-    [InlineData(DurationUnit.Monthly)]
-    [InlineData(DurationUnit.Quarterly)]
-    [InlineData(DurationUnit.SemiAnnual)]
-    [InlineData(DurationUnit.Annual)]
-    public void Validation_Works(DurationUnit rawValue)
+    [InlineData(PlanVersionPhaseDurationUnit.Daily)]
+    [InlineData(PlanVersionPhaseDurationUnit.Monthly)]
+    [InlineData(PlanVersionPhaseDurationUnit.Quarterly)]
+    [InlineData(PlanVersionPhaseDurationUnit.SemiAnnual)]
+    [InlineData(PlanVersionPhaseDurationUnit.Annual)]
+    public void Validation_Works(PlanVersionPhaseDurationUnit rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, DurationUnit> value = rawValue;
+        ApiEnum<string, PlanVersionPhaseDurationUnit> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, DurationUnit>>(
+        var value = JsonSerializer.Deserialize<ApiEnum<string, PlanVersionPhaseDurationUnit>>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
@@ -173,21 +175,20 @@ public class DurationUnitTest : TestBase
     }
 
     [Theory]
-    [InlineData(DurationUnit.Daily)]
-    [InlineData(DurationUnit.Monthly)]
-    [InlineData(DurationUnit.Quarterly)]
-    [InlineData(DurationUnit.SemiAnnual)]
-    [InlineData(DurationUnit.Annual)]
-    public void SerializationRoundtrip_Works(DurationUnit rawValue)
+    [InlineData(PlanVersionPhaseDurationUnit.Daily)]
+    [InlineData(PlanVersionPhaseDurationUnit.Monthly)]
+    [InlineData(PlanVersionPhaseDurationUnit.Quarterly)]
+    [InlineData(PlanVersionPhaseDurationUnit.SemiAnnual)]
+    [InlineData(PlanVersionPhaseDurationUnit.Annual)]
+    public void SerializationRoundtrip_Works(PlanVersionPhaseDurationUnit rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, DurationUnit> value = rawValue;
+        ApiEnum<string, PlanVersionPhaseDurationUnit> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, DurationUnit>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, PlanVersionPhaseDurationUnit>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -195,15 +196,14 @@ public class DurationUnitTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, DurationUnit>>(
+        var value = JsonSerializer.Deserialize<ApiEnum<string, PlanVersionPhaseDurationUnit>>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, DurationUnit>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, PlanVersionPhaseDurationUnit>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }

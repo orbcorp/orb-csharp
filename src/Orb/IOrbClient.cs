@@ -57,8 +57,6 @@ public interface IOrbClient : IDisposable
 
     ITopLevelService TopLevel { get; }
 
-    IBetaService Beta { get; }
-
     ICouponService Coupons { get; }
 
     ICreditNoteService CreditNotes { get; }
@@ -132,8 +130,6 @@ public interface IOrbClientWithRawResponse : IDisposable
     IWebhookServiceWithRawResponse Webhooks { get; }
 
     ITopLevelServiceWithRawResponse TopLevel { get; }
-
-    IBetaServiceWithRawResponse Beta { get; }
 
     ICouponServiceWithRawResponse Coupons { get; }
 

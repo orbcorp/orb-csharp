@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Orb.Core;
 using Orb.Exceptions;
-using Orb.Models.Beta;
+using Orb.Models.Plans;
 using Orb.Models.Plans.Draft;
 using Models = Orb.Models;
 
@@ -52,7 +52,7 @@ public class PlanVersionDraftTest : TestBase
                     ID = "id",
                     Description = "description",
                     Duration = 0,
-                    DurationUnit = DurationUnit.Daily,
+                    DurationUnit = PlanVersionPhaseDurationUnit.Daily,
                     Name = "name",
                     Order = 0,
                     PriceIds = ["string"],
@@ -225,7 +225,7 @@ public class PlanVersionDraftTest : TestBase
                 ID = "id",
                 Description = "description",
                 Duration = 0,
-                DurationUnit = DurationUnit.Daily,
+                DurationUnit = PlanVersionPhaseDurationUnit.Daily,
                 Name = "name",
                 Order = 0,
                 PriceIds = ["string"],
@@ -425,7 +425,7 @@ public class PlanVersionDraftTest : TestBase
                     ID = "id",
                     Description = "description",
                     Duration = 0,
-                    DurationUnit = DurationUnit.Daily,
+                    DurationUnit = PlanVersionPhaseDurationUnit.Daily,
                     Name = "name",
                     Order = 0,
                     PriceIds = ["string"],
@@ -613,7 +613,7 @@ public class PlanVersionDraftTest : TestBase
                     ID = "id",
                     Description = "description",
                     Duration = 0,
-                    DurationUnit = DurationUnit.Daily,
+                    DurationUnit = PlanVersionPhaseDurationUnit.Daily,
                     Name = "name",
                     Order = 0,
                     PriceIds = ["string"],
@@ -793,7 +793,7 @@ public class PlanVersionDraftTest : TestBase
                 ID = "id",
                 Description = "description",
                 Duration = 0,
-                DurationUnit = DurationUnit.Daily,
+                DurationUnit = PlanVersionPhaseDurationUnit.Daily,
                 Name = "name",
                 Order = 0,
                 PriceIds = ["string"],
@@ -993,7 +993,7 @@ public class PlanVersionDraftTest : TestBase
                     ID = "id",
                     Description = "description",
                     Duration = 0,
-                    DurationUnit = DurationUnit.Daily,
+                    DurationUnit = PlanVersionPhaseDurationUnit.Daily,
                     Name = "name",
                     Order = 0,
                     PriceIds = ["string"],
@@ -1175,7 +1175,7 @@ public class PlanVersionDraftTest : TestBase
                     ID = "id",
                     Description = "description",
                     Duration = 0,
-                    DurationUnit = DurationUnit.Daily,
+                    DurationUnit = PlanVersionPhaseDurationUnit.Daily,
                     Name = "name",
                     Order = 0,
                     PriceIds = ["string"],

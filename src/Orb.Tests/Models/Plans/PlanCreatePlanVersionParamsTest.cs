@@ -3,17 +3,17 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Orb.Core;
 using Orb.Exceptions;
-using Orb.Models.Beta;
+using Orb.Models.Plans;
 using Models = Orb.Models;
 
-namespace Orb.Tests.Models.Beta;
+namespace Orb.Tests.Models.Plans;
 
-public class BetaCreatePlanVersionParamsTest : TestBase
+public class PlanCreatePlanVersionParamsTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var parameters = new BetaCreatePlanVersionParams
+        var parameters = new PlanCreatePlanVersionParams
         {
             PlanID = "plan_id",
             Version = 0,
@@ -76,7 +76,7 @@ public class BetaCreatePlanVersionParamsTest : TestBase
                     },
                     LicenseAllocationPrice = new()
                     {
-                        Cadence = Cadence.OneTime,
+                        Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
                         ItemID = "item_id",
                         LicenseAllocations =
                         [
@@ -87,7 +87,7 @@ public class BetaCreatePlanVersionParamsTest : TestBase
                                 WriteOffOverage = true,
                             },
                         ],
-                        ModelType = ModelType.Unit,
+                        ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
                         Name = "Annual fee",
                         UnitConfig = new()
                         {
@@ -402,7 +402,7 @@ public class BetaCreatePlanVersionParamsTest : TestBase
                 },
                 LicenseAllocationPrice = new()
                 {
-                    Cadence = Cadence.OneTime,
+                    Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
                     ItemID = "item_id",
                     LicenseAllocations =
                     [
@@ -413,7 +413,7 @@ public class BetaCreatePlanVersionParamsTest : TestBase
                             WriteOffOverage = true,
                         },
                     ],
-                    ModelType = ModelType.Unit,
+                    ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
                     Name = "Annual fee",
                     UnitConfig = new()
                     {
@@ -716,7 +716,7 @@ public class BetaCreatePlanVersionParamsTest : TestBase
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
-        var parameters = new BetaCreatePlanVersionParams { PlanID = "plan_id", Version = 0 };
+        var parameters = new PlanCreatePlanVersionParams { PlanID = "plan_id", Version = 0 };
 
         Assert.Null(parameters.AddAdjustments);
         Assert.False(parameters.RawBodyData.ContainsKey("add_adjustments"));
@@ -737,7 +737,7 @@ public class BetaCreatePlanVersionParamsTest : TestBase
     [Fact]
     public void OptionalNullableParamsSetToNullAreSetToNull_Works()
     {
-        var parameters = new BetaCreatePlanVersionParams
+        var parameters = new PlanCreatePlanVersionParams
         {
             PlanID = "plan_id",
             Version = 0,
@@ -770,7 +770,7 @@ public class BetaCreatePlanVersionParamsTest : TestBase
     [Fact]
     public void Url_Works()
     {
-        BetaCreatePlanVersionParams parameters = new() { PlanID = "plan_id", Version = 0 };
+        PlanCreatePlanVersionParams parameters = new() { PlanID = "plan_id", Version = 0 };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
 
@@ -782,7 +782,7 @@ public class BetaCreatePlanVersionParamsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var parameters = new BetaCreatePlanVersionParams
+        var parameters = new PlanCreatePlanVersionParams
         {
             PlanID = "plan_id",
             Version = 0,
@@ -845,7 +845,7 @@ public class BetaCreatePlanVersionParamsTest : TestBase
                     },
                     LicenseAllocationPrice = new()
                     {
-                        Cadence = Cadence.OneTime,
+                        Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
                         ItemID = "item_id",
                         LicenseAllocations =
                         [
@@ -856,7 +856,7 @@ public class BetaCreatePlanVersionParamsTest : TestBase
                                 WriteOffOverage = true,
                             },
                         ],
-                        ModelType = ModelType.Unit,
+                        ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
                         Name = "Annual fee",
                         UnitConfig = new()
                         {
@@ -1111,7 +1111,7 @@ public class BetaCreatePlanVersionParamsTest : TestBase
             SetAsDefault = true,
         };
 
-        BetaCreatePlanVersionParams copied = new(parameters);
+        PlanCreatePlanVersionParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
     }
@@ -1147,7 +1147,7 @@ public class AddAdjustmentTest : TestBase
             PlanPhaseOrder = 0,
         };
 
-        Adjustment expectedAdjustment = new Models::NewPercentageDiscount()
+        AddAdjustmentAdjustment expectedAdjustment = new Models::NewPercentageDiscount()
         {
             AdjustmentType = Models::NewPercentageDiscountAdjustmentType.PercentageDiscount,
             PercentageDiscount = 0,
@@ -1245,7 +1245,7 @@ public class AddAdjustmentTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        Adjustment expectedAdjustment = new Models::NewPercentageDiscount()
+        AddAdjustmentAdjustment expectedAdjustment = new Models::NewPercentageDiscount()
         {
             AdjustmentType = Models::NewPercentageDiscountAdjustmentType.PercentageDiscount,
             PercentageDiscount = 0,
@@ -1462,12 +1462,12 @@ public class AddAdjustmentTest : TestBase
     }
 }
 
-public class AdjustmentTest : TestBase
+public class AddAdjustmentAdjustmentTest : TestBase
 {
     [Fact]
     public void NewPercentageDiscountValidationWorks()
     {
-        Adjustment value = new Models::NewPercentageDiscount()
+        AddAdjustmentAdjustment value = new Models::NewPercentageDiscount()
         {
             AdjustmentType = Models::NewPercentageDiscountAdjustmentType.PercentageDiscount,
             PercentageDiscount = 0,
@@ -1493,7 +1493,7 @@ public class AdjustmentTest : TestBase
     [Fact]
     public void NewUsageDiscountValidationWorks()
     {
-        Adjustment value = new Models::NewUsageDiscount()
+        AddAdjustmentAdjustment value = new Models::NewUsageDiscount()
         {
             AdjustmentType = Models::NewUsageDiscountAdjustmentType.UsageDiscount,
             UsageDiscount = 0,
@@ -1519,7 +1519,7 @@ public class AdjustmentTest : TestBase
     [Fact]
     public void NewAmountDiscountValidationWorks()
     {
-        Adjustment value = new Models::NewAmountDiscount()
+        AddAdjustmentAdjustment value = new Models::NewAmountDiscount()
         {
             AdjustmentType = Models::NewAmountDiscountAdjustmentType.AmountDiscount,
             AmountDiscount = "amount_discount",
@@ -1545,7 +1545,7 @@ public class AdjustmentTest : TestBase
     [Fact]
     public void NewMinimumValidationWorks()
     {
-        Adjustment value = new Models::NewMinimum()
+        AddAdjustmentAdjustment value = new Models::NewMinimum()
         {
             AdjustmentType = Models::NewMinimumAdjustmentType.Minimum,
             ItemID = "item_id",
@@ -1572,7 +1572,7 @@ public class AdjustmentTest : TestBase
     [Fact]
     public void NewMaximumValidationWorks()
     {
-        Adjustment value = new Models::NewMaximum()
+        AddAdjustmentAdjustment value = new Models::NewMaximum()
         {
             AdjustmentType = Models::NewMaximumAdjustmentType.Maximum,
             MaximumAmount = "maximum_amount",
@@ -1598,7 +1598,7 @@ public class AdjustmentTest : TestBase
     [Fact]
     public void TieredPercentageDiscountValidationWorks()
     {
-        Adjustment value = new TieredPercentageDiscount()
+        AddAdjustmentAdjustment value = new AddAdjustmentAdjustmentTieredPercentageDiscount()
         {
             Tiers =
             [
@@ -1615,7 +1615,7 @@ public class AdjustmentTest : TestBase
                     UpperBound = 0,
                 },
             ],
-            AppliesToAll = AppliesToAll.True,
+            AppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True,
             AppliesToItemIds = ["item_1", "item_2"],
             AppliesToPriceIds = ["price_1", "price_2"],
             Currency = "currency",
@@ -1623,13 +1623,14 @@ public class AdjustmentTest : TestBase
             [
                 new()
                 {
-                    Field = Field.PriceID,
-                    Operator = Operator.Includes,
+                    Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                    Operator =
+                        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                     Values = ["string"],
                 },
             ],
             IsInvoiceLevel = true,
-            PriceType = PriceType.Usage,
+            PriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage,
         };
         value.Validate();
     }
@@ -1637,7 +1638,7 @@ public class AdjustmentTest : TestBase
     [Fact]
     public void NewPercentageDiscountSerializationRoundtripWorks()
     {
-        Adjustment value = new Models::NewPercentageDiscount()
+        AddAdjustmentAdjustment value = new Models::NewPercentageDiscount()
         {
             AdjustmentType = Models::NewPercentageDiscountAdjustmentType.PercentageDiscount,
             PercentageDiscount = 0,
@@ -1658,7 +1659,7 @@ public class AdjustmentTest : TestBase
             PriceType = Models::NewPercentageDiscountPriceType.Usage,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Adjustment>(
+        var deserialized = JsonSerializer.Deserialize<AddAdjustmentAdjustment>(
             element,
             ModelBase.SerializerOptions
         );
@@ -1669,7 +1670,7 @@ public class AdjustmentTest : TestBase
     [Fact]
     public void NewUsageDiscountSerializationRoundtripWorks()
     {
-        Adjustment value = new Models::NewUsageDiscount()
+        AddAdjustmentAdjustment value = new Models::NewUsageDiscount()
         {
             AdjustmentType = Models::NewUsageDiscountAdjustmentType.UsageDiscount,
             UsageDiscount = 0,
@@ -1690,7 +1691,7 @@ public class AdjustmentTest : TestBase
             PriceType = Models::NewUsageDiscountPriceType.Usage,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Adjustment>(
+        var deserialized = JsonSerializer.Deserialize<AddAdjustmentAdjustment>(
             element,
             ModelBase.SerializerOptions
         );
@@ -1701,7 +1702,7 @@ public class AdjustmentTest : TestBase
     [Fact]
     public void NewAmountDiscountSerializationRoundtripWorks()
     {
-        Adjustment value = new Models::NewAmountDiscount()
+        AddAdjustmentAdjustment value = new Models::NewAmountDiscount()
         {
             AdjustmentType = Models::NewAmountDiscountAdjustmentType.AmountDiscount,
             AmountDiscount = "amount_discount",
@@ -1722,7 +1723,7 @@ public class AdjustmentTest : TestBase
             PriceType = Models::PriceType.Usage,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Adjustment>(
+        var deserialized = JsonSerializer.Deserialize<AddAdjustmentAdjustment>(
             element,
             ModelBase.SerializerOptions
         );
@@ -1733,7 +1734,7 @@ public class AdjustmentTest : TestBase
     [Fact]
     public void NewMinimumSerializationRoundtripWorks()
     {
-        Adjustment value = new Models::NewMinimum()
+        AddAdjustmentAdjustment value = new Models::NewMinimum()
         {
             AdjustmentType = Models::NewMinimumAdjustmentType.Minimum,
             ItemID = "item_id",
@@ -1755,7 +1756,7 @@ public class AdjustmentTest : TestBase
             PriceType = Models::NewMinimumPriceType.Usage,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Adjustment>(
+        var deserialized = JsonSerializer.Deserialize<AddAdjustmentAdjustment>(
             element,
             ModelBase.SerializerOptions
         );
@@ -1766,7 +1767,7 @@ public class AdjustmentTest : TestBase
     [Fact]
     public void NewMaximumSerializationRoundtripWorks()
     {
-        Adjustment value = new Models::NewMaximum()
+        AddAdjustmentAdjustment value = new Models::NewMaximum()
         {
             AdjustmentType = Models::NewMaximumAdjustmentType.Maximum,
             MaximumAmount = "maximum_amount",
@@ -1787,7 +1788,7 @@ public class AdjustmentTest : TestBase
             PriceType = Models::NewMaximumPriceType.Usage,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Adjustment>(
+        var deserialized = JsonSerializer.Deserialize<AddAdjustmentAdjustment>(
             element,
             ModelBase.SerializerOptions
         );
@@ -1798,7 +1799,7 @@ public class AdjustmentTest : TestBase
     [Fact]
     public void TieredPercentageDiscountSerializationRoundtripWorks()
     {
-        Adjustment value = new TieredPercentageDiscount()
+        AddAdjustmentAdjustment value = new AddAdjustmentAdjustmentTieredPercentageDiscount()
         {
             Tiers =
             [
@@ -1815,7 +1816,7 @@ public class AdjustmentTest : TestBase
                     UpperBound = 0,
                 },
             ],
-            AppliesToAll = AppliesToAll.True,
+            AppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True,
             AppliesToItemIds = ["item_1", "item_2"],
             AppliesToPriceIds = ["price_1", "price_2"],
             Currency = "currency",
@@ -1823,16 +1824,17 @@ public class AdjustmentTest : TestBase
             [
                 new()
                 {
-                    Field = Field.PriceID,
-                    Operator = Operator.Includes,
+                    Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                    Operator =
+                        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                     Values = ["string"],
                 },
             ],
             IsInvoiceLevel = true,
-            PriceType = PriceType.Usage,
+            PriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Adjustment>(
+        var deserialized = JsonSerializer.Deserialize<AddAdjustmentAdjustment>(
             element,
             ModelBase.SerializerOptions
         );
@@ -1841,12 +1843,12 @@ public class AdjustmentTest : TestBase
     }
 }
 
-public class TieredPercentageDiscountTest : TestBase
+public class AddAdjustmentAdjustmentTieredPercentageDiscountTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -1863,7 +1865,7 @@ public class TieredPercentageDiscountTest : TestBase
                     UpperBound = 0,
                 },
             ],
-            AppliesToAll = AppliesToAll.True,
+            AppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True,
             AppliesToItemIds = ["item_1", "item_2"],
             AppliesToPriceIds = ["price_1", "price_2"],
             Currency = "currency",
@@ -1871,19 +1873,20 @@ public class TieredPercentageDiscountTest : TestBase
             [
                 new()
                 {
-                    Field = Field.PriceID,
-                    Operator = Operator.Includes,
+                    Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                    Operator =
+                        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                     Values = ["string"],
                 },
             ],
             IsInvoiceLevel = true,
-            PriceType = PriceType.Usage,
+            PriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage,
         };
 
         JsonElement expectedAdjustmentType = JsonSerializer.SerializeToElement(
             "tiered_percentage_discount"
         );
-        List<Tier> expectedTiers =
+        List<AddAdjustmentAdjustmentTieredPercentageDiscountTier> expectedTiers =
         [
             new()
             {
@@ -1898,21 +1901,27 @@ public class TieredPercentageDiscountTest : TestBase
                 UpperBound = 0,
             },
         ];
-        ApiEnum<bool, AppliesToAll> expectedAppliesToAll = AppliesToAll.True;
+        ApiEnum<
+            bool,
+            AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
+        > expectedAppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True;
         List<string> expectedAppliesToItemIds = ["item_1", "item_2"];
         List<string> expectedAppliesToPriceIds = ["price_1", "price_2"];
         string expectedCurrency = "currency";
-        List<Filter> expectedFilters =
+        List<AddAdjustmentAdjustmentTieredPercentageDiscountFilter> expectedFilters =
         [
             new()
             {
-                Field = Field.PriceID,
-                Operator = Operator.Includes,
+                Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                Operator = AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                 Values = ["string"],
             },
         ];
         bool expectedIsInvoiceLevel = true;
-        ApiEnum<string, PriceType> expectedPriceType = PriceType.Usage;
+        ApiEnum<
+            string,
+            AddAdjustmentAdjustmentTieredPercentageDiscountPriceType
+        > expectedPriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage;
 
         Assert.True(JsonElement.DeepEquals(expectedAdjustmentType, model.AdjustmentType));
         Assert.Equal(expectedTiers.Count, model.Tiers.Count);
@@ -1947,7 +1956,7 @@ public class TieredPercentageDiscountTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -1964,7 +1973,7 @@ public class TieredPercentageDiscountTest : TestBase
                     UpperBound = 0,
                 },
             ],
-            AppliesToAll = AppliesToAll.True,
+            AppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True,
             AppliesToItemIds = ["item_1", "item_2"],
             AppliesToPriceIds = ["price_1", "price_2"],
             Currency = "currency",
@@ -1972,20 +1981,22 @@ public class TieredPercentageDiscountTest : TestBase
             [
                 new()
                 {
-                    Field = Field.PriceID,
-                    Operator = Operator.Includes,
+                    Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                    Operator =
+                        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                     Values = ["string"],
                 },
             ],
             IsInvoiceLevel = true,
-            PriceType = PriceType.Usage,
+            PriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredPercentageDiscount>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddAdjustmentAdjustmentTieredPercentageDiscount>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -1993,7 +2004,7 @@ public class TieredPercentageDiscountTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -2010,7 +2021,7 @@ public class TieredPercentageDiscountTest : TestBase
                     UpperBound = 0,
                 },
             ],
-            AppliesToAll = AppliesToAll.True,
+            AppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True,
             AppliesToItemIds = ["item_1", "item_2"],
             AppliesToPriceIds = ["price_1", "price_2"],
             Currency = "currency",
@@ -2018,26 +2029,28 @@ public class TieredPercentageDiscountTest : TestBase
             [
                 new()
                 {
-                    Field = Field.PriceID,
-                    Operator = Operator.Includes,
+                    Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                    Operator =
+                        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                     Values = ["string"],
                 },
             ],
             IsInvoiceLevel = true,
-            PriceType = PriceType.Usage,
+            PriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredPercentageDiscount>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddAdjustmentAdjustmentTieredPercentageDiscount>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         JsonElement expectedAdjustmentType = JsonSerializer.SerializeToElement(
             "tiered_percentage_discount"
         );
-        List<Tier> expectedTiers =
+        List<AddAdjustmentAdjustmentTieredPercentageDiscountTier> expectedTiers =
         [
             new()
             {
@@ -2052,21 +2065,27 @@ public class TieredPercentageDiscountTest : TestBase
                 UpperBound = 0,
             },
         ];
-        ApiEnum<bool, AppliesToAll> expectedAppliesToAll = AppliesToAll.True;
+        ApiEnum<
+            bool,
+            AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
+        > expectedAppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True;
         List<string> expectedAppliesToItemIds = ["item_1", "item_2"];
         List<string> expectedAppliesToPriceIds = ["price_1", "price_2"];
         string expectedCurrency = "currency";
-        List<Filter> expectedFilters =
+        List<AddAdjustmentAdjustmentTieredPercentageDiscountFilter> expectedFilters =
         [
             new()
             {
-                Field = Field.PriceID,
-                Operator = Operator.Includes,
+                Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                Operator = AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                 Values = ["string"],
             },
         ];
         bool expectedIsInvoiceLevel = true;
-        ApiEnum<string, PriceType> expectedPriceType = PriceType.Usage;
+        ApiEnum<
+            string,
+            AddAdjustmentAdjustmentTieredPercentageDiscountPriceType
+        > expectedPriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage;
 
         Assert.True(JsonElement.DeepEquals(expectedAdjustmentType, deserialized.AdjustmentType));
         Assert.Equal(expectedTiers.Count, deserialized.Tiers.Count);
@@ -2101,7 +2120,7 @@ public class TieredPercentageDiscountTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -2118,7 +2137,7 @@ public class TieredPercentageDiscountTest : TestBase
                     UpperBound = 0,
                 },
             ],
-            AppliesToAll = AppliesToAll.True,
+            AppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True,
             AppliesToItemIds = ["item_1", "item_2"],
             AppliesToPriceIds = ["price_1", "price_2"],
             Currency = "currency",
@@ -2126,13 +2145,14 @@ public class TieredPercentageDiscountTest : TestBase
             [
                 new()
                 {
-                    Field = Field.PriceID,
-                    Operator = Operator.Includes,
+                    Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                    Operator =
+                        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                     Values = ["string"],
                 },
             ],
             IsInvoiceLevel = true,
-            PriceType = PriceType.Usage,
+            PriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage,
         };
 
         model.Validate();
@@ -2141,7 +2161,7 @@ public class TieredPercentageDiscountTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -2158,7 +2178,7 @@ public class TieredPercentageDiscountTest : TestBase
                     UpperBound = 0,
                 },
             ],
-            AppliesToAll = AppliesToAll.True,
+            AppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True,
             AppliesToItemIds = ["item_1", "item_2"],
             AppliesToPriceIds = ["price_1", "price_2"],
             Currency = "currency",
@@ -2166,12 +2186,13 @@ public class TieredPercentageDiscountTest : TestBase
             [
                 new()
                 {
-                    Field = Field.PriceID,
-                    Operator = Operator.Includes,
+                    Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                    Operator =
+                        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                     Values = ["string"],
                 },
             ],
-            PriceType = PriceType.Usage,
+            PriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage,
         };
 
         Assert.Null(model.IsInvoiceLevel);
@@ -2181,7 +2202,7 @@ public class TieredPercentageDiscountTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -2198,7 +2219,7 @@ public class TieredPercentageDiscountTest : TestBase
                     UpperBound = 0,
                 },
             ],
-            AppliesToAll = AppliesToAll.True,
+            AppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True,
             AppliesToItemIds = ["item_1", "item_2"],
             AppliesToPriceIds = ["price_1", "price_2"],
             Currency = "currency",
@@ -2206,12 +2227,13 @@ public class TieredPercentageDiscountTest : TestBase
             [
                 new()
                 {
-                    Field = Field.PriceID,
-                    Operator = Operator.Includes,
+                    Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                    Operator =
+                        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                     Values = ["string"],
                 },
             ],
-            PriceType = PriceType.Usage,
+            PriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage,
         };
 
         model.Validate();
@@ -2220,7 +2242,7 @@ public class TieredPercentageDiscountTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -2237,7 +2259,7 @@ public class TieredPercentageDiscountTest : TestBase
                     UpperBound = 0,
                 },
             ],
-            AppliesToAll = AppliesToAll.True,
+            AppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True,
             AppliesToItemIds = ["item_1", "item_2"],
             AppliesToPriceIds = ["price_1", "price_2"],
             Currency = "currency",
@@ -2245,12 +2267,13 @@ public class TieredPercentageDiscountTest : TestBase
             [
                 new()
                 {
-                    Field = Field.PriceID,
-                    Operator = Operator.Includes,
+                    Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                    Operator =
+                        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                     Values = ["string"],
                 },
             ],
-            PriceType = PriceType.Usage,
+            PriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage,
 
             // Null should be interpreted as omitted for these properties
             IsInvoiceLevel = null,
@@ -2263,7 +2286,7 @@ public class TieredPercentageDiscountTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -2280,7 +2303,7 @@ public class TieredPercentageDiscountTest : TestBase
                     UpperBound = 0,
                 },
             ],
-            AppliesToAll = AppliesToAll.True,
+            AppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True,
             AppliesToItemIds = ["item_1", "item_2"],
             AppliesToPriceIds = ["price_1", "price_2"],
             Currency = "currency",
@@ -2288,12 +2311,13 @@ public class TieredPercentageDiscountTest : TestBase
             [
                 new()
                 {
-                    Field = Field.PriceID,
-                    Operator = Operator.Includes,
+                    Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                    Operator =
+                        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                     Values = ["string"],
                 },
             ],
-            PriceType = PriceType.Usage,
+            PriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage,
 
             // Null should be interpreted as omitted for these properties
             IsInvoiceLevel = null,
@@ -2305,7 +2329,7 @@ public class TieredPercentageDiscountTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -2342,7 +2366,7 @@ public class TieredPercentageDiscountTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -2368,7 +2392,7 @@ public class TieredPercentageDiscountTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -2412,7 +2436,7 @@ public class TieredPercentageDiscountTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -2445,7 +2469,7 @@ public class TieredPercentageDiscountTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TieredPercentageDiscount
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscount
         {
             Tiers =
             [
@@ -2462,7 +2486,7 @@ public class TieredPercentageDiscountTest : TestBase
                     UpperBound = 0,
                 },
             ],
-            AppliesToAll = AppliesToAll.True,
+            AppliesToAll = AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True,
             AppliesToItemIds = ["item_1", "item_2"],
             AppliesToPriceIds = ["price_1", "price_2"],
             Currency = "currency",
@@ -2470,27 +2494,28 @@ public class TieredPercentageDiscountTest : TestBase
             [
                 new()
                 {
-                    Field = Field.PriceID,
-                    Operator = Operator.Includes,
+                    Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+                    Operator =
+                        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
                     Values = ["string"],
                 },
             ],
             IsInvoiceLevel = true,
-            PriceType = PriceType.Usage,
+            PriceType = AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage,
         };
 
-        TieredPercentageDiscount copied = new(model);
+        AddAdjustmentAdjustmentTieredPercentageDiscount copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class TierTest : TestBase
+public class AddAdjustmentAdjustmentTieredPercentageDiscountTierTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Tier
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountTier
         {
             LowerBound = 0,
             Percentage = 0,
@@ -2509,7 +2534,7 @@ public class TierTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Tier
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountTier
         {
             LowerBound = 0,
             Percentage = 0,
@@ -2517,7 +2542,11 @@ public class TierTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Tier>(json, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<AddAdjustmentAdjustmentTieredPercentageDiscountTier>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -2525,7 +2554,7 @@ public class TierTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Tier
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountTier
         {
             LowerBound = 0,
             Percentage = 0,
@@ -2533,7 +2562,11 @@ public class TierTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Tier>(element, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<AddAdjustmentAdjustmentTieredPercentageDiscountTier>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         double expectedLowerBound = 0;
@@ -2548,7 +2581,7 @@ public class TierTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new Tier
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountTier
         {
             LowerBound = 0,
             Percentage = 0,
@@ -2561,7 +2594,11 @@ public class TierTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Tier { LowerBound = 0, Percentage = 0 };
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountTier
+        {
+            LowerBound = 0,
+            Percentage = 0,
+        };
 
         Assert.Null(model.UpperBound);
         Assert.False(model.RawData.ContainsKey("upper_bound"));
@@ -2570,7 +2607,11 @@ public class TierTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Tier { LowerBound = 0, Percentage = 0 };
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountTier
+        {
+            LowerBound = 0,
+            Percentage = 0,
+        };
 
         model.Validate();
     }
@@ -2578,7 +2619,7 @@ public class TierTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new Tier
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountTier
         {
             LowerBound = 0,
             Percentage = 0,
@@ -2593,7 +2634,7 @@ public class TierTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Tier
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountTier
         {
             LowerBound = 0,
             Percentage = 0,
@@ -2607,54 +2648,56 @@ public class TierTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Tier
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountTier
         {
             LowerBound = 0,
             Percentage = 0,
             UpperBound = 0,
         };
 
-        Tier copied = new(model);
+        AddAdjustmentAdjustmentTieredPercentageDiscountTier copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class AppliesToAllTest : TestBase
+public class AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAllTest : TestBase
 {
     [Theory]
-    [InlineData(AppliesToAll.True)]
-    public void Validation_Works(AppliesToAll rawValue)
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True)]
+    public void Validation_Works(
+        AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll rawValue
+    )
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<bool, AppliesToAll> value = rawValue;
+        ApiEnum<bool, AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<bool, AppliesToAll>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<bool, AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(AppliesToAll.True)]
-    public void SerializationRoundtrip_Works(AppliesToAll rawValue)
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True)]
+    public void SerializationRoundtrip_Works(
+        AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll rawValue
+    )
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<bool, AppliesToAll> value = rawValue;
+        ApiEnum<bool, AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<bool, AppliesToAll>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<bool, AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -2662,34 +2705,36 @@ public class AppliesToAllTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<bool, AppliesToAll>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<bool, AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<bool, AppliesToAll>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<bool, AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class FilterTest : TestBase
+public class AddAdjustmentAdjustmentTieredPercentageDiscountFilterTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Filter
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountFilter
         {
-            Field = Field.PriceID,
-            Operator = Operator.Includes,
+            Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+            Operator = AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
             Values = ["string"],
         };
 
-        ApiEnum<string, Field> expectedField = Field.PriceID;
-        ApiEnum<string, Operator> expectedOperator = Operator.Includes;
+        ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterField> expectedField =
+            AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID;
+        ApiEnum<
+            string,
+            AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
+        > expectedOperator = AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes;
         List<string> expectedValues = ["string"];
 
         Assert.Equal(expectedField, model.Field);
@@ -2704,15 +2749,19 @@ public class FilterTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Filter
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountFilter
         {
-            Field = Field.PriceID,
-            Operator = Operator.Includes,
+            Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+            Operator = AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
             Values = ["string"],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Filter>(json, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<AddAdjustmentAdjustmentTieredPercentageDiscountFilter>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -2720,19 +2769,27 @@ public class FilterTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Filter
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountFilter
         {
-            Field = Field.PriceID,
-            Operator = Operator.Includes,
+            Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+            Operator = AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
             Values = ["string"],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Filter>(element, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<AddAdjustmentAdjustmentTieredPercentageDiscountFilter>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, Field> expectedField = Field.PriceID;
-        ApiEnum<string, Operator> expectedOperator = Operator.Includes;
+        ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterField> expectedField =
+            AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID;
+        ApiEnum<
+            string,
+            AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
+        > expectedOperator = AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes;
         List<string> expectedValues = ["string"];
 
         Assert.Equal(expectedField, deserialized.Field);
@@ -2747,10 +2804,10 @@ public class FilterTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new Filter
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountFilter
         {
-            Field = Field.PriceID,
-            Operator = Operator.Includes,
+            Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+            Operator = AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
             Values = ["string"],
         };
 
@@ -2760,62 +2817,66 @@ public class FilterTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Filter
+        var model = new AddAdjustmentAdjustmentTieredPercentageDiscountFilter
         {
-            Field = Field.PriceID,
-            Operator = Operator.Includes,
+            Field = AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+            Operator = AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
             Values = ["string"],
         };
 
-        Filter copied = new(model);
+        AddAdjustmentAdjustmentTieredPercentageDiscountFilter copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class FieldTest : TestBase
+public class AddAdjustmentAdjustmentTieredPercentageDiscountFilterFieldTest : TestBase
 {
     [Theory]
-    [InlineData(Field.PriceID)]
-    [InlineData(Field.ItemID)]
-    [InlineData(Field.PriceType)]
-    [InlineData(Field.Currency)]
-    [InlineData(Field.PricingUnitID)]
-    public void Validation_Works(Field rawValue)
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.ItemID)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceType)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.Currency)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PricingUnitID)]
+    public void Validation_Works(
+        AddAdjustmentAdjustmentTieredPercentageDiscountFilterField rawValue
+    )
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Field> value = rawValue;
+        ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterField> value =
+            rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Field>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterField>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(Field.PriceID)]
-    [InlineData(Field.ItemID)]
-    [InlineData(Field.PriceType)]
-    [InlineData(Field.Currency)]
-    [InlineData(Field.PricingUnitID)]
-    public void SerializationRoundtrip_Works(Field rawValue)
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.ItemID)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceType)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.Currency)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PricingUnitID)]
+    public void SerializationRoundtrip_Works(
+        AddAdjustmentAdjustmentTieredPercentageDiscountFilterField rawValue
+    )
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Field> value = rawValue;
+        ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterField> value =
+            rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Field>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterField>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -2823,57 +2884,59 @@ public class FieldTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Field>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterField>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Field>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterField>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class OperatorTest : TestBase
+public class AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperatorTest : TestBase
 {
     [Theory]
-    [InlineData(Operator.Includes)]
-    [InlineData(Operator.Excludes)]
-    public void Validation_Works(Operator rawValue)
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Excludes)]
+    public void Validation_Works(
+        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator rawValue
+    )
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Operator> value = rawValue;
+        ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator> value =
+            rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Operator>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(Operator.Includes)]
-    [InlineData(Operator.Excludes)]
-    public void SerializationRoundtrip_Works(Operator rawValue)
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Excludes)]
+    public void SerializationRoundtrip_Works(
+        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator rawValue
+    )
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Operator> value = rawValue;
+        ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator> value =
+            rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Operator>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -2881,63 +2944,61 @@ public class OperatorTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Operator>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Operator>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class PriceTypeTest : TestBase
+public class AddAdjustmentAdjustmentTieredPercentageDiscountPriceTypeTest : TestBase
 {
     [Theory]
-    [InlineData(PriceType.Usage)]
-    [InlineData(PriceType.FixedInAdvance)]
-    [InlineData(PriceType.FixedInArrears)]
-    [InlineData(PriceType.Fixed)]
-    [InlineData(PriceType.InArrears)]
-    public void Validation_Works(PriceType rawValue)
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.FixedInAdvance)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.FixedInArrears)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Fixed)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.InArrears)]
+    public void Validation_Works(AddAdjustmentAdjustmentTieredPercentageDiscountPriceType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, PriceType> value = rawValue;
+        ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountPriceType> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, PriceType>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountPriceType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(PriceType.Usage)]
-    [InlineData(PriceType.FixedInAdvance)]
-    [InlineData(PriceType.FixedInArrears)]
-    [InlineData(PriceType.Fixed)]
-    [InlineData(PriceType.InArrears)]
-    public void SerializationRoundtrip_Works(PriceType rawValue)
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.FixedInAdvance)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.FixedInArrears)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Fixed)]
+    [InlineData(AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.InArrears)]
+    public void SerializationRoundtrip_Works(
+        AddAdjustmentAdjustmentTieredPercentageDiscountPriceType rawValue
+    )
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, PriceType> value = rawValue;
+        ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountPriceType> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, PriceType>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountPriceType>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -2945,15 +3006,13 @@ public class PriceTypeTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, PriceType>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountPriceType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, PriceType>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountPriceType>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -2993,7 +3052,7 @@ public class AddPriceTest : TestBase
             },
             LicenseAllocationPrice = new()
             {
-                Cadence = Cadence.OneTime,
+                Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 LicenseAllocations =
                 [
@@ -3004,7 +3063,7 @@ public class AddPriceTest : TestBase
                         WriteOffOverage = true,
                     },
                 ],
-                ModelType = ModelType.Unit,
+                ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
                 Name = "Annual fee",
                 UnitConfig = new()
                 {
@@ -3118,9 +3177,9 @@ public class AddPriceTest : TestBase
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
             PerUnitCostBasis = "per_unit_cost_basis",
         };
-        LicenseAllocationPrice expectedLicenseAllocationPrice = new()
+        AddPriceLicenseAllocationPrice expectedLicenseAllocationPrice = new()
         {
-            Cadence = Cadence.OneTime,
+            Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             LicenseAllocations =
             [
@@ -3131,7 +3190,7 @@ public class AddPriceTest : TestBase
                     WriteOffOverage = true,
                 },
             ],
-            ModelType = ModelType.Unit,
+            ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
             Name = "Annual fee",
             UnitConfig = new()
             {
@@ -3172,7 +3231,7 @@ public class AddPriceTest : TestBase
             ReferenceID = "reference_id",
         };
         long expectedPlanPhaseOrder = 0;
-        Price expectedPrice = new Models::NewPlanUnitPrice()
+        AddPricePrice expectedPrice = new Models::NewPlanUnitPrice()
         {
             Cadence = Models::NewPlanUnitPriceCadence.OneTime,
             ItemID = "item_id",
@@ -3255,7 +3314,7 @@ public class AddPriceTest : TestBase
             },
             LicenseAllocationPrice = new()
             {
-                Cadence = Cadence.OneTime,
+                Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 LicenseAllocations =
                 [
@@ -3266,7 +3325,7 @@ public class AddPriceTest : TestBase
                         WriteOffOverage = true,
                     },
                 ],
-                ModelType = ModelType.Unit,
+                ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
                 Name = "Annual fee",
                 UnitConfig = new()
                 {
@@ -3393,7 +3452,7 @@ public class AddPriceTest : TestBase
             },
             LicenseAllocationPrice = new()
             {
-                Cadence = Cadence.OneTime,
+                Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 LicenseAllocations =
                 [
@@ -3404,7 +3463,7 @@ public class AddPriceTest : TestBase
                         WriteOffOverage = true,
                     },
                 ],
-                ModelType = ModelType.Unit,
+                ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
                 Name = "Annual fee",
                 UnitConfig = new()
                 {
@@ -3525,9 +3584,9 @@ public class AddPriceTest : TestBase
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
             PerUnitCostBasis = "per_unit_cost_basis",
         };
-        LicenseAllocationPrice expectedLicenseAllocationPrice = new()
+        AddPriceLicenseAllocationPrice expectedLicenseAllocationPrice = new()
         {
-            Cadence = Cadence.OneTime,
+            Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             LicenseAllocations =
             [
@@ -3538,7 +3597,7 @@ public class AddPriceTest : TestBase
                     WriteOffOverage = true,
                 },
             ],
-            ModelType = ModelType.Unit,
+            ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
             Name = "Annual fee",
             UnitConfig = new()
             {
@@ -3579,7 +3638,7 @@ public class AddPriceTest : TestBase
             ReferenceID = "reference_id",
         };
         long expectedPlanPhaseOrder = 0;
-        Price expectedPrice = new Models::NewPlanUnitPrice()
+        AddPricePrice expectedPrice = new Models::NewPlanUnitPrice()
         {
             Cadence = Models::NewPlanUnitPriceCadence.OneTime,
             ItemID = "item_id",
@@ -3662,7 +3721,7 @@ public class AddPriceTest : TestBase
             },
             LicenseAllocationPrice = new()
             {
-                Cadence = Cadence.OneTime,
+                Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 LicenseAllocations =
                 [
@@ -3673,7 +3732,7 @@ public class AddPriceTest : TestBase
                         WriteOffOverage = true,
                     },
                 ],
-                ModelType = ModelType.Unit,
+                ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
                 Name = "Annual fee",
                 UnitConfig = new()
                 {
@@ -3855,7 +3914,7 @@ public class AddPriceTest : TestBase
             },
             LicenseAllocationPrice = new()
             {
-                Cadence = Cadence.OneTime,
+                Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
                 ItemID = "item_id",
                 LicenseAllocations =
                 [
@@ -3866,7 +3925,7 @@ public class AddPriceTest : TestBase
                         WriteOffOverage = true,
                     },
                 ],
-                ModelType = ModelType.Unit,
+                ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
                 Name = "Annual fee",
                 UnitConfig = new()
                 {
@@ -3961,14 +4020,14 @@ public class AddPriceTest : TestBase
     }
 }
 
-public class LicenseAllocationPriceTest : TestBase
+public class AddPriceLicenseAllocationPriceTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new LicenseAllocationPrice
+        var model = new AddPriceLicenseAllocationPrice
         {
-            Cadence = Cadence.OneTime,
+            Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             LicenseAllocations =
             [
@@ -3979,7 +4038,7 @@ public class LicenseAllocationPriceTest : TestBase
                     WriteOffOverage = true,
                 },
             ],
-            ModelType = ModelType.Unit,
+            ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
             Name = "Annual fee",
             UnitConfig = new()
             {
@@ -4020,9 +4079,10 @@ public class LicenseAllocationPriceTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        ApiEnum<string, Cadence> expectedCadence = Cadence.OneTime;
+        ApiEnum<string, AddPriceLicenseAllocationPriceCadence> expectedCadence =
+            AddPriceLicenseAllocationPriceCadence.OneTime;
         string expectedItemID = "item_id";
-        List<LicenseAllocation> expectedLicenseAllocations =
+        List<AddPriceLicenseAllocationPriceLicenseAllocation> expectedLicenseAllocations =
         [
             new()
             {
@@ -4031,7 +4091,8 @@ public class LicenseAllocationPriceTest : TestBase
                 WriteOffOverage = true,
             },
         ];
-        ApiEnum<string, ModelType> expectedModelType = ModelType.Unit;
+        ApiEnum<string, AddPriceLicenseAllocationPriceModelType> expectedModelType =
+            AddPriceLicenseAllocationPriceModelType.Unit;
         string expectedName = "Annual fee";
         Models::UnitConfig expectedUnitConfig = new()
         {
@@ -4047,7 +4108,7 @@ public class LicenseAllocationPriceTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        ConversionRateConfig expectedConversionRateConfig =
+        AddPriceLicenseAllocationPriceConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -4108,9 +4169,9 @@ public class LicenseAllocationPriceTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new LicenseAllocationPrice
+        var model = new AddPriceLicenseAllocationPrice
         {
-            Cadence = Cadence.OneTime,
+            Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             LicenseAllocations =
             [
@@ -4121,7 +4182,7 @@ public class LicenseAllocationPriceTest : TestBase
                     WriteOffOverage = true,
                 },
             ],
-            ModelType = ModelType.Unit,
+            ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
             Name = "Annual fee",
             UnitConfig = new()
             {
@@ -4163,7 +4224,7 @@ public class LicenseAllocationPriceTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LicenseAllocationPrice>(
+        var deserialized = JsonSerializer.Deserialize<AddPriceLicenseAllocationPrice>(
             json,
             ModelBase.SerializerOptions
         );
@@ -4174,9 +4235,9 @@ public class LicenseAllocationPriceTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new LicenseAllocationPrice
+        var model = new AddPriceLicenseAllocationPrice
         {
-            Cadence = Cadence.OneTime,
+            Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             LicenseAllocations =
             [
@@ -4187,7 +4248,7 @@ public class LicenseAllocationPriceTest : TestBase
                     WriteOffOverage = true,
                 },
             ],
-            ModelType = ModelType.Unit,
+            ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
             Name = "Annual fee",
             UnitConfig = new()
             {
@@ -4229,15 +4290,16 @@ public class LicenseAllocationPriceTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LicenseAllocationPrice>(
+        var deserialized = JsonSerializer.Deserialize<AddPriceLicenseAllocationPrice>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, Cadence> expectedCadence = Cadence.OneTime;
+        ApiEnum<string, AddPriceLicenseAllocationPriceCadence> expectedCadence =
+            AddPriceLicenseAllocationPriceCadence.OneTime;
         string expectedItemID = "item_id";
-        List<LicenseAllocation> expectedLicenseAllocations =
+        List<AddPriceLicenseAllocationPriceLicenseAllocation> expectedLicenseAllocations =
         [
             new()
             {
@@ -4246,7 +4308,8 @@ public class LicenseAllocationPriceTest : TestBase
                 WriteOffOverage = true,
             },
         ];
-        ApiEnum<string, ModelType> expectedModelType = ModelType.Unit;
+        ApiEnum<string, AddPriceLicenseAllocationPriceModelType> expectedModelType =
+            AddPriceLicenseAllocationPriceModelType.Unit;
         string expectedName = "Annual fee";
         Models::UnitConfig expectedUnitConfig = new()
         {
@@ -4262,7 +4325,7 @@ public class LicenseAllocationPriceTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        ConversionRateConfig expectedConversionRateConfig =
+        AddPriceLicenseAllocationPriceConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -4326,9 +4389,9 @@ public class LicenseAllocationPriceTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new LicenseAllocationPrice
+        var model = new AddPriceLicenseAllocationPrice
         {
-            Cadence = Cadence.OneTime,
+            Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             LicenseAllocations =
             [
@@ -4339,7 +4402,7 @@ public class LicenseAllocationPriceTest : TestBase
                     WriteOffOverage = true,
                 },
             ],
-            ModelType = ModelType.Unit,
+            ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
             Name = "Annual fee",
             UnitConfig = new()
             {
@@ -4386,9 +4449,9 @@ public class LicenseAllocationPriceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new LicenseAllocationPrice
+        var model = new AddPriceLicenseAllocationPrice
         {
-            Cadence = Cadence.OneTime,
+            Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             LicenseAllocations =
             [
@@ -4399,7 +4462,7 @@ public class LicenseAllocationPriceTest : TestBase
                     WriteOffOverage = true,
                 },
             ],
-            ModelType = ModelType.Unit,
+            ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
             Name = "Annual fee",
             UnitConfig = new()
             {
@@ -4442,9 +4505,9 @@ public class LicenseAllocationPriceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new LicenseAllocationPrice
+        var model = new AddPriceLicenseAllocationPrice
         {
-            Cadence = Cadence.OneTime,
+            Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             LicenseAllocations =
             [
@@ -4455,7 +4518,7 @@ public class LicenseAllocationPriceTest : TestBase
                     WriteOffOverage = true,
                 },
             ],
-            ModelType = ModelType.Unit,
+            ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
             Name = "Annual fee",
             UnitConfig = new()
             {
@@ -4471,9 +4534,9 @@ public class LicenseAllocationPriceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new LicenseAllocationPrice
+        var model = new AddPriceLicenseAllocationPrice
         {
-            Cadence = Cadence.OneTime,
+            Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             LicenseAllocations =
             [
@@ -4484,7 +4547,7 @@ public class LicenseAllocationPriceTest : TestBase
                     WriteOffOverage = true,
                 },
             ],
-            ModelType = ModelType.Unit,
+            ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
             Name = "Annual fee",
             UnitConfig = new()
             {
@@ -4542,9 +4605,9 @@ public class LicenseAllocationPriceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new LicenseAllocationPrice
+        var model = new AddPriceLicenseAllocationPrice
         {
-            Cadence = Cadence.OneTime,
+            Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             LicenseAllocations =
             [
@@ -4555,7 +4618,7 @@ public class LicenseAllocationPriceTest : TestBase
                     WriteOffOverage = true,
                 },
             ],
-            ModelType = ModelType.Unit,
+            ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
             Name = "Annual fee",
             UnitConfig = new()
             {
@@ -4586,9 +4649,9 @@ public class LicenseAllocationPriceTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new LicenseAllocationPrice
+        var model = new AddPriceLicenseAllocationPrice
         {
-            Cadence = Cadence.OneTime,
+            Cadence = AddPriceLicenseAllocationPriceCadence.OneTime,
             ItemID = "item_id",
             LicenseAllocations =
             [
@@ -4599,7 +4662,7 @@ public class LicenseAllocationPriceTest : TestBase
                     WriteOffOverage = true,
                 },
             ],
-            ModelType = ModelType.Unit,
+            ModelType = AddPriceLicenseAllocationPriceModelType.Unit,
             Name = "Annual fee",
             UnitConfig = new()
             {
@@ -4640,57 +4703,55 @@ public class LicenseAllocationPriceTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        LicenseAllocationPrice copied = new(model);
+        AddPriceLicenseAllocationPrice copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class CadenceTest : TestBase
+public class AddPriceLicenseAllocationPriceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(Cadence.OneTime)]
-    [InlineData(Cadence.Monthly)]
-    [InlineData(Cadence.Quarterly)]
-    [InlineData(Cadence.SemiAnnual)]
-    [InlineData(Cadence.Annual)]
-    [InlineData(Cadence.Custom)]
-    public void Validation_Works(Cadence rawValue)
+    [InlineData(AddPriceLicenseAllocationPriceCadence.OneTime)]
+    [InlineData(AddPriceLicenseAllocationPriceCadence.Monthly)]
+    [InlineData(AddPriceLicenseAllocationPriceCadence.Quarterly)]
+    [InlineData(AddPriceLicenseAllocationPriceCadence.SemiAnnual)]
+    [InlineData(AddPriceLicenseAllocationPriceCadence.Annual)]
+    [InlineData(AddPriceLicenseAllocationPriceCadence.Custom)]
+    public void Validation_Works(AddPriceLicenseAllocationPriceCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Cadence> value = rawValue;
+        ApiEnum<string, AddPriceLicenseAllocationPriceCadence> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Cadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPriceLicenseAllocationPriceCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(Cadence.OneTime)]
-    [InlineData(Cadence.Monthly)]
-    [InlineData(Cadence.Quarterly)]
-    [InlineData(Cadence.SemiAnnual)]
-    [InlineData(Cadence.Annual)]
-    [InlineData(Cadence.Custom)]
-    public void SerializationRoundtrip_Works(Cadence rawValue)
+    [InlineData(AddPriceLicenseAllocationPriceCadence.OneTime)]
+    [InlineData(AddPriceLicenseAllocationPriceCadence.Monthly)]
+    [InlineData(AddPriceLicenseAllocationPriceCadence.Quarterly)]
+    [InlineData(AddPriceLicenseAllocationPriceCadence.SemiAnnual)]
+    [InlineData(AddPriceLicenseAllocationPriceCadence.Annual)]
+    [InlineData(AddPriceLicenseAllocationPriceCadence.Custom)]
+    public void SerializationRoundtrip_Works(AddPriceLicenseAllocationPriceCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Cadence> value = rawValue;
+        ApiEnum<string, AddPriceLicenseAllocationPriceCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Cadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPriceLicenseAllocationPriceCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -4698,26 +4759,24 @@ public class CadenceTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Cadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPriceLicenseAllocationPriceCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Cadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPriceLicenseAllocationPriceCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class LicenseAllocationTest : TestBase
+public class AddPriceLicenseAllocationPriceLicenseAllocationTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new LicenseAllocation
+        var model = new AddPriceLicenseAllocationPriceLicenseAllocation
         {
             Amount = "amount",
             Currency = "currency",
@@ -4736,7 +4795,7 @@ public class LicenseAllocationTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new LicenseAllocation
+        var model = new AddPriceLicenseAllocationPriceLicenseAllocation
         {
             Amount = "amount",
             Currency = "currency",
@@ -4744,10 +4803,11 @@ public class LicenseAllocationTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LicenseAllocation>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPriceLicenseAllocationPriceLicenseAllocation>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -4755,7 +4815,7 @@ public class LicenseAllocationTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new LicenseAllocation
+        var model = new AddPriceLicenseAllocationPriceLicenseAllocation
         {
             Amount = "amount",
             Currency = "currency",
@@ -4763,10 +4823,11 @@ public class LicenseAllocationTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LicenseAllocation>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPriceLicenseAllocationPriceLicenseAllocation>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedAmount = "amount";
@@ -4781,7 +4842,7 @@ public class LicenseAllocationTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new LicenseAllocation
+        var model = new AddPriceLicenseAllocationPriceLicenseAllocation
         {
             Amount = "amount",
             Currency = "currency",
@@ -4794,7 +4855,11 @@ public class LicenseAllocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new LicenseAllocation { Amount = "amount", Currency = "currency" };
+        var model = new AddPriceLicenseAllocationPriceLicenseAllocation
+        {
+            Amount = "amount",
+            Currency = "currency",
+        };
 
         Assert.Null(model.WriteOffOverage);
         Assert.False(model.RawData.ContainsKey("write_off_overage"));
@@ -4803,7 +4868,11 @@ public class LicenseAllocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new LicenseAllocation { Amount = "amount", Currency = "currency" };
+        var model = new AddPriceLicenseAllocationPriceLicenseAllocation
+        {
+            Amount = "amount",
+            Currency = "currency",
+        };
 
         model.Validate();
     }
@@ -4811,7 +4880,7 @@ public class LicenseAllocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new LicenseAllocation
+        var model = new AddPriceLicenseAllocationPriceLicenseAllocation
         {
             Amount = "amount",
             Currency = "currency",
@@ -4826,7 +4895,7 @@ public class LicenseAllocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new LicenseAllocation
+        var model = new AddPriceLicenseAllocationPriceLicenseAllocation
         {
             Amount = "amount",
             Currency = "currency",
@@ -4840,54 +4909,52 @@ public class LicenseAllocationTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new LicenseAllocation
+        var model = new AddPriceLicenseAllocationPriceLicenseAllocation
         {
             Amount = "amount",
             Currency = "currency",
             WriteOffOverage = true,
         };
 
-        LicenseAllocation copied = new(model);
+        AddPriceLicenseAllocationPriceLicenseAllocation copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class ModelTypeTest : TestBase
+public class AddPriceLicenseAllocationPriceModelTypeTest : TestBase
 {
     [Theory]
-    [InlineData(ModelType.Unit)]
-    public void Validation_Works(ModelType rawValue)
+    [InlineData(AddPriceLicenseAllocationPriceModelType.Unit)]
+    public void Validation_Works(AddPriceLicenseAllocationPriceModelType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, ModelType> value = rawValue;
+        ApiEnum<string, AddPriceLicenseAllocationPriceModelType> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, ModelType>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPriceLicenseAllocationPriceModelType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(ModelType.Unit)]
-    public void SerializationRoundtrip_Works(ModelType rawValue)
+    [InlineData(AddPriceLicenseAllocationPriceModelType.Unit)]
+    public void SerializationRoundtrip_Works(AddPriceLicenseAllocationPriceModelType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, ModelType> value = rawValue;
+        ApiEnum<string, AddPriceLicenseAllocationPriceModelType> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, ModelType>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPriceLicenseAllocationPriceModelType>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -4895,66 +4962,68 @@ public class ModelTypeTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, ModelType>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPriceLicenseAllocationPriceModelType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, ModelType>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPriceLicenseAllocationPriceModelType>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class ConversionRateConfigTest : TestBase
+public class AddPriceLicenseAllocationPriceConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        ConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPriceLicenseAllocationPriceConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         value.Validate();
     }
 
     [Fact]
     public void TieredValidationWorks()
     {
-        ConversionRateConfig value = new Models::SharedTieredConversionRateConfig()
-        {
-            ConversionRateType = Models::ConversionRateType.Tiered,
-            TieredConfig = new(
-                [
-                    new()
-                    {
-                        FirstUnit = 0,
-                        UnitAmount = "unit_amount",
-                        LastUnit = 0,
-                    },
-                ]
-            ),
-        };
+        AddPriceLicenseAllocationPriceConversionRateConfig value =
+            new Models::SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = Models::ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
         value.Validate();
     }
 
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        ConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPriceLicenseAllocationPriceConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPriceLicenseAllocationPriceConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -4962,36 +5031,38 @@ public class ConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        ConversionRateConfig value = new Models::SharedTieredConversionRateConfig()
-        {
-            ConversionRateType = Models::ConversionRateType.Tiered,
-            TieredConfig = new(
-                [
-                    new()
-                    {
-                        FirstUnit = 0,
-                        UnitAmount = "unit_amount",
-                        LastUnit = 0,
-                    },
-                ]
-            ),
-        };
+        AddPriceLicenseAllocationPriceConversionRateConfig value =
+            new Models::SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = Models::ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPriceLicenseAllocationPriceConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class PriceTest : TestBase
+public class AddPricePriceTest : TestBase
 {
     [Fact]
     public void NewPlanUnitValidationWorks()
     {
-        Price value = new Models::NewPlanUnitPrice()
+        AddPricePrice value = new Models::NewPlanUnitPrice()
         {
             Cadence = Models::NewPlanUnitPriceCadence.OneTime,
             ItemID = "item_id",
@@ -5041,7 +5112,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanTieredValidationWorks()
     {
-        Price value = new Models::NewPlanTieredPrice()
+        AddPricePrice value = new Models::NewPlanTieredPrice()
         {
             Cadence = Models::NewPlanTieredPriceCadence.OneTime,
             ItemID = "item_id",
@@ -5098,7 +5169,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanBulkValidationWorks()
     {
-        Price value = new Models::NewPlanBulkPrice()
+        AddPricePrice value = new Models::NewPlanBulkPrice()
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
             Cadence = Models::NewPlanBulkPriceCadence.OneTime,
@@ -5143,7 +5214,7 @@ public class PriceTest : TestBase
     [Fact]
     public void BulkWithFiltersValidationWorks()
     {
-        Price value = new BulkWithFilters()
+        AddPricePrice value = new AddPricePriceBulkWithFilters()
         {
             BulkWithFiltersConfig = new()
             {
@@ -5154,7 +5225,7 @@ public class PriceTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = BulkWithFiltersCadence.OneTime,
+            Cadence = AddPricePriceBulkWithFiltersCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             BillableMetricID = "billable_metric_id",
@@ -5195,7 +5266,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanPackageValidationWorks()
     {
-        Price value = new Models::NewPlanPackagePrice()
+        AddPricePrice value = new Models::NewPlanPackagePrice()
         {
             Cadence = Models::NewPlanPackagePriceCadence.OneTime,
             ItemID = "item_id",
@@ -5240,7 +5311,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanMatrixValidationWorks()
     {
-        Price value = new Models::NewPlanMatrixPrice()
+        AddPricePrice value = new Models::NewPlanMatrixPrice()
         {
             Cadence = Models::NewPlanMatrixPriceCadence.OneTime,
             ItemID = "item_id",
@@ -5299,7 +5370,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanThresholdTotalAmountValidationWorks()
     {
-        Price value = new Models::NewPlanThresholdTotalAmountPrice()
+        AddPricePrice value = new Models::NewPlanThresholdTotalAmountPrice()
         {
             Cadence = Models::NewPlanThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
@@ -5352,7 +5423,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanTieredPackageValidationWorks()
     {
-        Price value = new Models::NewPlanTieredPackagePrice()
+        AddPricePrice value = new Models::NewPlanTieredPackagePrice()
         {
             Cadence = Models::NewPlanTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
@@ -5405,7 +5476,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanTieredWithMinimumValidationWorks()
     {
-        Price value = new Models::NewPlanTieredWithMinimumPrice()
+        AddPricePrice value = new Models::NewPlanTieredWithMinimumPrice()
         {
             Cadence = Models::NewPlanTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
@@ -5469,7 +5540,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanGroupedTieredValidationWorks()
     {
-        Price value = new Models::NewPlanGroupedTieredPrice()
+        AddPricePrice value = new Models::NewPlanGroupedTieredPrice()
         {
             Cadence = Models::NewPlanGroupedTieredPriceCadence.OneTime,
             GroupedTieredConfig = new()
@@ -5522,9 +5593,9 @@ public class PriceTest : TestBase
     [Fact]
     public void GroupedTieredMatrixValidationWorks()
     {
-        Price value = new GroupedTieredMatrix()
+        AddPricePrice value = new AddPricePriceGroupedTieredMatrix()
         {
-            Cadence = GroupedTieredMatrixCadence.OneTime,
+            Cadence = AddPricePriceGroupedTieredMatrixCadence.OneTime,
             GroupedTieredMatrixConfig = new()
             {
                 DefaultUnitAmount = "default_unit_amount",
@@ -5579,7 +5650,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanTieredPackageWithMinimumValidationWorks()
     {
-        Price value = new Models::NewPlanTieredPackageWithMinimumPrice()
+        AddPricePrice value = new Models::NewPlanTieredPackageWithMinimumPrice()
         {
             Cadence = Models::NewPlanTieredPackageWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
@@ -5643,7 +5714,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanPackageWithAllocationValidationWorks()
     {
-        Price value = new Models::NewPlanPackageWithAllocationPrice()
+        AddPricePrice value = new Models::NewPlanPackageWithAllocationPrice()
         {
             Cadence = Models::NewPlanPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
@@ -5693,7 +5764,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanUnitWithPercentValidationWorks()
     {
-        Price value = new Models::NewPlanUnitWithPercentPrice()
+        AddPricePrice value = new Models::NewPlanUnitWithPercentPrice()
         {
             Cadence = Models::NewPlanUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
@@ -5738,7 +5809,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanMatrixWithAllocationValidationWorks()
     {
-        Price value = new Models::NewPlanMatrixWithAllocationPrice()
+        AddPricePrice value = new Models::NewPlanMatrixWithAllocationPrice()
         {
             Cadence = Models::NewPlanMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
@@ -5798,9 +5869,9 @@ public class PriceTest : TestBase
     [Fact]
     public void TieredMatrixWithAllocationValidationWorks()
     {
-        Price value = new TieredMatrixWithAllocation()
+        AddPricePrice value = new AddPricePriceTieredMatrixWithAllocation()
         {
-            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            Cadence = AddPricePriceTieredMatrixWithAllocationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredMatrixWithAllocationConfig = new()
@@ -5856,9 +5927,9 @@ public class PriceTest : TestBase
     [Fact]
     public void MatrixWithThresholdDiscountsValidationWorks()
     {
-        Price value = new MatrixWithThresholdDiscounts()
+        AddPricePrice value = new AddPricePriceMatrixWithThresholdDiscounts()
         {
-            Cadence = MatrixWithThresholdDiscountsCadence.OneTime,
+            Cadence = AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
             {
@@ -5925,9 +5996,9 @@ public class PriceTest : TestBase
     [Fact]
     public void TieredWithProrationValidationWorks()
     {
-        Price value = new TieredWithProration()
+        AddPricePrice value = new AddPricePriceTieredWithProration()
         {
-            Cadence = TieredWithProrationCadence.OneTime,
+            Cadence = AddPricePriceTieredWithProrationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredWithProrationConfig = new(
@@ -5971,7 +6042,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanUnitWithProrationValidationWorks()
     {
-        Price value = new Models::NewPlanUnitWithProrationPrice()
+        AddPricePrice value = new Models::NewPlanUnitWithProrationPrice()
         {
             Cadence = Models::NewPlanUnitWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
@@ -6016,7 +6087,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanGroupedAllocationValidationWorks()
     {
-        Price value = new Models::NewPlanGroupedAllocationPrice()
+        AddPricePrice value = new Models::NewPlanGroupedAllocationPrice()
         {
             Cadence = Models::NewPlanGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
@@ -6066,7 +6137,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanBulkWithProrationValidationWorks()
     {
-        Price value = new Models::NewPlanBulkWithProrationPrice()
+        AddPricePrice value = new Models::NewPlanBulkWithProrationPrice()
         {
             BulkWithProrationConfig = new(
                 [
@@ -6116,7 +6187,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanGroupedWithProratedMinimumValidationWorks()
     {
-        Price value = new Models::NewPlanGroupedWithProratedMinimumPrice()
+        AddPricePrice value = new Models::NewPlanGroupedWithProratedMinimumPrice()
         {
             Cadence = Models::NewPlanGroupedWithProratedMinimumPriceCadence.OneTime,
             GroupedWithProratedMinimumConfig = new()
@@ -6167,7 +6238,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanGroupedWithMeteredMinimumValidationWorks()
     {
-        Price value = new Models::NewPlanGroupedWithMeteredMinimumPrice()
+        AddPricePrice value = new Models::NewPlanGroupedWithMeteredMinimumPrice()
         {
             Cadence = Models::NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime,
             GroupedWithMeteredMinimumConfig = new()
@@ -6227,9 +6298,9 @@ public class PriceTest : TestBase
     [Fact]
     public void GroupedWithMinMaxThresholdsValidationWorks()
     {
-        Price value = new GroupedWithMinMaxThresholds()
+        AddPricePrice value = new AddPricePriceGroupedWithMinMaxThresholds()
         {
-            Cadence = GroupedWithMinMaxThresholdsCadence.OneTime,
+            Cadence = AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             GroupedWithMinMaxThresholdsConfig = new()
             {
                 GroupingKey = "x",
@@ -6277,7 +6348,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanMatrixWithDisplayNameValidationWorks()
     {
-        Price value = new Models::NewPlanMatrixWithDisplayNamePrice()
+        AddPricePrice value = new Models::NewPlanMatrixWithDisplayNamePrice()
         {
             Cadence = Models::NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
@@ -6334,7 +6405,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanGroupedTieredPackageValidationWorks()
     {
-        Price value = new Models::NewPlanGroupedTieredPackagePrice()
+        AddPricePrice value = new Models::NewPlanGroupedTieredPackagePrice()
         {
             Cadence = Models::NewPlanGroupedTieredPackagePriceCadence.OneTime,
             GroupedTieredPackageConfig = new()
@@ -6388,7 +6459,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanMaxGroupTieredPackageValidationWorks()
     {
-        Price value = new Models::NewPlanMaxGroupTieredPackagePrice()
+        AddPricePrice value = new Models::NewPlanMaxGroupTieredPackagePrice()
         {
             Cadence = Models::NewPlanMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
@@ -6442,7 +6513,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanScalableMatrixWithUnitPricingValidationWorks()
     {
-        Price value = new Models::NewPlanScalableMatrixWithUnitPricingPrice()
+        AddPricePrice value = new Models::NewPlanScalableMatrixWithUnitPricingPrice()
         {
             Cadence = Models::NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
@@ -6504,7 +6575,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanScalableMatrixWithTieredPricingValidationWorks()
     {
-        Price value = new Models::NewPlanScalableMatrixWithTieredPricingPrice()
+        AddPricePrice value = new Models::NewPlanScalableMatrixWithTieredPricingPrice()
         {
             Cadence = Models::NewPlanScalableMatrixWithTieredPricingPriceCadence.OneTime,
             ItemID = "item_id",
@@ -6568,7 +6639,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanCumulativeGroupedBulkValidationWorks()
     {
-        Price value = new Models::NewPlanCumulativeGroupedBulkPrice()
+        AddPricePrice value = new Models::NewPlanCumulativeGroupedBulkPrice()
         {
             Cadence = Models::NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
@@ -6625,9 +6696,9 @@ public class PriceTest : TestBase
     [Fact]
     public void CumulativeGroupedAllocationValidationWorks()
     {
-        Price value = new CumulativeGroupedAllocation()
+        AddPricePrice value = new AddPricePriceCumulativeGroupedAllocation()
         {
-            Cadence = CumulativeGroupedAllocationCadence.OneTime,
+            Cadence = AddPricePriceCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -6675,9 +6746,9 @@ public class PriceTest : TestBase
     [Fact]
     public void DailyCreditAllowanceValidationWorks()
     {
-        Price value = new DailyCreditAllowance()
+        AddPricePrice value = new AddPricePriceDailyCreditAllowance()
         {
-            Cadence = DailyCreditAllowanceCadence.OneTime,
+            Cadence = AddPricePriceDailyCreditAllowanceCadence.OneTime,
             DailyCreditAllowanceConfig = new()
             {
                 DailyAllowance = "daily_allowance",
@@ -6726,9 +6797,9 @@ public class PriceTest : TestBase
     [Fact]
     public void MeteredAllowanceValidationWorks()
     {
-        Price value = new MeteredAllowance()
+        AddPricePrice value = new AddPricePriceMeteredAllowance()
         {
-            Cadence = MeteredAllowanceCadence.OneTime,
+            Cadence = AddPricePriceMeteredAllowanceCadence.OneTime,
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
             {
@@ -6778,7 +6849,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanMinimumCompositeValidationWorks()
     {
-        Price value = new Models::NewPlanMinimumCompositePrice()
+        AddPricePrice value = new Models::NewPlanMinimumCompositePrice()
         {
             Cadence = Models::NewPlanMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
@@ -6823,9 +6894,9 @@ public class PriceTest : TestBase
     [Fact]
     public void PercentValidationWorks()
     {
-        Price value = new Percent()
+        AddPricePrice value = new AddPricePricePercent()
         {
-            Cadence = PercentCadence.OneTime,
+            Cadence = AddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -6873,9 +6944,9 @@ public class PriceTest : TestBase
     [Fact]
     public void EventOutputValidationWorks()
     {
-        Price value = new EventOutput()
+        AddPricePrice value = new AddPricePriceEventOutput()
         {
-            Cadence = EventOutputCadence.OneTime,
+            Cadence = AddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -6922,9 +6993,9 @@ public class PriceTest : TestBase
     [Fact]
     public void UnitWithMultiplierValidationWorks()
     {
-        Price value = new UnitWithMultiplier()
+        AddPricePrice value = new AddPricePriceUnitWithMultiplier()
         {
-            Cadence = UnitWithMultiplierCadence.OneTime,
+            Cadence = AddPricePriceUnitWithMultiplierCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             UnitWithMultiplierConfig = new()
@@ -6972,7 +7043,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanUnitSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanUnitPrice()
+        AddPricePrice value = new Models::NewPlanUnitPrice()
         {
             Cadence = Models::NewPlanUnitPriceCadence.OneTime,
             ItemID = "item_id",
@@ -7017,7 +7088,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7025,7 +7099,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanTieredSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanTieredPrice()
+        AddPricePrice value = new Models::NewPlanTieredPrice()
         {
             Cadence = Models::NewPlanTieredPriceCadence.OneTime,
             ItemID = "item_id",
@@ -7077,7 +7151,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7085,7 +7162,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanBulkSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanBulkPrice()
+        AddPricePrice value = new Models::NewPlanBulkPrice()
         {
             BulkConfig = new([new() { UnitAmount = "unit_amount", MaximumUnits = 0 }]),
             Cadence = Models::NewPlanBulkPriceCadence.OneTime,
@@ -7125,7 +7202,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7133,7 +7213,7 @@ public class PriceTest : TestBase
     [Fact]
     public void BulkWithFiltersSerializationRoundtripWorks()
     {
-        Price value = new BulkWithFilters()
+        AddPricePrice value = new AddPricePriceBulkWithFilters()
         {
             BulkWithFiltersConfig = new()
             {
@@ -7144,7 +7224,7 @@ public class PriceTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = BulkWithFiltersCadence.OneTime,
+            Cadence = AddPricePriceBulkWithFiltersCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             BillableMetricID = "billable_metric_id",
@@ -7180,7 +7260,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7188,7 +7271,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanPackageSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanPackagePrice()
+        AddPricePrice value = new Models::NewPlanPackagePrice()
         {
             Cadence = Models::NewPlanPackagePriceCadence.OneTime,
             ItemID = "item_id",
@@ -7228,7 +7311,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7236,7 +7322,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanMatrixSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanMatrixPrice()
+        AddPricePrice value = new Models::NewPlanMatrixPrice()
         {
             Cadence = Models::NewPlanMatrixPriceCadence.OneTime,
             ItemID = "item_id",
@@ -7290,7 +7376,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7298,7 +7387,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanThresholdTotalAmountSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanThresholdTotalAmountPrice()
+        AddPricePrice value = new Models::NewPlanThresholdTotalAmountPrice()
         {
             Cadence = Models::NewPlanThresholdTotalAmountPriceCadence.OneTime,
             ItemID = "item_id",
@@ -7346,7 +7435,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7354,7 +7446,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanTieredPackageSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanTieredPackagePrice()
+        AddPricePrice value = new Models::NewPlanTieredPackagePrice()
         {
             Cadence = Models::NewPlanTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
@@ -7402,7 +7494,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7410,7 +7505,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanTieredWithMinimumSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanTieredWithMinimumPrice()
+        AddPricePrice value = new Models::NewPlanTieredWithMinimumPrice()
         {
             Cadence = Models::NewPlanTieredWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
@@ -7469,7 +7564,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7477,7 +7575,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanGroupedTieredSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanGroupedTieredPrice()
+        AddPricePrice value = new Models::NewPlanGroupedTieredPrice()
         {
             Cadence = Models::NewPlanGroupedTieredPriceCadence.OneTime,
             GroupedTieredConfig = new()
@@ -7525,7 +7623,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7533,9 +7634,9 @@ public class PriceTest : TestBase
     [Fact]
     public void GroupedTieredMatrixSerializationRoundtripWorks()
     {
-        Price value = new GroupedTieredMatrix()
+        AddPricePrice value = new AddPricePriceGroupedTieredMatrix()
         {
-            Cadence = GroupedTieredMatrixCadence.OneTime,
+            Cadence = AddPricePriceGroupedTieredMatrixCadence.OneTime,
             GroupedTieredMatrixConfig = new()
             {
                 DefaultUnitAmount = "default_unit_amount",
@@ -7585,7 +7686,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7593,7 +7697,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanTieredPackageWithMinimumSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanTieredPackageWithMinimumPrice()
+        AddPricePrice value = new Models::NewPlanTieredPackageWithMinimumPrice()
         {
             Cadence = Models::NewPlanTieredPackageWithMinimumPriceCadence.OneTime,
             ItemID = "item_id",
@@ -7652,7 +7756,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7660,7 +7767,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanPackageWithAllocationSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanPackageWithAllocationPrice()
+        AddPricePrice value = new Models::NewPlanPackageWithAllocationPrice()
         {
             Cadence = Models::NewPlanPackageWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
@@ -7705,7 +7812,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7713,7 +7823,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanUnitWithPercentSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanUnitWithPercentPrice()
+        AddPricePrice value = new Models::NewPlanUnitWithPercentPrice()
         {
             Cadence = Models::NewPlanUnitWithPercentPriceCadence.OneTime,
             ItemID = "item_id",
@@ -7753,7 +7863,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7761,7 +7874,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanMatrixWithAllocationSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanMatrixWithAllocationPrice()
+        AddPricePrice value = new Models::NewPlanMatrixWithAllocationPrice()
         {
             Cadence = Models::NewPlanMatrixWithAllocationPriceCadence.OneTime,
             ItemID = "item_id",
@@ -7816,7 +7929,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7824,9 +7940,9 @@ public class PriceTest : TestBase
     [Fact]
     public void TieredMatrixWithAllocationSerializationRoundtripWorks()
     {
-        Price value = new TieredMatrixWithAllocation()
+        AddPricePrice value = new AddPricePriceTieredMatrixWithAllocation()
         {
-            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            Cadence = AddPricePriceTieredMatrixWithAllocationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredMatrixWithAllocationConfig = new()
@@ -7877,7 +7993,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7885,9 +8004,9 @@ public class PriceTest : TestBase
     [Fact]
     public void MatrixWithThresholdDiscountsSerializationRoundtripWorks()
     {
-        Price value = new MatrixWithThresholdDiscounts()
+        AddPricePrice value = new AddPricePriceMatrixWithThresholdDiscounts()
         {
-            Cadence = MatrixWithThresholdDiscountsCadence.OneTime,
+            Cadence = AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
             {
@@ -7949,7 +8068,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -7957,9 +8079,9 @@ public class PriceTest : TestBase
     [Fact]
     public void TieredWithProrationSerializationRoundtripWorks()
     {
-        Price value = new TieredWithProration()
+        AddPricePrice value = new AddPricePriceTieredWithProration()
         {
-            Cadence = TieredWithProrationCadence.OneTime,
+            Cadence = AddPricePriceTieredWithProrationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredWithProrationConfig = new(
@@ -7998,7 +8120,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8006,7 +8131,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanUnitWithProrationSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanUnitWithProrationPrice()
+        AddPricePrice value = new Models::NewPlanUnitWithProrationPrice()
         {
             Cadence = Models::NewPlanUnitWithProrationPriceCadence.OneTime,
             ItemID = "item_id",
@@ -8046,7 +8171,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8054,7 +8182,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanGroupedAllocationSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanGroupedAllocationPrice()
+        AddPricePrice value = new Models::NewPlanGroupedAllocationPrice()
         {
             Cadence = Models::NewPlanGroupedAllocationPriceCadence.OneTime,
             GroupedAllocationConfig = new()
@@ -8099,7 +8227,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8107,7 +8238,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanBulkWithProrationSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanBulkWithProrationPrice()
+        AddPricePrice value = new Models::NewPlanBulkWithProrationPrice()
         {
             BulkWithProrationConfig = new(
                 [
@@ -8152,7 +8283,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8160,7 +8294,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanGroupedWithProratedMinimumSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanGroupedWithProratedMinimumPrice()
+        AddPricePrice value = new Models::NewPlanGroupedWithProratedMinimumPrice()
         {
             Cadence = Models::NewPlanGroupedWithProratedMinimumPriceCadence.OneTime,
             GroupedWithProratedMinimumConfig = new()
@@ -8206,7 +8340,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8214,7 +8351,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanGroupedWithMeteredMinimumSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanGroupedWithMeteredMinimumPrice()
+        AddPricePrice value = new Models::NewPlanGroupedWithMeteredMinimumPrice()
         {
             Cadence = Models::NewPlanGroupedWithMeteredMinimumPriceCadence.OneTime,
             GroupedWithMeteredMinimumConfig = new()
@@ -8269,7 +8406,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8277,9 +8417,9 @@ public class PriceTest : TestBase
     [Fact]
     public void GroupedWithMinMaxThresholdsSerializationRoundtripWorks()
     {
-        Price value = new GroupedWithMinMaxThresholds()
+        AddPricePrice value = new AddPricePriceGroupedWithMinMaxThresholds()
         {
-            Cadence = GroupedWithMinMaxThresholdsCadence.OneTime,
+            Cadence = AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             GroupedWithMinMaxThresholdsConfig = new()
             {
                 GroupingKey = "x",
@@ -8322,7 +8462,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8330,7 +8473,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanMatrixWithDisplayNameSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanMatrixWithDisplayNamePrice()
+        AddPricePrice value = new Models::NewPlanMatrixWithDisplayNamePrice()
         {
             Cadence = Models::NewPlanMatrixWithDisplayNamePriceCadence.OneTime,
             ItemID = "item_id",
@@ -8382,7 +8525,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8390,7 +8536,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanGroupedTieredPackageSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanGroupedTieredPackagePrice()
+        AddPricePrice value = new Models::NewPlanGroupedTieredPackagePrice()
         {
             Cadence = Models::NewPlanGroupedTieredPackagePriceCadence.OneTime,
             GroupedTieredPackageConfig = new()
@@ -8439,7 +8585,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8447,7 +8596,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanMaxGroupTieredPackageSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanMaxGroupTieredPackagePrice()
+        AddPricePrice value = new Models::NewPlanMaxGroupTieredPackagePrice()
         {
             Cadence = Models::NewPlanMaxGroupTieredPackagePriceCadence.OneTime,
             ItemID = "item_id",
@@ -8496,7 +8645,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8504,7 +8656,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanScalableMatrixWithUnitPricingSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanScalableMatrixWithUnitPricingPrice()
+        AddPricePrice value = new Models::NewPlanScalableMatrixWithUnitPricingPrice()
         {
             Cadence = Models::NewPlanScalableMatrixWithUnitPricingPriceCadence.OneTime,
             ItemID = "item_id",
@@ -8561,7 +8713,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8569,7 +8724,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanScalableMatrixWithTieredPricingSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanScalableMatrixWithTieredPricingPrice()
+        AddPricePrice value = new Models::NewPlanScalableMatrixWithTieredPricingPrice()
         {
             Cadence = Models::NewPlanScalableMatrixWithTieredPricingPriceCadence.OneTime,
             ItemID = "item_id",
@@ -8628,7 +8783,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8636,7 +8794,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanCumulativeGroupedBulkSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanCumulativeGroupedBulkPrice()
+        AddPricePrice value = new Models::NewPlanCumulativeGroupedBulkPrice()
         {
             Cadence = Models::NewPlanCumulativeGroupedBulkPriceCadence.OneTime,
             CumulativeGroupedBulkConfig = new()
@@ -8688,7 +8846,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8696,9 +8857,9 @@ public class PriceTest : TestBase
     [Fact]
     public void CumulativeGroupedAllocationSerializationRoundtripWorks()
     {
-        Price value = new CumulativeGroupedAllocation()
+        AddPricePrice value = new AddPricePriceCumulativeGroupedAllocation()
         {
-            Cadence = CumulativeGroupedAllocationCadence.OneTime,
+            Cadence = AddPricePriceCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -8741,7 +8902,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8749,9 +8913,9 @@ public class PriceTest : TestBase
     [Fact]
     public void DailyCreditAllowanceSerializationRoundtripWorks()
     {
-        Price value = new DailyCreditAllowance()
+        AddPricePrice value = new AddPricePriceDailyCreditAllowance()
         {
-            Cadence = DailyCreditAllowanceCadence.OneTime,
+            Cadence = AddPricePriceDailyCreditAllowanceCadence.OneTime,
             DailyCreditAllowanceConfig = new()
             {
                 DailyAllowance = "daily_allowance",
@@ -8795,7 +8959,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8803,9 +8970,9 @@ public class PriceTest : TestBase
     [Fact]
     public void MeteredAllowanceSerializationRoundtripWorks()
     {
-        Price value = new MeteredAllowance()
+        AddPricePrice value = new AddPricePriceMeteredAllowance()
         {
-            Cadence = MeteredAllowanceCadence.OneTime,
+            Cadence = AddPricePriceMeteredAllowanceCadence.OneTime,
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
             {
@@ -8850,7 +9017,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8858,7 +9028,7 @@ public class PriceTest : TestBase
     [Fact]
     public void NewPlanMinimumCompositeSerializationRoundtripWorks()
     {
-        Price value = new Models::NewPlanMinimumCompositePrice()
+        AddPricePrice value = new Models::NewPlanMinimumCompositePrice()
         {
             Cadence = Models::NewPlanMinimumCompositePriceCadence.OneTime,
             ItemID = "item_id",
@@ -8898,7 +9068,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8906,9 +9079,9 @@ public class PriceTest : TestBase
     [Fact]
     public void PercentSerializationRoundtripWorks()
     {
-        Price value = new Percent()
+        AddPricePrice value = new AddPricePricePercent()
         {
-            Cadence = PercentCadence.OneTime,
+            Cadence = AddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -8951,7 +9124,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -8959,9 +9135,9 @@ public class PriceTest : TestBase
     [Fact]
     public void EventOutputSerializationRoundtripWorks()
     {
-        Price value = new EventOutput()
+        AddPricePrice value = new AddPricePriceEventOutput()
         {
-            Cadence = EventOutputCadence.OneTime,
+            Cadence = AddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -9003,7 +9179,10 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
@@ -9011,9 +9190,9 @@ public class PriceTest : TestBase
     [Fact]
     public void UnitWithMultiplierSerializationRoundtripWorks()
     {
-        Price value = new UnitWithMultiplier()
+        AddPricePrice value = new AddPricePriceUnitWithMultiplier()
         {
-            Cadence = UnitWithMultiplierCadence.OneTime,
+            Cadence = AddPricePriceUnitWithMultiplierCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             UnitWithMultiplierConfig = new()
@@ -9056,18 +9235,21 @@ public class PriceTest : TestBase
             ReferenceID = "reference_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePrice>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class BulkWithFiltersTest : TestBase
+public class AddPricePriceBulkWithFiltersTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BulkWithFilters
+        var model = new AddPricePriceBulkWithFilters
         {
             BulkWithFiltersConfig = new()
             {
@@ -9078,7 +9260,7 @@ public class BulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = BulkWithFiltersCadence.OneTime,
+            Cadence = AddPricePriceBulkWithFiltersCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             BillableMetricID = "billable_metric_id",
@@ -9114,7 +9296,7 @@ public class BulkWithFiltersTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        BulkWithFiltersConfig expectedBulkWithFiltersConfig = new()
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfig expectedBulkWithFiltersConfig = new()
         {
             Filters = [new() { PropertyKey = "x", PropertyValue = "x" }],
             Tiers =
@@ -9123,7 +9305,8 @@ public class BulkWithFiltersTest : TestBase
                 new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
             ],
         };
-        ApiEnum<string, BulkWithFiltersCadence> expectedCadence = BulkWithFiltersCadence.OneTime;
+        ApiEnum<string, AddPricePriceBulkWithFiltersCadence> expectedCadence =
+            AddPricePriceBulkWithFiltersCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("bulk_with_filters");
         string expectedName = "Annual fee";
@@ -9135,7 +9318,7 @@ public class BulkWithFiltersTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        BulkWithFiltersConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceBulkWithFiltersConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -9191,7 +9374,7 @@ public class BulkWithFiltersTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BulkWithFilters
+        var model = new AddPricePriceBulkWithFilters
         {
             BulkWithFiltersConfig = new()
             {
@@ -9202,7 +9385,7 @@ public class BulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = BulkWithFiltersCadence.OneTime,
+            Cadence = AddPricePriceBulkWithFiltersCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             BillableMetricID = "billable_metric_id",
@@ -9239,7 +9422,7 @@ public class BulkWithFiltersTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BulkWithFilters>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceBulkWithFilters>(
             json,
             ModelBase.SerializerOptions
         );
@@ -9250,7 +9433,7 @@ public class BulkWithFiltersTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BulkWithFilters
+        var model = new AddPricePriceBulkWithFilters
         {
             BulkWithFiltersConfig = new()
             {
@@ -9261,7 +9444,7 @@ public class BulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = BulkWithFiltersCadence.OneTime,
+            Cadence = AddPricePriceBulkWithFiltersCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             BillableMetricID = "billable_metric_id",
@@ -9298,13 +9481,13 @@ public class BulkWithFiltersTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BulkWithFilters>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceBulkWithFilters>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        BulkWithFiltersConfig expectedBulkWithFiltersConfig = new()
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfig expectedBulkWithFiltersConfig = new()
         {
             Filters = [new() { PropertyKey = "x", PropertyValue = "x" }],
             Tiers =
@@ -9313,7 +9496,8 @@ public class BulkWithFiltersTest : TestBase
                 new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
             ],
         };
-        ApiEnum<string, BulkWithFiltersCadence> expectedCadence = BulkWithFiltersCadence.OneTime;
+        ApiEnum<string, AddPricePriceBulkWithFiltersCadence> expectedCadence =
+            AddPricePriceBulkWithFiltersCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("bulk_with_filters");
         string expectedName = "Annual fee";
@@ -9325,7 +9509,7 @@ public class BulkWithFiltersTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        BulkWithFiltersConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceBulkWithFiltersConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -9384,7 +9568,7 @@ public class BulkWithFiltersTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new BulkWithFilters
+        var model = new AddPricePriceBulkWithFilters
         {
             BulkWithFiltersConfig = new()
             {
@@ -9395,7 +9579,7 @@ public class BulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = BulkWithFiltersCadence.OneTime,
+            Cadence = AddPricePriceBulkWithFiltersCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             BillableMetricID = "billable_metric_id",
@@ -9437,7 +9621,7 @@ public class BulkWithFiltersTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new BulkWithFilters
+        var model = new AddPricePriceBulkWithFilters
         {
             BulkWithFiltersConfig = new()
             {
@@ -9448,7 +9632,7 @@ public class BulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = BulkWithFiltersCadence.OneTime,
+            Cadence = AddPricePriceBulkWithFiltersCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
         };
@@ -9486,7 +9670,7 @@ public class BulkWithFiltersTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new BulkWithFilters
+        var model = new AddPricePriceBulkWithFilters
         {
             BulkWithFiltersConfig = new()
             {
@@ -9497,7 +9681,7 @@ public class BulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = BulkWithFiltersCadence.OneTime,
+            Cadence = AddPricePriceBulkWithFiltersCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
         };
@@ -9508,7 +9692,7 @@ public class BulkWithFiltersTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new BulkWithFilters
+        var model = new AddPricePriceBulkWithFilters
         {
             BulkWithFiltersConfig = new()
             {
@@ -9519,7 +9703,7 @@ public class BulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = BulkWithFiltersCadence.OneTime,
+            Cadence = AddPricePriceBulkWithFiltersCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
 
@@ -9572,7 +9756,7 @@ public class BulkWithFiltersTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new BulkWithFilters
+        var model = new AddPricePriceBulkWithFilters
         {
             BulkWithFiltersConfig = new()
             {
@@ -9583,7 +9767,7 @@ public class BulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = BulkWithFiltersCadence.OneTime,
+            Cadence = AddPricePriceBulkWithFiltersCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
 
@@ -9609,7 +9793,7 @@ public class BulkWithFiltersTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BulkWithFilters
+        var model = new AddPricePriceBulkWithFilters
         {
             BulkWithFiltersConfig = new()
             {
@@ -9620,7 +9804,7 @@ public class BulkWithFiltersTest : TestBase
                     new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
                 ],
             },
-            Cadence = BulkWithFiltersCadence.OneTime,
+            Cadence = AddPricePriceBulkWithFiltersCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             BillableMetricID = "billable_metric_id",
@@ -9656,18 +9840,18 @@ public class BulkWithFiltersTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        BulkWithFilters copied = new(model);
+        AddPricePriceBulkWithFilters copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class BulkWithFiltersConfigTest : TestBase
+public class AddPricePriceBulkWithFiltersBulkWithFiltersConfigTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BulkWithFiltersConfig
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfig
         {
             Filters = [new() { PropertyKey = "x", PropertyValue = "x" }],
             Tiers =
@@ -9677,11 +9861,11 @@ public class BulkWithFiltersConfigTest : TestBase
             ],
         };
 
-        List<BulkWithFiltersConfigFilter> expectedFilters =
+        List<AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter> expectedFilters =
         [
             new() { PropertyKey = "x", PropertyValue = "x" },
         ];
-        List<BulkWithFiltersConfigTier> expectedTiers =
+        List<AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier> expectedTiers =
         [
             new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
             new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
@@ -9702,7 +9886,7 @@ public class BulkWithFiltersConfigTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BulkWithFiltersConfig
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfig
         {
             Filters = [new() { PropertyKey = "x", PropertyValue = "x" }],
             Tiers =
@@ -9713,10 +9897,11 @@ public class BulkWithFiltersConfigTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BulkWithFiltersConfig>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceBulkWithFiltersBulkWithFiltersConfig>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -9724,7 +9909,7 @@ public class BulkWithFiltersConfigTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BulkWithFiltersConfig
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfig
         {
             Filters = [new() { PropertyKey = "x", PropertyValue = "x" }],
             Tiers =
@@ -9735,17 +9920,18 @@ public class BulkWithFiltersConfigTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BulkWithFiltersConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceBulkWithFiltersBulkWithFiltersConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
-        List<BulkWithFiltersConfigFilter> expectedFilters =
+        List<AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter> expectedFilters =
         [
             new() { PropertyKey = "x", PropertyValue = "x" },
         ];
-        List<BulkWithFiltersConfigTier> expectedTiers =
+        List<AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier> expectedTiers =
         [
             new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
             new() { UnitAmount = "unit_amount", TierLowerBound = "tier_lower_bound" },
@@ -9766,7 +9952,7 @@ public class BulkWithFiltersConfigTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new BulkWithFiltersConfig
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfig
         {
             Filters = [new() { PropertyKey = "x", PropertyValue = "x" }],
             Tiers =
@@ -9782,7 +9968,7 @@ public class BulkWithFiltersConfigTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BulkWithFiltersConfig
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfig
         {
             Filters = [new() { PropertyKey = "x", PropertyValue = "x" }],
             Tiers =
@@ -9792,18 +9978,22 @@ public class BulkWithFiltersConfigTest : TestBase
             ],
         };
 
-        BulkWithFiltersConfig copied = new(model);
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfig copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class BulkWithFiltersConfigFilterTest : TestBase
+public class AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilterTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BulkWithFiltersConfigFilter { PropertyKey = "x", PropertyValue = "x" };
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter
+        {
+            PropertyKey = "x",
+            PropertyValue = "x",
+        };
 
         string expectedPropertyKey = "x";
         string expectedPropertyValue = "x";
@@ -9815,13 +10005,18 @@ public class BulkWithFiltersConfigFilterTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BulkWithFiltersConfigFilter { PropertyKey = "x", PropertyValue = "x" };
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter
+        {
+            PropertyKey = "x",
+            PropertyValue = "x",
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BulkWithFiltersConfigFilter>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -9829,13 +10024,18 @@ public class BulkWithFiltersConfigFilterTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BulkWithFiltersConfigFilter { PropertyKey = "x", PropertyValue = "x" };
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter
+        {
+            PropertyKey = "x",
+            PropertyValue = "x",
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BulkWithFiltersConfigFilter>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedPropertyKey = "x";
@@ -9848,7 +10048,11 @@ public class BulkWithFiltersConfigFilterTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new BulkWithFiltersConfigFilter { PropertyKey = "x", PropertyValue = "x" };
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter
+        {
+            PropertyKey = "x",
+            PropertyValue = "x",
+        };
 
         model.Validate();
     }
@@ -9856,20 +10060,24 @@ public class BulkWithFiltersConfigFilterTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BulkWithFiltersConfigFilter { PropertyKey = "x", PropertyValue = "x" };
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter
+        {
+            PropertyKey = "x",
+            PropertyValue = "x",
+        };
 
-        BulkWithFiltersConfigFilter copied = new(model);
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class BulkWithFiltersConfigTierTest : TestBase
+public class AddPricePriceBulkWithFiltersBulkWithFiltersConfigTierTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BulkWithFiltersConfigTier
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier
         {
             UnitAmount = "unit_amount",
             TierLowerBound = "tier_lower_bound",
@@ -9885,17 +10093,18 @@ public class BulkWithFiltersConfigTierTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BulkWithFiltersConfigTier
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier
         {
             UnitAmount = "unit_amount",
             TierLowerBound = "tier_lower_bound",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BulkWithFiltersConfigTier>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -9903,17 +10112,18 @@ public class BulkWithFiltersConfigTierTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BulkWithFiltersConfigTier
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier
         {
             UnitAmount = "unit_amount",
             TierLowerBound = "tier_lower_bound",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BulkWithFiltersConfigTier>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedUnitAmount = "unit_amount";
@@ -9926,7 +10136,7 @@ public class BulkWithFiltersConfigTierTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new BulkWithFiltersConfigTier
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier
         {
             UnitAmount = "unit_amount",
             TierLowerBound = "tier_lower_bound",
@@ -9938,7 +10148,10 @@ public class BulkWithFiltersConfigTierTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new BulkWithFiltersConfigTier { UnitAmount = "unit_amount" };
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier
+        {
+            UnitAmount = "unit_amount",
+        };
 
         Assert.Null(model.TierLowerBound);
         Assert.False(model.RawData.ContainsKey("tier_lower_bound"));
@@ -9947,7 +10160,10 @@ public class BulkWithFiltersConfigTierTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new BulkWithFiltersConfigTier { UnitAmount = "unit_amount" };
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier
+        {
+            UnitAmount = "unit_amount",
+        };
 
         model.Validate();
     }
@@ -9955,7 +10171,7 @@ public class BulkWithFiltersConfigTierTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new BulkWithFiltersConfigTier
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier
         {
             UnitAmount = "unit_amount",
 
@@ -9969,7 +10185,7 @@ public class BulkWithFiltersConfigTierTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new BulkWithFiltersConfigTier
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier
         {
             UnitAmount = "unit_amount",
 
@@ -9982,63 +10198,61 @@ public class BulkWithFiltersConfigTierTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BulkWithFiltersConfigTier
+        var model = new AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier
         {
             UnitAmount = "unit_amount",
             TierLowerBound = "tier_lower_bound",
         };
 
-        BulkWithFiltersConfigTier copied = new(model);
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class BulkWithFiltersCadenceTest : TestBase
+public class AddPricePriceBulkWithFiltersCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(BulkWithFiltersCadence.OneTime)]
-    [InlineData(BulkWithFiltersCadence.Monthly)]
-    [InlineData(BulkWithFiltersCadence.Quarterly)]
-    [InlineData(BulkWithFiltersCadence.SemiAnnual)]
-    [InlineData(BulkWithFiltersCadence.Annual)]
-    [InlineData(BulkWithFiltersCadence.Custom)]
-    public void Validation_Works(BulkWithFiltersCadence rawValue)
+    [InlineData(AddPricePriceBulkWithFiltersCadence.OneTime)]
+    [InlineData(AddPricePriceBulkWithFiltersCadence.Monthly)]
+    [InlineData(AddPricePriceBulkWithFiltersCadence.Quarterly)]
+    [InlineData(AddPricePriceBulkWithFiltersCadence.SemiAnnual)]
+    [InlineData(AddPricePriceBulkWithFiltersCadence.Annual)]
+    [InlineData(AddPricePriceBulkWithFiltersCadence.Custom)]
+    public void Validation_Works(AddPricePriceBulkWithFiltersCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, BulkWithFiltersCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceBulkWithFiltersCadence> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, BulkWithFiltersCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceBulkWithFiltersCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(BulkWithFiltersCadence.OneTime)]
-    [InlineData(BulkWithFiltersCadence.Monthly)]
-    [InlineData(BulkWithFiltersCadence.Quarterly)]
-    [InlineData(BulkWithFiltersCadence.SemiAnnual)]
-    [InlineData(BulkWithFiltersCadence.Annual)]
-    [InlineData(BulkWithFiltersCadence.Custom)]
-    public void SerializationRoundtrip_Works(BulkWithFiltersCadence rawValue)
+    [InlineData(AddPricePriceBulkWithFiltersCadence.OneTime)]
+    [InlineData(AddPricePriceBulkWithFiltersCadence.Monthly)]
+    [InlineData(AddPricePriceBulkWithFiltersCadence.Quarterly)]
+    [InlineData(AddPricePriceBulkWithFiltersCadence.SemiAnnual)]
+    [InlineData(AddPricePriceBulkWithFiltersCadence.Annual)]
+    [InlineData(AddPricePriceBulkWithFiltersCadence.Custom)]
+    public void SerializationRoundtrip_Works(AddPricePriceBulkWithFiltersCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, BulkWithFiltersCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceBulkWithFiltersCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, BulkWithFiltersCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceBulkWithFiltersCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -10046,66 +10260,68 @@ public class BulkWithFiltersCadenceTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, BulkWithFiltersCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceBulkWithFiltersCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, BulkWithFiltersCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceBulkWithFiltersCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class BulkWithFiltersConversionRateConfigTest : TestBase
+public class AddPricePriceBulkWithFiltersConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        BulkWithFiltersConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePriceBulkWithFiltersConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         value.Validate();
     }
 
     [Fact]
     public void TieredValidationWorks()
     {
-        BulkWithFiltersConversionRateConfig value = new Models::SharedTieredConversionRateConfig()
-        {
-            ConversionRateType = Models::ConversionRateType.Tiered,
-            TieredConfig = new(
-                [
-                    new()
-                    {
-                        FirstUnit = 0,
-                        UnitAmount = "unit_amount",
-                        LastUnit = 0,
-                    },
-                ]
-            ),
-        };
+        AddPricePriceBulkWithFiltersConversionRateConfig value =
+            new Models::SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = Models::ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
         value.Validate();
     }
 
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        BulkWithFiltersConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePriceBulkWithFiltersConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BulkWithFiltersConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceBulkWithFiltersConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -10113,38 +10329,40 @@ public class BulkWithFiltersConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        BulkWithFiltersConversionRateConfig value = new Models::SharedTieredConversionRateConfig()
-        {
-            ConversionRateType = Models::ConversionRateType.Tiered,
-            TieredConfig = new(
-                [
-                    new()
-                    {
-                        FirstUnit = 0,
-                        UnitAmount = "unit_amount",
-                        LastUnit = 0,
-                    },
-                ]
-            ),
-        };
+        AddPricePriceBulkWithFiltersConversionRateConfig value =
+            new Models::SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = Models::ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BulkWithFiltersConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceBulkWithFiltersConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class GroupedTieredMatrixTest : TestBase
+public class AddPricePriceGroupedTieredMatrixTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new GroupedTieredMatrix
+        var model = new AddPricePriceGroupedTieredMatrix
         {
-            Cadence = GroupedTieredMatrixCadence.OneTime,
+            Cadence = AddPricePriceGroupedTieredMatrixCadence.OneTime,
             GroupedTieredMatrixConfig = new()
             {
                 DefaultUnitAmount = "default_unit_amount",
@@ -10194,22 +10412,23 @@ public class GroupedTieredMatrixTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        ApiEnum<string, GroupedTieredMatrixCadence> expectedCadence =
-            GroupedTieredMatrixCadence.OneTime;
-        GroupedTieredMatrixConfig expectedGroupedTieredMatrixConfig = new()
-        {
-            DefaultUnitAmount = "default_unit_amount",
-            Dimension = "x",
-            Tiers =
-            [
-                new()
-                {
-                    DimensionValue = "dimension_value",
-                    TierLowerBound = "tier_lower_bound",
-                    UnitAmount = "unit_amount",
-                },
-            ],
-        };
+        ApiEnum<string, AddPricePriceGroupedTieredMatrixCadence> expectedCadence =
+            AddPricePriceGroupedTieredMatrixCadence.OneTime;
+        AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig expectedGroupedTieredMatrixConfig =
+            new()
+            {
+                DefaultUnitAmount = "default_unit_amount",
+                Dimension = "x",
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValue = "dimension_value",
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            };
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("grouped_tiered_matrix");
         string expectedName = "Annual fee";
@@ -10221,7 +10440,7 @@ public class GroupedTieredMatrixTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        GroupedTieredMatrixConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceGroupedTieredMatrixConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -10277,9 +10496,9 @@ public class GroupedTieredMatrixTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new GroupedTieredMatrix
+        var model = new AddPricePriceGroupedTieredMatrix
         {
-            Cadence = GroupedTieredMatrixCadence.OneTime,
+            Cadence = AddPricePriceGroupedTieredMatrixCadence.OneTime,
             GroupedTieredMatrixConfig = new()
             {
                 DefaultUnitAmount = "default_unit_amount",
@@ -10330,7 +10549,7 @@ public class GroupedTieredMatrixTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<GroupedTieredMatrix>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceGroupedTieredMatrix>(
             json,
             ModelBase.SerializerOptions
         );
@@ -10341,9 +10560,9 @@ public class GroupedTieredMatrixTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new GroupedTieredMatrix
+        var model = new AddPricePriceGroupedTieredMatrix
         {
-            Cadence = GroupedTieredMatrixCadence.OneTime,
+            Cadence = AddPricePriceGroupedTieredMatrixCadence.OneTime,
             GroupedTieredMatrixConfig = new()
             {
                 DefaultUnitAmount = "default_unit_amount",
@@ -10394,28 +10613,29 @@ public class GroupedTieredMatrixTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<GroupedTieredMatrix>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceGroupedTieredMatrix>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, GroupedTieredMatrixCadence> expectedCadence =
-            GroupedTieredMatrixCadence.OneTime;
-        GroupedTieredMatrixConfig expectedGroupedTieredMatrixConfig = new()
-        {
-            DefaultUnitAmount = "default_unit_amount",
-            Dimension = "x",
-            Tiers =
-            [
-                new()
-                {
-                    DimensionValue = "dimension_value",
-                    TierLowerBound = "tier_lower_bound",
-                    UnitAmount = "unit_amount",
-                },
-            ],
-        };
+        ApiEnum<string, AddPricePriceGroupedTieredMatrixCadence> expectedCadence =
+            AddPricePriceGroupedTieredMatrixCadence.OneTime;
+        AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig expectedGroupedTieredMatrixConfig =
+            new()
+            {
+                DefaultUnitAmount = "default_unit_amount",
+                Dimension = "x",
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValue = "dimension_value",
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            };
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("grouped_tiered_matrix");
         string expectedName = "Annual fee";
@@ -10427,7 +10647,7 @@ public class GroupedTieredMatrixTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        GroupedTieredMatrixConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceGroupedTieredMatrixConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -10486,9 +10706,9 @@ public class GroupedTieredMatrixTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new GroupedTieredMatrix
+        var model = new AddPricePriceGroupedTieredMatrix
         {
-            Cadence = GroupedTieredMatrixCadence.OneTime,
+            Cadence = AddPricePriceGroupedTieredMatrixCadence.OneTime,
             GroupedTieredMatrixConfig = new()
             {
                 DefaultUnitAmount = "default_unit_amount",
@@ -10544,9 +10764,9 @@ public class GroupedTieredMatrixTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new GroupedTieredMatrix
+        var model = new AddPricePriceGroupedTieredMatrix
         {
-            Cadence = GroupedTieredMatrixCadence.OneTime,
+            Cadence = AddPricePriceGroupedTieredMatrixCadence.OneTime,
             GroupedTieredMatrixConfig = new()
             {
                 DefaultUnitAmount = "default_unit_amount",
@@ -10598,9 +10818,9 @@ public class GroupedTieredMatrixTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new GroupedTieredMatrix
+        var model = new AddPricePriceGroupedTieredMatrix
         {
-            Cadence = GroupedTieredMatrixCadence.OneTime,
+            Cadence = AddPricePriceGroupedTieredMatrixCadence.OneTime,
             GroupedTieredMatrixConfig = new()
             {
                 DefaultUnitAmount = "default_unit_amount",
@@ -10625,9 +10845,9 @@ public class GroupedTieredMatrixTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new GroupedTieredMatrix
+        var model = new AddPricePriceGroupedTieredMatrix
         {
-            Cadence = GroupedTieredMatrixCadence.OneTime,
+            Cadence = AddPricePriceGroupedTieredMatrixCadence.OneTime,
             GroupedTieredMatrixConfig = new()
             {
                 DefaultUnitAmount = "default_unit_amount",
@@ -10694,9 +10914,9 @@ public class GroupedTieredMatrixTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new GroupedTieredMatrix
+        var model = new AddPricePriceGroupedTieredMatrix
         {
-            Cadence = GroupedTieredMatrixCadence.OneTime,
+            Cadence = AddPricePriceGroupedTieredMatrixCadence.OneTime,
             GroupedTieredMatrixConfig = new()
             {
                 DefaultUnitAmount = "default_unit_amount",
@@ -10736,9 +10956,9 @@ public class GroupedTieredMatrixTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new GroupedTieredMatrix
+        var model = new AddPricePriceGroupedTieredMatrix
         {
-            Cadence = GroupedTieredMatrixCadence.OneTime,
+            Cadence = AddPricePriceGroupedTieredMatrixCadence.OneTime,
             GroupedTieredMatrixConfig = new()
             {
                 DefaultUnitAmount = "default_unit_amount",
@@ -10788,57 +11008,55 @@ public class GroupedTieredMatrixTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        GroupedTieredMatrix copied = new(model);
+        AddPricePriceGroupedTieredMatrix copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class GroupedTieredMatrixCadenceTest : TestBase
+public class AddPricePriceGroupedTieredMatrixCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(GroupedTieredMatrixCadence.OneTime)]
-    [InlineData(GroupedTieredMatrixCadence.Monthly)]
-    [InlineData(GroupedTieredMatrixCadence.Quarterly)]
-    [InlineData(GroupedTieredMatrixCadence.SemiAnnual)]
-    [InlineData(GroupedTieredMatrixCadence.Annual)]
-    [InlineData(GroupedTieredMatrixCadence.Custom)]
-    public void Validation_Works(GroupedTieredMatrixCadence rawValue)
+    [InlineData(AddPricePriceGroupedTieredMatrixCadence.OneTime)]
+    [InlineData(AddPricePriceGroupedTieredMatrixCadence.Monthly)]
+    [InlineData(AddPricePriceGroupedTieredMatrixCadence.Quarterly)]
+    [InlineData(AddPricePriceGroupedTieredMatrixCadence.SemiAnnual)]
+    [InlineData(AddPricePriceGroupedTieredMatrixCadence.Annual)]
+    [InlineData(AddPricePriceGroupedTieredMatrixCadence.Custom)]
+    public void Validation_Works(AddPricePriceGroupedTieredMatrixCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, GroupedTieredMatrixCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceGroupedTieredMatrixCadence> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, GroupedTieredMatrixCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceGroupedTieredMatrixCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(GroupedTieredMatrixCadence.OneTime)]
-    [InlineData(GroupedTieredMatrixCadence.Monthly)]
-    [InlineData(GroupedTieredMatrixCadence.Quarterly)]
-    [InlineData(GroupedTieredMatrixCadence.SemiAnnual)]
-    [InlineData(GroupedTieredMatrixCadence.Annual)]
-    [InlineData(GroupedTieredMatrixCadence.Custom)]
-    public void SerializationRoundtrip_Works(GroupedTieredMatrixCadence rawValue)
+    [InlineData(AddPricePriceGroupedTieredMatrixCadence.OneTime)]
+    [InlineData(AddPricePriceGroupedTieredMatrixCadence.Monthly)]
+    [InlineData(AddPricePriceGroupedTieredMatrixCadence.Quarterly)]
+    [InlineData(AddPricePriceGroupedTieredMatrixCadence.SemiAnnual)]
+    [InlineData(AddPricePriceGroupedTieredMatrixCadence.Annual)]
+    [InlineData(AddPricePriceGroupedTieredMatrixCadence.Custom)]
+    public void SerializationRoundtrip_Works(AddPricePriceGroupedTieredMatrixCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, GroupedTieredMatrixCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceGroupedTieredMatrixCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, GroupedTieredMatrixCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceGroupedTieredMatrixCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -10846,26 +11064,24 @@ public class GroupedTieredMatrixCadenceTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, GroupedTieredMatrixCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceGroupedTieredMatrixCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, GroupedTieredMatrixCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceGroupedTieredMatrixCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class GroupedTieredMatrixConfigTest : TestBase
+public class AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new GroupedTieredMatrixConfig
+        var model = new AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimension = "x",
@@ -10882,7 +11098,7 @@ public class GroupedTieredMatrixConfigTest : TestBase
 
         string expectedDefaultUnitAmount = "default_unit_amount";
         string expectedDimension = "x";
-        List<GroupedTieredMatrixConfigTier> expectedTiers =
+        List<AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier> expectedTiers =
         [
             new()
             {
@@ -10904,7 +11120,7 @@ public class GroupedTieredMatrixConfigTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new GroupedTieredMatrixConfig
+        var model = new AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimension = "x",
@@ -10920,10 +11136,11 @@ public class GroupedTieredMatrixConfigTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<GroupedTieredMatrixConfig>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -10931,7 +11148,7 @@ public class GroupedTieredMatrixConfigTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new GroupedTieredMatrixConfig
+        var model = new AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimension = "x",
@@ -10947,15 +11164,16 @@ public class GroupedTieredMatrixConfigTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<GroupedTieredMatrixConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedDefaultUnitAmount = "default_unit_amount";
         string expectedDimension = "x";
-        List<GroupedTieredMatrixConfigTier> expectedTiers =
+        List<AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier> expectedTiers =
         [
             new()
             {
@@ -10977,7 +11195,7 @@ public class GroupedTieredMatrixConfigTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new GroupedTieredMatrixConfig
+        var model = new AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimension = "x",
@@ -10998,7 +11216,7 @@ public class GroupedTieredMatrixConfigTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new GroupedTieredMatrixConfig
+        var model = new AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             Dimension = "x",
@@ -11013,18 +11231,18 @@ public class GroupedTieredMatrixConfigTest : TestBase
             ],
         };
 
-        GroupedTieredMatrixConfig copied = new(model);
+        AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class GroupedTieredMatrixConfigTierTest : TestBase
+public class AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTierTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new GroupedTieredMatrixConfigTier
+        var model = new AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier
         {
             DimensionValue = "dimension_value",
             TierLowerBound = "tier_lower_bound",
@@ -11043,7 +11261,7 @@ public class GroupedTieredMatrixConfigTierTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new GroupedTieredMatrixConfigTier
+        var model = new AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier
         {
             DimensionValue = "dimension_value",
             TierLowerBound = "tier_lower_bound",
@@ -11051,10 +11269,11 @@ public class GroupedTieredMatrixConfigTierTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<GroupedTieredMatrixConfigTier>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -11062,7 +11281,7 @@ public class GroupedTieredMatrixConfigTierTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new GroupedTieredMatrixConfigTier
+        var model = new AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier
         {
             DimensionValue = "dimension_value",
             TierLowerBound = "tier_lower_bound",
@@ -11070,10 +11289,11 @@ public class GroupedTieredMatrixConfigTierTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<GroupedTieredMatrixConfigTier>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedDimensionValue = "dimension_value";
@@ -11088,7 +11308,7 @@ public class GroupedTieredMatrixConfigTierTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new GroupedTieredMatrixConfigTier
+        var model = new AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier
         {
             DimensionValue = "dimension_value",
             TierLowerBound = "tier_lower_bound",
@@ -11101,36 +11321,37 @@ public class GroupedTieredMatrixConfigTierTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new GroupedTieredMatrixConfigTier
+        var model = new AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier
         {
             DimensionValue = "dimension_value",
             TierLowerBound = "tier_lower_bound",
             UnitAmount = "unit_amount",
         };
 
-        GroupedTieredMatrixConfigTier copied = new(model);
+        AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class GroupedTieredMatrixConversionRateConfigTest : TestBase
+public class AddPricePriceGroupedTieredMatrixConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        GroupedTieredMatrixConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePriceGroupedTieredMatrixConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         value.Validate();
     }
 
     [Fact]
     public void TieredValidationWorks()
     {
-        GroupedTieredMatrixConversionRateConfig value =
+        AddPricePriceGroupedTieredMatrixConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -11151,16 +11372,18 @@ public class GroupedTieredMatrixConversionRateConfigTest : TestBase
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        GroupedTieredMatrixConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePriceGroupedTieredMatrixConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<GroupedTieredMatrixConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceGroupedTieredMatrixConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -11168,7 +11391,7 @@ public class GroupedTieredMatrixConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        GroupedTieredMatrixConversionRateConfig value =
+        AddPricePriceGroupedTieredMatrixConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -11184,23 +11407,24 @@ public class GroupedTieredMatrixConversionRateConfigTest : TestBase
                 ),
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<GroupedTieredMatrixConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceGroupedTieredMatrixConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class TieredMatrixWithAllocationTest : TestBase
+public class AddPricePriceTieredMatrixWithAllocationTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TieredMatrixWithAllocation
+        var model = new AddPricePriceTieredMatrixWithAllocation
         {
-            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            Cadence = AddPricePriceTieredMatrixWithAllocationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredMatrixWithAllocationConfig = new()
@@ -11251,28 +11475,29 @@ public class TieredMatrixWithAllocationTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        ApiEnum<string, TieredMatrixWithAllocationCadence> expectedCadence =
-            TieredMatrixWithAllocationCadence.OneTime;
+        ApiEnum<string, AddPricePriceTieredMatrixWithAllocationCadence> expectedCadence =
+            AddPricePriceTieredMatrixWithAllocationCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
             "tiered_matrix_with_allocation"
         );
         string expectedName = "Annual fee";
-        TieredMatrixWithAllocationConfig expectedTieredMatrixWithAllocationConfig = new()
-        {
-            Allocation = "allocation",
-            DefaultUnitAmount = "default_unit_amount",
-            Dimensions = ["x"],
-            Tiers =
-            [
-                new()
-                {
-                    DimensionValues = ["x"],
-                    TierLowerBound = "tier_lower_bound",
-                    UnitAmount = "unit_amount",
-                },
-            ],
-        };
+        AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig expectedTieredMatrixWithAllocationConfig =
+            new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            };
         string expectedBillableMetricID = "billable_metric_id";
         bool expectedBilledInAdvance = true;
         Models::NewBillingCycleConfiguration expectedBillingCycleConfiguration = new()
@@ -11281,7 +11506,7 @@ public class TieredMatrixWithAllocationTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        TieredMatrixWithAllocationConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceTieredMatrixWithAllocationConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -11340,9 +11565,9 @@ public class TieredMatrixWithAllocationTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TieredMatrixWithAllocation
+        var model = new AddPricePriceTieredMatrixWithAllocation
         {
-            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            Cadence = AddPricePriceTieredMatrixWithAllocationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredMatrixWithAllocationConfig = new()
@@ -11394,7 +11619,7 @@ public class TieredMatrixWithAllocationTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocation>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceTieredMatrixWithAllocation>(
             json,
             ModelBase.SerializerOptions
         );
@@ -11405,9 +11630,9 @@ public class TieredMatrixWithAllocationTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TieredMatrixWithAllocation
+        var model = new AddPricePriceTieredMatrixWithAllocation
         {
-            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            Cadence = AddPricePriceTieredMatrixWithAllocationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredMatrixWithAllocationConfig = new()
@@ -11459,34 +11684,35 @@ public class TieredMatrixWithAllocationTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocation>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceTieredMatrixWithAllocation>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, TieredMatrixWithAllocationCadence> expectedCadence =
-            TieredMatrixWithAllocationCadence.OneTime;
+        ApiEnum<string, AddPricePriceTieredMatrixWithAllocationCadence> expectedCadence =
+            AddPricePriceTieredMatrixWithAllocationCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
             "tiered_matrix_with_allocation"
         );
         string expectedName = "Annual fee";
-        TieredMatrixWithAllocationConfig expectedTieredMatrixWithAllocationConfig = new()
-        {
-            Allocation = "allocation",
-            DefaultUnitAmount = "default_unit_amount",
-            Dimensions = ["x"],
-            Tiers =
-            [
-                new()
-                {
-                    DimensionValues = ["x"],
-                    TierLowerBound = "tier_lower_bound",
-                    UnitAmount = "unit_amount",
-                },
-            ],
-        };
+        AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig expectedTieredMatrixWithAllocationConfig =
+            new()
+            {
+                Allocation = "allocation",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["x"],
+                Tiers =
+                [
+                    new()
+                    {
+                        DimensionValues = ["x"],
+                        TierLowerBound = "tier_lower_bound",
+                        UnitAmount = "unit_amount",
+                    },
+                ],
+            };
         string expectedBillableMetricID = "billable_metric_id";
         bool expectedBilledInAdvance = true;
         Models::NewBillingCycleConfiguration expectedBillingCycleConfiguration = new()
@@ -11495,7 +11721,7 @@ public class TieredMatrixWithAllocationTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        TieredMatrixWithAllocationConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceTieredMatrixWithAllocationConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -11557,9 +11783,9 @@ public class TieredMatrixWithAllocationTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TieredMatrixWithAllocation
+        var model = new AddPricePriceTieredMatrixWithAllocation
         {
-            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            Cadence = AddPricePriceTieredMatrixWithAllocationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredMatrixWithAllocationConfig = new()
@@ -11616,9 +11842,9 @@ public class TieredMatrixWithAllocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TieredMatrixWithAllocation
+        var model = new AddPricePriceTieredMatrixWithAllocation
         {
-            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            Cadence = AddPricePriceTieredMatrixWithAllocationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredMatrixWithAllocationConfig = new()
@@ -11671,9 +11897,9 @@ public class TieredMatrixWithAllocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TieredMatrixWithAllocation
+        var model = new AddPricePriceTieredMatrixWithAllocation
         {
-            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            Cadence = AddPricePriceTieredMatrixWithAllocationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredMatrixWithAllocationConfig = new()
@@ -11699,9 +11925,9 @@ public class TieredMatrixWithAllocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new TieredMatrixWithAllocation
+        var model = new AddPricePriceTieredMatrixWithAllocation
         {
-            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            Cadence = AddPricePriceTieredMatrixWithAllocationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredMatrixWithAllocationConfig = new()
@@ -11769,9 +11995,9 @@ public class TieredMatrixWithAllocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new TieredMatrixWithAllocation
+        var model = new AddPricePriceTieredMatrixWithAllocation
         {
-            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            Cadence = AddPricePriceTieredMatrixWithAllocationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredMatrixWithAllocationConfig = new()
@@ -11812,9 +12038,9 @@ public class TieredMatrixWithAllocationTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TieredMatrixWithAllocation
+        var model = new AddPricePriceTieredMatrixWithAllocation
         {
-            Cadence = TieredMatrixWithAllocationCadence.OneTime,
+            Cadence = AddPricePriceTieredMatrixWithAllocationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredMatrixWithAllocationConfig = new()
@@ -11865,55 +12091,56 @@ public class TieredMatrixWithAllocationTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        TieredMatrixWithAllocation copied = new(model);
+        AddPricePriceTieredMatrixWithAllocation copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class TieredMatrixWithAllocationCadenceTest : TestBase
+public class AddPricePriceTieredMatrixWithAllocationCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(TieredMatrixWithAllocationCadence.OneTime)]
-    [InlineData(TieredMatrixWithAllocationCadence.Monthly)]
-    [InlineData(TieredMatrixWithAllocationCadence.Quarterly)]
-    [InlineData(TieredMatrixWithAllocationCadence.SemiAnnual)]
-    [InlineData(TieredMatrixWithAllocationCadence.Annual)]
-    [InlineData(TieredMatrixWithAllocationCadence.Custom)]
-    public void Validation_Works(TieredMatrixWithAllocationCadence rawValue)
+    [InlineData(AddPricePriceTieredMatrixWithAllocationCadence.OneTime)]
+    [InlineData(AddPricePriceTieredMatrixWithAllocationCadence.Monthly)]
+    [InlineData(AddPricePriceTieredMatrixWithAllocationCadence.Quarterly)]
+    [InlineData(AddPricePriceTieredMatrixWithAllocationCadence.SemiAnnual)]
+    [InlineData(AddPricePriceTieredMatrixWithAllocationCadence.Annual)]
+    [InlineData(AddPricePriceTieredMatrixWithAllocationCadence.Custom)]
+    public void Validation_Works(AddPricePriceTieredMatrixWithAllocationCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, TieredMatrixWithAllocationCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceTieredMatrixWithAllocationCadence> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, TieredMatrixWithAllocationCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceTieredMatrixWithAllocationCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(TieredMatrixWithAllocationCadence.OneTime)]
-    [InlineData(TieredMatrixWithAllocationCadence.Monthly)]
-    [InlineData(TieredMatrixWithAllocationCadence.Quarterly)]
-    [InlineData(TieredMatrixWithAllocationCadence.SemiAnnual)]
-    [InlineData(TieredMatrixWithAllocationCadence.Annual)]
-    [InlineData(TieredMatrixWithAllocationCadence.Custom)]
-    public void SerializationRoundtrip_Works(TieredMatrixWithAllocationCadence rawValue)
+    [InlineData(AddPricePriceTieredMatrixWithAllocationCadence.OneTime)]
+    [InlineData(AddPricePriceTieredMatrixWithAllocationCadence.Monthly)]
+    [InlineData(AddPricePriceTieredMatrixWithAllocationCadence.Quarterly)]
+    [InlineData(AddPricePriceTieredMatrixWithAllocationCadence.SemiAnnual)]
+    [InlineData(AddPricePriceTieredMatrixWithAllocationCadence.Annual)]
+    [InlineData(AddPricePriceTieredMatrixWithAllocationCadence.Custom)]
+    public void SerializationRoundtrip_Works(
+        AddPricePriceTieredMatrixWithAllocationCadence rawValue
+    )
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, TieredMatrixWithAllocationCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceTieredMatrixWithAllocationCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, TieredMatrixWithAllocationCadence>
+            ApiEnum<string, AddPricePriceTieredMatrixWithAllocationCadence>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
@@ -11922,25 +12149,24 @@ public class TieredMatrixWithAllocationCadenceTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, TieredMatrixWithAllocationCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceTieredMatrixWithAllocationCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, TieredMatrixWithAllocationCadence>
+            ApiEnum<string, AddPricePriceTieredMatrixWithAllocationCadence>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class TieredMatrixWithAllocationConfigTest : TestBase
+public class AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TieredMatrixWithAllocationConfig
+        var model = new AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig
         {
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
@@ -11959,7 +12185,7 @@ public class TieredMatrixWithAllocationConfigTest : TestBase
         string expectedAllocation = "allocation";
         string expectedDefaultUnitAmount = "default_unit_amount";
         List<string> expectedDimensions = ["x"];
-        List<TieredMatrixWithAllocationConfigTier> expectedTiers =
+        List<AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier> expectedTiers =
         [
             new()
             {
@@ -11986,7 +12212,7 @@ public class TieredMatrixWithAllocationConfigTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TieredMatrixWithAllocationConfig
+        var model = new AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig
         {
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
@@ -12003,10 +12229,11 @@ public class TieredMatrixWithAllocationConfigTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocationConfig>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -12014,7 +12241,7 @@ public class TieredMatrixWithAllocationConfigTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TieredMatrixWithAllocationConfig
+        var model = new AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig
         {
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
@@ -12031,16 +12258,17 @@ public class TieredMatrixWithAllocationConfigTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocationConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedAllocation = "allocation";
         string expectedDefaultUnitAmount = "default_unit_amount";
         List<string> expectedDimensions = ["x"];
-        List<TieredMatrixWithAllocationConfigTier> expectedTiers =
+        List<AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier> expectedTiers =
         [
             new()
             {
@@ -12067,7 +12295,7 @@ public class TieredMatrixWithAllocationConfigTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TieredMatrixWithAllocationConfig
+        var model = new AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig
         {
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
@@ -12089,7 +12317,7 @@ public class TieredMatrixWithAllocationConfigTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TieredMatrixWithAllocationConfig
+        var model = new AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig
         {
             Allocation = "allocation",
             DefaultUnitAmount = "default_unit_amount",
@@ -12105,18 +12333,19 @@ public class TieredMatrixWithAllocationConfigTest : TestBase
             ],
         };
 
-        TieredMatrixWithAllocationConfig copied = new(model);
+        AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class TieredMatrixWithAllocationConfigTierTest : TestBase
+public class AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTierTest
+    : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TieredMatrixWithAllocationConfigTier
+        var model = new AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier
         {
             DimensionValues = ["x"],
             TierLowerBound = "tier_lower_bound",
@@ -12139,7 +12368,7 @@ public class TieredMatrixWithAllocationConfigTierTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TieredMatrixWithAllocationConfigTier
+        var model = new AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier
         {
             DimensionValues = ["x"],
             TierLowerBound = "tier_lower_bound",
@@ -12147,10 +12376,11 @@ public class TieredMatrixWithAllocationConfigTierTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocationConfigTier>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -12158,7 +12388,7 @@ public class TieredMatrixWithAllocationConfigTierTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TieredMatrixWithAllocationConfigTier
+        var model = new AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier
         {
             DimensionValues = ["x"],
             TierLowerBound = "tier_lower_bound",
@@ -12166,10 +12396,11 @@ public class TieredMatrixWithAllocationConfigTierTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocationConfigTier>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         List<string> expectedDimensionValues = ["x"];
@@ -12188,7 +12419,7 @@ public class TieredMatrixWithAllocationConfigTierTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TieredMatrixWithAllocationConfigTier
+        var model = new AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier
         {
             DimensionValues = ["x"],
             TierLowerBound = "tier_lower_bound",
@@ -12201,25 +12432,27 @@ public class TieredMatrixWithAllocationConfigTierTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TieredMatrixWithAllocationConfigTier
+        var model = new AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier
         {
             DimensionValues = ["x"],
             TierLowerBound = "tier_lower_bound",
             UnitAmount = "unit_amount",
         };
 
-        TieredMatrixWithAllocationConfigTier copied = new(model);
+        AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier copied = new(
+            model
+        );
 
         Assert.Equal(model, copied);
     }
 }
 
-public class TieredMatrixWithAllocationConversionRateConfigTest : TestBase
+public class AddPricePriceTieredMatrixWithAllocationConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        TieredMatrixWithAllocationConversionRateConfig value =
+        AddPricePriceTieredMatrixWithAllocationConversionRateConfig value =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -12231,7 +12464,7 @@ public class TieredMatrixWithAllocationConversionRateConfigTest : TestBase
     [Fact]
     public void TieredValidationWorks()
     {
-        TieredMatrixWithAllocationConversionRateConfig value =
+        AddPricePriceTieredMatrixWithAllocationConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -12252,7 +12485,7 @@ public class TieredMatrixWithAllocationConversionRateConfigTest : TestBase
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        TieredMatrixWithAllocationConversionRateConfig value =
+        AddPricePriceTieredMatrixWithAllocationConversionRateConfig value =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -12260,7 +12493,7 @@ public class TieredMatrixWithAllocationConversionRateConfigTest : TestBase
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
-            JsonSerializer.Deserialize<TieredMatrixWithAllocationConversionRateConfig>(
+            JsonSerializer.Deserialize<AddPricePriceTieredMatrixWithAllocationConversionRateConfig>(
                 element,
                 ModelBase.SerializerOptions
             );
@@ -12271,7 +12504,7 @@ public class TieredMatrixWithAllocationConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        TieredMatrixWithAllocationConversionRateConfig value =
+        AddPricePriceTieredMatrixWithAllocationConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -12288,7 +12521,7 @@ public class TieredMatrixWithAllocationConversionRateConfigTest : TestBase
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
-            JsonSerializer.Deserialize<TieredMatrixWithAllocationConversionRateConfig>(
+            JsonSerializer.Deserialize<AddPricePriceTieredMatrixWithAllocationConversionRateConfig>(
                 element,
                 ModelBase.SerializerOptions
             );
@@ -12297,14 +12530,14 @@ public class TieredMatrixWithAllocationConversionRateConfigTest : TestBase
     }
 }
 
-public class MatrixWithThresholdDiscountsTest : TestBase
+public class AddPricePriceMatrixWithThresholdDiscountsTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new MatrixWithThresholdDiscounts
+        var model = new AddPricePriceMatrixWithThresholdDiscounts
         {
-            Cadence = MatrixWithThresholdDiscountsCadence.OneTime,
+            Cadence = AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
             {
@@ -12366,35 +12599,36 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        ApiEnum<string, MatrixWithThresholdDiscountsCadence> expectedCadence =
-            MatrixWithThresholdDiscountsCadence.OneTime;
+        ApiEnum<string, AddPricePriceMatrixWithThresholdDiscountsCadence> expectedCadence =
+            AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime;
         string expectedItemID = "item_id";
-        MatrixWithThresholdDiscountsConfig expectedMatrixWithThresholdDiscountsConfig = new()
-        {
-            DefaultUnitAmount = "default_unit_amount",
-            FirstDimension = "first_dimension",
-            MatrixValues =
-            [
-                new()
-                {
-                    FirstDimensionValue = "first_dimension_value",
-                    UnitAmount = "unit_amount",
-                    SecondDimensionValue = "second_dimension_value",
-                },
-            ],
-            SecondDimension = "second_dimension",
-            ThresholdDiscountGroups =
-            [
-                new()
-                {
-                    AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
-                    BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
-                    CellCoordinates = "cell_coordinates",
-                    ThresholdAmount = "threshold_amount",
-                    Description = "description",
-                },
-            ],
-        };
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig expectedMatrixWithThresholdDiscountsConfig =
+            new()
+            {
+                DefaultUnitAmount = "default_unit_amount",
+                FirstDimension = "first_dimension",
+                MatrixValues =
+                [
+                    new()
+                    {
+                        FirstDimensionValue = "first_dimension_value",
+                        UnitAmount = "unit_amount",
+                        SecondDimensionValue = "second_dimension_value",
+                    },
+                ],
+                SecondDimension = "second_dimension",
+                ThresholdDiscountGroups =
+                [
+                    new()
+                    {
+                        AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
+                        BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
+                        CellCoordinates = "cell_coordinates",
+                        ThresholdAmount = "threshold_amount",
+                        Description = "description",
+                    },
+                ],
+            };
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
             "matrix_with_threshold_discounts"
         );
@@ -12407,7 +12641,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        MatrixWithThresholdDiscountsConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -12466,9 +12700,9 @@ public class MatrixWithThresholdDiscountsTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new MatrixWithThresholdDiscounts
+        var model = new AddPricePriceMatrixWithThresholdDiscounts
         {
-            Cadence = MatrixWithThresholdDiscountsCadence.OneTime,
+            Cadence = AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
             {
@@ -12531,7 +12765,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MatrixWithThresholdDiscounts>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceMatrixWithThresholdDiscounts>(
             json,
             ModelBase.SerializerOptions
         );
@@ -12542,9 +12776,9 @@ public class MatrixWithThresholdDiscountsTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new MatrixWithThresholdDiscounts
+        var model = new AddPricePriceMatrixWithThresholdDiscounts
         {
-            Cadence = MatrixWithThresholdDiscountsCadence.OneTime,
+            Cadence = AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
             {
@@ -12607,41 +12841,42 @@ public class MatrixWithThresholdDiscountsTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MatrixWithThresholdDiscounts>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceMatrixWithThresholdDiscounts>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, MatrixWithThresholdDiscountsCadence> expectedCadence =
-            MatrixWithThresholdDiscountsCadence.OneTime;
+        ApiEnum<string, AddPricePriceMatrixWithThresholdDiscountsCadence> expectedCadence =
+            AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime;
         string expectedItemID = "item_id";
-        MatrixWithThresholdDiscountsConfig expectedMatrixWithThresholdDiscountsConfig = new()
-        {
-            DefaultUnitAmount = "default_unit_amount",
-            FirstDimension = "first_dimension",
-            MatrixValues =
-            [
-                new()
-                {
-                    FirstDimensionValue = "first_dimension_value",
-                    UnitAmount = "unit_amount",
-                    SecondDimensionValue = "second_dimension_value",
-                },
-            ],
-            SecondDimension = "second_dimension",
-            ThresholdDiscountGroups =
-            [
-                new()
-                {
-                    AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
-                    BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
-                    CellCoordinates = "cell_coordinates",
-                    ThresholdAmount = "threshold_amount",
-                    Description = "description",
-                },
-            ],
-        };
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig expectedMatrixWithThresholdDiscountsConfig =
+            new()
+            {
+                DefaultUnitAmount = "default_unit_amount",
+                FirstDimension = "first_dimension",
+                MatrixValues =
+                [
+                    new()
+                    {
+                        FirstDimensionValue = "first_dimension_value",
+                        UnitAmount = "unit_amount",
+                        SecondDimensionValue = "second_dimension_value",
+                    },
+                ],
+                SecondDimension = "second_dimension",
+                ThresholdDiscountGroups =
+                [
+                    new()
+                    {
+                        AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
+                        BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
+                        CellCoordinates = "cell_coordinates",
+                        ThresholdAmount = "threshold_amount",
+                        Description = "description",
+                    },
+                ],
+            };
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
             "matrix_with_threshold_discounts"
         );
@@ -12654,7 +12889,7 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        MatrixWithThresholdDiscountsConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -12716,9 +12951,9 @@ public class MatrixWithThresholdDiscountsTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new MatrixWithThresholdDiscounts
+        var model = new AddPricePriceMatrixWithThresholdDiscounts
         {
-            Cadence = MatrixWithThresholdDiscountsCadence.OneTime,
+            Cadence = AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
             {
@@ -12786,9 +13021,9 @@ public class MatrixWithThresholdDiscountsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MatrixWithThresholdDiscounts
+        var model = new AddPricePriceMatrixWithThresholdDiscounts
         {
-            Cadence = MatrixWithThresholdDiscountsCadence.OneTime,
+            Cadence = AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
             {
@@ -12852,9 +13087,9 @@ public class MatrixWithThresholdDiscountsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MatrixWithThresholdDiscounts
+        var model = new AddPricePriceMatrixWithThresholdDiscounts
         {
-            Cadence = MatrixWithThresholdDiscountsCadence.OneTime,
+            Cadence = AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
             {
@@ -12891,9 +13126,9 @@ public class MatrixWithThresholdDiscountsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new MatrixWithThresholdDiscounts
+        var model = new AddPricePriceMatrixWithThresholdDiscounts
         {
-            Cadence = MatrixWithThresholdDiscountsCadence.OneTime,
+            Cadence = AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
             {
@@ -12972,9 +13207,9 @@ public class MatrixWithThresholdDiscountsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new MatrixWithThresholdDiscounts
+        var model = new AddPricePriceMatrixWithThresholdDiscounts
         {
-            Cadence = MatrixWithThresholdDiscountsCadence.OneTime,
+            Cadence = AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
             {
@@ -13026,9 +13261,9 @@ public class MatrixWithThresholdDiscountsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new MatrixWithThresholdDiscounts
+        var model = new AddPricePriceMatrixWithThresholdDiscounts
         {
-            Cadence = MatrixWithThresholdDiscountsCadence.OneTime,
+            Cadence = AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
             ItemID = "item_id",
             MatrixWithThresholdDiscountsConfig = new()
             {
@@ -13090,25 +13325,25 @@ public class MatrixWithThresholdDiscountsTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        MatrixWithThresholdDiscounts copied = new(model);
+        AddPricePriceMatrixWithThresholdDiscounts copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class MatrixWithThresholdDiscountsCadenceTest : TestBase
+public class AddPricePriceMatrixWithThresholdDiscountsCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(MatrixWithThresholdDiscountsCadence.OneTime)]
-    [InlineData(MatrixWithThresholdDiscountsCadence.Monthly)]
-    [InlineData(MatrixWithThresholdDiscountsCadence.Quarterly)]
-    [InlineData(MatrixWithThresholdDiscountsCadence.SemiAnnual)]
-    [InlineData(MatrixWithThresholdDiscountsCadence.Annual)]
-    [InlineData(MatrixWithThresholdDiscountsCadence.Custom)]
-    public void Validation_Works(MatrixWithThresholdDiscountsCadence rawValue)
+    [InlineData(AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime)]
+    [InlineData(AddPricePriceMatrixWithThresholdDiscountsCadence.Monthly)]
+    [InlineData(AddPricePriceMatrixWithThresholdDiscountsCadence.Quarterly)]
+    [InlineData(AddPricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual)]
+    [InlineData(AddPricePriceMatrixWithThresholdDiscountsCadence.Annual)]
+    [InlineData(AddPricePriceMatrixWithThresholdDiscountsCadence.Custom)]
+    public void Validation_Works(AddPricePriceMatrixWithThresholdDiscountsCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MatrixWithThresholdDiscountsCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceMatrixWithThresholdDiscountsCadence> value = rawValue;
         value.Validate();
     }
 
@@ -13116,7 +13351,7 @@ public class MatrixWithThresholdDiscountsCadenceTest : TestBase
     public void InvalidEnumValidationThrows_Works()
     {
         var value = JsonSerializer.Deserialize<
-            ApiEnum<string, MatrixWithThresholdDiscountsCadence>
+            ApiEnum<string, AddPricePriceMatrixWithThresholdDiscountsCadence>
         >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
@@ -13124,20 +13359,22 @@ public class MatrixWithThresholdDiscountsCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(MatrixWithThresholdDiscountsCadence.OneTime)]
-    [InlineData(MatrixWithThresholdDiscountsCadence.Monthly)]
-    [InlineData(MatrixWithThresholdDiscountsCadence.Quarterly)]
-    [InlineData(MatrixWithThresholdDiscountsCadence.SemiAnnual)]
-    [InlineData(MatrixWithThresholdDiscountsCadence.Annual)]
-    [InlineData(MatrixWithThresholdDiscountsCadence.Custom)]
-    public void SerializationRoundtrip_Works(MatrixWithThresholdDiscountsCadence rawValue)
+    [InlineData(AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime)]
+    [InlineData(AddPricePriceMatrixWithThresholdDiscountsCadence.Monthly)]
+    [InlineData(AddPricePriceMatrixWithThresholdDiscountsCadence.Quarterly)]
+    [InlineData(AddPricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual)]
+    [InlineData(AddPricePriceMatrixWithThresholdDiscountsCadence.Annual)]
+    [InlineData(AddPricePriceMatrixWithThresholdDiscountsCadence.Custom)]
+    public void SerializationRoundtrip_Works(
+        AddPricePriceMatrixWithThresholdDiscountsCadence rawValue
+    )
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MatrixWithThresholdDiscountsCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceMatrixWithThresholdDiscountsCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, MatrixWithThresholdDiscountsCadence>
+            ApiEnum<string, AddPricePriceMatrixWithThresholdDiscountsCadence>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
@@ -13147,23 +13384,24 @@ public class MatrixWithThresholdDiscountsCadenceTest : TestBase
     public void InvalidEnumSerializationRoundtrip_Works()
     {
         var value = JsonSerializer.Deserialize<
-            ApiEnum<string, MatrixWithThresholdDiscountsCadence>
+            ApiEnum<string, AddPricePriceMatrixWithThresholdDiscountsCadence>
         >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, MatrixWithThresholdDiscountsCadence>
+            ApiEnum<string, AddPricePriceMatrixWithThresholdDiscountsCadence>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class MatrixWithThresholdDiscountsConfigTest : TestBase
+public class AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigTest
+    : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13192,7 +13430,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
 
         string expectedDefaultUnitAmount = "default_unit_amount";
         string expectedFirstDimension = "first_dimension";
-        List<MatrixValue> expectedMatrixValues =
+        List<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue> expectedMatrixValues =
         [
             new()
             {
@@ -13202,7 +13440,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
             },
         ];
         string expectedSecondDimension = "second_dimension";
-        List<ThresholdDiscountGroup> expectedThresholdDiscountGroups =
+        List<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup> expectedThresholdDiscountGroups =
         [
             new()
             {
@@ -13233,7 +13471,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13261,10 +13499,11 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MatrixWithThresholdDiscountsConfig>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -13272,7 +13511,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13300,15 +13539,16 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MatrixWithThresholdDiscountsConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedDefaultUnitAmount = "default_unit_amount";
         string expectedFirstDimension = "first_dimension";
-        List<MatrixValue> expectedMatrixValues =
+        List<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue> expectedMatrixValues =
         [
             new()
             {
@@ -13318,7 +13558,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
             },
         ];
         string expectedSecondDimension = "second_dimension";
-        List<ThresholdDiscountGroup> expectedThresholdDiscountGroups =
+        List<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup> expectedThresholdDiscountGroups =
         [
             new()
             {
@@ -13355,7 +13595,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13388,7 +13628,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13411,7 +13651,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13433,7 +13673,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13459,7 +13699,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13484,7 +13724,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13517,7 +13757,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13549,7 +13789,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13584,7 +13824,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13618,7 +13858,7 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new MatrixWithThresholdDiscountsConfig
+        var model = new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
         {
             DefaultUnitAmount = "default_unit_amount",
             FirstDimension = "first_dimension",
@@ -13645,23 +13885,27 @@ public class MatrixWithThresholdDiscountsConfigTest : TestBase
             ],
         };
 
-        MatrixWithThresholdDiscountsConfig copied = new(model);
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig copied = new(
+            model
+        );
 
         Assert.Equal(model, copied);
     }
 }
 
-public class MatrixValueTest : TestBase
+public class AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValueTest
+    : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new MatrixValue
-        {
-            FirstDimensionValue = "first_dimension_value",
-            UnitAmount = "unit_amount",
-            SecondDimensionValue = "second_dimension_value",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue
+            {
+                FirstDimensionValue = "first_dimension_value",
+                UnitAmount = "unit_amount",
+                SecondDimensionValue = "second_dimension_value",
+            };
 
         string expectedFirstDimensionValue = "first_dimension_value";
         string expectedUnitAmount = "unit_amount";
@@ -13675,18 +13919,20 @@ public class MatrixValueTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new MatrixValue
-        {
-            FirstDimensionValue = "first_dimension_value",
-            UnitAmount = "unit_amount",
-            SecondDimensionValue = "second_dimension_value",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue
+            {
+                FirstDimensionValue = "first_dimension_value",
+                UnitAmount = "unit_amount",
+                SecondDimensionValue = "second_dimension_value",
+            };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MatrixValue>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -13694,18 +13940,20 @@ public class MatrixValueTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new MatrixValue
-        {
-            FirstDimensionValue = "first_dimension_value",
-            UnitAmount = "unit_amount",
-            SecondDimensionValue = "second_dimension_value",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue
+            {
+                FirstDimensionValue = "first_dimension_value",
+                UnitAmount = "unit_amount",
+                SecondDimensionValue = "second_dimension_value",
+            };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MatrixValue>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedFirstDimensionValue = "first_dimension_value";
@@ -13720,12 +13968,13 @@ public class MatrixValueTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new MatrixValue
-        {
-            FirstDimensionValue = "first_dimension_value",
-            UnitAmount = "unit_amount",
-            SecondDimensionValue = "second_dimension_value",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue
+            {
+                FirstDimensionValue = "first_dimension_value",
+                UnitAmount = "unit_amount",
+                SecondDimensionValue = "second_dimension_value",
+            };
 
         model.Validate();
     }
@@ -13733,11 +13982,12 @@ public class MatrixValueTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MatrixValue
-        {
-            FirstDimensionValue = "first_dimension_value",
-            UnitAmount = "unit_amount",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue
+            {
+                FirstDimensionValue = "first_dimension_value",
+                UnitAmount = "unit_amount",
+            };
 
         Assert.Null(model.SecondDimensionValue);
         Assert.False(model.RawData.ContainsKey("second_dimension_value"));
@@ -13746,11 +13996,12 @@ public class MatrixValueTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MatrixValue
-        {
-            FirstDimensionValue = "first_dimension_value",
-            UnitAmount = "unit_amount",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue
+            {
+                FirstDimensionValue = "first_dimension_value",
+                UnitAmount = "unit_amount",
+            };
 
         model.Validate();
     }
@@ -13758,13 +14009,14 @@ public class MatrixValueTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new MatrixValue
-        {
-            FirstDimensionValue = "first_dimension_value",
-            UnitAmount = "unit_amount",
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue
+            {
+                FirstDimensionValue = "first_dimension_value",
+                UnitAmount = "unit_amount",
 
-            SecondDimensionValue = null,
-        };
+                SecondDimensionValue = null,
+            };
 
         Assert.Null(model.SecondDimensionValue);
         Assert.True(model.RawData.ContainsKey("second_dimension_value"));
@@ -13773,13 +14025,14 @@ public class MatrixValueTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new MatrixValue
-        {
-            FirstDimensionValue = "first_dimension_value",
-            UnitAmount = "unit_amount",
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue
+            {
+                FirstDimensionValue = "first_dimension_value",
+                UnitAmount = "unit_amount",
 
-            SecondDimensionValue = null,
-        };
+                SecondDimensionValue = null,
+            };
 
         model.Validate();
     }
@@ -13787,32 +14040,36 @@ public class MatrixValueTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new MatrixValue
-        {
-            FirstDimensionValue = "first_dimension_value",
-            UnitAmount = "unit_amount",
-            SecondDimensionValue = "second_dimension_value",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue
+            {
+                FirstDimensionValue = "first_dimension_value",
+                UnitAmount = "unit_amount",
+                SecondDimensionValue = "second_dimension_value",
+            };
 
-        MatrixValue copied = new(model);
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue copied =
+            new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class ThresholdDiscountGroupTest : TestBase
+public class AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroupTest
+    : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new ThresholdDiscountGroup
-        {
-            AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
-            BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
-            CellCoordinates = "cell_coordinates",
-            ThresholdAmount = "threshold_amount",
-            Description = "description",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+            {
+                AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
+                BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
+                CellCoordinates = "cell_coordinates",
+                ThresholdAmount = "threshold_amount",
+                Description = "description",
+            };
 
         string expectedAboveThresholdDiscountPercentage = "above_threshold_discount_percentage";
         string expectedBelowThresholdDiscountPercentage = "below_threshold_discount_percentage";
@@ -13836,20 +14093,22 @@ public class ThresholdDiscountGroupTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new ThresholdDiscountGroup
-        {
-            AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
-            BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
-            CellCoordinates = "cell_coordinates",
-            ThresholdAmount = "threshold_amount",
-            Description = "description",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+            {
+                AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
+                BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
+                CellCoordinates = "cell_coordinates",
+                ThresholdAmount = "threshold_amount",
+                Description = "description",
+            };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ThresholdDiscountGroup>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -13857,20 +14116,22 @@ public class ThresholdDiscountGroupTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new ThresholdDiscountGroup
-        {
-            AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
-            BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
-            CellCoordinates = "cell_coordinates",
-            ThresholdAmount = "threshold_amount",
-            Description = "description",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+            {
+                AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
+                BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
+                CellCoordinates = "cell_coordinates",
+                ThresholdAmount = "threshold_amount",
+                Description = "description",
+            };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ThresholdDiscountGroup>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedAboveThresholdDiscountPercentage = "above_threshold_discount_percentage";
@@ -13895,14 +14156,15 @@ public class ThresholdDiscountGroupTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new ThresholdDiscountGroup
-        {
-            AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
-            BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
-            CellCoordinates = "cell_coordinates",
-            ThresholdAmount = "threshold_amount",
-            Description = "description",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+            {
+                AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
+                BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
+                CellCoordinates = "cell_coordinates",
+                ThresholdAmount = "threshold_amount",
+                Description = "description",
+            };
 
         model.Validate();
     }
@@ -13910,13 +14172,14 @@ public class ThresholdDiscountGroupTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new ThresholdDiscountGroup
-        {
-            AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
-            BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
-            CellCoordinates = "cell_coordinates",
-            ThresholdAmount = "threshold_amount",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+            {
+                AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
+                BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
+                CellCoordinates = "cell_coordinates",
+                ThresholdAmount = "threshold_amount",
+            };
 
         Assert.Null(model.Description);
         Assert.False(model.RawData.ContainsKey("description"));
@@ -13925,13 +14188,14 @@ public class ThresholdDiscountGroupTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new ThresholdDiscountGroup
-        {
-            AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
-            BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
-            CellCoordinates = "cell_coordinates",
-            ThresholdAmount = "threshold_amount",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+            {
+                AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
+                BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
+                CellCoordinates = "cell_coordinates",
+                ThresholdAmount = "threshold_amount",
+            };
 
         model.Validate();
     }
@@ -13939,15 +14203,16 @@ public class ThresholdDiscountGroupTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new ThresholdDiscountGroup
-        {
-            AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
-            BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
-            CellCoordinates = "cell_coordinates",
-            ThresholdAmount = "threshold_amount",
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+            {
+                AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
+                BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
+                CellCoordinates = "cell_coordinates",
+                ThresholdAmount = "threshold_amount",
 
-            Description = null,
-        };
+                Description = null,
+            };
 
         Assert.Null(model.Description);
         Assert.True(model.RawData.ContainsKey("description"));
@@ -13956,15 +14221,16 @@ public class ThresholdDiscountGroupTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new ThresholdDiscountGroup
-        {
-            AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
-            BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
-            CellCoordinates = "cell_coordinates",
-            ThresholdAmount = "threshold_amount",
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+            {
+                AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
+                BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
+                CellCoordinates = "cell_coordinates",
+                ThresholdAmount = "threshold_amount",
 
-            Description = null,
-        };
+                Description = null,
+            };
 
         model.Validate();
     }
@@ -13972,27 +14238,29 @@ public class ThresholdDiscountGroupTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new ThresholdDiscountGroup
-        {
-            AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
-            BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
-            CellCoordinates = "cell_coordinates",
-            ThresholdAmount = "threshold_amount",
-            Description = "description",
-        };
+        var model =
+            new AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+            {
+                AboveThresholdDiscountPercentage = "above_threshold_discount_percentage",
+                BelowThresholdDiscountPercentage = "below_threshold_discount_percentage",
+                CellCoordinates = "cell_coordinates",
+                ThresholdAmount = "threshold_amount",
+                Description = "description",
+            };
 
-        ThresholdDiscountGroup copied = new(model);
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup copied =
+            new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class MatrixWithThresholdDiscountsConversionRateConfigTest : TestBase
+public class AddPricePriceMatrixWithThresholdDiscountsConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        MatrixWithThresholdDiscountsConversionRateConfig value =
+        AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig value =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -14004,7 +14272,7 @@ public class MatrixWithThresholdDiscountsConversionRateConfigTest : TestBase
     [Fact]
     public void TieredValidationWorks()
     {
-        MatrixWithThresholdDiscountsConversionRateConfig value =
+        AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -14025,7 +14293,7 @@ public class MatrixWithThresholdDiscountsConversionRateConfigTest : TestBase
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        MatrixWithThresholdDiscountsConversionRateConfig value =
+        AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig value =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -14033,7 +14301,7 @@ public class MatrixWithThresholdDiscountsConversionRateConfigTest : TestBase
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
-            JsonSerializer.Deserialize<MatrixWithThresholdDiscountsConversionRateConfig>(
+            JsonSerializer.Deserialize<AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig>(
                 element,
                 ModelBase.SerializerOptions
             );
@@ -14044,7 +14312,7 @@ public class MatrixWithThresholdDiscountsConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        MatrixWithThresholdDiscountsConversionRateConfig value =
+        AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -14061,7 +14329,7 @@ public class MatrixWithThresholdDiscountsConversionRateConfigTest : TestBase
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
-            JsonSerializer.Deserialize<MatrixWithThresholdDiscountsConversionRateConfig>(
+            JsonSerializer.Deserialize<AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig>(
                 element,
                 ModelBase.SerializerOptions
             );
@@ -14070,14 +14338,14 @@ public class MatrixWithThresholdDiscountsConversionRateConfigTest : TestBase
     }
 }
 
-public class TieredWithProrationTest : TestBase
+public class AddPricePriceTieredWithProrationTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TieredWithProration
+        var model = new AddPricePriceTieredWithProration
         {
-            Cadence = TieredWithProrationCadence.OneTime,
+            Cadence = AddPricePriceTieredWithProrationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredWithProrationConfig = new(
@@ -14116,14 +14384,13 @@ public class TieredWithProrationTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        ApiEnum<string, TieredWithProrationCadence> expectedCadence =
-            TieredWithProrationCadence.OneTime;
+        ApiEnum<string, AddPricePriceTieredWithProrationCadence> expectedCadence =
+            AddPricePriceTieredWithProrationCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("tiered_with_proration");
         string expectedName = "Annual fee";
-        TieredWithProrationConfig expectedTieredWithProrationConfig = new(
-            [new() { TierLowerBound = "tier_lower_bound", UnitAmount = "unit_amount" }]
-        );
+        AddPricePriceTieredWithProrationTieredWithProrationConfig expectedTieredWithProrationConfig =
+            new([new() { TierLowerBound = "tier_lower_bound", UnitAmount = "unit_amount" }]);
         string expectedBillableMetricID = "billable_metric_id";
         bool expectedBilledInAdvance = true;
         Models::NewBillingCycleConfiguration expectedBillingCycleConfiguration = new()
@@ -14132,7 +14399,7 @@ public class TieredWithProrationTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        TieredWithProrationConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceTieredWithProrationConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -14188,9 +14455,9 @@ public class TieredWithProrationTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TieredWithProration
+        var model = new AddPricePriceTieredWithProration
         {
-            Cadence = TieredWithProrationCadence.OneTime,
+            Cadence = AddPricePriceTieredWithProrationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredWithProrationConfig = new(
@@ -14230,7 +14497,7 @@ public class TieredWithProrationTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredWithProration>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceTieredWithProration>(
             json,
             ModelBase.SerializerOptions
         );
@@ -14241,9 +14508,9 @@ public class TieredWithProrationTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TieredWithProration
+        var model = new AddPricePriceTieredWithProration
         {
-            Cadence = TieredWithProrationCadence.OneTime,
+            Cadence = AddPricePriceTieredWithProrationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredWithProrationConfig = new(
@@ -14283,20 +14550,19 @@ public class TieredWithProrationTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredWithProration>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceTieredWithProration>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, TieredWithProrationCadence> expectedCadence =
-            TieredWithProrationCadence.OneTime;
+        ApiEnum<string, AddPricePriceTieredWithProrationCadence> expectedCadence =
+            AddPricePriceTieredWithProrationCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("tiered_with_proration");
         string expectedName = "Annual fee";
-        TieredWithProrationConfig expectedTieredWithProrationConfig = new(
-            [new() { TierLowerBound = "tier_lower_bound", UnitAmount = "unit_amount" }]
-        );
+        AddPricePriceTieredWithProrationTieredWithProrationConfig expectedTieredWithProrationConfig =
+            new([new() { TierLowerBound = "tier_lower_bound", UnitAmount = "unit_amount" }]);
         string expectedBillableMetricID = "billable_metric_id";
         bool expectedBilledInAdvance = true;
         Models::NewBillingCycleConfiguration expectedBillingCycleConfiguration = new()
@@ -14305,7 +14571,7 @@ public class TieredWithProrationTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        TieredWithProrationConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceTieredWithProrationConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -14364,9 +14630,9 @@ public class TieredWithProrationTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TieredWithProration
+        var model = new AddPricePriceTieredWithProration
         {
-            Cadence = TieredWithProrationCadence.OneTime,
+            Cadence = AddPricePriceTieredWithProrationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredWithProrationConfig = new(
@@ -14411,9 +14677,9 @@ public class TieredWithProrationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new TieredWithProration
+        var model = new AddPricePriceTieredWithProration
         {
-            Cadence = TieredWithProrationCadence.OneTime,
+            Cadence = AddPricePriceTieredWithProrationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredWithProrationConfig = new(
@@ -14454,9 +14720,9 @@ public class TieredWithProrationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new TieredWithProration
+        var model = new AddPricePriceTieredWithProration
         {
-            Cadence = TieredWithProrationCadence.OneTime,
+            Cadence = AddPricePriceTieredWithProrationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredWithProrationConfig = new(
@@ -14470,9 +14736,9 @@ public class TieredWithProrationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new TieredWithProration
+        var model = new AddPricePriceTieredWithProration
         {
-            Cadence = TieredWithProrationCadence.OneTime,
+            Cadence = AddPricePriceTieredWithProrationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredWithProrationConfig = new(
@@ -14528,9 +14794,9 @@ public class TieredWithProrationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new TieredWithProration
+        var model = new AddPricePriceTieredWithProration
         {
-            Cadence = TieredWithProrationCadence.OneTime,
+            Cadence = AddPricePriceTieredWithProrationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredWithProrationConfig = new(
@@ -14559,9 +14825,9 @@ public class TieredWithProrationTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TieredWithProration
+        var model = new AddPricePriceTieredWithProration
         {
-            Cadence = TieredWithProrationCadence.OneTime,
+            Cadence = AddPricePriceTieredWithProrationCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             TieredWithProrationConfig = new(
@@ -14600,57 +14866,55 @@ public class TieredWithProrationTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        TieredWithProration copied = new(model);
+        AddPricePriceTieredWithProration copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class TieredWithProrationCadenceTest : TestBase
+public class AddPricePriceTieredWithProrationCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(TieredWithProrationCadence.OneTime)]
-    [InlineData(TieredWithProrationCadence.Monthly)]
-    [InlineData(TieredWithProrationCadence.Quarterly)]
-    [InlineData(TieredWithProrationCadence.SemiAnnual)]
-    [InlineData(TieredWithProrationCadence.Annual)]
-    [InlineData(TieredWithProrationCadence.Custom)]
-    public void Validation_Works(TieredWithProrationCadence rawValue)
+    [InlineData(AddPricePriceTieredWithProrationCadence.OneTime)]
+    [InlineData(AddPricePriceTieredWithProrationCadence.Monthly)]
+    [InlineData(AddPricePriceTieredWithProrationCadence.Quarterly)]
+    [InlineData(AddPricePriceTieredWithProrationCadence.SemiAnnual)]
+    [InlineData(AddPricePriceTieredWithProrationCadence.Annual)]
+    [InlineData(AddPricePriceTieredWithProrationCadence.Custom)]
+    public void Validation_Works(AddPricePriceTieredWithProrationCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, TieredWithProrationCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceTieredWithProrationCadence> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, TieredWithProrationCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceTieredWithProrationCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(TieredWithProrationCadence.OneTime)]
-    [InlineData(TieredWithProrationCadence.Monthly)]
-    [InlineData(TieredWithProrationCadence.Quarterly)]
-    [InlineData(TieredWithProrationCadence.SemiAnnual)]
-    [InlineData(TieredWithProrationCadence.Annual)]
-    [InlineData(TieredWithProrationCadence.Custom)]
-    public void SerializationRoundtrip_Works(TieredWithProrationCadence rawValue)
+    [InlineData(AddPricePriceTieredWithProrationCadence.OneTime)]
+    [InlineData(AddPricePriceTieredWithProrationCadence.Monthly)]
+    [InlineData(AddPricePriceTieredWithProrationCadence.Quarterly)]
+    [InlineData(AddPricePriceTieredWithProrationCadence.SemiAnnual)]
+    [InlineData(AddPricePriceTieredWithProrationCadence.Annual)]
+    [InlineData(AddPricePriceTieredWithProrationCadence.Custom)]
+    public void SerializationRoundtrip_Works(AddPricePriceTieredWithProrationCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, TieredWithProrationCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceTieredWithProrationCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, TieredWithProrationCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceTieredWithProrationCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -14658,31 +14922,29 @@ public class TieredWithProrationCadenceTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, TieredWithProrationCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceTieredWithProrationCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, TieredWithProrationCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceTieredWithProrationCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class TieredWithProrationConfigTest : TestBase
+public class AddPricePriceTieredWithProrationTieredWithProrationConfigTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TieredWithProrationConfig
+        var model = new AddPricePriceTieredWithProrationTieredWithProrationConfig
         {
             Tiers = [new() { TierLowerBound = "tier_lower_bound", UnitAmount = "unit_amount" }],
         };
 
-        List<TieredWithProrationConfigTier> expectedTiers =
+        List<AddPricePriceTieredWithProrationTieredWithProrationConfigTier> expectedTiers =
         [
             new() { TierLowerBound = "tier_lower_bound", UnitAmount = "unit_amount" },
         ];
@@ -14697,16 +14959,17 @@ public class TieredWithProrationConfigTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TieredWithProrationConfig
+        var model = new AddPricePriceTieredWithProrationTieredWithProrationConfig
         {
             Tiers = [new() { TierLowerBound = "tier_lower_bound", UnitAmount = "unit_amount" }],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredWithProrationConfig>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceTieredWithProrationTieredWithProrationConfig>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -14714,19 +14977,20 @@ public class TieredWithProrationConfigTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TieredWithProrationConfig
+        var model = new AddPricePriceTieredWithProrationTieredWithProrationConfig
         {
             Tiers = [new() { TierLowerBound = "tier_lower_bound", UnitAmount = "unit_amount" }],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredWithProrationConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceTieredWithProrationTieredWithProrationConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
-        List<TieredWithProrationConfigTier> expectedTiers =
+        List<AddPricePriceTieredWithProrationTieredWithProrationConfigTier> expectedTiers =
         [
             new() { TierLowerBound = "tier_lower_bound", UnitAmount = "unit_amount" },
         ];
@@ -14741,7 +15005,7 @@ public class TieredWithProrationConfigTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TieredWithProrationConfig
+        var model = new AddPricePriceTieredWithProrationTieredWithProrationConfig
         {
             Tiers = [new() { TierLowerBound = "tier_lower_bound", UnitAmount = "unit_amount" }],
         };
@@ -14752,23 +15016,23 @@ public class TieredWithProrationConfigTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TieredWithProrationConfig
+        var model = new AddPricePriceTieredWithProrationTieredWithProrationConfig
         {
             Tiers = [new() { TierLowerBound = "tier_lower_bound", UnitAmount = "unit_amount" }],
         };
 
-        TieredWithProrationConfig copied = new(model);
+        AddPricePriceTieredWithProrationTieredWithProrationConfig copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class TieredWithProrationConfigTierTest : TestBase
+public class AddPricePriceTieredWithProrationTieredWithProrationConfigTierTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TieredWithProrationConfigTier
+        var model = new AddPricePriceTieredWithProrationTieredWithProrationConfigTier
         {
             TierLowerBound = "tier_lower_bound",
             UnitAmount = "unit_amount",
@@ -14784,17 +15048,18 @@ public class TieredWithProrationConfigTierTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TieredWithProrationConfigTier
+        var model = new AddPricePriceTieredWithProrationTieredWithProrationConfigTier
         {
             TierLowerBound = "tier_lower_bound",
             UnitAmount = "unit_amount",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredWithProrationConfigTier>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceTieredWithProrationTieredWithProrationConfigTier>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -14802,17 +15067,18 @@ public class TieredWithProrationConfigTierTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TieredWithProrationConfigTier
+        var model = new AddPricePriceTieredWithProrationTieredWithProrationConfigTier
         {
             TierLowerBound = "tier_lower_bound",
             UnitAmount = "unit_amount",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredWithProrationConfigTier>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceTieredWithProrationTieredWithProrationConfigTier>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedTierLowerBound = "tier_lower_bound";
@@ -14825,7 +15091,7 @@ public class TieredWithProrationConfigTierTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TieredWithProrationConfigTier
+        var model = new AddPricePriceTieredWithProrationTieredWithProrationConfigTier
         {
             TierLowerBound = "tier_lower_bound",
             UnitAmount = "unit_amount",
@@ -14837,35 +15103,36 @@ public class TieredWithProrationConfigTierTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TieredWithProrationConfigTier
+        var model = new AddPricePriceTieredWithProrationTieredWithProrationConfigTier
         {
             TierLowerBound = "tier_lower_bound",
             UnitAmount = "unit_amount",
         };
 
-        TieredWithProrationConfigTier copied = new(model);
+        AddPricePriceTieredWithProrationTieredWithProrationConfigTier copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class TieredWithProrationConversionRateConfigTest : TestBase
+public class AddPricePriceTieredWithProrationConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        TieredWithProrationConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePriceTieredWithProrationConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         value.Validate();
     }
 
     [Fact]
     public void TieredValidationWorks()
     {
-        TieredWithProrationConversionRateConfig value =
+        AddPricePriceTieredWithProrationConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -14886,16 +15153,18 @@ public class TieredWithProrationConversionRateConfigTest : TestBase
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        TieredWithProrationConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePriceTieredWithProrationConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredWithProrationConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceTieredWithProrationConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -14903,7 +15172,7 @@ public class TieredWithProrationConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        TieredWithProrationConversionRateConfig value =
+        AddPricePriceTieredWithProrationConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -14919,23 +15188,24 @@ public class TieredWithProrationConversionRateConfigTest : TestBase
                 ),
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<TieredWithProrationConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceTieredWithProrationConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class GroupedWithMinMaxThresholdsTest : TestBase
+public class AddPricePriceGroupedWithMinMaxThresholdsTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new GroupedWithMinMaxThresholds
+        var model = new AddPricePriceGroupedWithMinMaxThresholds
         {
-            Cadence = GroupedWithMinMaxThresholdsCadence.OneTime,
+            Cadence = AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             GroupedWithMinMaxThresholdsConfig = new()
             {
                 GroupingKey = "x",
@@ -14978,15 +15248,16 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        ApiEnum<string, GroupedWithMinMaxThresholdsCadence> expectedCadence =
-            GroupedWithMinMaxThresholdsCadence.OneTime;
-        GroupedWithMinMaxThresholdsConfig expectedGroupedWithMinMaxThresholdsConfig = new()
-        {
-            GroupingKey = "x",
-            MaximumCharge = "maximum_charge",
-            MinimumCharge = "minimum_charge",
-            PerUnitRate = "per_unit_rate",
-        };
+        ApiEnum<string, AddPricePriceGroupedWithMinMaxThresholdsCadence> expectedCadence =
+            AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime;
+        AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig expectedGroupedWithMinMaxThresholdsConfig =
+            new()
+            {
+                GroupingKey = "x",
+                MaximumCharge = "maximum_charge",
+                MinimumCharge = "minimum_charge",
+                PerUnitRate = "per_unit_rate",
+            };
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
             "grouped_with_min_max_thresholds"
@@ -15000,7 +15271,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        GroupedWithMinMaxThresholdsConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -15059,9 +15330,9 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new GroupedWithMinMaxThresholds
+        var model = new AddPricePriceGroupedWithMinMaxThresholds
         {
-            Cadence = GroupedWithMinMaxThresholdsCadence.OneTime,
+            Cadence = AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             GroupedWithMinMaxThresholdsConfig = new()
             {
                 GroupingKey = "x",
@@ -15105,7 +15376,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<GroupedWithMinMaxThresholds>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceGroupedWithMinMaxThresholds>(
             json,
             ModelBase.SerializerOptions
         );
@@ -15116,9 +15387,9 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new GroupedWithMinMaxThresholds
+        var model = new AddPricePriceGroupedWithMinMaxThresholds
         {
-            Cadence = GroupedWithMinMaxThresholdsCadence.OneTime,
+            Cadence = AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             GroupedWithMinMaxThresholdsConfig = new()
             {
                 GroupingKey = "x",
@@ -15162,21 +15433,22 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<GroupedWithMinMaxThresholds>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceGroupedWithMinMaxThresholds>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, GroupedWithMinMaxThresholdsCadence> expectedCadence =
-            GroupedWithMinMaxThresholdsCadence.OneTime;
-        GroupedWithMinMaxThresholdsConfig expectedGroupedWithMinMaxThresholdsConfig = new()
-        {
-            GroupingKey = "x",
-            MaximumCharge = "maximum_charge",
-            MinimumCharge = "minimum_charge",
-            PerUnitRate = "per_unit_rate",
-        };
+        ApiEnum<string, AddPricePriceGroupedWithMinMaxThresholdsCadence> expectedCadence =
+            AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime;
+        AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig expectedGroupedWithMinMaxThresholdsConfig =
+            new()
+            {
+                GroupingKey = "x",
+                MaximumCharge = "maximum_charge",
+                MinimumCharge = "minimum_charge",
+                PerUnitRate = "per_unit_rate",
+            };
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
             "grouped_with_min_max_thresholds"
@@ -15190,7 +15462,7 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        GroupedWithMinMaxThresholdsConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -15252,9 +15524,9 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new GroupedWithMinMaxThresholds
+        var model = new AddPricePriceGroupedWithMinMaxThresholds
         {
-            Cadence = GroupedWithMinMaxThresholdsCadence.OneTime,
+            Cadence = AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             GroupedWithMinMaxThresholdsConfig = new()
             {
                 GroupingKey = "x",
@@ -15303,9 +15575,9 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new GroupedWithMinMaxThresholds
+        var model = new AddPricePriceGroupedWithMinMaxThresholds
         {
-            Cadence = GroupedWithMinMaxThresholdsCadence.OneTime,
+            Cadence = AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             GroupedWithMinMaxThresholdsConfig = new()
             {
                 GroupingKey = "x",
@@ -15350,9 +15622,9 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new GroupedWithMinMaxThresholds
+        var model = new AddPricePriceGroupedWithMinMaxThresholds
         {
-            Cadence = GroupedWithMinMaxThresholdsCadence.OneTime,
+            Cadence = AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             GroupedWithMinMaxThresholdsConfig = new()
             {
                 GroupingKey = "x",
@@ -15370,9 +15642,9 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new GroupedWithMinMaxThresholds
+        var model = new AddPricePriceGroupedWithMinMaxThresholds
         {
-            Cadence = GroupedWithMinMaxThresholdsCadence.OneTime,
+            Cadence = AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             GroupedWithMinMaxThresholdsConfig = new()
             {
                 GroupingKey = "x",
@@ -15432,9 +15704,9 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new GroupedWithMinMaxThresholds
+        var model = new AddPricePriceGroupedWithMinMaxThresholds
         {
-            Cadence = GroupedWithMinMaxThresholdsCadence.OneTime,
+            Cadence = AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             GroupedWithMinMaxThresholdsConfig = new()
             {
                 GroupingKey = "x",
@@ -15467,9 +15739,9 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new GroupedWithMinMaxThresholds
+        var model = new AddPricePriceGroupedWithMinMaxThresholds
         {
-            Cadence = GroupedWithMinMaxThresholdsCadence.OneTime,
+            Cadence = AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
             GroupedWithMinMaxThresholdsConfig = new()
             {
                 GroupingKey = "x",
@@ -15512,55 +15784,56 @@ public class GroupedWithMinMaxThresholdsTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        GroupedWithMinMaxThresholds copied = new(model);
+        AddPricePriceGroupedWithMinMaxThresholds copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class GroupedWithMinMaxThresholdsCadenceTest : TestBase
+public class AddPricePriceGroupedWithMinMaxThresholdsCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(GroupedWithMinMaxThresholdsCadence.OneTime)]
-    [InlineData(GroupedWithMinMaxThresholdsCadence.Monthly)]
-    [InlineData(GroupedWithMinMaxThresholdsCadence.Quarterly)]
-    [InlineData(GroupedWithMinMaxThresholdsCadence.SemiAnnual)]
-    [InlineData(GroupedWithMinMaxThresholdsCadence.Annual)]
-    [InlineData(GroupedWithMinMaxThresholdsCadence.Custom)]
-    public void Validation_Works(GroupedWithMinMaxThresholdsCadence rawValue)
+    [InlineData(AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime)]
+    [InlineData(AddPricePriceGroupedWithMinMaxThresholdsCadence.Monthly)]
+    [InlineData(AddPricePriceGroupedWithMinMaxThresholdsCadence.Quarterly)]
+    [InlineData(AddPricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual)]
+    [InlineData(AddPricePriceGroupedWithMinMaxThresholdsCadence.Annual)]
+    [InlineData(AddPricePriceGroupedWithMinMaxThresholdsCadence.Custom)]
+    public void Validation_Works(AddPricePriceGroupedWithMinMaxThresholdsCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, GroupedWithMinMaxThresholdsCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceGroupedWithMinMaxThresholdsCadence> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, GroupedWithMinMaxThresholdsCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceGroupedWithMinMaxThresholdsCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(GroupedWithMinMaxThresholdsCadence.OneTime)]
-    [InlineData(GroupedWithMinMaxThresholdsCadence.Monthly)]
-    [InlineData(GroupedWithMinMaxThresholdsCadence.Quarterly)]
-    [InlineData(GroupedWithMinMaxThresholdsCadence.SemiAnnual)]
-    [InlineData(GroupedWithMinMaxThresholdsCadence.Annual)]
-    [InlineData(GroupedWithMinMaxThresholdsCadence.Custom)]
-    public void SerializationRoundtrip_Works(GroupedWithMinMaxThresholdsCadence rawValue)
+    [InlineData(AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime)]
+    [InlineData(AddPricePriceGroupedWithMinMaxThresholdsCadence.Monthly)]
+    [InlineData(AddPricePriceGroupedWithMinMaxThresholdsCadence.Quarterly)]
+    [InlineData(AddPricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual)]
+    [InlineData(AddPricePriceGroupedWithMinMaxThresholdsCadence.Annual)]
+    [InlineData(AddPricePriceGroupedWithMinMaxThresholdsCadence.Custom)]
+    public void SerializationRoundtrip_Works(
+        AddPricePriceGroupedWithMinMaxThresholdsCadence rawValue
+    )
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, GroupedWithMinMaxThresholdsCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceGroupedWithMinMaxThresholdsCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, GroupedWithMinMaxThresholdsCadence>
+            ApiEnum<string, AddPricePriceGroupedWithMinMaxThresholdsCadence>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
@@ -15569,25 +15842,25 @@ public class GroupedWithMinMaxThresholdsCadenceTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, GroupedWithMinMaxThresholdsCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceGroupedWithMinMaxThresholdsCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, GroupedWithMinMaxThresholdsCadence>
+            ApiEnum<string, AddPricePriceGroupedWithMinMaxThresholdsCadence>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class GroupedWithMinMaxThresholdsConfigTest : TestBase
+public class AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfigTest
+    : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new GroupedWithMinMaxThresholdsConfig
+        var model = new AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig
         {
             GroupingKey = "x",
             MaximumCharge = "maximum_charge",
@@ -15609,7 +15882,7 @@ public class GroupedWithMinMaxThresholdsConfigTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new GroupedWithMinMaxThresholdsConfig
+        var model = new AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig
         {
             GroupingKey = "x",
             MaximumCharge = "maximum_charge",
@@ -15618,10 +15891,11 @@ public class GroupedWithMinMaxThresholdsConfigTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<GroupedWithMinMaxThresholdsConfig>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -15629,7 +15903,7 @@ public class GroupedWithMinMaxThresholdsConfigTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new GroupedWithMinMaxThresholdsConfig
+        var model = new AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig
         {
             GroupingKey = "x",
             MaximumCharge = "maximum_charge",
@@ -15638,10 +15912,11 @@ public class GroupedWithMinMaxThresholdsConfigTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<GroupedWithMinMaxThresholdsConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedGroupingKey = "x";
@@ -15658,7 +15933,7 @@ public class GroupedWithMinMaxThresholdsConfigTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new GroupedWithMinMaxThresholdsConfig
+        var model = new AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig
         {
             GroupingKey = "x",
             MaximumCharge = "maximum_charge",
@@ -15672,7 +15947,7 @@ public class GroupedWithMinMaxThresholdsConfigTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new GroupedWithMinMaxThresholdsConfig
+        var model = new AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig
         {
             GroupingKey = "x",
             MaximumCharge = "maximum_charge",
@@ -15680,18 +15955,20 @@ public class GroupedWithMinMaxThresholdsConfigTest : TestBase
             PerUnitRate = "per_unit_rate",
         };
 
-        GroupedWithMinMaxThresholdsConfig copied = new(model);
+        AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig copied = new(
+            model
+        );
 
         Assert.Equal(model, copied);
     }
 }
 
-public class GroupedWithMinMaxThresholdsConversionRateConfigTest : TestBase
+public class AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        GroupedWithMinMaxThresholdsConversionRateConfig value =
+        AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig value =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -15703,7 +15980,7 @@ public class GroupedWithMinMaxThresholdsConversionRateConfigTest : TestBase
     [Fact]
     public void TieredValidationWorks()
     {
-        GroupedWithMinMaxThresholdsConversionRateConfig value =
+        AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -15724,7 +16001,7 @@ public class GroupedWithMinMaxThresholdsConversionRateConfigTest : TestBase
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        GroupedWithMinMaxThresholdsConversionRateConfig value =
+        AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig value =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -15732,7 +16009,7 @@ public class GroupedWithMinMaxThresholdsConversionRateConfigTest : TestBase
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
-            JsonSerializer.Deserialize<GroupedWithMinMaxThresholdsConversionRateConfig>(
+            JsonSerializer.Deserialize<AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig>(
                 element,
                 ModelBase.SerializerOptions
             );
@@ -15743,7 +16020,7 @@ public class GroupedWithMinMaxThresholdsConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        GroupedWithMinMaxThresholdsConversionRateConfig value =
+        AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -15760,7 +16037,7 @@ public class GroupedWithMinMaxThresholdsConversionRateConfigTest : TestBase
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
-            JsonSerializer.Deserialize<GroupedWithMinMaxThresholdsConversionRateConfig>(
+            JsonSerializer.Deserialize<AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig>(
                 element,
                 ModelBase.SerializerOptions
             );
@@ -15769,14 +16046,14 @@ public class GroupedWithMinMaxThresholdsConversionRateConfigTest : TestBase
     }
 }
 
-public class CumulativeGroupedAllocationTest : TestBase
+public class AddPricePriceCumulativeGroupedAllocationTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new CumulativeGroupedAllocation
+        var model = new AddPricePriceCumulativeGroupedAllocation
         {
-            Cadence = CumulativeGroupedAllocationCadence.OneTime,
+            Cadence = AddPricePriceCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -15819,15 +16096,16 @@ public class CumulativeGroupedAllocationTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        ApiEnum<string, CumulativeGroupedAllocationCadence> expectedCadence =
-            CumulativeGroupedAllocationCadence.OneTime;
-        CumulativeGroupedAllocationConfig expectedCumulativeGroupedAllocationConfig = new()
-        {
-            CumulativeAllocation = "cumulative_allocation",
-            GroupAllocation = "group_allocation",
-            GroupingKey = "x",
-            UnitAmount = "unit_amount",
-        };
+        ApiEnum<string, AddPricePriceCumulativeGroupedAllocationCadence> expectedCadence =
+            AddPricePriceCumulativeGroupedAllocationCadence.OneTime;
+        AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig expectedCumulativeGroupedAllocationConfig =
+            new()
+            {
+                CumulativeAllocation = "cumulative_allocation",
+                GroupAllocation = "group_allocation",
+                GroupingKey = "x",
+                UnitAmount = "unit_amount",
+            };
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
             "cumulative_grouped_allocation"
@@ -15841,7 +16119,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        CumulativeGroupedAllocationConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceCumulativeGroupedAllocationConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -15900,9 +16178,9 @@ public class CumulativeGroupedAllocationTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new CumulativeGroupedAllocation
+        var model = new AddPricePriceCumulativeGroupedAllocation
         {
-            Cadence = CumulativeGroupedAllocationCadence.OneTime,
+            Cadence = AddPricePriceCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -15946,7 +16224,7 @@ public class CumulativeGroupedAllocationTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CumulativeGroupedAllocation>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceCumulativeGroupedAllocation>(
             json,
             ModelBase.SerializerOptions
         );
@@ -15957,9 +16235,9 @@ public class CumulativeGroupedAllocationTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new CumulativeGroupedAllocation
+        var model = new AddPricePriceCumulativeGroupedAllocation
         {
-            Cadence = CumulativeGroupedAllocationCadence.OneTime,
+            Cadence = AddPricePriceCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -16003,21 +16281,22 @@ public class CumulativeGroupedAllocationTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CumulativeGroupedAllocation>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceCumulativeGroupedAllocation>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, CumulativeGroupedAllocationCadence> expectedCadence =
-            CumulativeGroupedAllocationCadence.OneTime;
-        CumulativeGroupedAllocationConfig expectedCumulativeGroupedAllocationConfig = new()
-        {
-            CumulativeAllocation = "cumulative_allocation",
-            GroupAllocation = "group_allocation",
-            GroupingKey = "x",
-            UnitAmount = "unit_amount",
-        };
+        ApiEnum<string, AddPricePriceCumulativeGroupedAllocationCadence> expectedCadence =
+            AddPricePriceCumulativeGroupedAllocationCadence.OneTime;
+        AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig expectedCumulativeGroupedAllocationConfig =
+            new()
+            {
+                CumulativeAllocation = "cumulative_allocation",
+                GroupAllocation = "group_allocation",
+                GroupingKey = "x",
+                UnitAmount = "unit_amount",
+            };
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement(
             "cumulative_grouped_allocation"
@@ -16031,7 +16310,7 @@ public class CumulativeGroupedAllocationTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        CumulativeGroupedAllocationConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceCumulativeGroupedAllocationConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -16093,9 +16372,9 @@ public class CumulativeGroupedAllocationTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new CumulativeGroupedAllocation
+        var model = new AddPricePriceCumulativeGroupedAllocation
         {
-            Cadence = CumulativeGroupedAllocationCadence.OneTime,
+            Cadence = AddPricePriceCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -16144,9 +16423,9 @@ public class CumulativeGroupedAllocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new CumulativeGroupedAllocation
+        var model = new AddPricePriceCumulativeGroupedAllocation
         {
-            Cadence = CumulativeGroupedAllocationCadence.OneTime,
+            Cadence = AddPricePriceCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -16191,9 +16470,9 @@ public class CumulativeGroupedAllocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new CumulativeGroupedAllocation
+        var model = new AddPricePriceCumulativeGroupedAllocation
         {
-            Cadence = CumulativeGroupedAllocationCadence.OneTime,
+            Cadence = AddPricePriceCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -16211,9 +16490,9 @@ public class CumulativeGroupedAllocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new CumulativeGroupedAllocation
+        var model = new AddPricePriceCumulativeGroupedAllocation
         {
-            Cadence = CumulativeGroupedAllocationCadence.OneTime,
+            Cadence = AddPricePriceCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -16273,9 +16552,9 @@ public class CumulativeGroupedAllocationTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new CumulativeGroupedAllocation
+        var model = new AddPricePriceCumulativeGroupedAllocation
         {
-            Cadence = CumulativeGroupedAllocationCadence.OneTime,
+            Cadence = AddPricePriceCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -16308,9 +16587,9 @@ public class CumulativeGroupedAllocationTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new CumulativeGroupedAllocation
+        var model = new AddPricePriceCumulativeGroupedAllocation
         {
-            Cadence = CumulativeGroupedAllocationCadence.OneTime,
+            Cadence = AddPricePriceCumulativeGroupedAllocationCadence.OneTime,
             CumulativeGroupedAllocationConfig = new()
             {
                 CumulativeAllocation = "cumulative_allocation",
@@ -16353,55 +16632,56 @@ public class CumulativeGroupedAllocationTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        CumulativeGroupedAllocation copied = new(model);
+        AddPricePriceCumulativeGroupedAllocation copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class CumulativeGroupedAllocationCadenceTest : TestBase
+public class AddPricePriceCumulativeGroupedAllocationCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(CumulativeGroupedAllocationCadence.OneTime)]
-    [InlineData(CumulativeGroupedAllocationCadence.Monthly)]
-    [InlineData(CumulativeGroupedAllocationCadence.Quarterly)]
-    [InlineData(CumulativeGroupedAllocationCadence.SemiAnnual)]
-    [InlineData(CumulativeGroupedAllocationCadence.Annual)]
-    [InlineData(CumulativeGroupedAllocationCadence.Custom)]
-    public void Validation_Works(CumulativeGroupedAllocationCadence rawValue)
+    [InlineData(AddPricePriceCumulativeGroupedAllocationCadence.OneTime)]
+    [InlineData(AddPricePriceCumulativeGroupedAllocationCadence.Monthly)]
+    [InlineData(AddPricePriceCumulativeGroupedAllocationCadence.Quarterly)]
+    [InlineData(AddPricePriceCumulativeGroupedAllocationCadence.SemiAnnual)]
+    [InlineData(AddPricePriceCumulativeGroupedAllocationCadence.Annual)]
+    [InlineData(AddPricePriceCumulativeGroupedAllocationCadence.Custom)]
+    public void Validation_Works(AddPricePriceCumulativeGroupedAllocationCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, CumulativeGroupedAllocationCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceCumulativeGroupedAllocationCadence> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, CumulativeGroupedAllocationCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceCumulativeGroupedAllocationCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(CumulativeGroupedAllocationCadence.OneTime)]
-    [InlineData(CumulativeGroupedAllocationCadence.Monthly)]
-    [InlineData(CumulativeGroupedAllocationCadence.Quarterly)]
-    [InlineData(CumulativeGroupedAllocationCadence.SemiAnnual)]
-    [InlineData(CumulativeGroupedAllocationCadence.Annual)]
-    [InlineData(CumulativeGroupedAllocationCadence.Custom)]
-    public void SerializationRoundtrip_Works(CumulativeGroupedAllocationCadence rawValue)
+    [InlineData(AddPricePriceCumulativeGroupedAllocationCadence.OneTime)]
+    [InlineData(AddPricePriceCumulativeGroupedAllocationCadence.Monthly)]
+    [InlineData(AddPricePriceCumulativeGroupedAllocationCadence.Quarterly)]
+    [InlineData(AddPricePriceCumulativeGroupedAllocationCadence.SemiAnnual)]
+    [InlineData(AddPricePriceCumulativeGroupedAllocationCadence.Annual)]
+    [InlineData(AddPricePriceCumulativeGroupedAllocationCadence.Custom)]
+    public void SerializationRoundtrip_Works(
+        AddPricePriceCumulativeGroupedAllocationCadence rawValue
+    )
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, CumulativeGroupedAllocationCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceCumulativeGroupedAllocationCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, CumulativeGroupedAllocationCadence>
+            ApiEnum<string, AddPricePriceCumulativeGroupedAllocationCadence>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
@@ -16410,25 +16690,25 @@ public class CumulativeGroupedAllocationCadenceTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, CumulativeGroupedAllocationCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceCumulativeGroupedAllocationCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, CumulativeGroupedAllocationCadence>
+            ApiEnum<string, AddPricePriceCumulativeGroupedAllocationCadence>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class CumulativeGroupedAllocationConfigTest : TestBase
+public class AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfigTest
+    : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new CumulativeGroupedAllocationConfig
+        var model = new AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig
         {
             CumulativeAllocation = "cumulative_allocation",
             GroupAllocation = "group_allocation",
@@ -16450,7 +16730,7 @@ public class CumulativeGroupedAllocationConfigTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new CumulativeGroupedAllocationConfig
+        var model = new AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig
         {
             CumulativeAllocation = "cumulative_allocation",
             GroupAllocation = "group_allocation",
@@ -16459,10 +16739,11 @@ public class CumulativeGroupedAllocationConfigTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CumulativeGroupedAllocationConfig>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -16470,7 +16751,7 @@ public class CumulativeGroupedAllocationConfigTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new CumulativeGroupedAllocationConfig
+        var model = new AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig
         {
             CumulativeAllocation = "cumulative_allocation",
             GroupAllocation = "group_allocation",
@@ -16479,10 +16760,11 @@ public class CumulativeGroupedAllocationConfigTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<CumulativeGroupedAllocationConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedCumulativeAllocation = "cumulative_allocation";
@@ -16499,7 +16781,7 @@ public class CumulativeGroupedAllocationConfigTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new CumulativeGroupedAllocationConfig
+        var model = new AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig
         {
             CumulativeAllocation = "cumulative_allocation",
             GroupAllocation = "group_allocation",
@@ -16513,7 +16795,7 @@ public class CumulativeGroupedAllocationConfigTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new CumulativeGroupedAllocationConfig
+        var model = new AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig
         {
             CumulativeAllocation = "cumulative_allocation",
             GroupAllocation = "group_allocation",
@@ -16521,18 +16803,20 @@ public class CumulativeGroupedAllocationConfigTest : TestBase
             UnitAmount = "unit_amount",
         };
 
-        CumulativeGroupedAllocationConfig copied = new(model);
+        AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig copied = new(
+            model
+        );
 
         Assert.Equal(model, copied);
     }
 }
 
-public class CumulativeGroupedAllocationConversionRateConfigTest : TestBase
+public class AddPricePriceCumulativeGroupedAllocationConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        CumulativeGroupedAllocationConversionRateConfig value =
+        AddPricePriceCumulativeGroupedAllocationConversionRateConfig value =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -16544,7 +16828,7 @@ public class CumulativeGroupedAllocationConversionRateConfigTest : TestBase
     [Fact]
     public void TieredValidationWorks()
     {
-        CumulativeGroupedAllocationConversionRateConfig value =
+        AddPricePriceCumulativeGroupedAllocationConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -16565,7 +16849,7 @@ public class CumulativeGroupedAllocationConversionRateConfigTest : TestBase
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        CumulativeGroupedAllocationConversionRateConfig value =
+        AddPricePriceCumulativeGroupedAllocationConversionRateConfig value =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -16573,7 +16857,7 @@ public class CumulativeGroupedAllocationConversionRateConfigTest : TestBase
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
-            JsonSerializer.Deserialize<CumulativeGroupedAllocationConversionRateConfig>(
+            JsonSerializer.Deserialize<AddPricePriceCumulativeGroupedAllocationConversionRateConfig>(
                 element,
                 ModelBase.SerializerOptions
             );
@@ -16584,7 +16868,7 @@ public class CumulativeGroupedAllocationConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        CumulativeGroupedAllocationConversionRateConfig value =
+        AddPricePriceCumulativeGroupedAllocationConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -16601,7 +16885,7 @@ public class CumulativeGroupedAllocationConversionRateConfigTest : TestBase
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
-            JsonSerializer.Deserialize<CumulativeGroupedAllocationConversionRateConfig>(
+            JsonSerializer.Deserialize<AddPricePriceCumulativeGroupedAllocationConversionRateConfig>(
                 element,
                 ModelBase.SerializerOptions
             );
@@ -16610,14 +16894,14 @@ public class CumulativeGroupedAllocationConversionRateConfigTest : TestBase
     }
 }
 
-public class DailyCreditAllowanceTest : TestBase
+public class AddPricePriceDailyCreditAllowanceTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new DailyCreditAllowance
+        var model = new AddPricePriceDailyCreditAllowance
         {
-            Cadence = DailyCreditAllowanceCadence.OneTime,
+            Cadence = AddPricePriceDailyCreditAllowanceCadence.OneTime,
             DailyCreditAllowanceConfig = new()
             {
                 DailyAllowance = "daily_allowance",
@@ -16661,16 +16945,17 @@ public class DailyCreditAllowanceTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        ApiEnum<string, DailyCreditAllowanceCadence> expectedCadence =
-            DailyCreditAllowanceCadence.OneTime;
-        DailyCreditAllowanceConfig expectedDailyCreditAllowanceConfig = new()
-        {
-            DailyAllowance = "daily_allowance",
-            DefaultUnitAmount = "default_unit_amount",
-            Dimensions = ["string"],
-            EventDayProperty = "x",
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
-        };
+        ApiEnum<string, AddPricePriceDailyCreditAllowanceCadence> expectedCadence =
+            AddPricePriceDailyCreditAllowanceCadence.OneTime;
+        AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig expectedDailyCreditAllowanceConfig =
+            new()
+            {
+                DailyAllowance = "daily_allowance",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["string"],
+                EventDayProperty = "x",
+                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            };
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("daily_credit_allowance");
         string expectedName = "Annual fee";
@@ -16682,7 +16967,7 @@ public class DailyCreditAllowanceTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        DailyCreditAllowanceConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceDailyCreditAllowanceConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -16738,9 +17023,9 @@ public class DailyCreditAllowanceTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new DailyCreditAllowance
+        var model = new AddPricePriceDailyCreditAllowance
         {
-            Cadence = DailyCreditAllowanceCadence.OneTime,
+            Cadence = AddPricePriceDailyCreditAllowanceCadence.OneTime,
             DailyCreditAllowanceConfig = new()
             {
                 DailyAllowance = "daily_allowance",
@@ -16785,7 +17070,7 @@ public class DailyCreditAllowanceTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<DailyCreditAllowance>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceDailyCreditAllowance>(
             json,
             ModelBase.SerializerOptions
         );
@@ -16796,9 +17081,9 @@ public class DailyCreditAllowanceTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new DailyCreditAllowance
+        var model = new AddPricePriceDailyCreditAllowance
         {
-            Cadence = DailyCreditAllowanceCadence.OneTime,
+            Cadence = AddPricePriceDailyCreditAllowanceCadence.OneTime,
             DailyCreditAllowanceConfig = new()
             {
                 DailyAllowance = "daily_allowance",
@@ -16843,22 +17128,23 @@ public class DailyCreditAllowanceTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<DailyCreditAllowance>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceDailyCreditAllowance>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, DailyCreditAllowanceCadence> expectedCadence =
-            DailyCreditAllowanceCadence.OneTime;
-        DailyCreditAllowanceConfig expectedDailyCreditAllowanceConfig = new()
-        {
-            DailyAllowance = "daily_allowance",
-            DefaultUnitAmount = "default_unit_amount",
-            Dimensions = ["string"],
-            EventDayProperty = "x",
-            MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
-        };
+        ApiEnum<string, AddPricePriceDailyCreditAllowanceCadence> expectedCadence =
+            AddPricePriceDailyCreditAllowanceCadence.OneTime;
+        AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig expectedDailyCreditAllowanceConfig =
+            new()
+            {
+                DailyAllowance = "daily_allowance",
+                DefaultUnitAmount = "default_unit_amount",
+                Dimensions = ["string"],
+                EventDayProperty = "x",
+                MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
+            };
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("daily_credit_allowance");
         string expectedName = "Annual fee";
@@ -16870,7 +17156,7 @@ public class DailyCreditAllowanceTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        DailyCreditAllowanceConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceDailyCreditAllowanceConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -16929,9 +17215,9 @@ public class DailyCreditAllowanceTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new DailyCreditAllowance
+        var model = new AddPricePriceDailyCreditAllowance
         {
-            Cadence = DailyCreditAllowanceCadence.OneTime,
+            Cadence = AddPricePriceDailyCreditAllowanceCadence.OneTime,
             DailyCreditAllowanceConfig = new()
             {
                 DailyAllowance = "daily_allowance",
@@ -16981,9 +17267,9 @@ public class DailyCreditAllowanceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new DailyCreditAllowance
+        var model = new AddPricePriceDailyCreditAllowance
         {
-            Cadence = DailyCreditAllowanceCadence.OneTime,
+            Cadence = AddPricePriceDailyCreditAllowanceCadence.OneTime,
             DailyCreditAllowanceConfig = new()
             {
                 DailyAllowance = "daily_allowance",
@@ -17029,9 +17315,9 @@ public class DailyCreditAllowanceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new DailyCreditAllowance
+        var model = new AddPricePriceDailyCreditAllowance
         {
-            Cadence = DailyCreditAllowanceCadence.OneTime,
+            Cadence = AddPricePriceDailyCreditAllowanceCadence.OneTime,
             DailyCreditAllowanceConfig = new()
             {
                 DailyAllowance = "daily_allowance",
@@ -17050,9 +17336,9 @@ public class DailyCreditAllowanceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new DailyCreditAllowance
+        var model = new AddPricePriceDailyCreditAllowance
         {
-            Cadence = DailyCreditAllowanceCadence.OneTime,
+            Cadence = AddPricePriceDailyCreditAllowanceCadence.OneTime,
             DailyCreditAllowanceConfig = new()
             {
                 DailyAllowance = "daily_allowance",
@@ -17113,9 +17399,9 @@ public class DailyCreditAllowanceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new DailyCreditAllowance
+        var model = new AddPricePriceDailyCreditAllowance
         {
-            Cadence = DailyCreditAllowanceCadence.OneTime,
+            Cadence = AddPricePriceDailyCreditAllowanceCadence.OneTime,
             DailyCreditAllowanceConfig = new()
             {
                 DailyAllowance = "daily_allowance",
@@ -17149,9 +17435,9 @@ public class DailyCreditAllowanceTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new DailyCreditAllowance
+        var model = new AddPricePriceDailyCreditAllowance
         {
-            Cadence = DailyCreditAllowanceCadence.OneTime,
+            Cadence = AddPricePriceDailyCreditAllowanceCadence.OneTime,
             DailyCreditAllowanceConfig = new()
             {
                 DailyAllowance = "daily_allowance",
@@ -17195,57 +17481,55 @@ public class DailyCreditAllowanceTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        DailyCreditAllowance copied = new(model);
+        AddPricePriceDailyCreditAllowance copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class DailyCreditAllowanceCadenceTest : TestBase
+public class AddPricePriceDailyCreditAllowanceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(DailyCreditAllowanceCadence.OneTime)]
-    [InlineData(DailyCreditAllowanceCadence.Monthly)]
-    [InlineData(DailyCreditAllowanceCadence.Quarterly)]
-    [InlineData(DailyCreditAllowanceCadence.SemiAnnual)]
-    [InlineData(DailyCreditAllowanceCadence.Annual)]
-    [InlineData(DailyCreditAllowanceCadence.Custom)]
-    public void Validation_Works(DailyCreditAllowanceCadence rawValue)
+    [InlineData(AddPricePriceDailyCreditAllowanceCadence.OneTime)]
+    [InlineData(AddPricePriceDailyCreditAllowanceCadence.Monthly)]
+    [InlineData(AddPricePriceDailyCreditAllowanceCadence.Quarterly)]
+    [InlineData(AddPricePriceDailyCreditAllowanceCadence.SemiAnnual)]
+    [InlineData(AddPricePriceDailyCreditAllowanceCadence.Annual)]
+    [InlineData(AddPricePriceDailyCreditAllowanceCadence.Custom)]
+    public void Validation_Works(AddPricePriceDailyCreditAllowanceCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, DailyCreditAllowanceCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceDailyCreditAllowanceCadence> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, DailyCreditAllowanceCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceDailyCreditAllowanceCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(DailyCreditAllowanceCadence.OneTime)]
-    [InlineData(DailyCreditAllowanceCadence.Monthly)]
-    [InlineData(DailyCreditAllowanceCadence.Quarterly)]
-    [InlineData(DailyCreditAllowanceCadence.SemiAnnual)]
-    [InlineData(DailyCreditAllowanceCadence.Annual)]
-    [InlineData(DailyCreditAllowanceCadence.Custom)]
-    public void SerializationRoundtrip_Works(DailyCreditAllowanceCadence rawValue)
+    [InlineData(AddPricePriceDailyCreditAllowanceCadence.OneTime)]
+    [InlineData(AddPricePriceDailyCreditAllowanceCadence.Monthly)]
+    [InlineData(AddPricePriceDailyCreditAllowanceCadence.Quarterly)]
+    [InlineData(AddPricePriceDailyCreditAllowanceCadence.SemiAnnual)]
+    [InlineData(AddPricePriceDailyCreditAllowanceCadence.Annual)]
+    [InlineData(AddPricePriceDailyCreditAllowanceCadence.Custom)]
+    public void SerializationRoundtrip_Works(AddPricePriceDailyCreditAllowanceCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, DailyCreditAllowanceCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceDailyCreditAllowanceCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, DailyCreditAllowanceCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceDailyCreditAllowanceCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -17253,26 +17537,24 @@ public class DailyCreditAllowanceCadenceTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, DailyCreditAllowanceCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceDailyCreditAllowanceCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, DailyCreditAllowanceCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceDailyCreditAllowanceCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class DailyCreditAllowanceConfigTest : TestBase
+public class AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new DailyCreditAllowanceConfig
+        var model = new AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig
         {
             DailyAllowance = "daily_allowance",
             DefaultUnitAmount = "default_unit_amount",
@@ -17285,7 +17567,7 @@ public class DailyCreditAllowanceConfigTest : TestBase
         string expectedDefaultUnitAmount = "default_unit_amount";
         List<string?> expectedDimensions = ["string"];
         string expectedEventDayProperty = "x";
-        List<DailyCreditAllowanceConfigMatrixValue> expectedMatrixValues =
+        List<AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue> expectedMatrixValues =
         [
             new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
         ];
@@ -17308,7 +17590,7 @@ public class DailyCreditAllowanceConfigTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new DailyCreditAllowanceConfig
+        var model = new AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig
         {
             DailyAllowance = "daily_allowance",
             DefaultUnitAmount = "default_unit_amount",
@@ -17318,10 +17600,11 @@ public class DailyCreditAllowanceConfigTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<DailyCreditAllowanceConfig>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -17329,7 +17612,7 @@ public class DailyCreditAllowanceConfigTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new DailyCreditAllowanceConfig
+        var model = new AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig
         {
             DailyAllowance = "daily_allowance",
             DefaultUnitAmount = "default_unit_amount",
@@ -17339,17 +17622,18 @@ public class DailyCreditAllowanceConfigTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<DailyCreditAllowanceConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedDailyAllowance = "daily_allowance";
         string expectedDefaultUnitAmount = "default_unit_amount";
         List<string?> expectedDimensions = ["string"];
         string expectedEventDayProperty = "x";
-        List<DailyCreditAllowanceConfigMatrixValue> expectedMatrixValues =
+        List<AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue> expectedMatrixValues =
         [
             new() { DimensionValues = ["string"], UnitAmount = "unit_amount" },
         ];
@@ -17372,7 +17656,7 @@ public class DailyCreditAllowanceConfigTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new DailyCreditAllowanceConfig
+        var model = new AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig
         {
             DailyAllowance = "daily_allowance",
             DefaultUnitAmount = "default_unit_amount",
@@ -17387,7 +17671,7 @@ public class DailyCreditAllowanceConfigTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new DailyCreditAllowanceConfig
+        var model = new AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig
         {
             DailyAllowance = "daily_allowance",
             DefaultUnitAmount = "default_unit_amount",
@@ -17396,18 +17680,18 @@ public class DailyCreditAllowanceConfigTest : TestBase
             MatrixValues = [new() { DimensionValues = ["string"], UnitAmount = "unit_amount" }],
         };
 
-        DailyCreditAllowanceConfig copied = new(model);
+        AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class DailyCreditAllowanceConfigMatrixValueTest : TestBase
+public class AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValueTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new DailyCreditAllowanceConfigMatrixValue
+        var model = new AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue
         {
             DimensionValues = ["string"],
             UnitAmount = "unit_amount",
@@ -17427,17 +17711,18 @@ public class DailyCreditAllowanceConfigMatrixValueTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new DailyCreditAllowanceConfigMatrixValue
+        var model = new AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue
         {
             DimensionValues = ["string"],
             UnitAmount = "unit_amount",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<DailyCreditAllowanceConfigMatrixValue>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -17445,17 +17730,18 @@ public class DailyCreditAllowanceConfigMatrixValueTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new DailyCreditAllowanceConfigMatrixValue
+        var model = new AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue
         {
             DimensionValues = ["string"],
             UnitAmount = "unit_amount",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<DailyCreditAllowanceConfigMatrixValue>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         List<string?> expectedDimensionValues = ["string"];
@@ -17472,7 +17758,7 @@ public class DailyCreditAllowanceConfigMatrixValueTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new DailyCreditAllowanceConfigMatrixValue
+        var model = new AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue
         {
             DimensionValues = ["string"],
             UnitAmount = "unit_amount",
@@ -17484,24 +17770,24 @@ public class DailyCreditAllowanceConfigMatrixValueTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new DailyCreditAllowanceConfigMatrixValue
+        var model = new AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue
         {
             DimensionValues = ["string"],
             UnitAmount = "unit_amount",
         };
 
-        DailyCreditAllowanceConfigMatrixValue copied = new(model);
+        AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class DailyCreditAllowanceConversionRateConfigTest : TestBase
+public class AddPricePriceDailyCreditAllowanceConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        DailyCreditAllowanceConversionRateConfig value =
+        AddPricePriceDailyCreditAllowanceConversionRateConfig value =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -17513,7 +17799,7 @@ public class DailyCreditAllowanceConversionRateConfigTest : TestBase
     [Fact]
     public void TieredValidationWorks()
     {
-        DailyCreditAllowanceConversionRateConfig value =
+        AddPricePriceDailyCreditAllowanceConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -17534,17 +17820,18 @@ public class DailyCreditAllowanceConversionRateConfigTest : TestBase
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        DailyCreditAllowanceConversionRateConfig value =
+        AddPricePriceDailyCreditAllowanceConversionRateConfig value =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
                 UnitConfig = new("unit_amount"),
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<DailyCreditAllowanceConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceDailyCreditAllowanceConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -17552,7 +17839,7 @@ public class DailyCreditAllowanceConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        DailyCreditAllowanceConversionRateConfig value =
+        AddPricePriceDailyCreditAllowanceConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -17568,23 +17855,24 @@ public class DailyCreditAllowanceConversionRateConfigTest : TestBase
                 ),
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<DailyCreditAllowanceConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceDailyCreditAllowanceConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class MeteredAllowanceTest : TestBase
+public class AddPricePriceMeteredAllowanceTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new MeteredAllowance
+        var model = new AddPricePriceMeteredAllowance
         {
-            Cadence = MeteredAllowanceCadence.OneTime,
+            Cadence = AddPricePriceMeteredAllowanceCadence.OneTime,
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
             {
@@ -17629,9 +17917,10 @@ public class MeteredAllowanceTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        ApiEnum<string, MeteredAllowanceCadence> expectedCadence = MeteredAllowanceCadence.OneTime;
+        ApiEnum<string, AddPricePriceMeteredAllowanceCadence> expectedCadence =
+            AddPricePriceMeteredAllowanceCadence.OneTime;
         string expectedItemID = "item_id";
-        MeteredAllowanceConfig expectedMeteredAllowanceConfig = new()
+        AddPricePriceMeteredAllowanceMeteredAllowanceConfig expectedMeteredAllowanceConfig = new()
         {
             AllowanceGroupingValue = "x",
             ConsumptionGroupingValue = "x",
@@ -17650,7 +17939,7 @@ public class MeteredAllowanceTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        MeteredAllowanceConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceMeteredAllowanceConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -17706,9 +17995,9 @@ public class MeteredAllowanceTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new MeteredAllowance
+        var model = new AddPricePriceMeteredAllowance
         {
-            Cadence = MeteredAllowanceCadence.OneTime,
+            Cadence = AddPricePriceMeteredAllowanceCadence.OneTime,
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
             {
@@ -17754,7 +18043,7 @@ public class MeteredAllowanceTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MeteredAllowance>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceMeteredAllowance>(
             json,
             ModelBase.SerializerOptions
         );
@@ -17765,9 +18054,9 @@ public class MeteredAllowanceTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new MeteredAllowance
+        var model = new AddPricePriceMeteredAllowance
         {
-            Cadence = MeteredAllowanceCadence.OneTime,
+            Cadence = AddPricePriceMeteredAllowanceCadence.OneTime,
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
             {
@@ -17813,15 +18102,16 @@ public class MeteredAllowanceTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MeteredAllowance>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceMeteredAllowance>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, MeteredAllowanceCadence> expectedCadence = MeteredAllowanceCadence.OneTime;
+        ApiEnum<string, AddPricePriceMeteredAllowanceCadence> expectedCadence =
+            AddPricePriceMeteredAllowanceCadence.OneTime;
         string expectedItemID = "item_id";
-        MeteredAllowanceConfig expectedMeteredAllowanceConfig = new()
+        AddPricePriceMeteredAllowanceMeteredAllowanceConfig expectedMeteredAllowanceConfig = new()
         {
             AllowanceGroupingValue = "x",
             ConsumptionGroupingValue = "x",
@@ -17840,7 +18130,7 @@ public class MeteredAllowanceTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        MeteredAllowanceConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceMeteredAllowanceConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -17899,9 +18189,9 @@ public class MeteredAllowanceTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new MeteredAllowance
+        var model = new AddPricePriceMeteredAllowance
         {
-            Cadence = MeteredAllowanceCadence.OneTime,
+            Cadence = AddPricePriceMeteredAllowanceCadence.OneTime,
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
             {
@@ -17952,9 +18242,9 @@ public class MeteredAllowanceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MeteredAllowance
+        var model = new AddPricePriceMeteredAllowance
         {
-            Cadence = MeteredAllowanceCadence.OneTime,
+            Cadence = AddPricePriceMeteredAllowanceCadence.OneTime,
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
             {
@@ -18001,9 +18291,9 @@ public class MeteredAllowanceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MeteredAllowance
+        var model = new AddPricePriceMeteredAllowance
         {
-            Cadence = MeteredAllowanceCadence.OneTime,
+            Cadence = AddPricePriceMeteredAllowanceCadence.OneTime,
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
             {
@@ -18023,9 +18313,9 @@ public class MeteredAllowanceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new MeteredAllowance
+        var model = new AddPricePriceMeteredAllowance
         {
-            Cadence = MeteredAllowanceCadence.OneTime,
+            Cadence = AddPricePriceMeteredAllowanceCadence.OneTime,
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
             {
@@ -18087,9 +18377,9 @@ public class MeteredAllowanceTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new MeteredAllowance
+        var model = new AddPricePriceMeteredAllowance
         {
-            Cadence = MeteredAllowanceCadence.OneTime,
+            Cadence = AddPricePriceMeteredAllowanceCadence.OneTime,
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
             {
@@ -18124,9 +18414,9 @@ public class MeteredAllowanceTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new MeteredAllowance
+        var model = new AddPricePriceMeteredAllowance
         {
-            Cadence = MeteredAllowanceCadence.OneTime,
+            Cadence = AddPricePriceMeteredAllowanceCadence.OneTime,
             ItemID = "item_id",
             MeteredAllowanceConfig = new()
             {
@@ -18171,57 +18461,55 @@ public class MeteredAllowanceTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        MeteredAllowance copied = new(model);
+        AddPricePriceMeteredAllowance copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class MeteredAllowanceCadenceTest : TestBase
+public class AddPricePriceMeteredAllowanceCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(MeteredAllowanceCadence.OneTime)]
-    [InlineData(MeteredAllowanceCadence.Monthly)]
-    [InlineData(MeteredAllowanceCadence.Quarterly)]
-    [InlineData(MeteredAllowanceCadence.SemiAnnual)]
-    [InlineData(MeteredAllowanceCadence.Annual)]
-    [InlineData(MeteredAllowanceCadence.Custom)]
-    public void Validation_Works(MeteredAllowanceCadence rawValue)
+    [InlineData(AddPricePriceMeteredAllowanceCadence.OneTime)]
+    [InlineData(AddPricePriceMeteredAllowanceCadence.Monthly)]
+    [InlineData(AddPricePriceMeteredAllowanceCadence.Quarterly)]
+    [InlineData(AddPricePriceMeteredAllowanceCadence.SemiAnnual)]
+    [InlineData(AddPricePriceMeteredAllowanceCadence.Annual)]
+    [InlineData(AddPricePriceMeteredAllowanceCadence.Custom)]
+    public void Validation_Works(AddPricePriceMeteredAllowanceCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MeteredAllowanceCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceMeteredAllowanceCadence> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MeteredAllowanceCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceMeteredAllowanceCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(MeteredAllowanceCadence.OneTime)]
-    [InlineData(MeteredAllowanceCadence.Monthly)]
-    [InlineData(MeteredAllowanceCadence.Quarterly)]
-    [InlineData(MeteredAllowanceCadence.SemiAnnual)]
-    [InlineData(MeteredAllowanceCadence.Annual)]
-    [InlineData(MeteredAllowanceCadence.Custom)]
-    public void SerializationRoundtrip_Works(MeteredAllowanceCadence rawValue)
+    [InlineData(AddPricePriceMeteredAllowanceCadence.OneTime)]
+    [InlineData(AddPricePriceMeteredAllowanceCadence.Monthly)]
+    [InlineData(AddPricePriceMeteredAllowanceCadence.Quarterly)]
+    [InlineData(AddPricePriceMeteredAllowanceCadence.SemiAnnual)]
+    [InlineData(AddPricePriceMeteredAllowanceCadence.Annual)]
+    [InlineData(AddPricePriceMeteredAllowanceCadence.Custom)]
+    public void SerializationRoundtrip_Works(AddPricePriceMeteredAllowanceCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, MeteredAllowanceCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceMeteredAllowanceCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MeteredAllowanceCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceMeteredAllowanceCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -18229,26 +18517,24 @@ public class MeteredAllowanceCadenceTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, MeteredAllowanceCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceMeteredAllowanceCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, MeteredAllowanceCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceMeteredAllowanceCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class MeteredAllowanceConfigTest : TestBase
+public class AddPricePriceMeteredAllowanceMeteredAllowanceConfigTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new MeteredAllowanceConfig
+        var model = new AddPricePriceMeteredAllowanceMeteredAllowanceConfig
         {
             AllowanceGroupingValue = "x",
             ConsumptionGroupingValue = "x",
@@ -18276,7 +18562,7 @@ public class MeteredAllowanceConfigTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new MeteredAllowanceConfig
+        var model = new AddPricePriceMeteredAllowanceMeteredAllowanceConfig
         {
             AllowanceGroupingValue = "x",
             ConsumptionGroupingValue = "x",
@@ -18287,10 +18573,11 @@ public class MeteredAllowanceConfigTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MeteredAllowanceConfig>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceMeteredAllowanceMeteredAllowanceConfig>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -18298,7 +18585,7 @@ public class MeteredAllowanceConfigTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new MeteredAllowanceConfig
+        var model = new AddPricePriceMeteredAllowanceMeteredAllowanceConfig
         {
             AllowanceGroupingValue = "x",
             ConsumptionGroupingValue = "x",
@@ -18309,10 +18596,11 @@ public class MeteredAllowanceConfigTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MeteredAllowanceConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceMeteredAllowanceMeteredAllowanceConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedAllowanceGroupingValue = "x";
@@ -18333,7 +18621,7 @@ public class MeteredAllowanceConfigTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new MeteredAllowanceConfig
+        var model = new AddPricePriceMeteredAllowanceMeteredAllowanceConfig
         {
             AllowanceGroupingValue = "x",
             ConsumptionGroupingValue = "x",
@@ -18349,7 +18637,7 @@ public class MeteredAllowanceConfigTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new MeteredAllowanceConfig
+        var model = new AddPricePriceMeteredAllowanceMeteredAllowanceConfig
         {
             AllowanceGroupingValue = "x",
             ConsumptionGroupingValue = "x",
@@ -18366,7 +18654,7 @@ public class MeteredAllowanceConfigTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new MeteredAllowanceConfig
+        var model = new AddPricePriceMeteredAllowanceMeteredAllowanceConfig
         {
             AllowanceGroupingValue = "x",
             ConsumptionGroupingValue = "x",
@@ -18380,7 +18668,7 @@ public class MeteredAllowanceConfigTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new MeteredAllowanceConfig
+        var model = new AddPricePriceMeteredAllowanceMeteredAllowanceConfig
         {
             AllowanceGroupingValue = "x",
             ConsumptionGroupingValue = "x",
@@ -18401,7 +18689,7 @@ public class MeteredAllowanceConfigTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new MeteredAllowanceConfig
+        var model = new AddPricePriceMeteredAllowanceMeteredAllowanceConfig
         {
             AllowanceGroupingValue = "x",
             ConsumptionGroupingValue = "x",
@@ -18419,7 +18707,7 @@ public class MeteredAllowanceConfigTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new MeteredAllowanceConfig
+        var model = new AddPricePriceMeteredAllowanceMeteredAllowanceConfig
         {
             AllowanceGroupingValue = "x",
             ConsumptionGroupingValue = "x",
@@ -18429,58 +18717,62 @@ public class MeteredAllowanceConfigTest : TestBase
             ConsumptionDisplayName = "x",
         };
 
-        MeteredAllowanceConfig copied = new(model);
+        AddPricePriceMeteredAllowanceMeteredAllowanceConfig copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class MeteredAllowanceConversionRateConfigTest : TestBase
+public class AddPricePriceMeteredAllowanceConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        MeteredAllowanceConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePriceMeteredAllowanceConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         value.Validate();
     }
 
     [Fact]
     public void TieredValidationWorks()
     {
-        MeteredAllowanceConversionRateConfig value = new Models::SharedTieredConversionRateConfig()
-        {
-            ConversionRateType = Models::ConversionRateType.Tiered,
-            TieredConfig = new(
-                [
-                    new()
-                    {
-                        FirstUnit = 0,
-                        UnitAmount = "unit_amount",
-                        LastUnit = 0,
-                    },
-                ]
-            ),
-        };
+        AddPricePriceMeteredAllowanceConversionRateConfig value =
+            new Models::SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = Models::ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
         value.Validate();
     }
 
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        MeteredAllowanceConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePriceMeteredAllowanceConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MeteredAllowanceConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceMeteredAllowanceConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -18488,38 +18780,40 @@ public class MeteredAllowanceConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        MeteredAllowanceConversionRateConfig value = new Models::SharedTieredConversionRateConfig()
-        {
-            ConversionRateType = Models::ConversionRateType.Tiered,
-            TieredConfig = new(
-                [
-                    new()
-                    {
-                        FirstUnit = 0,
-                        UnitAmount = "unit_amount",
-                        LastUnit = 0,
-                    },
-                ]
-            ),
-        };
+        AddPricePriceMeteredAllowanceConversionRateConfig value =
+            new Models::SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = Models::ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MeteredAllowanceConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceMeteredAllowanceConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class PercentTest : TestBase
+public class AddPricePricePercentTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Percent
+        var model = new AddPricePricePercent
         {
-            Cadence = PercentCadence.OneTime,
+            Cadence = AddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -18562,11 +18856,12 @@ public class PercentTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        ApiEnum<string, PercentCadence> expectedCadence = PercentCadence.OneTime;
+        ApiEnum<string, AddPricePricePercentCadence> expectedCadence =
+            AddPricePricePercentCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("percent");
         string expectedName = "Annual fee";
-        PercentConfig expectedPercentConfig = new()
+        AddPricePricePercentPercentConfig expectedPercentConfig = new()
         {
             Percent = 1,
             MaximumAmount = "maximum_amount",
@@ -18581,7 +18876,7 @@ public class PercentTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        PercentConversionRateConfig expectedConversionRateConfig =
+        AddPricePricePercentConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -18637,9 +18932,9 @@ public class PercentTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Percent
+        var model = new AddPricePricePercent
         {
-            Cadence = PercentCadence.OneTime,
+            Cadence = AddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -18683,7 +18978,10 @@ public class PercentTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Percent>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<AddPricePricePercent>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -18691,9 +18989,9 @@ public class PercentTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Percent
+        var model = new AddPricePricePercent
         {
-            Cadence = PercentCadence.OneTime,
+            Cadence = AddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -18737,17 +19035,18 @@ public class PercentTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Percent>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePricePercent>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, PercentCadence> expectedCadence = PercentCadence.OneTime;
+        ApiEnum<string, AddPricePricePercentCadence> expectedCadence =
+            AddPricePricePercentCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("percent");
         string expectedName = "Annual fee";
-        PercentConfig expectedPercentConfig = new()
+        AddPricePricePercentPercentConfig expectedPercentConfig = new()
         {
             Percent = 1,
             MaximumAmount = "maximum_amount",
@@ -18762,7 +19061,7 @@ public class PercentTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        PercentConversionRateConfig expectedConversionRateConfig =
+        AddPricePricePercentConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -18821,9 +19120,9 @@ public class PercentTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new Percent
+        var model = new AddPricePricePercent
         {
-            Cadence = PercentCadence.OneTime,
+            Cadence = AddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -18872,9 +19171,9 @@ public class PercentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Percent
+        var model = new AddPricePricePercent
         {
-            Cadence = PercentCadence.OneTime,
+            Cadence = AddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -18919,9 +19218,9 @@ public class PercentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Percent
+        var model = new AddPricePricePercent
         {
-            Cadence = PercentCadence.OneTime,
+            Cadence = AddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -18939,9 +19238,9 @@ public class PercentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new Percent
+        var model = new AddPricePricePercent
         {
-            Cadence = PercentCadence.OneTime,
+            Cadence = AddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -19001,9 +19300,9 @@ public class PercentTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Percent
+        var model = new AddPricePricePercent
         {
-            Cadence = PercentCadence.OneTime,
+            Cadence = AddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -19036,9 +19335,9 @@ public class PercentTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Percent
+        var model = new AddPricePricePercent
         {
-            Cadence = PercentCadence.OneTime,
+            Cadence = AddPricePricePercentCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             PercentConfig = new()
@@ -19081,32 +19380,32 @@ public class PercentTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        Percent copied = new(model);
+        AddPricePricePercent copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class PercentCadenceTest : TestBase
+public class AddPricePricePercentCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(PercentCadence.OneTime)]
-    [InlineData(PercentCadence.Monthly)]
-    [InlineData(PercentCadence.Quarterly)]
-    [InlineData(PercentCadence.SemiAnnual)]
-    [InlineData(PercentCadence.Annual)]
-    [InlineData(PercentCadence.Custom)]
-    public void Validation_Works(PercentCadence rawValue)
+    [InlineData(AddPricePricePercentCadence.OneTime)]
+    [InlineData(AddPricePricePercentCadence.Monthly)]
+    [InlineData(AddPricePricePercentCadence.Quarterly)]
+    [InlineData(AddPricePricePercentCadence.SemiAnnual)]
+    [InlineData(AddPricePricePercentCadence.Annual)]
+    [InlineData(AddPricePricePercentCadence.Custom)]
+    public void Validation_Works(AddPricePricePercentCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, PercentCadence> value = rawValue;
+        ApiEnum<string, AddPricePricePercentCadence> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, PercentCadence>>(
+        var value = JsonSerializer.Deserialize<ApiEnum<string, AddPricePricePercentCadence>>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
@@ -19116,19 +19415,19 @@ public class PercentCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(PercentCadence.OneTime)]
-    [InlineData(PercentCadence.Monthly)]
-    [InlineData(PercentCadence.Quarterly)]
-    [InlineData(PercentCadence.SemiAnnual)]
-    [InlineData(PercentCadence.Annual)]
-    [InlineData(PercentCadence.Custom)]
-    public void SerializationRoundtrip_Works(PercentCadence rawValue)
+    [InlineData(AddPricePricePercentCadence.OneTime)]
+    [InlineData(AddPricePricePercentCadence.Monthly)]
+    [InlineData(AddPricePricePercentCadence.Quarterly)]
+    [InlineData(AddPricePricePercentCadence.SemiAnnual)]
+    [InlineData(AddPricePricePercentCadence.Annual)]
+    [InlineData(AddPricePricePercentCadence.Custom)]
+    public void SerializationRoundtrip_Works(AddPricePricePercentCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, PercentCadence> value = rawValue;
+        ApiEnum<string, AddPricePricePercentCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, PercentCadence>>(
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, AddPricePricePercentCadence>>(
             json,
             ModelBase.SerializerOptions
         );
@@ -19139,12 +19438,12 @@ public class PercentCadenceTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, PercentCadence>>(
+        var value = JsonSerializer.Deserialize<ApiEnum<string, AddPricePricePercentCadence>>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, PercentCadence>>(
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, AddPricePricePercentCadence>>(
             json,
             ModelBase.SerializerOptions
         );
@@ -19153,12 +19452,12 @@ public class PercentCadenceTest : TestBase
     }
 }
 
-public class PercentConfigTest : TestBase
+public class AddPricePricePercentPercentConfigTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new PercentConfig
+        var model = new AddPricePricePercentPercentConfig
         {
             Percent = 1,
             MaximumAmount = "maximum_amount",
@@ -19180,7 +19479,7 @@ public class PercentConfigTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new PercentConfig
+        var model = new AddPricePricePercentPercentConfig
         {
             Percent = 1,
             MaximumAmount = "maximum_amount",
@@ -19189,7 +19488,7 @@ public class PercentConfigTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<PercentConfig>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePricePercentPercentConfig>(
             json,
             ModelBase.SerializerOptions
         );
@@ -19200,7 +19499,7 @@ public class PercentConfigTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new PercentConfig
+        var model = new AddPricePricePercentPercentConfig
         {
             Percent = 1,
             MaximumAmount = "maximum_amount",
@@ -19209,7 +19508,7 @@ public class PercentConfigTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<PercentConfig>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePricePercentPercentConfig>(
             element,
             ModelBase.SerializerOptions
         );
@@ -19229,7 +19528,7 @@ public class PercentConfigTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new PercentConfig
+        var model = new AddPricePricePercentPercentConfig
         {
             Percent = 1,
             MaximumAmount = "maximum_amount",
@@ -19243,7 +19542,7 @@ public class PercentConfigTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new PercentConfig
+        var model = new AddPricePricePercentPercentConfig
         {
             Percent = 1,
             MaximumAmount = "maximum_amount",
@@ -19257,7 +19556,7 @@ public class PercentConfigTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new PercentConfig
+        var model = new AddPricePricePercentPercentConfig
         {
             Percent = 1,
             MaximumAmount = "maximum_amount",
@@ -19270,7 +19569,7 @@ public class PercentConfigTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new PercentConfig
+        var model = new AddPricePricePercentPercentConfig
         {
             Percent = 1,
             MaximumAmount = "maximum_amount",
@@ -19287,7 +19586,7 @@ public class PercentConfigTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new PercentConfig
+        var model = new AddPricePricePercentPercentConfig
         {
             Percent = 1,
             MaximumAmount = "maximum_amount",
@@ -19303,7 +19602,7 @@ public class PercentConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new PercentConfig { Percent = 1, Prorated = true };
+        var model = new AddPricePricePercentPercentConfig { Percent = 1, Prorated = true };
 
         Assert.Null(model.MaximumAmount);
         Assert.False(model.RawData.ContainsKey("maximum_amount"));
@@ -19314,7 +19613,7 @@ public class PercentConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new PercentConfig { Percent = 1, Prorated = true };
+        var model = new AddPricePricePercentPercentConfig { Percent = 1, Prorated = true };
 
         model.Validate();
     }
@@ -19322,7 +19621,7 @@ public class PercentConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new PercentConfig
+        var model = new AddPricePricePercentPercentConfig
         {
             Percent = 1,
             Prorated = true,
@@ -19340,7 +19639,7 @@ public class PercentConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new PercentConfig
+        var model = new AddPricePricePercentPercentConfig
         {
             Percent = 1,
             Prorated = true,
@@ -19355,7 +19654,7 @@ public class PercentConfigTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new PercentConfig
+        var model = new AddPricePricePercentPercentConfig
         {
             Percent = 1,
             MaximumAmount = "maximum_amount",
@@ -19363,55 +19662,58 @@ public class PercentConfigTest : TestBase
             Prorated = true,
         };
 
-        PercentConfig copied = new(model);
+        AddPricePricePercentPercentConfig copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class PercentConversionRateConfigTest : TestBase
+public class AddPricePricePercentConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        PercentConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePricePercentConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         value.Validate();
     }
 
     [Fact]
     public void TieredValidationWorks()
     {
-        PercentConversionRateConfig value = new Models::SharedTieredConversionRateConfig()
-        {
-            ConversionRateType = Models::ConversionRateType.Tiered,
-            TieredConfig = new(
-                [
-                    new()
-                    {
-                        FirstUnit = 0,
-                        UnitAmount = "unit_amount",
-                        LastUnit = 0,
-                    },
-                ]
-            ),
-        };
+        AddPricePricePercentConversionRateConfig value =
+            new Models::SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = Models::ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
         value.Validate();
     }
 
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        PercentConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePricePercentConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<PercentConversionRateConfig>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePricePercentConversionRateConfig>(
             element,
             ModelBase.SerializerOptions
         );
@@ -19422,22 +19724,23 @@ public class PercentConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        PercentConversionRateConfig value = new Models::SharedTieredConversionRateConfig()
-        {
-            ConversionRateType = Models::ConversionRateType.Tiered,
-            TieredConfig = new(
-                [
-                    new()
-                    {
-                        FirstUnit = 0,
-                        UnitAmount = "unit_amount",
-                        LastUnit = 0,
-                    },
-                ]
-            ),
-        };
+        AddPricePricePercentConversionRateConfig value =
+            new Models::SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = Models::ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<PercentConversionRateConfig>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePricePercentConversionRateConfig>(
             element,
             ModelBase.SerializerOptions
         );
@@ -19446,14 +19749,14 @@ public class PercentConversionRateConfigTest : TestBase
     }
 }
 
-public class EventOutputTest : TestBase
+public class AddPricePriceEventOutputTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new EventOutput
+        var model = new AddPricePriceEventOutput
         {
-            Cadence = EventOutputCadence.OneTime,
+            Cadence = AddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -19495,8 +19798,9 @@ public class EventOutputTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        ApiEnum<string, EventOutputCadence> expectedCadence = EventOutputCadence.OneTime;
-        EventOutputConfig expectedEventOutputConfig = new()
+        ApiEnum<string, AddPricePriceEventOutputCadence> expectedCadence =
+            AddPricePriceEventOutputCadence.OneTime;
+        AddPricePriceEventOutputEventOutputConfig expectedEventOutputConfig = new()
         {
             UnitRatingKey = "x",
             DefaultUnitRate = "default_unit_rate",
@@ -19513,7 +19817,7 @@ public class EventOutputTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        EventOutputConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceEventOutputConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -19569,9 +19873,9 @@ public class EventOutputTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new EventOutput
+        var model = new AddPricePriceEventOutput
         {
-            Cadence = EventOutputCadence.OneTime,
+            Cadence = AddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -19614,7 +19918,7 @@ public class EventOutputTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventOutput>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceEventOutput>(
             json,
             ModelBase.SerializerOptions
         );
@@ -19625,9 +19929,9 @@ public class EventOutputTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new EventOutput
+        var model = new AddPricePriceEventOutput
         {
-            Cadence = EventOutputCadence.OneTime,
+            Cadence = AddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -19670,14 +19974,15 @@ public class EventOutputTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventOutput>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceEventOutput>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, EventOutputCadence> expectedCadence = EventOutputCadence.OneTime;
-        EventOutputConfig expectedEventOutputConfig = new()
+        ApiEnum<string, AddPricePriceEventOutputCadence> expectedCadence =
+            AddPricePriceEventOutputCadence.OneTime;
+        AddPricePriceEventOutputEventOutputConfig expectedEventOutputConfig = new()
         {
             UnitRatingKey = "x",
             DefaultUnitRate = "default_unit_rate",
@@ -19694,7 +19999,7 @@ public class EventOutputTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        EventOutputConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceEventOutputConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -19753,9 +20058,9 @@ public class EventOutputTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new EventOutput
+        var model = new AddPricePriceEventOutput
         {
-            Cadence = EventOutputCadence.OneTime,
+            Cadence = AddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -19803,9 +20108,9 @@ public class EventOutputTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new EventOutput
+        var model = new AddPricePriceEventOutput
         {
-            Cadence = EventOutputCadence.OneTime,
+            Cadence = AddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -19849,9 +20154,9 @@ public class EventOutputTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new EventOutput
+        var model = new AddPricePriceEventOutput
         {
-            Cadence = EventOutputCadence.OneTime,
+            Cadence = AddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -19868,9 +20173,9 @@ public class EventOutputTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new EventOutput
+        var model = new AddPricePriceEventOutput
         {
-            Cadence = EventOutputCadence.OneTime,
+            Cadence = AddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -19929,9 +20234,9 @@ public class EventOutputTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new EventOutput
+        var model = new AddPricePriceEventOutput
         {
-            Cadence = EventOutputCadence.OneTime,
+            Cadence = AddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -19963,9 +20268,9 @@ public class EventOutputTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new EventOutput
+        var model = new AddPricePriceEventOutput
         {
-            Cadence = EventOutputCadence.OneTime,
+            Cadence = AddPricePriceEventOutputCadence.OneTime,
             EventOutputConfig = new()
             {
                 UnitRatingKey = "x",
@@ -20007,32 +20312,32 @@ public class EventOutputTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        EventOutput copied = new(model);
+        AddPricePriceEventOutput copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class EventOutputCadenceTest : TestBase
+public class AddPricePriceEventOutputCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(EventOutputCadence.OneTime)]
-    [InlineData(EventOutputCadence.Monthly)]
-    [InlineData(EventOutputCadence.Quarterly)]
-    [InlineData(EventOutputCadence.SemiAnnual)]
-    [InlineData(EventOutputCadence.Annual)]
-    [InlineData(EventOutputCadence.Custom)]
-    public void Validation_Works(EventOutputCadence rawValue)
+    [InlineData(AddPricePriceEventOutputCadence.OneTime)]
+    [InlineData(AddPricePriceEventOutputCadence.Monthly)]
+    [InlineData(AddPricePriceEventOutputCadence.Quarterly)]
+    [InlineData(AddPricePriceEventOutputCadence.SemiAnnual)]
+    [InlineData(AddPricePriceEventOutputCadence.Annual)]
+    [InlineData(AddPricePriceEventOutputCadence.Custom)]
+    public void Validation_Works(AddPricePriceEventOutputCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, EventOutputCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceEventOutputCadence> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, EventOutputCadence>>(
+        var value = JsonSerializer.Deserialize<ApiEnum<string, AddPricePriceEventOutputCadence>>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
@@ -20042,22 +20347,21 @@ public class EventOutputCadenceTest : TestBase
     }
 
     [Theory]
-    [InlineData(EventOutputCadence.OneTime)]
-    [InlineData(EventOutputCadence.Monthly)]
-    [InlineData(EventOutputCadence.Quarterly)]
-    [InlineData(EventOutputCadence.SemiAnnual)]
-    [InlineData(EventOutputCadence.Annual)]
-    [InlineData(EventOutputCadence.Custom)]
-    public void SerializationRoundtrip_Works(EventOutputCadence rawValue)
+    [InlineData(AddPricePriceEventOutputCadence.OneTime)]
+    [InlineData(AddPricePriceEventOutputCadence.Monthly)]
+    [InlineData(AddPricePriceEventOutputCadence.Quarterly)]
+    [InlineData(AddPricePriceEventOutputCadence.SemiAnnual)]
+    [InlineData(AddPricePriceEventOutputCadence.Annual)]
+    [InlineData(AddPricePriceEventOutputCadence.Custom)]
+    public void SerializationRoundtrip_Works(AddPricePriceEventOutputCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, EventOutputCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceEventOutputCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, EventOutputCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceEventOutputCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -20065,26 +20369,25 @@ public class EventOutputCadenceTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, EventOutputCadence>>(
+        var value = JsonSerializer.Deserialize<ApiEnum<string, AddPricePriceEventOutputCadence>>(
             JsonSerializer.SerializeToElement("invalid value"),
             ModelBase.SerializerOptions
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, EventOutputCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceEventOutputCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class EventOutputConfigTest : TestBase
+public class AddPricePriceEventOutputEventOutputConfigTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new EventOutputConfig
+        var model = new AddPricePriceEventOutputEventOutputConfig
         {
             UnitRatingKey = "x",
             DefaultUnitRate = "default_unit_rate",
@@ -20103,7 +20406,7 @@ public class EventOutputConfigTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new EventOutputConfig
+        var model = new AddPricePriceEventOutputEventOutputConfig
         {
             UnitRatingKey = "x",
             DefaultUnitRate = "default_unit_rate",
@@ -20111,7 +20414,7 @@ public class EventOutputConfigTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventOutputConfig>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceEventOutputEventOutputConfig>(
             json,
             ModelBase.SerializerOptions
         );
@@ -20122,7 +20425,7 @@ public class EventOutputConfigTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new EventOutputConfig
+        var model = new AddPricePriceEventOutputEventOutputConfig
         {
             UnitRatingKey = "x",
             DefaultUnitRate = "default_unit_rate",
@@ -20130,7 +20433,7 @@ public class EventOutputConfigTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventOutputConfig>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceEventOutputEventOutputConfig>(
             element,
             ModelBase.SerializerOptions
         );
@@ -20148,7 +20451,7 @@ public class EventOutputConfigTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new EventOutputConfig
+        var model = new AddPricePriceEventOutputEventOutputConfig
         {
             UnitRatingKey = "x",
             DefaultUnitRate = "default_unit_rate",
@@ -20161,7 +20464,7 @@ public class EventOutputConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new EventOutputConfig { UnitRatingKey = "x" };
+        var model = new AddPricePriceEventOutputEventOutputConfig { UnitRatingKey = "x" };
 
         Assert.Null(model.DefaultUnitRate);
         Assert.False(model.RawData.ContainsKey("default_unit_rate"));
@@ -20172,7 +20475,7 @@ public class EventOutputConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new EventOutputConfig { UnitRatingKey = "x" };
+        var model = new AddPricePriceEventOutputEventOutputConfig { UnitRatingKey = "x" };
 
         model.Validate();
     }
@@ -20180,7 +20483,7 @@ public class EventOutputConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new EventOutputConfig
+        var model = new AddPricePriceEventOutputEventOutputConfig
         {
             UnitRatingKey = "x",
 
@@ -20197,7 +20500,7 @@ public class EventOutputConfigTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new EventOutputConfig
+        var model = new AddPricePriceEventOutputEventOutputConfig
         {
             UnitRatingKey = "x",
 
@@ -20211,62 +20514,65 @@ public class EventOutputConfigTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new EventOutputConfig
+        var model = new AddPricePriceEventOutputEventOutputConfig
         {
             UnitRatingKey = "x",
             DefaultUnitRate = "default_unit_rate",
             GroupingKey = "grouping_key",
         };
 
-        EventOutputConfig copied = new(model);
+        AddPricePriceEventOutputEventOutputConfig copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class EventOutputConversionRateConfigTest : TestBase
+public class AddPricePriceEventOutputConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        EventOutputConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePriceEventOutputConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         value.Validate();
     }
 
     [Fact]
     public void TieredValidationWorks()
     {
-        EventOutputConversionRateConfig value = new Models::SharedTieredConversionRateConfig()
-        {
-            ConversionRateType = Models::ConversionRateType.Tiered,
-            TieredConfig = new(
-                [
-                    new()
-                    {
-                        FirstUnit = 0,
-                        UnitAmount = "unit_amount",
-                        LastUnit = 0,
-                    },
-                ]
-            ),
-        };
+        AddPricePriceEventOutputConversionRateConfig value =
+            new Models::SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = Models::ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
         value.Validate();
     }
 
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        EventOutputConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePriceEventOutputConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventOutputConversionRateConfig>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceEventOutputConversionRateConfig>(
             element,
             ModelBase.SerializerOptions
         );
@@ -20277,22 +20583,23 @@ public class EventOutputConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        EventOutputConversionRateConfig value = new Models::SharedTieredConversionRateConfig()
-        {
-            ConversionRateType = Models::ConversionRateType.Tiered,
-            TieredConfig = new(
-                [
-                    new()
-                    {
-                        FirstUnit = 0,
-                        UnitAmount = "unit_amount",
-                        LastUnit = 0,
-                    },
-                ]
-            ),
-        };
+        AddPricePriceEventOutputConversionRateConfig value =
+            new Models::SharedTieredConversionRateConfig()
+            {
+                ConversionRateType = Models::ConversionRateType.Tiered,
+                TieredConfig = new(
+                    [
+                        new()
+                        {
+                            FirstUnit = 0,
+                            UnitAmount = "unit_amount",
+                            LastUnit = 0,
+                        },
+                    ]
+                ),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<EventOutputConversionRateConfig>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceEventOutputConversionRateConfig>(
             element,
             ModelBase.SerializerOptions
         );
@@ -20301,14 +20608,14 @@ public class EventOutputConversionRateConfigTest : TestBase
     }
 }
 
-public class UnitWithMultiplierTest : TestBase
+public class AddPricePriceUnitWithMultiplierTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new UnitWithMultiplier
+        var model = new AddPricePriceUnitWithMultiplier
         {
-            Cadence = UnitWithMultiplierCadence.OneTime,
+            Cadence = AddPricePriceUnitWithMultiplierCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             UnitWithMultiplierConfig = new()
@@ -20351,18 +20658,19 @@ public class UnitWithMultiplierTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        ApiEnum<string, UnitWithMultiplierCadence> expectedCadence =
-            UnitWithMultiplierCadence.OneTime;
+        ApiEnum<string, AddPricePriceUnitWithMultiplierCadence> expectedCadence =
+            AddPricePriceUnitWithMultiplierCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("unit_with_multiplier");
         string expectedName = "Annual fee";
-        UnitWithMultiplierConfig expectedUnitWithMultiplierConfig = new()
-        {
-            DefaultDisplayName = "x",
-            DisplayNameKey = "x",
-            MultiplierKey = "x",
-            UnitAmount = "unit_amount",
-        };
+        AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig expectedUnitWithMultiplierConfig =
+            new()
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
         string expectedBillableMetricID = "billable_metric_id";
         bool expectedBilledInAdvance = true;
         Models::NewBillingCycleConfiguration expectedBillingCycleConfiguration = new()
@@ -20371,7 +20679,7 @@ public class UnitWithMultiplierTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        UnitWithMultiplierConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceUnitWithMultiplierConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -20427,9 +20735,9 @@ public class UnitWithMultiplierTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new UnitWithMultiplier
+        var model = new AddPricePriceUnitWithMultiplier
         {
-            Cadence = UnitWithMultiplierCadence.OneTime,
+            Cadence = AddPricePriceUnitWithMultiplierCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             UnitWithMultiplierConfig = new()
@@ -20473,7 +20781,7 @@ public class UnitWithMultiplierTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<UnitWithMultiplier>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceUnitWithMultiplier>(
             json,
             ModelBase.SerializerOptions
         );
@@ -20484,9 +20792,9 @@ public class UnitWithMultiplierTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new UnitWithMultiplier
+        var model = new AddPricePriceUnitWithMultiplier
         {
-            Cadence = UnitWithMultiplierCadence.OneTime,
+            Cadence = AddPricePriceUnitWithMultiplierCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             UnitWithMultiplierConfig = new()
@@ -20530,24 +20838,25 @@ public class UnitWithMultiplierTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<UnitWithMultiplier>(
+        var deserialized = JsonSerializer.Deserialize<AddPricePriceUnitWithMultiplier>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, UnitWithMultiplierCadence> expectedCadence =
-            UnitWithMultiplierCadence.OneTime;
+        ApiEnum<string, AddPricePriceUnitWithMultiplierCadence> expectedCadence =
+            AddPricePriceUnitWithMultiplierCadence.OneTime;
         string expectedItemID = "item_id";
         JsonElement expectedModelType = JsonSerializer.SerializeToElement("unit_with_multiplier");
         string expectedName = "Annual fee";
-        UnitWithMultiplierConfig expectedUnitWithMultiplierConfig = new()
-        {
-            DefaultDisplayName = "x",
-            DisplayNameKey = "x",
-            MultiplierKey = "x",
-            UnitAmount = "unit_amount",
-        };
+        AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig expectedUnitWithMultiplierConfig =
+            new()
+            {
+                DefaultDisplayName = "x",
+                DisplayNameKey = "x",
+                MultiplierKey = "x",
+                UnitAmount = "unit_amount",
+            };
         string expectedBillableMetricID = "billable_metric_id";
         bool expectedBilledInAdvance = true;
         Models::NewBillingCycleConfiguration expectedBillingCycleConfiguration = new()
@@ -20556,7 +20865,7 @@ public class UnitWithMultiplierTest : TestBase
             DurationUnit = Models::NewBillingCycleConfigurationDurationUnit.Day,
         };
         double expectedConversionRate = 0;
-        UnitWithMultiplierConversionRateConfig expectedConversionRateConfig =
+        AddPricePriceUnitWithMultiplierConversionRateConfig expectedConversionRateConfig =
             new Models::SharedUnitConversionRateConfig()
             {
                 ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
@@ -20615,9 +20924,9 @@ public class UnitWithMultiplierTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new UnitWithMultiplier
+        var model = new AddPricePriceUnitWithMultiplier
         {
-            Cadence = UnitWithMultiplierCadence.OneTime,
+            Cadence = AddPricePriceUnitWithMultiplierCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             UnitWithMultiplierConfig = new()
@@ -20666,9 +20975,9 @@ public class UnitWithMultiplierTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new UnitWithMultiplier
+        var model = new AddPricePriceUnitWithMultiplier
         {
-            Cadence = UnitWithMultiplierCadence.OneTime,
+            Cadence = AddPricePriceUnitWithMultiplierCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             UnitWithMultiplierConfig = new()
@@ -20713,9 +21022,9 @@ public class UnitWithMultiplierTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new UnitWithMultiplier
+        var model = new AddPricePriceUnitWithMultiplier
         {
-            Cadence = UnitWithMultiplierCadence.OneTime,
+            Cadence = AddPricePriceUnitWithMultiplierCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             UnitWithMultiplierConfig = new()
@@ -20733,9 +21042,9 @@ public class UnitWithMultiplierTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new UnitWithMultiplier
+        var model = new AddPricePriceUnitWithMultiplier
         {
-            Cadence = UnitWithMultiplierCadence.OneTime,
+            Cadence = AddPricePriceUnitWithMultiplierCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             UnitWithMultiplierConfig = new()
@@ -20795,9 +21104,9 @@ public class UnitWithMultiplierTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new UnitWithMultiplier
+        var model = new AddPricePriceUnitWithMultiplier
         {
-            Cadence = UnitWithMultiplierCadence.OneTime,
+            Cadence = AddPricePriceUnitWithMultiplierCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             UnitWithMultiplierConfig = new()
@@ -20830,9 +21139,9 @@ public class UnitWithMultiplierTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new UnitWithMultiplier
+        var model = new AddPricePriceUnitWithMultiplier
         {
-            Cadence = UnitWithMultiplierCadence.OneTime,
+            Cadence = AddPricePriceUnitWithMultiplierCadence.OneTime,
             ItemID = "item_id",
             Name = "Annual fee",
             UnitWithMultiplierConfig = new()
@@ -20875,57 +21184,55 @@ public class UnitWithMultiplierTest : TestBase
             ReferenceID = "reference_id",
         };
 
-        UnitWithMultiplier copied = new(model);
+        AddPricePriceUnitWithMultiplier copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class UnitWithMultiplierCadenceTest : TestBase
+public class AddPricePriceUnitWithMultiplierCadenceTest : TestBase
 {
     [Theory]
-    [InlineData(UnitWithMultiplierCadence.OneTime)]
-    [InlineData(UnitWithMultiplierCadence.Monthly)]
-    [InlineData(UnitWithMultiplierCadence.Quarterly)]
-    [InlineData(UnitWithMultiplierCadence.SemiAnnual)]
-    [InlineData(UnitWithMultiplierCadence.Annual)]
-    [InlineData(UnitWithMultiplierCadence.Custom)]
-    public void Validation_Works(UnitWithMultiplierCadence rawValue)
+    [InlineData(AddPricePriceUnitWithMultiplierCadence.OneTime)]
+    [InlineData(AddPricePriceUnitWithMultiplierCadence.Monthly)]
+    [InlineData(AddPricePriceUnitWithMultiplierCadence.Quarterly)]
+    [InlineData(AddPricePriceUnitWithMultiplierCadence.SemiAnnual)]
+    [InlineData(AddPricePriceUnitWithMultiplierCadence.Annual)]
+    [InlineData(AddPricePriceUnitWithMultiplierCadence.Custom)]
+    public void Validation_Works(AddPricePriceUnitWithMultiplierCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, UnitWithMultiplierCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceUnitWithMultiplierCadence> value = rawValue;
         value.Validate();
     }
 
     [Fact]
     public void InvalidEnumValidationThrows_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, UnitWithMultiplierCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceUnitWithMultiplierCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
         Assert.Throws<OrbInvalidDataException>(() => value.Validate());
     }
 
     [Theory]
-    [InlineData(UnitWithMultiplierCadence.OneTime)]
-    [InlineData(UnitWithMultiplierCadence.Monthly)]
-    [InlineData(UnitWithMultiplierCadence.Quarterly)]
-    [InlineData(UnitWithMultiplierCadence.SemiAnnual)]
-    [InlineData(UnitWithMultiplierCadence.Annual)]
-    [InlineData(UnitWithMultiplierCadence.Custom)]
-    public void SerializationRoundtrip_Works(UnitWithMultiplierCadence rawValue)
+    [InlineData(AddPricePriceUnitWithMultiplierCadence.OneTime)]
+    [InlineData(AddPricePriceUnitWithMultiplierCadence.Monthly)]
+    [InlineData(AddPricePriceUnitWithMultiplierCadence.Quarterly)]
+    [InlineData(AddPricePriceUnitWithMultiplierCadence.SemiAnnual)]
+    [InlineData(AddPricePriceUnitWithMultiplierCadence.Annual)]
+    [InlineData(AddPricePriceUnitWithMultiplierCadence.Custom)]
+    public void SerializationRoundtrip_Works(AddPricePriceUnitWithMultiplierCadence rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, UnitWithMultiplierCadence> value = rawValue;
+        ApiEnum<string, AddPricePriceUnitWithMultiplierCadence> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, UnitWithMultiplierCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceUnitWithMultiplierCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
@@ -20933,26 +21240,24 @@ public class UnitWithMultiplierCadenceTest : TestBase
     [Fact]
     public void InvalidEnumSerializationRoundtrip_Works()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, UnitWithMultiplierCadence>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceUnitWithMultiplierCadence>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, UnitWithMultiplierCadence>>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, AddPricePriceUnitWithMultiplierCadence>
+        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
 }
 
-public class UnitWithMultiplierConfigTest : TestBase
+public class AddPricePriceUnitWithMultiplierUnitWithMultiplierConfigTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new UnitWithMultiplierConfig
+        var model = new AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig
         {
             DefaultDisplayName = "x",
             DisplayNameKey = "x",
@@ -20974,7 +21279,7 @@ public class UnitWithMultiplierConfigTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new UnitWithMultiplierConfig
+        var model = new AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig
         {
             DefaultDisplayName = "x",
             DisplayNameKey = "x",
@@ -20983,10 +21288,11 @@ public class UnitWithMultiplierConfigTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<UnitWithMultiplierConfig>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -20994,7 +21300,7 @@ public class UnitWithMultiplierConfigTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new UnitWithMultiplierConfig
+        var model = new AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig
         {
             DefaultDisplayName = "x",
             DisplayNameKey = "x",
@@ -21003,10 +21309,11 @@ public class UnitWithMultiplierConfigTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<UnitWithMultiplierConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         string expectedDefaultDisplayName = "x";
@@ -21023,7 +21330,7 @@ public class UnitWithMultiplierConfigTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new UnitWithMultiplierConfig
+        var model = new AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig
         {
             DefaultDisplayName = "x",
             DisplayNameKey = "x",
@@ -21037,7 +21344,7 @@ public class UnitWithMultiplierConfigTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new UnitWithMultiplierConfig
+        var model = new AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig
         {
             DefaultDisplayName = "x",
             DisplayNameKey = "x",
@@ -21045,29 +21352,30 @@ public class UnitWithMultiplierConfigTest : TestBase
             UnitAmount = "unit_amount",
         };
 
-        UnitWithMultiplierConfig copied = new(model);
+        AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class UnitWithMultiplierConversionRateConfigTest : TestBase
+public class AddPricePriceUnitWithMultiplierConversionRateConfigTest : TestBase
 {
     [Fact]
     public void UnitValidationWorks()
     {
-        UnitWithMultiplierConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePriceUnitWithMultiplierConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         value.Validate();
     }
 
     [Fact]
     public void TieredValidationWorks()
     {
-        UnitWithMultiplierConversionRateConfig value =
+        AddPricePriceUnitWithMultiplierConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -21088,16 +21396,18 @@ public class UnitWithMultiplierConversionRateConfigTest : TestBase
     [Fact]
     public void UnitSerializationRoundtripWorks()
     {
-        UnitWithMultiplierConversionRateConfig value = new Models::SharedUnitConversionRateConfig()
-        {
-            ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
-            UnitConfig = new("unit_amount"),
-        };
+        AddPricePriceUnitWithMultiplierConversionRateConfig value =
+            new Models::SharedUnitConversionRateConfig()
+            {
+                ConversionRateType = Models::SharedUnitConversionRateConfigConversionRateType.Unit,
+                UnitConfig = new("unit_amount"),
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<UnitWithMultiplierConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceUnitWithMultiplierConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -21105,7 +21415,7 @@ public class UnitWithMultiplierConversionRateConfigTest : TestBase
     [Fact]
     public void TieredSerializationRoundtripWorks()
     {
-        UnitWithMultiplierConversionRateConfig value =
+        AddPricePriceUnitWithMultiplierConversionRateConfig value =
             new Models::SharedTieredConversionRateConfig()
             {
                 ConversionRateType = Models::ConversionRateType.Tiered,
@@ -21121,10 +21431,11 @@ public class UnitWithMultiplierConversionRateConfigTest : TestBase
                 ),
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<UnitWithMultiplierConversionRateConfig>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<AddPricePriceUnitWithMultiplierConversionRateConfig>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }

@@ -6,7 +6,7 @@ using System.Net.Http;
 using System.Text.Json;
 using Orb.Core;
 
-namespace Orb.Models.Beta.ExternalPlanID;
+namespace Orb.Models.Plans.ExternalPlanID;
 
 /// <summary>
 /// This endpoint is used to fetch a plan version. It returns the phases, prices,

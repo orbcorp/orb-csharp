@@ -8,7 +8,7 @@ using Orb.Core;
 using Orb.Exceptions;
 using System = System;
 
-namespace Orb.Models.Beta;
+namespace Orb.Models.Plans;
 
 [JsonConverter(typeof(JsonModelConverter<PlanVersionPhase, PlanVersionPhaseFromRaw>))]
 public sealed record class PlanVersionPhase : JsonModel
@@ -47,12 +47,14 @@ public sealed record class PlanVersionPhase : JsonModel
         init { this._rawData.Set("duration", value); }
     }
 
-    public required ApiEnum<string, DurationUnit>? DurationUnit
+    public required ApiEnum<string, PlanVersionPhaseDurationUnit>? DurationUnit
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, DurationUnit>>("duration_unit");
+            return this._rawData.GetNullableClass<ApiEnum<string, PlanVersionPhaseDurationUnit>>(
+                "duration_unit"
+            );
         }
         init { this._rawData.Set("duration_unit", value); }
     }
@@ -148,8 +150,8 @@ class PlanVersionPhaseFromRaw : IFromRawJson<PlanVersionPhase>
         PlanVersionPhase.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(DurationUnitConverter))]
-public enum DurationUnit
+[JsonConverter(typeof(PlanVersionPhaseDurationUnitConverter))]
+public enum PlanVersionPhaseDurationUnit
 {
     Daily,
     Monthly,
@@ -158,9 +160,9 @@ public enum DurationUnit
     Annual,
 }
 
-sealed class DurationUnitConverter : JsonConverter<DurationUnit>
+sealed class PlanVersionPhaseDurationUnitConverter : JsonConverter<PlanVersionPhaseDurationUnit>
 {
-    public override DurationUnit Read(
+    public override PlanVersionPhaseDurationUnit Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -168,18 +170,18 @@ sealed class DurationUnitConverter : JsonConverter<DurationUnit>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "daily" => DurationUnit.Daily,
-            "monthly" => DurationUnit.Monthly,
-            "quarterly" => DurationUnit.Quarterly,
-            "semi_annual" => DurationUnit.SemiAnnual,
-            "annual" => DurationUnit.Annual,
-            _ => (DurationUnit)(-1),
+            "daily" => PlanVersionPhaseDurationUnit.Daily,
+            "monthly" => PlanVersionPhaseDurationUnit.Monthly,
+            "quarterly" => PlanVersionPhaseDurationUnit.Quarterly,
+            "semi_annual" => PlanVersionPhaseDurationUnit.SemiAnnual,
+            "annual" => PlanVersionPhaseDurationUnit.Annual,
+            _ => (PlanVersionPhaseDurationUnit)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        DurationUnit value,
+        PlanVersionPhaseDurationUnit value,
         JsonSerializerOptions options
     )
     {
@@ -187,11 +189,11 @@ sealed class DurationUnitConverter : JsonConverter<DurationUnit>
             writer,
             value switch
             {
-                DurationUnit.Daily => "daily",
-                DurationUnit.Monthly => "monthly",
-                DurationUnit.Quarterly => "quarterly",
-                DurationUnit.SemiAnnual => "semi_annual",
-                DurationUnit.Annual => "annual",
+                PlanVersionPhaseDurationUnit.Daily => "daily",
+                PlanVersionPhaseDurationUnit.Monthly => "monthly",
+                PlanVersionPhaseDurationUnit.Quarterly => "quarterly",
+                PlanVersionPhaseDurationUnit.SemiAnnual => "semi_annual",
+                PlanVersionPhaseDurationUnit.Annual => "annual",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

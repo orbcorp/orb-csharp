@@ -10,7 +10,7 @@ using Orb.Core;
 using Orb.Exceptions;
 using System = System;
 
-namespace Orb.Models.Beta;
+namespace Orb.Models.Plans;
 
 /// <summary>
 /// This endpoint allows the creation of a new plan version for an existing plan.
@@ -19,7 +19,7 @@ namespace Orb.Models.Beta;
 /// breaking changes in non-major versions. We may add new methods in the future that
 /// cause existing derived classes to break.</para>
 /// </summary>
-public record class BetaCreatePlanVersionParams : ParamsBase
+public record class PlanCreatePlanVersionParams : ParamsBase
 {
     readonly JsonDictionary _rawBodyData = new();
     public IReadOnlyDictionary<string, JsonElement> RawBodyData
@@ -179,20 +179,20 @@ public record class BetaCreatePlanVersionParams : ParamsBase
         init { this._rawBodyData.Set("set_as_default", value); }
     }
 
-    public BetaCreatePlanVersionParams() { }
+    public PlanCreatePlanVersionParams() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BetaCreatePlanVersionParams(BetaCreatePlanVersionParams betaCreatePlanVersionParams)
-        : base(betaCreatePlanVersionParams)
+    public PlanCreatePlanVersionParams(PlanCreatePlanVersionParams planCreatePlanVersionParams)
+        : base(planCreatePlanVersionParams)
     {
-        this.PlanID = betaCreatePlanVersionParams.PlanID;
+        this.PlanID = planCreatePlanVersionParams.PlanID;
 
-        this._rawBodyData = new(betaCreatePlanVersionParams._rawBodyData);
+        this._rawBodyData = new(planCreatePlanVersionParams._rawBodyData);
     }
 #pragma warning restore CS8618
 
-    public BetaCreatePlanVersionParams(
+    public PlanCreatePlanVersionParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData
@@ -205,7 +205,7 @@ public record class BetaCreatePlanVersionParams : ParamsBase
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    BetaCreatePlanVersionParams(
+    PlanCreatePlanVersionParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
         FrozenDictionary<string, JsonElement> rawBodyData,
@@ -220,7 +220,7 @@ public record class BetaCreatePlanVersionParams : ParamsBase
 #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
-    public static BetaCreatePlanVersionParams FromRawUnchecked(
+    public static PlanCreatePlanVersionParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
         IReadOnlyDictionary<string, JsonElement> rawBodyData,
@@ -253,7 +253,7 @@ public record class BetaCreatePlanVersionParams : ParamsBase
             ModelBase.ToStringSerializerOptions
         );
 
-    public virtual bool Equals(BetaCreatePlanVersionParams? other)
+    public virtual bool Equals(PlanCreatePlanVersionParams? other)
     {
         if (other == null)
         {
@@ -306,12 +306,12 @@ public sealed record class AddAdjustment : JsonModel
     /// <summary>
     /// The definition of a new adjustment to create and add to the plan.
     /// </summary>
-    public required Adjustment Adjustment
+    public required AddAdjustmentAdjustment Adjustment
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<Adjustment>("adjustment");
+            return this._rawData.GetNotNullClass<AddAdjustmentAdjustment>("adjustment");
         }
         init { this._rawData.Set("adjustment", value); }
     }
@@ -364,7 +364,7 @@ public sealed record class AddAdjustment : JsonModel
     }
 
     [SetsRequiredMembers]
-    public AddAdjustment(Adjustment adjustment)
+    public AddAdjustment(AddAdjustmentAdjustment adjustment)
         : this()
     {
         this.Adjustment = adjustment;
@@ -381,8 +381,8 @@ class AddAdjustmentFromRaw : IFromRawJson<AddAdjustment>
 /// <summary>
 /// The definition of a new adjustment to create and add to the plan.
 /// </summary>
-[JsonConverter(typeof(AdjustmentConverter))]
-public record class Adjustment : ModelBase
+[JsonConverter(typeof(AddAdjustmentAdjustmentConverter))]
+public record class AddAdjustmentAdjustment : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -429,43 +429,46 @@ public record class Adjustment : ModelBase
         }
     }
 
-    public Adjustment(NewPercentageDiscount value, JsonElement? element = null)
+    public AddAdjustmentAdjustment(NewPercentageDiscount value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Adjustment(NewUsageDiscount value, JsonElement? element = null)
+    public AddAdjustmentAdjustment(NewUsageDiscount value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Adjustment(NewAmountDiscount value, JsonElement? element = null)
+    public AddAdjustmentAdjustment(NewAmountDiscount value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Adjustment(NewMinimum value, JsonElement? element = null)
+    public AddAdjustmentAdjustment(NewMinimum value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Adjustment(NewMaximum value, JsonElement? element = null)
+    public AddAdjustmentAdjustment(NewMaximum value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Adjustment(TieredPercentageDiscount value, JsonElement? element = null)
+    public AddAdjustmentAdjustment(
+        AddAdjustmentAdjustmentTieredPercentageDiscount value,
+        JsonElement? element = null
+    )
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Adjustment(JsonElement element)
+    public AddAdjustmentAdjustment(JsonElement element)
     {
         this._element = element;
     }
@@ -577,24 +580,24 @@ public record class Adjustment : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="TieredPercentageDiscount"/>.
+    /// type <see cref="AddAdjustmentAdjustmentTieredPercentageDiscount"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickTieredPercentageDiscount(out var value)) {
-    ///     // `value` is of type `TieredPercentageDiscount`
+    ///     // `value` is of type `AddAdjustmentAdjustmentTieredPercentageDiscount`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickTieredPercentageDiscount(
-        [NotNullWhen(true)] out TieredPercentageDiscount? value
+        [NotNullWhen(true)] out AddAdjustmentAdjustmentTieredPercentageDiscount? value
     )
     {
-        value = this.Value as TieredPercentageDiscount;
+        value = this.Value as AddAdjustmentAdjustmentTieredPercentageDiscount;
         return value != null;
     }
 
@@ -617,7 +620,7 @@ public record class Adjustment : ModelBase
     ///     (NewAmountDiscount value) =&gt; {...},
     ///     (NewMinimum value) =&gt; {...},
     ///     (NewMaximum value) =&gt; {...},
-    ///     (TieredPercentageDiscount value) =&gt; {...}
+    ///     (AddAdjustmentAdjustmentTieredPercentageDiscount value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -628,7 +631,7 @@ public record class Adjustment : ModelBase
         System::Action<NewAmountDiscount> newAmountDiscount,
         System::Action<NewMinimum> newMinimum,
         System::Action<NewMaximum> newMaximum,
-        System::Action<TieredPercentageDiscount> tieredPercentageDiscount
+        System::Action<AddAdjustmentAdjustmentTieredPercentageDiscount> tieredPercentageDiscount
     )
     {
         switch (this.Value)
@@ -648,11 +651,13 @@ public record class Adjustment : ModelBase
             case NewMaximum value:
                 newMaximum(value);
                 break;
-            case TieredPercentageDiscount value:
+            case AddAdjustmentAdjustmentTieredPercentageDiscount value:
                 tieredPercentageDiscount(value);
                 break;
             default:
-                throw new OrbInvalidDataException("Data did not match any variant of Adjustment");
+                throw new OrbInvalidDataException(
+                    "Data did not match any variant of AddAdjustmentAdjustment"
+                );
         }
     }
 
@@ -676,7 +681,7 @@ public record class Adjustment : ModelBase
     ///     (NewAmountDiscount value) =&gt; {...},
     ///     (NewMinimum value) =&gt; {...},
     ///     (NewMaximum value) =&gt; {...},
-    ///     (TieredPercentageDiscount value) =&gt; {...}
+    ///     (AddAdjustmentAdjustmentTieredPercentageDiscount value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -687,7 +692,7 @@ public record class Adjustment : ModelBase
         System::Func<NewAmountDiscount, T> newAmountDiscount,
         System::Func<NewMinimum, T> newMinimum,
         System::Func<NewMaximum, T> newMaximum,
-        System::Func<TieredPercentageDiscount, T> tieredPercentageDiscount
+        System::Func<AddAdjustmentAdjustmentTieredPercentageDiscount, T> tieredPercentageDiscount
     )
     {
         return this.Value switch
@@ -697,22 +702,29 @@ public record class Adjustment : ModelBase
             NewAmountDiscount value => newAmountDiscount(value),
             NewMinimum value => newMinimum(value),
             NewMaximum value => newMaximum(value),
-            TieredPercentageDiscount value => tieredPercentageDiscount(value),
-            _ => throw new OrbInvalidDataException("Data did not match any variant of Adjustment"),
+            AddAdjustmentAdjustmentTieredPercentageDiscount value => tieredPercentageDiscount(
+                value
+            ),
+            _ => throw new OrbInvalidDataException(
+                "Data did not match any variant of AddAdjustmentAdjustment"
+            ),
         };
     }
 
-    public static implicit operator Adjustment(NewPercentageDiscount value) => new(value);
+    public static implicit operator AddAdjustmentAdjustment(NewPercentageDiscount value) =>
+        new(value);
 
-    public static implicit operator Adjustment(NewUsageDiscount value) => new(value);
+    public static implicit operator AddAdjustmentAdjustment(NewUsageDiscount value) => new(value);
 
-    public static implicit operator Adjustment(NewAmountDiscount value) => new(value);
+    public static implicit operator AddAdjustmentAdjustment(NewAmountDiscount value) => new(value);
 
-    public static implicit operator Adjustment(NewMinimum value) => new(value);
+    public static implicit operator AddAdjustmentAdjustment(NewMinimum value) => new(value);
 
-    public static implicit operator Adjustment(NewMaximum value) => new(value);
+    public static implicit operator AddAdjustmentAdjustment(NewMaximum value) => new(value);
 
-    public static implicit operator Adjustment(TieredPercentageDiscount value) => new(value);
+    public static implicit operator AddAdjustmentAdjustment(
+        AddAdjustmentAdjustmentTieredPercentageDiscount value
+    ) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -728,7 +740,9 @@ public record class Adjustment : ModelBase
     {
         if (this.Value == null)
         {
-            throw new OrbInvalidDataException("Data did not match any variant of Adjustment");
+            throw new OrbInvalidDataException(
+                "Data did not match any variant of AddAdjustmentAdjustment"
+            );
         }
         this.Switch(
             (newPercentageDiscount) => newPercentageDiscount.Validate(),
@@ -740,7 +754,7 @@ public record class Adjustment : ModelBase
         );
     }
 
-    public virtual bool Equals(Adjustment? other) =>
+    public virtual bool Equals(AddAdjustmentAdjustment? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -765,15 +779,15 @@ public record class Adjustment : ModelBase
             NewAmountDiscount _ => 2,
             NewMinimum _ => 3,
             NewMaximum _ => 4,
-            TieredPercentageDiscount _ => 5,
+            AddAdjustmentAdjustmentTieredPercentageDiscount _ => 5,
             _ => -1,
         };
     }
 }
 
-sealed class AdjustmentConverter : JsonConverter<Adjustment>
+sealed class AddAdjustmentAdjustmentConverter : JsonConverter<AddAdjustmentAdjustment>
 {
-    public override Adjustment? Read(
+    public override AddAdjustmentAdjustment? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -890,10 +904,11 @@ sealed class AdjustmentConverter : JsonConverter<Adjustment>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<TieredPercentageDiscount>(
-                        element,
-                        options
-                    );
+                    var deserialized =
+                        JsonSerializer.Deserialize<AddAdjustmentAdjustmentTieredPercentageDiscount>(
+                            element,
+                            options
+                        );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -908,14 +923,14 @@ sealed class AdjustmentConverter : JsonConverter<Adjustment>
             }
             default:
             {
-                return new Adjustment(element);
+                return new AddAdjustmentAdjustment(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        Adjustment value,
+        AddAdjustmentAdjustment value,
         JsonSerializerOptions options
     )
     {
@@ -924,9 +939,12 @@ sealed class AdjustmentConverter : JsonConverter<Adjustment>
 }
 
 [JsonConverter(
-    typeof(JsonModelConverter<TieredPercentageDiscount, TieredPercentageDiscountFromRaw>)
+    typeof(JsonModelConverter<
+        AddAdjustmentAdjustmentTieredPercentageDiscount,
+        AddAdjustmentAdjustmentTieredPercentageDiscountFromRaw
+    >)
 )]
-public sealed record class TieredPercentageDiscount : JsonModel
+public sealed record class AddAdjustmentAdjustmentTieredPercentageDiscount : JsonModel
 {
     public JsonElement AdjustmentType
     {
@@ -938,16 +956,18 @@ public sealed record class TieredPercentageDiscount : JsonModel
         init { this._rawData.Set("adjustment_type", value); }
     }
 
-    public required IReadOnlyList<Tier> Tiers
+    public required IReadOnlyList<AddAdjustmentAdjustmentTieredPercentageDiscountTier> Tiers
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<Tier>>("tiers");
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<AddAdjustmentAdjustmentTieredPercentageDiscountTier>
+            >("tiers");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<Tier>>(
+            this._rawData.Set<ImmutableArray<AddAdjustmentAdjustmentTieredPercentageDiscountTier>>(
                 "tiers",
                 ImmutableArray.ToImmutableArray(value)
             );
@@ -957,12 +977,14 @@ public sealed record class TieredPercentageDiscount : JsonModel
     /// <summary>
     /// If set, the adjustment will apply to every price on the subscription.
     /// </summary>
-    public ApiEnum<bool, AppliesToAll>? AppliesToAll
+    public ApiEnum<bool, AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll>? AppliesToAll
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<bool, AppliesToAll>>("applies_to_all");
+            return this._rawData.GetNullableClass<
+                ApiEnum<bool, AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll>
+            >("applies_to_all");
         }
         init { this._rawData.Set("applies_to_all", value); }
     }
@@ -1021,16 +1043,18 @@ public sealed record class TieredPercentageDiscount : JsonModel
     /// <summary>
     /// A list of filters that determine which prices this adjustment will apply to.
     /// </summary>
-    public IReadOnlyList<Filter>? Filters
+    public IReadOnlyList<AddAdjustmentAdjustmentTieredPercentageDiscountFilter>? Filters
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<Filter>>("filters");
+            return this._rawData.GetNullableStruct<
+                ImmutableArray<AddAdjustmentAdjustmentTieredPercentageDiscountFilter>
+            >("filters");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<Filter>?>(
+            this._rawData.Set<ImmutableArray<AddAdjustmentAdjustmentTieredPercentageDiscountFilter>?>(
                 "filters",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -1062,12 +1086,14 @@ public sealed record class TieredPercentageDiscount : JsonModel
     /// <summary>
     /// If set, only prices of the specified type will have the adjustment applied.
     /// </summary>
-    public ApiEnum<string, PriceType>? PriceType
+    public ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountPriceType>? PriceType
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, PriceType>>("price_type");
+            return this._rawData.GetNullableClass<
+                ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountPriceType>
+            >("price_type");
         }
         init { this._rawData.Set("price_type", value); }
     }
@@ -1100,18 +1126,22 @@ public sealed record class TieredPercentageDiscount : JsonModel
         this.PriceType?.Validate();
     }
 
-    public TieredPercentageDiscount()
+    public AddAdjustmentAdjustmentTieredPercentageDiscount()
     {
         this.AdjustmentType = JsonSerializer.SerializeToElement("tiered_percentage_discount");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TieredPercentageDiscount(TieredPercentageDiscount tieredPercentageDiscount)
-        : base(tieredPercentageDiscount) { }
+    public AddAdjustmentAdjustmentTieredPercentageDiscount(
+        AddAdjustmentAdjustmentTieredPercentageDiscount addAdjustmentAdjustmentTieredPercentageDiscount
+    )
+        : base(addAdjustmentAdjustmentTieredPercentageDiscount) { }
 #pragma warning restore CS8618
 
-    public TieredPercentageDiscount(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddAdjustmentAdjustmentTieredPercentageDiscount(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
 
@@ -1120,14 +1150,14 @@ public sealed record class TieredPercentageDiscount : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TieredPercentageDiscount(FrozenDictionary<string, JsonElement> rawData)
+    AddAdjustmentAdjustmentTieredPercentageDiscount(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="TieredPercentageDiscountFromRaw.FromRawUnchecked"/>
-    public static TieredPercentageDiscount FromRawUnchecked(
+    /// <inheritdoc cref="AddAdjustmentAdjustmentTieredPercentageDiscountFromRaw.FromRawUnchecked"/>
+    public static AddAdjustmentAdjustmentTieredPercentageDiscount FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -1135,23 +1165,31 @@ public sealed record class TieredPercentageDiscount : JsonModel
     }
 
     [SetsRequiredMembers]
-    public TieredPercentageDiscount(IReadOnlyList<Tier> tiers)
+    public AddAdjustmentAdjustmentTieredPercentageDiscount(
+        IReadOnlyList<AddAdjustmentAdjustmentTieredPercentageDiscountTier> tiers
+    )
         : this()
     {
         this.Tiers = tiers;
     }
 }
 
-class TieredPercentageDiscountFromRaw : IFromRawJson<TieredPercentageDiscount>
+class AddAdjustmentAdjustmentTieredPercentageDiscountFromRaw
+    : IFromRawJson<AddAdjustmentAdjustmentTieredPercentageDiscount>
 {
     /// <inheritdoc/>
-    public TieredPercentageDiscount FromRawUnchecked(
+    public AddAdjustmentAdjustmentTieredPercentageDiscount FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => TieredPercentageDiscount.FromRawUnchecked(rawData);
+    ) => AddAdjustmentAdjustmentTieredPercentageDiscount.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(JsonModelConverter<Tier, TierFromRaw>))]
-public sealed record class Tier : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddAdjustmentAdjustmentTieredPercentageDiscountTier,
+        AddAdjustmentAdjustmentTieredPercentageDiscountTierFromRaw
+    >)
+)]
+public sealed record class AddAdjustmentAdjustmentTieredPercentageDiscountTier : JsonModel
 {
     /// <summary>
     /// Exclusive lower bound of cumulative spend for this tier.
@@ -1200,53 +1238,64 @@ public sealed record class Tier : JsonModel
         _ = this.UpperBound;
     }
 
-    public Tier() { }
+    public AddAdjustmentAdjustmentTieredPercentageDiscountTier() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Tier(Tier tier)
-        : base(tier) { }
+    public AddAdjustmentAdjustmentTieredPercentageDiscountTier(
+        AddAdjustmentAdjustmentTieredPercentageDiscountTier addAdjustmentAdjustmentTieredPercentageDiscountTier
+    )
+        : base(addAdjustmentAdjustmentTieredPercentageDiscountTier) { }
 #pragma warning restore CS8618
 
-    public Tier(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddAdjustmentAdjustmentTieredPercentageDiscountTier(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Tier(FrozenDictionary<string, JsonElement> rawData)
+    AddAdjustmentAdjustmentTieredPercentageDiscountTier(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="TierFromRaw.FromRawUnchecked"/>
-    public static Tier FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    /// <inheritdoc cref="AddAdjustmentAdjustmentTieredPercentageDiscountTierFromRaw.FromRawUnchecked"/>
+    public static AddAdjustmentAdjustmentTieredPercentageDiscountTier FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-class TierFromRaw : IFromRawJson<Tier>
+class AddAdjustmentAdjustmentTieredPercentageDiscountTierFromRaw
+    : IFromRawJson<AddAdjustmentAdjustmentTieredPercentageDiscountTier>
 {
     /// <inheritdoc/>
-    public Tier FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        Tier.FromRawUnchecked(rawData);
+    public AddAdjustmentAdjustmentTieredPercentageDiscountTier FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => AddAdjustmentAdjustmentTieredPercentageDiscountTier.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// If set, the adjustment will apply to every price on the subscription.
 /// </summary>
-[JsonConverter(typeof(AppliesToAllConverter))]
-public enum AppliesToAll
+[JsonConverter(typeof(AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAllConverter))]
+public enum AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll
 {
     True,
 }
 
-sealed class AppliesToAllConverter : JsonConverter<AppliesToAll>
+sealed class AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAllConverter
+    : JsonConverter<AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll>
 {
-    public override AppliesToAll Read(
+    public override AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -1254,14 +1303,14 @@ sealed class AppliesToAllConverter : JsonConverter<AppliesToAll>
     {
         return JsonSerializer.Deserialize<bool>(ref reader, options) switch
         {
-            true => AppliesToAll.True,
-            _ => (AppliesToAll)(-1),
+            true => AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True,
+            _ => (AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        AppliesToAll value,
+        AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll value,
         JsonSerializerOptions options
     )
     {
@@ -1269,7 +1318,7 @@ sealed class AppliesToAllConverter : JsonConverter<AppliesToAll>
             writer,
             value switch
             {
-                AppliesToAll.True => true,
+                AddAdjustmentAdjustmentTieredPercentageDiscountAppliesToAll.True => true,
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -1279,18 +1328,28 @@ sealed class AppliesToAllConverter : JsonConverter<AppliesToAll>
     }
 }
 
-[JsonConverter(typeof(JsonModelConverter<Filter, FilterFromRaw>))]
-public sealed record class Filter : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddAdjustmentAdjustmentTieredPercentageDiscountFilter,
+        AddAdjustmentAdjustmentTieredPercentageDiscountFilterFromRaw
+    >)
+)]
+public sealed record class AddAdjustmentAdjustmentTieredPercentageDiscountFilter : JsonModel
 {
     /// <summary>
     /// The property of the price to filter on.
     /// </summary>
-    public required ApiEnum<string, Field> Field
+    public required ApiEnum<
+        string,
+        AddAdjustmentAdjustmentTieredPercentageDiscountFilterField
+    > Field
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, Field>>("field");
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterField>
+            >("field");
         }
         init { this._rawData.Set("field", value); }
     }
@@ -1298,12 +1357,17 @@ public sealed record class Filter : JsonModel
     /// <summary>
     /// Should prices that match the filter be included or excluded.
     /// </summary>
-    public required ApiEnum<string, Operator> Operator
+    public required ApiEnum<
+        string,
+        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
+    > Operator
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, Operator>>("operator");
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator>
+            >("operator");
         }
         init { this._rawData.Set("operator", value); }
     }
@@ -1335,46 +1399,56 @@ public sealed record class Filter : JsonModel
         _ = this.Values;
     }
 
-    public Filter() { }
+    public AddAdjustmentAdjustmentTieredPercentageDiscountFilter() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Filter(Filter filter)
-        : base(filter) { }
+    public AddAdjustmentAdjustmentTieredPercentageDiscountFilter(
+        AddAdjustmentAdjustmentTieredPercentageDiscountFilter addAdjustmentAdjustmentTieredPercentageDiscountFilter
+    )
+        : base(addAdjustmentAdjustmentTieredPercentageDiscountFilter) { }
 #pragma warning restore CS8618
 
-    public Filter(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddAdjustmentAdjustmentTieredPercentageDiscountFilter(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Filter(FrozenDictionary<string, JsonElement> rawData)
+    AddAdjustmentAdjustmentTieredPercentageDiscountFilter(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="FilterFromRaw.FromRawUnchecked"/>
-    public static Filter FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    /// <inheritdoc cref="AddAdjustmentAdjustmentTieredPercentageDiscountFilterFromRaw.FromRawUnchecked"/>
+    public static AddAdjustmentAdjustmentTieredPercentageDiscountFilter FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-class FilterFromRaw : IFromRawJson<Filter>
+class AddAdjustmentAdjustmentTieredPercentageDiscountFilterFromRaw
+    : IFromRawJson<AddAdjustmentAdjustmentTieredPercentageDiscountFilter>
 {
     /// <inheritdoc/>
-    public Filter FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        Filter.FromRawUnchecked(rawData);
+    public AddAdjustmentAdjustmentTieredPercentageDiscountFilter FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => AddAdjustmentAdjustmentTieredPercentageDiscountFilter.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The property of the price to filter on.
 /// </summary>
-[JsonConverter(typeof(FieldConverter))]
-public enum Field
+[JsonConverter(typeof(AddAdjustmentAdjustmentTieredPercentageDiscountFilterFieldConverter))]
+public enum AddAdjustmentAdjustmentTieredPercentageDiscountFilterField
 {
     PriceID,
     ItemID,
@@ -1383,9 +1457,10 @@ public enum Field
     PricingUnitID,
 }
 
-sealed class FieldConverter : JsonConverter<Field>
+sealed class AddAdjustmentAdjustmentTieredPercentageDiscountFilterFieldConverter
+    : JsonConverter<AddAdjustmentAdjustmentTieredPercentageDiscountFilterField>
 {
-    public override Field Read(
+    public override AddAdjustmentAdjustmentTieredPercentageDiscountFilterField Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -1393,26 +1468,33 @@ sealed class FieldConverter : JsonConverter<Field>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "price_id" => Field.PriceID,
-            "item_id" => Field.ItemID,
-            "price_type" => Field.PriceType,
-            "currency" => Field.Currency,
-            "pricing_unit_id" => Field.PricingUnitID,
-            _ => (Field)(-1),
+            "price_id" => AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID,
+            "item_id" => AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.ItemID,
+            "price_type" => AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceType,
+            "currency" => AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.Currency,
+            "pricing_unit_id" =>
+                AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PricingUnitID,
+            _ => (AddAdjustmentAdjustmentTieredPercentageDiscountFilterField)(-1),
         };
     }
 
-    public override void Write(Utf8JsonWriter writer, Field value, JsonSerializerOptions options)
+    public override void Write(
+        Utf8JsonWriter writer,
+        AddAdjustmentAdjustmentTieredPercentageDiscountFilterField value,
+        JsonSerializerOptions options
+    )
     {
         JsonSerializer.Serialize(
             writer,
             value switch
             {
-                Field.PriceID => "price_id",
-                Field.ItemID => "item_id",
-                Field.PriceType => "price_type",
-                Field.Currency => "currency",
-                Field.PricingUnitID => "pricing_unit_id",
+                AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceID => "price_id",
+                AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.ItemID => "item_id",
+                AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PriceType =>
+                    "price_type",
+                AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.Currency => "currency",
+                AddAdjustmentAdjustmentTieredPercentageDiscountFilterField.PricingUnitID =>
+                    "pricing_unit_id",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -1425,16 +1507,17 @@ sealed class FieldConverter : JsonConverter<Field>
 /// <summary>
 /// Should prices that match the filter be included or excluded.
 /// </summary>
-[JsonConverter(typeof(OperatorConverter))]
-public enum Operator
+[JsonConverter(typeof(AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperatorConverter))]
+public enum AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator
 {
     Includes,
     Excludes,
 }
 
-sealed class OperatorConverter : JsonConverter<Operator>
+sealed class AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperatorConverter
+    : JsonConverter<AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator>
 {
-    public override Operator Read(
+    public override AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -1442,20 +1525,26 @@ sealed class OperatorConverter : JsonConverter<Operator>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "includes" => Operator.Includes,
-            "excludes" => Operator.Excludes,
-            _ => (Operator)(-1),
+            "includes" => AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes,
+            "excludes" => AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Excludes,
+            _ => (AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator)(-1),
         };
     }
 
-    public override void Write(Utf8JsonWriter writer, Operator value, JsonSerializerOptions options)
+    public override void Write(
+        Utf8JsonWriter writer,
+        AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator value,
+        JsonSerializerOptions options
+    )
     {
         JsonSerializer.Serialize(
             writer,
             value switch
             {
-                Operator.Includes => "includes",
-                Operator.Excludes => "excludes",
+                AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Includes =>
+                    "includes",
+                AddAdjustmentAdjustmentTieredPercentageDiscountFilterOperator.Excludes =>
+                    "excludes",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -1468,8 +1557,8 @@ sealed class OperatorConverter : JsonConverter<Operator>
 /// <summary>
 /// If set, only prices of the specified type will have the adjustment applied.
 /// </summary>
-[JsonConverter(typeof(PriceTypeConverter))]
-public enum PriceType
+[JsonConverter(typeof(AddAdjustmentAdjustmentTieredPercentageDiscountPriceTypeConverter))]
+public enum AddAdjustmentAdjustmentTieredPercentageDiscountPriceType
 {
     Usage,
     FixedInAdvance,
@@ -1478,9 +1567,10 @@ public enum PriceType
     InArrears,
 }
 
-sealed class PriceTypeConverter : JsonConverter<PriceType>
+sealed class AddAdjustmentAdjustmentTieredPercentageDiscountPriceTypeConverter
+    : JsonConverter<AddAdjustmentAdjustmentTieredPercentageDiscountPriceType>
 {
-    public override PriceType Read(
+    public override AddAdjustmentAdjustmentTieredPercentageDiscountPriceType Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -1488,18 +1578,20 @@ sealed class PriceTypeConverter : JsonConverter<PriceType>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "usage" => PriceType.Usage,
-            "fixed_in_advance" => PriceType.FixedInAdvance,
-            "fixed_in_arrears" => PriceType.FixedInArrears,
-            "fixed" => PriceType.Fixed,
-            "in_arrears" => PriceType.InArrears,
-            _ => (PriceType)(-1),
+            "usage" => AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage,
+            "fixed_in_advance" =>
+                AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.FixedInAdvance,
+            "fixed_in_arrears" =>
+                AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.FixedInArrears,
+            "fixed" => AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Fixed,
+            "in_arrears" => AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.InArrears,
+            _ => (AddAdjustmentAdjustmentTieredPercentageDiscountPriceType)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        PriceType value,
+        AddAdjustmentAdjustmentTieredPercentageDiscountPriceType value,
         JsonSerializerOptions options
     )
     {
@@ -1507,11 +1599,13 @@ sealed class PriceTypeConverter : JsonConverter<PriceType>
             writer,
             value switch
             {
-                PriceType.Usage => "usage",
-                PriceType.FixedInAdvance => "fixed_in_advance",
-                PriceType.FixedInArrears => "fixed_in_arrears",
-                PriceType.Fixed => "fixed",
-                PriceType.InArrears => "in_arrears",
+                AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Usage => "usage",
+                AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.FixedInAdvance =>
+                    "fixed_in_advance",
+                AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.FixedInArrears =>
+                    "fixed_in_arrears",
+                AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.Fixed => "fixed",
+                AddAdjustmentAdjustmentTieredPercentageDiscountPriceType.InArrears => "in_arrears",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -1540,12 +1634,12 @@ public sealed record class AddPrice : JsonModel
     /// <summary>
     /// The license allocation price to add to the plan.
     /// </summary>
-    public LicenseAllocationPrice? LicenseAllocationPrice
+    public AddPriceLicenseAllocationPrice? LicenseAllocationPrice
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<LicenseAllocationPrice>(
+            return this._rawData.GetNullableClass<AddPriceLicenseAllocationPrice>(
                 "license_allocation_price"
             );
         }
@@ -1568,12 +1662,12 @@ public sealed record class AddPrice : JsonModel
     /// <summary>
     /// New plan price request body params.
     /// </summary>
-    public Price? Price
+    public AddPricePrice? Price
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<Price>("price");
+            return this._rawData.GetNullableClass<AddPricePrice>("price");
         }
         init { this._rawData.Set("price", value); }
     }
@@ -1625,18 +1719,25 @@ class AddPriceFromRaw : IFromRawJson<AddPrice>
 /// <summary>
 /// The license allocation price to add to the plan.
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<LicenseAllocationPrice, LicenseAllocationPriceFromRaw>))]
-public sealed record class LicenseAllocationPrice : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddPriceLicenseAllocationPrice,
+        AddPriceLicenseAllocationPriceFromRaw
+    >)
+)]
+public sealed record class AddPriceLicenseAllocationPrice : JsonModel
 {
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, Cadence> Cadence
+    public required ApiEnum<string, AddPriceLicenseAllocationPriceCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, Cadence>>("cadence");
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, AddPriceLicenseAllocationPriceCadence>
+            >("cadence");
         }
         init { this._rawData.Set("cadence", value); }
     }
@@ -1660,18 +1761,18 @@ public sealed record class LicenseAllocationPrice : JsonModel
     /// to be set. Usage prices draw down from these allocations only if they set
     /// the same license type.
     /// </summary>
-    public required IReadOnlyList<LicenseAllocation> LicenseAllocations
+    public required IReadOnlyList<AddPriceLicenseAllocationPriceLicenseAllocation> LicenseAllocations
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<LicenseAllocation>>(
-                "license_allocations"
-            );
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<AddPriceLicenseAllocationPriceLicenseAllocation>
+            >("license_allocations");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<LicenseAllocation>>(
+            this._rawData.Set<ImmutableArray<AddPriceLicenseAllocationPriceLicenseAllocation>>(
                 "license_allocations",
                 ImmutableArray.ToImmutableArray(value)
             );
@@ -1681,12 +1782,14 @@ public sealed record class LicenseAllocationPrice : JsonModel
     /// <summary>
     /// The pricing model type
     /// </summary>
-    public required ApiEnum<string, ModelType> ModelType
+    public required ApiEnum<string, AddPriceLicenseAllocationPriceModelType> ModelType
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, ModelType>>("model_type");
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, AddPriceLicenseAllocationPriceModelType>
+            >("model_type");
         }
         init { this._rawData.Set("model_type", value); }
     }
@@ -1776,12 +1879,14 @@ public sealed record class LicenseAllocationPrice : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public ConversionRateConfig? ConversionRateConfig
+    public AddPriceLicenseAllocationPriceConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ConversionRateConfig>("conversion_rate_config");
+            return this._rawData.GetNullableClass<AddPriceLicenseAllocationPriceConversionRateConfig>(
+                "conversion_rate_config"
+            );
         }
         init { this._rawData.Set("conversion_rate_config", value); }
     }
@@ -1950,29 +2055,31 @@ public sealed record class LicenseAllocationPrice : JsonModel
         _ = this.ReferenceID;
     }
 
-    public LicenseAllocationPrice() { }
+    public AddPriceLicenseAllocationPrice() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public LicenseAllocationPrice(LicenseAllocationPrice licenseAllocationPrice)
-        : base(licenseAllocationPrice) { }
+    public AddPriceLicenseAllocationPrice(
+        AddPriceLicenseAllocationPrice addPriceLicenseAllocationPrice
+    )
+        : base(addPriceLicenseAllocationPrice) { }
 #pragma warning restore CS8618
 
-    public LicenseAllocationPrice(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPriceLicenseAllocationPrice(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    LicenseAllocationPrice(FrozenDictionary<string, JsonElement> rawData)
+    AddPriceLicenseAllocationPrice(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="LicenseAllocationPriceFromRaw.FromRawUnchecked"/>
-    public static LicenseAllocationPrice FromRawUnchecked(
+    /// <inheritdoc cref="AddPriceLicenseAllocationPriceFromRaw.FromRawUnchecked"/>
+    public static AddPriceLicenseAllocationPrice FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -1980,19 +2087,19 @@ public sealed record class LicenseAllocationPrice : JsonModel
     }
 }
 
-class LicenseAllocationPriceFromRaw : IFromRawJson<LicenseAllocationPrice>
+class AddPriceLicenseAllocationPriceFromRaw : IFromRawJson<AddPriceLicenseAllocationPrice>
 {
     /// <inheritdoc/>
-    public LicenseAllocationPrice FromRawUnchecked(
+    public AddPriceLicenseAllocationPrice FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => LicenseAllocationPrice.FromRawUnchecked(rawData);
+    ) => AddPriceLicenseAllocationPrice.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(CadenceConverter))]
-public enum Cadence
+[JsonConverter(typeof(AddPriceLicenseAllocationPriceCadenceConverter))]
+public enum AddPriceLicenseAllocationPriceCadence
 {
     OneTime,
     Monthly,
@@ -2002,9 +2109,10 @@ public enum Cadence
     Custom,
 }
 
-sealed class CadenceConverter : JsonConverter<Cadence>
+sealed class AddPriceLicenseAllocationPriceCadenceConverter
+    : JsonConverter<AddPriceLicenseAllocationPriceCadence>
 {
-    public override Cadence Read(
+    public override AddPriceLicenseAllocationPriceCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -2012,28 +2120,32 @@ sealed class CadenceConverter : JsonConverter<Cadence>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => Cadence.OneTime,
-            "monthly" => Cadence.Monthly,
-            "quarterly" => Cadence.Quarterly,
-            "semi_annual" => Cadence.SemiAnnual,
-            "annual" => Cadence.Annual,
-            "custom" => Cadence.Custom,
-            _ => (Cadence)(-1),
+            "one_time" => AddPriceLicenseAllocationPriceCadence.OneTime,
+            "monthly" => AddPriceLicenseAllocationPriceCadence.Monthly,
+            "quarterly" => AddPriceLicenseAllocationPriceCadence.Quarterly,
+            "semi_annual" => AddPriceLicenseAllocationPriceCadence.SemiAnnual,
+            "annual" => AddPriceLicenseAllocationPriceCadence.Annual,
+            "custom" => AddPriceLicenseAllocationPriceCadence.Custom,
+            _ => (AddPriceLicenseAllocationPriceCadence)(-1),
         };
     }
 
-    public override void Write(Utf8JsonWriter writer, Cadence value, JsonSerializerOptions options)
+    public override void Write(
+        Utf8JsonWriter writer,
+        AddPriceLicenseAllocationPriceCadence value,
+        JsonSerializerOptions options
+    )
     {
         JsonSerializer.Serialize(
             writer,
             value switch
             {
-                Cadence.OneTime => "one_time",
-                Cadence.Monthly => "monthly",
-                Cadence.Quarterly => "quarterly",
-                Cadence.SemiAnnual => "semi_annual",
-                Cadence.Annual => "annual",
-                Cadence.Custom => "custom",
+                AddPriceLicenseAllocationPriceCadence.OneTime => "one_time",
+                AddPriceLicenseAllocationPriceCadence.Monthly => "monthly",
+                AddPriceLicenseAllocationPriceCadence.Quarterly => "quarterly",
+                AddPriceLicenseAllocationPriceCadence.SemiAnnual => "semi_annual",
+                AddPriceLicenseAllocationPriceCadence.Annual => "annual",
+                AddPriceLicenseAllocationPriceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -2043,8 +2155,13 @@ sealed class CadenceConverter : JsonConverter<Cadence>
     }
 }
 
-[JsonConverter(typeof(JsonModelConverter<LicenseAllocation, LicenseAllocationFromRaw>))]
-public sealed record class LicenseAllocation : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddPriceLicenseAllocationPriceLicenseAllocation,
+        AddPriceLicenseAllocationPriceLicenseAllocationFromRaw
+    >)
+)]
+public sealed record class AddPriceLicenseAllocationPriceLicenseAllocation : JsonModel
 {
     /// <summary>
     /// The amount of credits granted per active license per cadence.
@@ -2093,29 +2210,33 @@ public sealed record class LicenseAllocation : JsonModel
         _ = this.WriteOffOverage;
     }
 
-    public LicenseAllocation() { }
+    public AddPriceLicenseAllocationPriceLicenseAllocation() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public LicenseAllocation(LicenseAllocation licenseAllocation)
-        : base(licenseAllocation) { }
+    public AddPriceLicenseAllocationPriceLicenseAllocation(
+        AddPriceLicenseAllocationPriceLicenseAllocation addPriceLicenseAllocationPriceLicenseAllocation
+    )
+        : base(addPriceLicenseAllocationPriceLicenseAllocation) { }
 #pragma warning restore CS8618
 
-    public LicenseAllocation(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPriceLicenseAllocationPriceLicenseAllocation(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    LicenseAllocation(FrozenDictionary<string, JsonElement> rawData)
+    AddPriceLicenseAllocationPriceLicenseAllocation(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="LicenseAllocationFromRaw.FromRawUnchecked"/>
-    public static LicenseAllocation FromRawUnchecked(
+    /// <inheritdoc cref="AddPriceLicenseAllocationPriceLicenseAllocationFromRaw.FromRawUnchecked"/>
+    public static AddPriceLicenseAllocationPriceLicenseAllocation FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -2123,25 +2244,28 @@ public sealed record class LicenseAllocation : JsonModel
     }
 }
 
-class LicenseAllocationFromRaw : IFromRawJson<LicenseAllocation>
+class AddPriceLicenseAllocationPriceLicenseAllocationFromRaw
+    : IFromRawJson<AddPriceLicenseAllocationPriceLicenseAllocation>
 {
     /// <inheritdoc/>
-    public LicenseAllocation FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        LicenseAllocation.FromRawUnchecked(rawData);
+    public AddPriceLicenseAllocationPriceLicenseAllocation FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => AddPriceLicenseAllocationPriceLicenseAllocation.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The pricing model type
 /// </summary>
-[JsonConverter(typeof(ModelTypeConverter))]
-public enum ModelType
+[JsonConverter(typeof(AddPriceLicenseAllocationPriceModelTypeConverter))]
+public enum AddPriceLicenseAllocationPriceModelType
 {
     Unit,
 }
 
-sealed class ModelTypeConverter : JsonConverter<ModelType>
+sealed class AddPriceLicenseAllocationPriceModelTypeConverter
+    : JsonConverter<AddPriceLicenseAllocationPriceModelType>
 {
-    public override ModelType Read(
+    public override AddPriceLicenseAllocationPriceModelType Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -2149,14 +2273,14 @@ sealed class ModelTypeConverter : JsonConverter<ModelType>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "unit" => ModelType.Unit,
-            _ => (ModelType)(-1),
+            "unit" => AddPriceLicenseAllocationPriceModelType.Unit,
+            _ => (AddPriceLicenseAllocationPriceModelType)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        ModelType value,
+        AddPriceLicenseAllocationPriceModelType value,
         JsonSerializerOptions options
     )
     {
@@ -2164,7 +2288,7 @@ sealed class ModelTypeConverter : JsonConverter<ModelType>
             writer,
             value switch
             {
-                ModelType.Unit => "unit",
+                AddPriceLicenseAllocationPriceModelType.Unit => "unit",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -2174,8 +2298,8 @@ sealed class ModelTypeConverter : JsonConverter<ModelType>
     }
 }
 
-[JsonConverter(typeof(ConversionRateConfigConverter))]
-public record class ConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPriceLicenseAllocationPriceConversionRateConfigConverter))]
+public record class AddPriceLicenseAllocationPriceConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -2192,19 +2316,25 @@ public record class ConversionRateConfig : ModelBase
         }
     }
 
-    public ConversionRateConfig(SharedUnitConversionRateConfig value, JsonElement? element = null)
+    public AddPriceLicenseAllocationPriceConversionRateConfig(
+        SharedUnitConversionRateConfig value,
+        JsonElement? element = null
+    )
     {
         this.Value = value;
         this._element = element;
     }
 
-    public ConversionRateConfig(SharedTieredConversionRateConfig value, JsonElement? element = null)
+    public AddPriceLicenseAllocationPriceConversionRateConfig(
+        SharedTieredConversionRateConfig value,
+        JsonElement? element = null
+    )
     {
         this.Value = value;
         this._element = element;
     }
 
-    public ConversionRateConfig(JsonElement element)
+    public AddPriceLicenseAllocationPriceConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -2286,7 +2416,7 @@ public record class ConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of ConversionRateConfig"
+                    "Data did not match any variant of AddPriceLicenseAllocationPriceConversionRateConfig"
                 );
         }
     }
@@ -2322,16 +2452,18 @@ public record class ConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of ConversionRateConfig"
+                "Data did not match any variant of AddPriceLicenseAllocationPriceConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator ConversionRateConfig(SharedUnitConversionRateConfig value) =>
-        new(value);
+    public static implicit operator AddPriceLicenseAllocationPriceConversionRateConfig(
+        SharedUnitConversionRateConfig value
+    ) => new(value);
 
-    public static implicit operator ConversionRateConfig(SharedTieredConversionRateConfig value) =>
-        new(value);
+    public static implicit operator AddPriceLicenseAllocationPriceConversionRateConfig(
+        SharedTieredConversionRateConfig value
+    ) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -2348,13 +2480,13 @@ public record class ConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of ConversionRateConfig"
+                "Data did not match any variant of AddPriceLicenseAllocationPriceConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(ConversionRateConfig? other) =>
+    public virtual bool Equals(AddPriceLicenseAllocationPriceConversionRateConfig? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -2381,9 +2513,10 @@ public record class ConversionRateConfig : ModelBase
     }
 }
 
-sealed class ConversionRateConfigConverter : JsonConverter<ConversionRateConfig>
+sealed class AddPriceLicenseAllocationPriceConversionRateConfigConverter
+    : JsonConverter<AddPriceLicenseAllocationPriceConversionRateConfig>
 {
-    public override ConversionRateConfig? Read(
+    public override AddPriceLicenseAllocationPriceConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -2444,14 +2577,14 @@ sealed class ConversionRateConfigConverter : JsonConverter<ConversionRateConfig>
             }
             default:
             {
-                return new ConversionRateConfig(element);
+                return new AddPriceLicenseAllocationPriceConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        ConversionRateConfig value,
+        AddPriceLicenseAllocationPriceConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -2462,8 +2595,8 @@ sealed class ConversionRateConfigConverter : JsonConverter<ConversionRateConfig>
 /// <summary>
 /// New plan price request body params.
 /// </summary>
-[JsonConverter(typeof(PriceConverter))]
-public record class Price : ModelBase
+[JsonConverter(typeof(AddPricePriceConverter))]
+public record class AddPricePrice : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -3124,229 +3257,244 @@ public record class Price : ModelBase
         }
     }
 
-    public Price(NewPlanUnitPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanUnitPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanTieredPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanTieredPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanBulkPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanBulkPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(BulkWithFilters value, JsonElement? element = null)
+    public AddPricePrice(AddPricePriceBulkWithFilters value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanPackagePrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanPackagePrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanMatrixPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanMatrixPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanThresholdTotalAmountPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanThresholdTotalAmountPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanTieredPackagePrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanTieredPackagePrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanTieredWithMinimumPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanTieredWithMinimumPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanGroupedTieredPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanGroupedTieredPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(GroupedTieredMatrix value, JsonElement? element = null)
+    public AddPricePrice(AddPricePriceGroupedTieredMatrix value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanTieredPackageWithMinimumPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanTieredPackageWithMinimumPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanPackageWithAllocationPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanPackageWithAllocationPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanUnitWithPercentPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanUnitWithPercentPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanMatrixWithAllocationPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanMatrixWithAllocationPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(TieredMatrixWithAllocation value, JsonElement? element = null)
+    public AddPricePrice(AddPricePriceTieredMatrixWithAllocation value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(MatrixWithThresholdDiscounts value, JsonElement? element = null)
+    public AddPricePrice(
+        AddPricePriceMatrixWithThresholdDiscounts value,
+        JsonElement? element = null
+    )
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(TieredWithProration value, JsonElement? element = null)
+    public AddPricePrice(AddPricePriceTieredWithProration value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanUnitWithProrationPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanUnitWithProrationPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanGroupedAllocationPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanGroupedAllocationPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanBulkWithProrationPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanBulkWithProrationPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanGroupedWithProratedMinimumPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanGroupedWithProratedMinimumPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanGroupedWithMeteredMinimumPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanGroupedWithMeteredMinimumPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(GroupedWithMinMaxThresholds value, JsonElement? element = null)
+    public AddPricePrice(
+        AddPricePriceGroupedWithMinMaxThresholds value,
+        JsonElement? element = null
+    )
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanMatrixWithDisplayNamePrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanMatrixWithDisplayNamePrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanGroupedTieredPackagePrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanGroupedTieredPackagePrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanMaxGroupTieredPackagePrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanMaxGroupTieredPackagePrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanScalableMatrixWithUnitPricingPrice value, JsonElement? element = null)
+    public AddPricePrice(
+        NewPlanScalableMatrixWithUnitPricingPrice value,
+        JsonElement? element = null
+    )
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanScalableMatrixWithTieredPricingPrice value, JsonElement? element = null)
+    public AddPricePrice(
+        NewPlanScalableMatrixWithTieredPricingPrice value,
+        JsonElement? element = null
+    )
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanCumulativeGroupedBulkPrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanCumulativeGroupedBulkPrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(CumulativeGroupedAllocation value, JsonElement? element = null)
+    public AddPricePrice(
+        AddPricePriceCumulativeGroupedAllocation value,
+        JsonElement? element = null
+    )
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(DailyCreditAllowance value, JsonElement? element = null)
+    public AddPricePrice(AddPricePriceDailyCreditAllowance value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(MeteredAllowance value, JsonElement? element = null)
+    public AddPricePrice(AddPricePriceMeteredAllowance value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(NewPlanMinimumCompositePrice value, JsonElement? element = null)
+    public AddPricePrice(NewPlanMinimumCompositePrice value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(Percent value, JsonElement? element = null)
+    public AddPricePrice(AddPricePricePercent value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(EventOutput value, JsonElement? element = null)
+    public AddPricePrice(AddPricePriceEventOutput value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(UnitWithMultiplier value, JsonElement? element = null)
+    public AddPricePrice(AddPricePriceUnitWithMultiplier value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Price(JsonElement element)
+    public AddPricePrice(JsonElement element)
     {
         this._element = element;
     }
@@ -3416,22 +3564,22 @@ public record class Price : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BulkWithFilters"/>.
+    /// type <see cref="AddPricePriceBulkWithFilters"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBulkWithFilters(out var value)) {
-    ///     // `value` is of type `BulkWithFilters`
+    ///     // `value` is of type `AddPricePriceBulkWithFilters`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickBulkWithFilters([NotNullWhen(true)] out BulkWithFilters? value)
+    public bool TryPickBulkWithFilters([NotNullWhen(true)] out AddPricePriceBulkWithFilters? value)
     {
-        value = this.Value as BulkWithFilters;
+        value = this.Value as AddPricePriceBulkWithFilters;
         return value != null;
     }
 
@@ -3571,22 +3719,24 @@ public record class Price : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="GroupedTieredMatrix"/>.
+    /// type <see cref="AddPricePriceGroupedTieredMatrix"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickGroupedTieredMatrix(out var value)) {
-    ///     // `value` is of type `GroupedTieredMatrix`
+    ///     // `value` is of type `AddPricePriceGroupedTieredMatrix`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickGroupedTieredMatrix([NotNullWhen(true)] out GroupedTieredMatrix? value)
+    public bool TryPickGroupedTieredMatrix(
+        [NotNullWhen(true)] out AddPricePriceGroupedTieredMatrix? value
+    )
     {
-        value = this.Value as GroupedTieredMatrix;
+        value = this.Value as AddPricePriceGroupedTieredMatrix;
         return value != null;
     }
 
@@ -3684,68 +3834,70 @@ public record class Price : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="TieredMatrixWithAllocation"/>.
+    /// type <see cref="AddPricePriceTieredMatrixWithAllocation"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickTieredMatrixWithAllocation(out var value)) {
-    ///     // `value` is of type `TieredMatrixWithAllocation`
+    ///     // `value` is of type `AddPricePriceTieredMatrixWithAllocation`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickTieredMatrixWithAllocation(
-        [NotNullWhen(true)] out TieredMatrixWithAllocation? value
+        [NotNullWhen(true)] out AddPricePriceTieredMatrixWithAllocation? value
     )
     {
-        value = this.Value as TieredMatrixWithAllocation;
+        value = this.Value as AddPricePriceTieredMatrixWithAllocation;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="MatrixWithThresholdDiscounts"/>.
+    /// type <see cref="AddPricePriceMatrixWithThresholdDiscounts"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickMatrixWithThresholdDiscounts(out var value)) {
-    ///     // `value` is of type `MatrixWithThresholdDiscounts`
+    ///     // `value` is of type `AddPricePriceMatrixWithThresholdDiscounts`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickMatrixWithThresholdDiscounts(
-        [NotNullWhen(true)] out MatrixWithThresholdDiscounts? value
+        [NotNullWhen(true)] out AddPricePriceMatrixWithThresholdDiscounts? value
     )
     {
-        value = this.Value as MatrixWithThresholdDiscounts;
+        value = this.Value as AddPricePriceMatrixWithThresholdDiscounts;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="TieredWithProration"/>.
+    /// type <see cref="AddPricePriceTieredWithProration"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickTieredWithProration(out var value)) {
-    ///     // `value` is of type `TieredWithProration`
+    ///     // `value` is of type `AddPricePriceTieredWithProration`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickTieredWithProration([NotNullWhen(true)] out TieredWithProration? value)
+    public bool TryPickTieredWithProration(
+        [NotNullWhen(true)] out AddPricePriceTieredWithProration? value
+    )
     {
-        value = this.Value as TieredWithProration;
+        value = this.Value as AddPricePriceTieredWithProration;
         return value != null;
     }
 
@@ -3866,24 +4018,24 @@ public record class Price : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="GroupedWithMinMaxThresholds"/>.
+    /// type <see cref="AddPricePriceGroupedWithMinMaxThresholds"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickGroupedWithMinMaxThresholds(out var value)) {
-    ///     // `value` is of type `GroupedWithMinMaxThresholds`
+    ///     // `value` is of type `AddPricePriceGroupedWithMinMaxThresholds`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickGroupedWithMinMaxThresholds(
-        [NotNullWhen(true)] out GroupedWithMinMaxThresholds? value
+        [NotNullWhen(true)] out AddPricePriceGroupedWithMinMaxThresholds? value
     )
     {
-        value = this.Value as GroupedWithMinMaxThresholds;
+        value = this.Value as AddPricePriceGroupedWithMinMaxThresholds;
         return value != null;
     }
 
@@ -4027,66 +4179,70 @@ public record class Price : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="CumulativeGroupedAllocation"/>.
+    /// type <see cref="AddPricePriceCumulativeGroupedAllocation"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickCumulativeGroupedAllocation(out var value)) {
-    ///     // `value` is of type `CumulativeGroupedAllocation`
+    ///     // `value` is of type `AddPricePriceCumulativeGroupedAllocation`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickCumulativeGroupedAllocation(
-        [NotNullWhen(true)] out CumulativeGroupedAllocation? value
+        [NotNullWhen(true)] out AddPricePriceCumulativeGroupedAllocation? value
     )
     {
-        value = this.Value as CumulativeGroupedAllocation;
+        value = this.Value as AddPricePriceCumulativeGroupedAllocation;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="DailyCreditAllowance"/>.
+    /// type <see cref="AddPricePriceDailyCreditAllowance"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickDailyCreditAllowance(out var value)) {
-    ///     // `value` is of type `DailyCreditAllowance`
+    ///     // `value` is of type `AddPricePriceDailyCreditAllowance`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickDailyCreditAllowance([NotNullWhen(true)] out DailyCreditAllowance? value)
+    public bool TryPickDailyCreditAllowance(
+        [NotNullWhen(true)] out AddPricePriceDailyCreditAllowance? value
+    )
     {
-        value = this.Value as DailyCreditAllowance;
+        value = this.Value as AddPricePriceDailyCreditAllowance;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="MeteredAllowance"/>.
+    /// type <see cref="AddPricePriceMeteredAllowance"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickMeteredAllowance(out var value)) {
-    ///     // `value` is of type `MeteredAllowance`
+    ///     // `value` is of type `AddPricePriceMeteredAllowance`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickMeteredAllowance([NotNullWhen(true)] out MeteredAllowance? value)
+    public bool TryPickMeteredAllowance(
+        [NotNullWhen(true)] out AddPricePriceMeteredAllowance? value
+    )
     {
-        value = this.Value as MeteredAllowance;
+        value = this.Value as AddPricePriceMeteredAllowance;
         return value != null;
     }
 
@@ -4115,64 +4271,66 @@ public record class Price : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Percent"/>.
+    /// type <see cref="AddPricePricePercent"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickPercent(out var value)) {
-    ///     // `value` is of type `Percent`
+    ///     // `value` is of type `AddPricePricePercent`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickPercent([NotNullWhen(true)] out Percent? value)
+    public bool TryPickPercent([NotNullWhen(true)] out AddPricePricePercent? value)
     {
-        value = this.Value as Percent;
+        value = this.Value as AddPricePricePercent;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="EventOutput"/>.
+    /// type <see cref="AddPricePriceEventOutput"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickEventOutput(out var value)) {
-    ///     // `value` is of type `EventOutput`
+    ///     // `value` is of type `AddPricePriceEventOutput`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickEventOutput([NotNullWhen(true)] out EventOutput? value)
+    public bool TryPickEventOutput([NotNullWhen(true)] out AddPricePriceEventOutput? value)
     {
-        value = this.Value as EventOutput;
+        value = this.Value as AddPricePriceEventOutput;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="UnitWithMultiplier"/>.
+    /// type <see cref="AddPricePriceUnitWithMultiplier"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickUnitWithMultiplier(out var value)) {
-    ///     // `value` is of type `UnitWithMultiplier`
+    ///     // `value` is of type `AddPricePriceUnitWithMultiplier`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickUnitWithMultiplier([NotNullWhen(true)] out UnitWithMultiplier? value)
+    public bool TryPickUnitWithMultiplier(
+        [NotNullWhen(true)] out AddPricePriceUnitWithMultiplier? value
+    )
     {
-        value = this.Value as UnitWithMultiplier;
+        value = this.Value as AddPricePriceUnitWithMultiplier;
         return value != null;
     }
 
@@ -4193,40 +4351,40 @@ public record class Price : ModelBase
     ///     (NewPlanUnitPrice value) =&gt; {...},
     ///     (NewPlanTieredPrice value) =&gt; {...},
     ///     (NewPlanBulkPrice value) =&gt; {...},
-    ///     (BulkWithFilters value) =&gt; {...},
+    ///     (AddPricePriceBulkWithFilters value) =&gt; {...},
     ///     (NewPlanPackagePrice value) =&gt; {...},
     ///     (NewPlanMatrixPrice value) =&gt; {...},
     ///     (NewPlanThresholdTotalAmountPrice value) =&gt; {...},
     ///     (NewPlanTieredPackagePrice value) =&gt; {...},
     ///     (NewPlanTieredWithMinimumPrice value) =&gt; {...},
     ///     (NewPlanGroupedTieredPrice value) =&gt; {...},
-    ///     (GroupedTieredMatrix value) =&gt; {...},
+    ///     (AddPricePriceGroupedTieredMatrix value) =&gt; {...},
     ///     (NewPlanTieredPackageWithMinimumPrice value) =&gt; {...},
     ///     (NewPlanPackageWithAllocationPrice value) =&gt; {...},
     ///     (NewPlanUnitWithPercentPrice value) =&gt; {...},
     ///     (NewPlanMatrixWithAllocationPrice value) =&gt; {...},
-    ///     (TieredMatrixWithAllocation value) =&gt; {...},
-    ///     (MatrixWithThresholdDiscounts value) =&gt; {...},
-    ///     (TieredWithProration value) =&gt; {...},
+    ///     (AddPricePriceTieredMatrixWithAllocation value) =&gt; {...},
+    ///     (AddPricePriceMatrixWithThresholdDiscounts value) =&gt; {...},
+    ///     (AddPricePriceTieredWithProration value) =&gt; {...},
     ///     (NewPlanUnitWithProrationPrice value) =&gt; {...},
     ///     (NewPlanGroupedAllocationPrice value) =&gt; {...},
     ///     (NewPlanBulkWithProrationPrice value) =&gt; {...},
     ///     (NewPlanGroupedWithProratedMinimumPrice value) =&gt; {...},
     ///     (NewPlanGroupedWithMeteredMinimumPrice value) =&gt; {...},
-    ///     (GroupedWithMinMaxThresholds value) =&gt; {...},
+    ///     (AddPricePriceGroupedWithMinMaxThresholds value) =&gt; {...},
     ///     (NewPlanMatrixWithDisplayNamePrice value) =&gt; {...},
     ///     (NewPlanGroupedTieredPackagePrice value) =&gt; {...},
     ///     (NewPlanMaxGroupTieredPackagePrice value) =&gt; {...},
     ///     (NewPlanScalableMatrixWithUnitPricingPrice value) =&gt; {...},
     ///     (NewPlanScalableMatrixWithTieredPricingPrice value) =&gt; {...},
     ///     (NewPlanCumulativeGroupedBulkPrice value) =&gt; {...},
-    ///     (CumulativeGroupedAllocation value) =&gt; {...},
-    ///     (DailyCreditAllowance value) =&gt; {...},
-    ///     (MeteredAllowance value) =&gt; {...},
+    ///     (AddPricePriceCumulativeGroupedAllocation value) =&gt; {...},
+    ///     (AddPricePriceDailyCreditAllowance value) =&gt; {...},
+    ///     (AddPricePriceMeteredAllowance value) =&gt; {...},
     ///     (NewPlanMinimumCompositePrice value) =&gt; {...},
-    ///     (Percent value) =&gt; {...},
-    ///     (EventOutput value) =&gt; {...},
-    ///     (UnitWithMultiplier value) =&gt; {...}
+    ///     (AddPricePricePercent value) =&gt; {...},
+    ///     (AddPricePriceEventOutput value) =&gt; {...},
+    ///     (AddPricePriceUnitWithMultiplier value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -4235,40 +4393,40 @@ public record class Price : ModelBase
         System::Action<NewPlanUnitPrice> newPlanUnit,
         System::Action<NewPlanTieredPrice> newPlanTiered,
         System::Action<NewPlanBulkPrice> newPlanBulk,
-        System::Action<BulkWithFilters> bulkWithFilters,
+        System::Action<AddPricePriceBulkWithFilters> bulkWithFilters,
         System::Action<NewPlanPackagePrice> newPlanPackage,
         System::Action<NewPlanMatrixPrice> newPlanMatrix,
         System::Action<NewPlanThresholdTotalAmountPrice> newPlanThresholdTotalAmount,
         System::Action<NewPlanTieredPackagePrice> newPlanTieredPackage,
         System::Action<NewPlanTieredWithMinimumPrice> newPlanTieredWithMinimum,
         System::Action<NewPlanGroupedTieredPrice> newPlanGroupedTiered,
-        System::Action<GroupedTieredMatrix> groupedTieredMatrix,
+        System::Action<AddPricePriceGroupedTieredMatrix> groupedTieredMatrix,
         System::Action<NewPlanTieredPackageWithMinimumPrice> newPlanTieredPackageWithMinimum,
         System::Action<NewPlanPackageWithAllocationPrice> newPlanPackageWithAllocation,
         System::Action<NewPlanUnitWithPercentPrice> newPlanUnitWithPercent,
         System::Action<NewPlanMatrixWithAllocationPrice> newPlanMatrixWithAllocation,
-        System::Action<TieredMatrixWithAllocation> tieredMatrixWithAllocation,
-        System::Action<MatrixWithThresholdDiscounts> matrixWithThresholdDiscounts,
-        System::Action<TieredWithProration> tieredWithProration,
+        System::Action<AddPricePriceTieredMatrixWithAllocation> tieredMatrixWithAllocation,
+        System::Action<AddPricePriceMatrixWithThresholdDiscounts> matrixWithThresholdDiscounts,
+        System::Action<AddPricePriceTieredWithProration> tieredWithProration,
         System::Action<NewPlanUnitWithProrationPrice> newPlanUnitWithProration,
         System::Action<NewPlanGroupedAllocationPrice> newPlanGroupedAllocation,
         System::Action<NewPlanBulkWithProrationPrice> newPlanBulkWithProration,
         System::Action<NewPlanGroupedWithProratedMinimumPrice> newPlanGroupedWithProratedMinimum,
         System::Action<NewPlanGroupedWithMeteredMinimumPrice> newPlanGroupedWithMeteredMinimum,
-        System::Action<GroupedWithMinMaxThresholds> groupedWithMinMaxThresholds,
+        System::Action<AddPricePriceGroupedWithMinMaxThresholds> groupedWithMinMaxThresholds,
         System::Action<NewPlanMatrixWithDisplayNamePrice> newPlanMatrixWithDisplayName,
         System::Action<NewPlanGroupedTieredPackagePrice> newPlanGroupedTieredPackage,
         System::Action<NewPlanMaxGroupTieredPackagePrice> newPlanMaxGroupTieredPackage,
         System::Action<NewPlanScalableMatrixWithUnitPricingPrice> newPlanScalableMatrixWithUnitPricing,
         System::Action<NewPlanScalableMatrixWithTieredPricingPrice> newPlanScalableMatrixWithTieredPricing,
         System::Action<NewPlanCumulativeGroupedBulkPrice> newPlanCumulativeGroupedBulk,
-        System::Action<CumulativeGroupedAllocation> cumulativeGroupedAllocation,
-        System::Action<DailyCreditAllowance> dailyCreditAllowance,
-        System::Action<MeteredAllowance> meteredAllowance,
+        System::Action<AddPricePriceCumulativeGroupedAllocation> cumulativeGroupedAllocation,
+        System::Action<AddPricePriceDailyCreditAllowance> dailyCreditAllowance,
+        System::Action<AddPricePriceMeteredAllowance> meteredAllowance,
         System::Action<NewPlanMinimumCompositePrice> newPlanMinimumComposite,
-        System::Action<Percent> percent,
-        System::Action<EventOutput> eventOutput,
-        System::Action<UnitWithMultiplier> unitWithMultiplier
+        System::Action<AddPricePricePercent> percent,
+        System::Action<AddPricePriceEventOutput> eventOutput,
+        System::Action<AddPricePriceUnitWithMultiplier> unitWithMultiplier
     )
     {
         switch (this.Value)
@@ -4282,7 +4440,7 @@ public record class Price : ModelBase
             case NewPlanBulkPrice value:
                 newPlanBulk(value);
                 break;
-            case BulkWithFilters value:
+            case AddPricePriceBulkWithFilters value:
                 bulkWithFilters(value);
                 break;
             case NewPlanPackagePrice value:
@@ -4303,7 +4461,7 @@ public record class Price : ModelBase
             case NewPlanGroupedTieredPrice value:
                 newPlanGroupedTiered(value);
                 break;
-            case GroupedTieredMatrix value:
+            case AddPricePriceGroupedTieredMatrix value:
                 groupedTieredMatrix(value);
                 break;
             case NewPlanTieredPackageWithMinimumPrice value:
@@ -4318,13 +4476,13 @@ public record class Price : ModelBase
             case NewPlanMatrixWithAllocationPrice value:
                 newPlanMatrixWithAllocation(value);
                 break;
-            case TieredMatrixWithAllocation value:
+            case AddPricePriceTieredMatrixWithAllocation value:
                 tieredMatrixWithAllocation(value);
                 break;
-            case MatrixWithThresholdDiscounts value:
+            case AddPricePriceMatrixWithThresholdDiscounts value:
                 matrixWithThresholdDiscounts(value);
                 break;
-            case TieredWithProration value:
+            case AddPricePriceTieredWithProration value:
                 tieredWithProration(value);
                 break;
             case NewPlanUnitWithProrationPrice value:
@@ -4342,7 +4500,7 @@ public record class Price : ModelBase
             case NewPlanGroupedWithMeteredMinimumPrice value:
                 newPlanGroupedWithMeteredMinimum(value);
                 break;
-            case GroupedWithMinMaxThresholds value:
+            case AddPricePriceGroupedWithMinMaxThresholds value:
                 groupedWithMinMaxThresholds(value);
                 break;
             case NewPlanMatrixWithDisplayNamePrice value:
@@ -4363,29 +4521,31 @@ public record class Price : ModelBase
             case NewPlanCumulativeGroupedBulkPrice value:
                 newPlanCumulativeGroupedBulk(value);
                 break;
-            case CumulativeGroupedAllocation value:
+            case AddPricePriceCumulativeGroupedAllocation value:
                 cumulativeGroupedAllocation(value);
                 break;
-            case DailyCreditAllowance value:
+            case AddPricePriceDailyCreditAllowance value:
                 dailyCreditAllowance(value);
                 break;
-            case MeteredAllowance value:
+            case AddPricePriceMeteredAllowance value:
                 meteredAllowance(value);
                 break;
             case NewPlanMinimumCompositePrice value:
                 newPlanMinimumComposite(value);
                 break;
-            case Percent value:
+            case AddPricePricePercent value:
                 percent(value);
                 break;
-            case EventOutput value:
+            case AddPricePriceEventOutput value:
                 eventOutput(value);
                 break;
-            case UnitWithMultiplier value:
+            case AddPricePriceUnitWithMultiplier value:
                 unitWithMultiplier(value);
                 break;
             default:
-                throw new OrbInvalidDataException("Data did not match any variant of Price");
+                throw new OrbInvalidDataException(
+                    "Data did not match any variant of AddPricePrice"
+                );
         }
     }
 
@@ -4407,40 +4567,40 @@ public record class Price : ModelBase
     ///     (NewPlanUnitPrice value) =&gt; {...},
     ///     (NewPlanTieredPrice value) =&gt; {...},
     ///     (NewPlanBulkPrice value) =&gt; {...},
-    ///     (BulkWithFilters value) =&gt; {...},
+    ///     (AddPricePriceBulkWithFilters value) =&gt; {...},
     ///     (NewPlanPackagePrice value) =&gt; {...},
     ///     (NewPlanMatrixPrice value) =&gt; {...},
     ///     (NewPlanThresholdTotalAmountPrice value) =&gt; {...},
     ///     (NewPlanTieredPackagePrice value) =&gt; {...},
     ///     (NewPlanTieredWithMinimumPrice value) =&gt; {...},
     ///     (NewPlanGroupedTieredPrice value) =&gt; {...},
-    ///     (GroupedTieredMatrix value) =&gt; {...},
+    ///     (AddPricePriceGroupedTieredMatrix value) =&gt; {...},
     ///     (NewPlanTieredPackageWithMinimumPrice value) =&gt; {...},
     ///     (NewPlanPackageWithAllocationPrice value) =&gt; {...},
     ///     (NewPlanUnitWithPercentPrice value) =&gt; {...},
     ///     (NewPlanMatrixWithAllocationPrice value) =&gt; {...},
-    ///     (TieredMatrixWithAllocation value) =&gt; {...},
-    ///     (MatrixWithThresholdDiscounts value) =&gt; {...},
-    ///     (TieredWithProration value) =&gt; {...},
+    ///     (AddPricePriceTieredMatrixWithAllocation value) =&gt; {...},
+    ///     (AddPricePriceMatrixWithThresholdDiscounts value) =&gt; {...},
+    ///     (AddPricePriceTieredWithProration value) =&gt; {...},
     ///     (NewPlanUnitWithProrationPrice value) =&gt; {...},
     ///     (NewPlanGroupedAllocationPrice value) =&gt; {...},
     ///     (NewPlanBulkWithProrationPrice value) =&gt; {...},
     ///     (NewPlanGroupedWithProratedMinimumPrice value) =&gt; {...},
     ///     (NewPlanGroupedWithMeteredMinimumPrice value) =&gt; {...},
-    ///     (GroupedWithMinMaxThresholds value) =&gt; {...},
+    ///     (AddPricePriceGroupedWithMinMaxThresholds value) =&gt; {...},
     ///     (NewPlanMatrixWithDisplayNamePrice value) =&gt; {...},
     ///     (NewPlanGroupedTieredPackagePrice value) =&gt; {...},
     ///     (NewPlanMaxGroupTieredPackagePrice value) =&gt; {...},
     ///     (NewPlanScalableMatrixWithUnitPricingPrice value) =&gt; {...},
     ///     (NewPlanScalableMatrixWithTieredPricingPrice value) =&gt; {...},
     ///     (NewPlanCumulativeGroupedBulkPrice value) =&gt; {...},
-    ///     (CumulativeGroupedAllocation value) =&gt; {...},
-    ///     (DailyCreditAllowance value) =&gt; {...},
-    ///     (MeteredAllowance value) =&gt; {...},
+    ///     (AddPricePriceCumulativeGroupedAllocation value) =&gt; {...},
+    ///     (AddPricePriceDailyCreditAllowance value) =&gt; {...},
+    ///     (AddPricePriceMeteredAllowance value) =&gt; {...},
     ///     (NewPlanMinimumCompositePrice value) =&gt; {...},
-    ///     (Percent value) =&gt; {...},
-    ///     (EventOutput value) =&gt; {...},
-    ///     (UnitWithMultiplier value) =&gt; {...}
+    ///     (AddPricePricePercent value) =&gt; {...},
+    ///     (AddPricePriceEventOutput value) =&gt; {...},
+    ///     (AddPricePriceUnitWithMultiplier value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -4449,27 +4609,27 @@ public record class Price : ModelBase
         System::Func<NewPlanUnitPrice, T> newPlanUnit,
         System::Func<NewPlanTieredPrice, T> newPlanTiered,
         System::Func<NewPlanBulkPrice, T> newPlanBulk,
-        System::Func<BulkWithFilters, T> bulkWithFilters,
+        System::Func<AddPricePriceBulkWithFilters, T> bulkWithFilters,
         System::Func<NewPlanPackagePrice, T> newPlanPackage,
         System::Func<NewPlanMatrixPrice, T> newPlanMatrix,
         System::Func<NewPlanThresholdTotalAmountPrice, T> newPlanThresholdTotalAmount,
         System::Func<NewPlanTieredPackagePrice, T> newPlanTieredPackage,
         System::Func<NewPlanTieredWithMinimumPrice, T> newPlanTieredWithMinimum,
         System::Func<NewPlanGroupedTieredPrice, T> newPlanGroupedTiered,
-        System::Func<GroupedTieredMatrix, T> groupedTieredMatrix,
+        System::Func<AddPricePriceGroupedTieredMatrix, T> groupedTieredMatrix,
         System::Func<NewPlanTieredPackageWithMinimumPrice, T> newPlanTieredPackageWithMinimum,
         System::Func<NewPlanPackageWithAllocationPrice, T> newPlanPackageWithAllocation,
         System::Func<NewPlanUnitWithPercentPrice, T> newPlanUnitWithPercent,
         System::Func<NewPlanMatrixWithAllocationPrice, T> newPlanMatrixWithAllocation,
-        System::Func<TieredMatrixWithAllocation, T> tieredMatrixWithAllocation,
-        System::Func<MatrixWithThresholdDiscounts, T> matrixWithThresholdDiscounts,
-        System::Func<TieredWithProration, T> tieredWithProration,
+        System::Func<AddPricePriceTieredMatrixWithAllocation, T> tieredMatrixWithAllocation,
+        System::Func<AddPricePriceMatrixWithThresholdDiscounts, T> matrixWithThresholdDiscounts,
+        System::Func<AddPricePriceTieredWithProration, T> tieredWithProration,
         System::Func<NewPlanUnitWithProrationPrice, T> newPlanUnitWithProration,
         System::Func<NewPlanGroupedAllocationPrice, T> newPlanGroupedAllocation,
         System::Func<NewPlanBulkWithProrationPrice, T> newPlanBulkWithProration,
         System::Func<NewPlanGroupedWithProratedMinimumPrice, T> newPlanGroupedWithProratedMinimum,
         System::Func<NewPlanGroupedWithMeteredMinimumPrice, T> newPlanGroupedWithMeteredMinimum,
-        System::Func<GroupedWithMinMaxThresholds, T> groupedWithMinMaxThresholds,
+        System::Func<AddPricePriceGroupedWithMinMaxThresholds, T> groupedWithMinMaxThresholds,
         System::Func<NewPlanMatrixWithDisplayNamePrice, T> newPlanMatrixWithDisplayName,
         System::Func<NewPlanGroupedTieredPackagePrice, T> newPlanGroupedTieredPackage,
         System::Func<NewPlanMaxGroupTieredPackagePrice, T> newPlanMaxGroupTieredPackage,
@@ -4482,13 +4642,13 @@ public record class Price : ModelBase
             T
         > newPlanScalableMatrixWithTieredPricing,
         System::Func<NewPlanCumulativeGroupedBulkPrice, T> newPlanCumulativeGroupedBulk,
-        System::Func<CumulativeGroupedAllocation, T> cumulativeGroupedAllocation,
-        System::Func<DailyCreditAllowance, T> dailyCreditAllowance,
-        System::Func<MeteredAllowance, T> meteredAllowance,
+        System::Func<AddPricePriceCumulativeGroupedAllocation, T> cumulativeGroupedAllocation,
+        System::Func<AddPricePriceDailyCreditAllowance, T> dailyCreditAllowance,
+        System::Func<AddPricePriceMeteredAllowance, T> meteredAllowance,
         System::Func<NewPlanMinimumCompositePrice, T> newPlanMinimumComposite,
-        System::Func<Percent, T> percent,
-        System::Func<EventOutput, T> eventOutput,
-        System::Func<UnitWithMultiplier, T> unitWithMultiplier
+        System::Func<AddPricePricePercent, T> percent,
+        System::Func<AddPricePriceEventOutput, T> eventOutput,
+        System::Func<AddPricePriceUnitWithMultiplier, T> unitWithMultiplier
     )
     {
         return this.Value switch
@@ -4496,21 +4656,21 @@ public record class Price : ModelBase
             NewPlanUnitPrice value => newPlanUnit(value),
             NewPlanTieredPrice value => newPlanTiered(value),
             NewPlanBulkPrice value => newPlanBulk(value),
-            BulkWithFilters value => bulkWithFilters(value),
+            AddPricePriceBulkWithFilters value => bulkWithFilters(value),
             NewPlanPackagePrice value => newPlanPackage(value),
             NewPlanMatrixPrice value => newPlanMatrix(value),
             NewPlanThresholdTotalAmountPrice value => newPlanThresholdTotalAmount(value),
             NewPlanTieredPackagePrice value => newPlanTieredPackage(value),
             NewPlanTieredWithMinimumPrice value => newPlanTieredWithMinimum(value),
             NewPlanGroupedTieredPrice value => newPlanGroupedTiered(value),
-            GroupedTieredMatrix value => groupedTieredMatrix(value),
+            AddPricePriceGroupedTieredMatrix value => groupedTieredMatrix(value),
             NewPlanTieredPackageWithMinimumPrice value => newPlanTieredPackageWithMinimum(value),
             NewPlanPackageWithAllocationPrice value => newPlanPackageWithAllocation(value),
             NewPlanUnitWithPercentPrice value => newPlanUnitWithPercent(value),
             NewPlanMatrixWithAllocationPrice value => newPlanMatrixWithAllocation(value),
-            TieredMatrixWithAllocation value => tieredMatrixWithAllocation(value),
-            MatrixWithThresholdDiscounts value => matrixWithThresholdDiscounts(value),
-            TieredWithProration value => tieredWithProration(value),
+            AddPricePriceTieredMatrixWithAllocation value => tieredMatrixWithAllocation(value),
+            AddPricePriceMatrixWithThresholdDiscounts value => matrixWithThresholdDiscounts(value),
+            AddPricePriceTieredWithProration value => tieredWithProration(value),
             NewPlanUnitWithProrationPrice value => newPlanUnitWithProration(value),
             NewPlanGroupedAllocationPrice value => newPlanGroupedAllocation(value),
             NewPlanBulkWithProrationPrice value => newPlanBulkWithProration(value),
@@ -4518,7 +4678,7 @@ public record class Price : ModelBase
                 value
             ),
             NewPlanGroupedWithMeteredMinimumPrice value => newPlanGroupedWithMeteredMinimum(value),
-            GroupedWithMinMaxThresholds value => groupedWithMinMaxThresholds(value),
+            AddPricePriceGroupedWithMinMaxThresholds value => groupedWithMinMaxThresholds(value),
             NewPlanMatrixWithDisplayNamePrice value => newPlanMatrixWithDisplayName(value),
             NewPlanGroupedTieredPackagePrice value => newPlanGroupedTieredPackage(value),
             NewPlanMaxGroupTieredPackagePrice value => newPlanMaxGroupTieredPackage(value),
@@ -4528,94 +4688,120 @@ public record class Price : ModelBase
             NewPlanScalableMatrixWithTieredPricingPrice value =>
                 newPlanScalableMatrixWithTieredPricing(value),
             NewPlanCumulativeGroupedBulkPrice value => newPlanCumulativeGroupedBulk(value),
-            CumulativeGroupedAllocation value => cumulativeGroupedAllocation(value),
-            DailyCreditAllowance value => dailyCreditAllowance(value),
-            MeteredAllowance value => meteredAllowance(value),
+            AddPricePriceCumulativeGroupedAllocation value => cumulativeGroupedAllocation(value),
+            AddPricePriceDailyCreditAllowance value => dailyCreditAllowance(value),
+            AddPricePriceMeteredAllowance value => meteredAllowance(value),
             NewPlanMinimumCompositePrice value => newPlanMinimumComposite(value),
-            Percent value => percent(value),
-            EventOutput value => eventOutput(value),
-            UnitWithMultiplier value => unitWithMultiplier(value),
-            _ => throw new OrbInvalidDataException("Data did not match any variant of Price"),
+            AddPricePricePercent value => percent(value),
+            AddPricePriceEventOutput value => eventOutput(value),
+            AddPricePriceUnitWithMultiplier value => unitWithMultiplier(value),
+            _ => throw new OrbInvalidDataException(
+                "Data did not match any variant of AddPricePrice"
+            ),
         };
     }
 
-    public static implicit operator Price(NewPlanUnitPrice value) => new(value);
+    public static implicit operator AddPricePrice(NewPlanUnitPrice value) => new(value);
 
-    public static implicit operator Price(NewPlanTieredPrice value) => new(value);
+    public static implicit operator AddPricePrice(NewPlanTieredPrice value) => new(value);
 
-    public static implicit operator Price(NewPlanBulkPrice value) => new(value);
+    public static implicit operator AddPricePrice(NewPlanBulkPrice value) => new(value);
 
-    public static implicit operator Price(BulkWithFilters value) => new(value);
+    public static implicit operator AddPricePrice(AddPricePriceBulkWithFilters value) => new(value);
 
-    public static implicit operator Price(NewPlanPackagePrice value) => new(value);
+    public static implicit operator AddPricePrice(NewPlanPackagePrice value) => new(value);
 
-    public static implicit operator Price(NewPlanMatrixPrice value) => new(value);
+    public static implicit operator AddPricePrice(NewPlanMatrixPrice value) => new(value);
 
-    public static implicit operator Price(NewPlanThresholdTotalAmountPrice value) => new(value);
-
-    public static implicit operator Price(NewPlanTieredPackagePrice value) => new(value);
-
-    public static implicit operator Price(NewPlanTieredWithMinimumPrice value) => new(value);
-
-    public static implicit operator Price(NewPlanGroupedTieredPrice value) => new(value);
-
-    public static implicit operator Price(GroupedTieredMatrix value) => new(value);
-
-    public static implicit operator Price(NewPlanTieredPackageWithMinimumPrice value) => new(value);
-
-    public static implicit operator Price(NewPlanPackageWithAllocationPrice value) => new(value);
-
-    public static implicit operator Price(NewPlanUnitWithPercentPrice value) => new(value);
-
-    public static implicit operator Price(NewPlanMatrixWithAllocationPrice value) => new(value);
-
-    public static implicit operator Price(TieredMatrixWithAllocation value) => new(value);
-
-    public static implicit operator Price(MatrixWithThresholdDiscounts value) => new(value);
-
-    public static implicit operator Price(TieredWithProration value) => new(value);
-
-    public static implicit operator Price(NewPlanUnitWithProrationPrice value) => new(value);
-
-    public static implicit operator Price(NewPlanGroupedAllocationPrice value) => new(value);
-
-    public static implicit operator Price(NewPlanBulkWithProrationPrice value) => new(value);
-
-    public static implicit operator Price(NewPlanGroupedWithProratedMinimumPrice value) =>
+    public static implicit operator AddPricePrice(NewPlanThresholdTotalAmountPrice value) =>
         new(value);
 
-    public static implicit operator Price(NewPlanGroupedWithMeteredMinimumPrice value) =>
+    public static implicit operator AddPricePrice(NewPlanTieredPackagePrice value) => new(value);
+
+    public static implicit operator AddPricePrice(NewPlanTieredWithMinimumPrice value) =>
         new(value);
 
-    public static implicit operator Price(GroupedWithMinMaxThresholds value) => new(value);
+    public static implicit operator AddPricePrice(NewPlanGroupedTieredPrice value) => new(value);
 
-    public static implicit operator Price(NewPlanMatrixWithDisplayNamePrice value) => new(value);
-
-    public static implicit operator Price(NewPlanGroupedTieredPackagePrice value) => new(value);
-
-    public static implicit operator Price(NewPlanMaxGroupTieredPackagePrice value) => new(value);
-
-    public static implicit operator Price(NewPlanScalableMatrixWithUnitPricingPrice value) =>
+    public static implicit operator AddPricePrice(AddPricePriceGroupedTieredMatrix value) =>
         new(value);
 
-    public static implicit operator Price(NewPlanScalableMatrixWithTieredPricingPrice value) =>
+    public static implicit operator AddPricePrice(NewPlanTieredPackageWithMinimumPrice value) =>
         new(value);
 
-    public static implicit operator Price(NewPlanCumulativeGroupedBulkPrice value) => new(value);
+    public static implicit operator AddPricePrice(NewPlanPackageWithAllocationPrice value) =>
+        new(value);
 
-    public static implicit operator Price(CumulativeGroupedAllocation value) => new(value);
+    public static implicit operator AddPricePrice(NewPlanUnitWithPercentPrice value) => new(value);
 
-    public static implicit operator Price(DailyCreditAllowance value) => new(value);
+    public static implicit operator AddPricePrice(NewPlanMatrixWithAllocationPrice value) =>
+        new(value);
 
-    public static implicit operator Price(MeteredAllowance value) => new(value);
+    public static implicit operator AddPricePrice(AddPricePriceTieredMatrixWithAllocation value) =>
+        new(value);
 
-    public static implicit operator Price(NewPlanMinimumCompositePrice value) => new(value);
+    public static implicit operator AddPricePrice(
+        AddPricePriceMatrixWithThresholdDiscounts value
+    ) => new(value);
 
-    public static implicit operator Price(Percent value) => new(value);
+    public static implicit operator AddPricePrice(AddPricePriceTieredWithProration value) =>
+        new(value);
 
-    public static implicit operator Price(EventOutput value) => new(value);
+    public static implicit operator AddPricePrice(NewPlanUnitWithProrationPrice value) =>
+        new(value);
 
-    public static implicit operator Price(UnitWithMultiplier value) => new(value);
+    public static implicit operator AddPricePrice(NewPlanGroupedAllocationPrice value) =>
+        new(value);
+
+    public static implicit operator AddPricePrice(NewPlanBulkWithProrationPrice value) =>
+        new(value);
+
+    public static implicit operator AddPricePrice(NewPlanGroupedWithProratedMinimumPrice value) =>
+        new(value);
+
+    public static implicit operator AddPricePrice(NewPlanGroupedWithMeteredMinimumPrice value) =>
+        new(value);
+
+    public static implicit operator AddPricePrice(AddPricePriceGroupedWithMinMaxThresholds value) =>
+        new(value);
+
+    public static implicit operator AddPricePrice(NewPlanMatrixWithDisplayNamePrice value) =>
+        new(value);
+
+    public static implicit operator AddPricePrice(NewPlanGroupedTieredPackagePrice value) =>
+        new(value);
+
+    public static implicit operator AddPricePrice(NewPlanMaxGroupTieredPackagePrice value) =>
+        new(value);
+
+    public static implicit operator AddPricePrice(
+        NewPlanScalableMatrixWithUnitPricingPrice value
+    ) => new(value);
+
+    public static implicit operator AddPricePrice(
+        NewPlanScalableMatrixWithTieredPricingPrice value
+    ) => new(value);
+
+    public static implicit operator AddPricePrice(NewPlanCumulativeGroupedBulkPrice value) =>
+        new(value);
+
+    public static implicit operator AddPricePrice(AddPricePriceCumulativeGroupedAllocation value) =>
+        new(value);
+
+    public static implicit operator AddPricePrice(AddPricePriceDailyCreditAllowance value) =>
+        new(value);
+
+    public static implicit operator AddPricePrice(AddPricePriceMeteredAllowance value) =>
+        new(value);
+
+    public static implicit operator AddPricePrice(NewPlanMinimumCompositePrice value) => new(value);
+
+    public static implicit operator AddPricePrice(AddPricePricePercent value) => new(value);
+
+    public static implicit operator AddPricePrice(AddPricePriceEventOutput value) => new(value);
+
+    public static implicit operator AddPricePrice(AddPricePriceUnitWithMultiplier value) =>
+        new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -4631,7 +4817,7 @@ public record class Price : ModelBase
     {
         if (this.Value == null)
         {
-            throw new OrbInvalidDataException("Data did not match any variant of Price");
+            throw new OrbInvalidDataException("Data did not match any variant of AddPricePrice");
         }
         this.Switch(
             (newPlanUnit) => newPlanUnit.Validate(),
@@ -4676,7 +4862,7 @@ public record class Price : ModelBase
         );
     }
 
-    public virtual bool Equals(Price? other) =>
+    public virtual bool Equals(AddPricePrice? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -4699,48 +4885,48 @@ public record class Price : ModelBase
             NewPlanUnitPrice _ => 0,
             NewPlanTieredPrice _ => 1,
             NewPlanBulkPrice _ => 2,
-            BulkWithFilters _ => 3,
+            AddPricePriceBulkWithFilters _ => 3,
             NewPlanPackagePrice _ => 4,
             NewPlanMatrixPrice _ => 5,
             NewPlanThresholdTotalAmountPrice _ => 6,
             NewPlanTieredPackagePrice _ => 7,
             NewPlanTieredWithMinimumPrice _ => 8,
             NewPlanGroupedTieredPrice _ => 9,
-            GroupedTieredMatrix _ => 10,
+            AddPricePriceGroupedTieredMatrix _ => 10,
             NewPlanTieredPackageWithMinimumPrice _ => 11,
             NewPlanPackageWithAllocationPrice _ => 12,
             NewPlanUnitWithPercentPrice _ => 13,
             NewPlanMatrixWithAllocationPrice _ => 14,
-            TieredMatrixWithAllocation _ => 15,
-            MatrixWithThresholdDiscounts _ => 16,
-            TieredWithProration _ => 17,
+            AddPricePriceTieredMatrixWithAllocation _ => 15,
+            AddPricePriceMatrixWithThresholdDiscounts _ => 16,
+            AddPricePriceTieredWithProration _ => 17,
             NewPlanUnitWithProrationPrice _ => 18,
             NewPlanGroupedAllocationPrice _ => 19,
             NewPlanBulkWithProrationPrice _ => 20,
             NewPlanGroupedWithProratedMinimumPrice _ => 21,
             NewPlanGroupedWithMeteredMinimumPrice _ => 22,
-            GroupedWithMinMaxThresholds _ => 23,
+            AddPricePriceGroupedWithMinMaxThresholds _ => 23,
             NewPlanMatrixWithDisplayNamePrice _ => 24,
             NewPlanGroupedTieredPackagePrice _ => 25,
             NewPlanMaxGroupTieredPackagePrice _ => 26,
             NewPlanScalableMatrixWithUnitPricingPrice _ => 27,
             NewPlanScalableMatrixWithTieredPricingPrice _ => 28,
             NewPlanCumulativeGroupedBulkPrice _ => 29,
-            CumulativeGroupedAllocation _ => 30,
-            DailyCreditAllowance _ => 31,
-            MeteredAllowance _ => 32,
+            AddPricePriceCumulativeGroupedAllocation _ => 30,
+            AddPricePriceDailyCreditAllowance _ => 31,
+            AddPricePriceMeteredAllowance _ => 32,
             NewPlanMinimumCompositePrice _ => 33,
-            Percent _ => 34,
-            EventOutput _ => 35,
-            UnitWithMultiplier _ => 36,
+            AddPricePricePercent _ => 34,
+            AddPricePriceEventOutput _ => 35,
+            AddPricePriceUnitWithMultiplier _ => 36,
             _ => -1,
         };
     }
 }
 
-sealed class PriceConverter : JsonConverter<Price?>
+sealed class AddPricePriceConverter : JsonConverter<AddPricePrice?>
 {
-    public override Price? Read(
+    public override AddPricePrice? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -4823,7 +5009,7 @@ sealed class PriceConverter : JsonConverter<Price?>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<BulkWithFilters>(
+                    var deserialized = JsonSerializer.Deserialize<AddPricePriceBulkWithFilters>(
                         element,
                         options
                     );
@@ -4963,7 +5149,7 @@ sealed class PriceConverter : JsonConverter<Price?>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<GroupedTieredMatrix>(
+                    var deserialized = JsonSerializer.Deserialize<AddPricePriceGroupedTieredMatrix>(
                         element,
                         options
                     );
@@ -5065,10 +5251,11 @@ sealed class PriceConverter : JsonConverter<Price?>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<TieredMatrixWithAllocation>(
-                        element,
-                        options
-                    );
+                    var deserialized =
+                        JsonSerializer.Deserialize<AddPricePriceTieredMatrixWithAllocation>(
+                            element,
+                            options
+                        );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -5085,10 +5272,11 @@ sealed class PriceConverter : JsonConverter<Price?>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<MatrixWithThresholdDiscounts>(
-                        element,
-                        options
-                    );
+                    var deserialized =
+                        JsonSerializer.Deserialize<AddPricePriceMatrixWithThresholdDiscounts>(
+                            element,
+                            options
+                        );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -5105,7 +5293,7 @@ sealed class PriceConverter : JsonConverter<Price?>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<TieredWithProration>(
+                    var deserialized = JsonSerializer.Deserialize<AddPricePriceTieredWithProration>(
                         element,
                         options
                     );
@@ -5227,10 +5415,11 @@ sealed class PriceConverter : JsonConverter<Price?>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<GroupedWithMinMaxThresholds>(
-                        element,
-                        options
-                    );
+                    var deserialized =
+                        JsonSerializer.Deserialize<AddPricePriceGroupedWithMinMaxThresholds>(
+                            element,
+                            options
+                        );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -5372,10 +5561,11 @@ sealed class PriceConverter : JsonConverter<Price?>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<CumulativeGroupedAllocation>(
-                        element,
-                        options
-                    );
+                    var deserialized =
+                        JsonSerializer.Deserialize<AddPricePriceCumulativeGroupedAllocation>(
+                            element,
+                            options
+                        );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -5392,10 +5582,11 @@ sealed class PriceConverter : JsonConverter<Price?>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<DailyCreditAllowance>(
-                        element,
-                        options
-                    );
+                    var deserialized =
+                        JsonSerializer.Deserialize<AddPricePriceDailyCreditAllowance>(
+                            element,
+                            options
+                        );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -5412,7 +5603,7 @@ sealed class PriceConverter : JsonConverter<Price?>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<MeteredAllowance>(
+                    var deserialized = JsonSerializer.Deserialize<AddPricePriceMeteredAllowance>(
                         element,
                         options
                     );
@@ -5452,7 +5643,10 @@ sealed class PriceConverter : JsonConverter<Price?>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<Percent>(element, options);
+                    var deserialized = JsonSerializer.Deserialize<AddPricePricePercent>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -5469,7 +5663,10 @@ sealed class PriceConverter : JsonConverter<Price?>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<EventOutput>(element, options);
+                    var deserialized = JsonSerializer.Deserialize<AddPricePriceEventOutput>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -5486,7 +5683,7 @@ sealed class PriceConverter : JsonConverter<Price?>
             {
                 try
                 {
-                    var deserialized = JsonSerializer.Deserialize<UnitWithMultiplier>(
+                    var deserialized = JsonSerializer.Deserialize<AddPricePriceUnitWithMultiplier>(
                         element,
                         options
                     );
@@ -5504,29 +5701,37 @@ sealed class PriceConverter : JsonConverter<Price?>
             }
             default:
             {
-                return new Price(element);
+                return new AddPricePrice(element);
             }
         }
     }
 
-    public override void Write(Utf8JsonWriter writer, Price? value, JsonSerializerOptions options)
+    public override void Write(
+        Utf8JsonWriter writer,
+        AddPricePrice? value,
+        JsonSerializerOptions options
+    )
     {
         JsonSerializer.Serialize(writer, value?.Json, options);
     }
 }
 
-[JsonConverter(typeof(JsonModelConverter<BulkWithFilters, BulkWithFiltersFromRaw>))]
-public sealed record class BulkWithFilters : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<AddPricePriceBulkWithFilters, AddPricePriceBulkWithFiltersFromRaw>)
+)]
+public sealed record class AddPricePriceBulkWithFilters : JsonModel
 {
     /// <summary>
     /// Configuration for bulk_with_filters pricing
     /// </summary>
-    public required BulkWithFiltersConfig BulkWithFiltersConfig
+    public required AddPricePriceBulkWithFiltersBulkWithFiltersConfig BulkWithFiltersConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<BulkWithFiltersConfig>("bulk_with_filters_config");
+            return this._rawData.GetNotNullClass<AddPricePriceBulkWithFiltersBulkWithFiltersConfig>(
+                "bulk_with_filters_config"
+            );
         }
         init { this._rawData.Set("bulk_with_filters_config", value); }
     }
@@ -5534,14 +5739,14 @@ public sealed record class BulkWithFilters : JsonModel
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, BulkWithFiltersCadence> Cadence
+    public required ApiEnum<string, AddPricePriceBulkWithFiltersCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, BulkWithFiltersCadence>>(
-                "cadence"
-            );
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, AddPricePriceBulkWithFiltersCadence>
+            >("cadence");
         }
         init { this._rawData.Set("cadence", value); }
     }
@@ -5644,12 +5849,12 @@ public sealed record class BulkWithFilters : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public BulkWithFiltersConversionRateConfig? ConversionRateConfig
+    public AddPricePriceBulkWithFiltersConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<BulkWithFiltersConversionRateConfig>(
+            return this._rawData.GetNullableClass<AddPricePriceBulkWithFiltersConversionRateConfig>(
                 "conversion_rate_config"
             );
         }
@@ -5824,18 +6029,18 @@ public sealed record class BulkWithFilters : JsonModel
         _ = this.ReferenceID;
     }
 
-    public BulkWithFilters()
+    public AddPricePriceBulkWithFilters()
     {
         this.ModelType = JsonSerializer.SerializeToElement("bulk_with_filters");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BulkWithFilters(BulkWithFilters bulkWithFilters)
-        : base(bulkWithFilters) { }
+    public AddPricePriceBulkWithFilters(AddPricePriceBulkWithFilters addPricePriceBulkWithFilters)
+        : base(addPricePriceBulkWithFilters) { }
 #pragma warning restore CS8618
 
-    public BulkWithFilters(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceBulkWithFilters(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
 
@@ -5844,71 +6049,77 @@ public sealed record class BulkWithFilters : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    BulkWithFilters(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceBulkWithFilters(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="BulkWithFiltersFromRaw.FromRawUnchecked"/>
-    public static BulkWithFilters FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    /// <inheritdoc cref="AddPricePriceBulkWithFiltersFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceBulkWithFilters FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-class BulkWithFiltersFromRaw : IFromRawJson<BulkWithFilters>
+class AddPricePriceBulkWithFiltersFromRaw : IFromRawJson<AddPricePriceBulkWithFilters>
 {
     /// <inheritdoc/>
-    public BulkWithFilters FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        BulkWithFilters.FromRawUnchecked(rawData);
+    public AddPricePriceBulkWithFilters FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => AddPricePriceBulkWithFilters.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// Configuration for bulk_with_filters pricing
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<BulkWithFiltersConfig, BulkWithFiltersConfigFromRaw>))]
-public sealed record class BulkWithFiltersConfig : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfig,
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfigFromRaw
+    >)
+)]
+public sealed record class AddPricePriceBulkWithFiltersBulkWithFiltersConfig : JsonModel
 {
     /// <summary>
     /// Property filters to apply (all must match)
     /// </summary>
-    public required IReadOnlyList<BulkWithFiltersConfigFilter> Filters
+    public required IReadOnlyList<AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter> Filters
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<BulkWithFiltersConfigFilter>>(
-                "filters"
-            );
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter>
+            >("filters");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<BulkWithFiltersConfigFilter>>(
-                "filters",
-                ImmutableArray.ToImmutableArray(value)
-            );
+            this._rawData.Set<
+                ImmutableArray<AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter>
+            >("filters", ImmutableArray.ToImmutableArray(value));
         }
     }
 
     /// <summary>
     /// Bulk tiers for rating based on total usage volume
     /// </summary>
-    public required IReadOnlyList<BulkWithFiltersConfigTier> Tiers
+    public required IReadOnlyList<AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier> Tiers
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<BulkWithFiltersConfigTier>>(
-                "tiers"
-            );
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier>
+            >("tiers");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<BulkWithFiltersConfigTier>>(
-                "tiers",
-                ImmutableArray.ToImmutableArray(value)
-            );
+            this._rawData.Set<
+                ImmutableArray<AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier>
+            >("tiers", ImmutableArray.ToImmutableArray(value));
         }
     }
 
@@ -5925,29 +6136,33 @@ public sealed record class BulkWithFiltersConfig : JsonModel
         }
     }
 
-    public BulkWithFiltersConfig() { }
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfig() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BulkWithFiltersConfig(BulkWithFiltersConfig bulkWithFiltersConfig)
-        : base(bulkWithFiltersConfig) { }
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfig(
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfig addPricePriceBulkWithFiltersBulkWithFiltersConfig
+    )
+        : base(addPricePriceBulkWithFiltersBulkWithFiltersConfig) { }
 #pragma warning restore CS8618
 
-    public BulkWithFiltersConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    BulkWithFiltersConfig(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceBulkWithFiltersBulkWithFiltersConfig(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="BulkWithFiltersConfigFromRaw.FromRawUnchecked"/>
-    public static BulkWithFiltersConfig FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceBulkWithFiltersBulkWithFiltersConfigFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceBulkWithFiltersBulkWithFiltersConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -5955,21 +6170,25 @@ public sealed record class BulkWithFiltersConfig : JsonModel
     }
 }
 
-class BulkWithFiltersConfigFromRaw : IFromRawJson<BulkWithFiltersConfig>
+class AddPricePriceBulkWithFiltersBulkWithFiltersConfigFromRaw
+    : IFromRawJson<AddPricePriceBulkWithFiltersBulkWithFiltersConfig>
 {
     /// <inheritdoc/>
-    public BulkWithFiltersConfig FromRawUnchecked(
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => BulkWithFiltersConfig.FromRawUnchecked(rawData);
+    ) => AddPricePriceBulkWithFiltersBulkWithFiltersConfig.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// Configuration for a single property filter
 /// </summary>
 [JsonConverter(
-    typeof(JsonModelConverter<BulkWithFiltersConfigFilter, BulkWithFiltersConfigFilterFromRaw>)
+    typeof(JsonModelConverter<
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter,
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilterFromRaw
+    >)
 )]
-public sealed record class BulkWithFiltersConfigFilter : JsonModel
+public sealed record class AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter : JsonModel
 {
     /// <summary>
     /// Event property key to filter on
@@ -6004,29 +6223,35 @@ public sealed record class BulkWithFiltersConfigFilter : JsonModel
         _ = this.PropertyValue;
     }
 
-    public BulkWithFiltersConfigFilter() { }
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BulkWithFiltersConfigFilter(BulkWithFiltersConfigFilter bulkWithFiltersConfigFilter)
-        : base(bulkWithFiltersConfigFilter) { }
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter(
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter addPricePriceBulkWithFiltersBulkWithFiltersConfigFilter
+    )
+        : base(addPricePriceBulkWithFiltersBulkWithFiltersConfigFilter) { }
 #pragma warning restore CS8618
 
-    public BulkWithFiltersConfigFilter(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    BulkWithFiltersConfigFilter(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="BulkWithFiltersConfigFilterFromRaw.FromRawUnchecked"/>
-    public static BulkWithFiltersConfigFilter FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilterFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -6034,21 +6259,25 @@ public sealed record class BulkWithFiltersConfigFilter : JsonModel
     }
 }
 
-class BulkWithFiltersConfigFilterFromRaw : IFromRawJson<BulkWithFiltersConfigFilter>
+class AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilterFromRaw
+    : IFromRawJson<AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter>
 {
     /// <inheritdoc/>
-    public BulkWithFiltersConfigFilter FromRawUnchecked(
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => BulkWithFiltersConfigFilter.FromRawUnchecked(rawData);
+    ) => AddPricePriceBulkWithFiltersBulkWithFiltersConfigFilter.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// Configuration for a single bulk pricing tier
 /// </summary>
 [JsonConverter(
-    typeof(JsonModelConverter<BulkWithFiltersConfigTier, BulkWithFiltersConfigTierFromRaw>)
+    typeof(JsonModelConverter<
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier,
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfigTierFromRaw
+    >)
 )]
-public sealed record class BulkWithFiltersConfigTier : JsonModel
+public sealed record class AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier : JsonModel
 {
     /// <summary>
     /// Amount per unit
@@ -6083,29 +6312,35 @@ public sealed record class BulkWithFiltersConfigTier : JsonModel
         _ = this.TierLowerBound;
     }
 
-    public BulkWithFiltersConfigTier() { }
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BulkWithFiltersConfigTier(BulkWithFiltersConfigTier bulkWithFiltersConfigTier)
-        : base(bulkWithFiltersConfigTier) { }
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier(
+        AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier addPricePriceBulkWithFiltersBulkWithFiltersConfigTier
+    )
+        : base(addPricePriceBulkWithFiltersBulkWithFiltersConfigTier) { }
 #pragma warning restore CS8618
 
-    public BulkWithFiltersConfigTier(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    BulkWithFiltersConfigTier(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="BulkWithFiltersConfigTierFromRaw.FromRawUnchecked"/>
-    public static BulkWithFiltersConfigTier FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceBulkWithFiltersBulkWithFiltersConfigTierFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -6113,26 +6348,27 @@ public sealed record class BulkWithFiltersConfigTier : JsonModel
     }
 
     [SetsRequiredMembers]
-    public BulkWithFiltersConfigTier(string unitAmount)
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier(string unitAmount)
         : this()
     {
         this.UnitAmount = unitAmount;
     }
 }
 
-class BulkWithFiltersConfigTierFromRaw : IFromRawJson<BulkWithFiltersConfigTier>
+class AddPricePriceBulkWithFiltersBulkWithFiltersConfigTierFromRaw
+    : IFromRawJson<AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier>
 {
     /// <inheritdoc/>
-    public BulkWithFiltersConfigTier FromRawUnchecked(
+    public AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => BulkWithFiltersConfigTier.FromRawUnchecked(rawData);
+    ) => AddPricePriceBulkWithFiltersBulkWithFiltersConfigTier.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(BulkWithFiltersCadenceConverter))]
-public enum BulkWithFiltersCadence
+[JsonConverter(typeof(AddPricePriceBulkWithFiltersCadenceConverter))]
+public enum AddPricePriceBulkWithFiltersCadence
 {
     OneTime,
     Monthly,
@@ -6142,9 +6378,10 @@ public enum BulkWithFiltersCadence
     Custom,
 }
 
-sealed class BulkWithFiltersCadenceConverter : JsonConverter<BulkWithFiltersCadence>
+sealed class AddPricePriceBulkWithFiltersCadenceConverter
+    : JsonConverter<AddPricePriceBulkWithFiltersCadence>
 {
-    public override BulkWithFiltersCadence Read(
+    public override AddPricePriceBulkWithFiltersCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -6152,19 +6389,19 @@ sealed class BulkWithFiltersCadenceConverter : JsonConverter<BulkWithFiltersCade
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => BulkWithFiltersCadence.OneTime,
-            "monthly" => BulkWithFiltersCadence.Monthly,
-            "quarterly" => BulkWithFiltersCadence.Quarterly,
-            "semi_annual" => BulkWithFiltersCadence.SemiAnnual,
-            "annual" => BulkWithFiltersCadence.Annual,
-            "custom" => BulkWithFiltersCadence.Custom,
-            _ => (BulkWithFiltersCadence)(-1),
+            "one_time" => AddPricePriceBulkWithFiltersCadence.OneTime,
+            "monthly" => AddPricePriceBulkWithFiltersCadence.Monthly,
+            "quarterly" => AddPricePriceBulkWithFiltersCadence.Quarterly,
+            "semi_annual" => AddPricePriceBulkWithFiltersCadence.SemiAnnual,
+            "annual" => AddPricePriceBulkWithFiltersCadence.Annual,
+            "custom" => AddPricePriceBulkWithFiltersCadence.Custom,
+            _ => (AddPricePriceBulkWithFiltersCadence)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        BulkWithFiltersCadence value,
+        AddPricePriceBulkWithFiltersCadence value,
         JsonSerializerOptions options
     )
     {
@@ -6172,12 +6409,12 @@ sealed class BulkWithFiltersCadenceConverter : JsonConverter<BulkWithFiltersCade
             writer,
             value switch
             {
-                BulkWithFiltersCadence.OneTime => "one_time",
-                BulkWithFiltersCadence.Monthly => "monthly",
-                BulkWithFiltersCadence.Quarterly => "quarterly",
-                BulkWithFiltersCadence.SemiAnnual => "semi_annual",
-                BulkWithFiltersCadence.Annual => "annual",
-                BulkWithFiltersCadence.Custom => "custom",
+                AddPricePriceBulkWithFiltersCadence.OneTime => "one_time",
+                AddPricePriceBulkWithFiltersCadence.Monthly => "monthly",
+                AddPricePriceBulkWithFiltersCadence.Quarterly => "quarterly",
+                AddPricePriceBulkWithFiltersCadence.SemiAnnual => "semi_annual",
+                AddPricePriceBulkWithFiltersCadence.Annual => "annual",
+                AddPricePriceBulkWithFiltersCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -6187,8 +6424,8 @@ sealed class BulkWithFiltersCadenceConverter : JsonConverter<BulkWithFiltersCade
     }
 }
 
-[JsonConverter(typeof(BulkWithFiltersConversionRateConfigConverter))]
-public record class BulkWithFiltersConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPricePriceBulkWithFiltersConversionRateConfigConverter))]
+public record class AddPricePriceBulkWithFiltersConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -6205,7 +6442,7 @@ public record class BulkWithFiltersConversionRateConfig : ModelBase
         }
     }
 
-    public BulkWithFiltersConversionRateConfig(
+    public AddPricePriceBulkWithFiltersConversionRateConfig(
         SharedUnitConversionRateConfig value,
         JsonElement? element = null
     )
@@ -6214,7 +6451,7 @@ public record class BulkWithFiltersConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public BulkWithFiltersConversionRateConfig(
+    public AddPricePriceBulkWithFiltersConversionRateConfig(
         SharedTieredConversionRateConfig value,
         JsonElement? element = null
     )
@@ -6223,7 +6460,7 @@ public record class BulkWithFiltersConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public BulkWithFiltersConversionRateConfig(JsonElement element)
+    public AddPricePriceBulkWithFiltersConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -6305,7 +6542,7 @@ public record class BulkWithFiltersConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of BulkWithFiltersConversionRateConfig"
+                    "Data did not match any variant of AddPricePriceBulkWithFiltersConversionRateConfig"
                 );
         }
     }
@@ -6341,16 +6578,16 @@ public record class BulkWithFiltersConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of BulkWithFiltersConversionRateConfig"
+                "Data did not match any variant of AddPricePriceBulkWithFiltersConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator BulkWithFiltersConversionRateConfig(
+    public static implicit operator AddPricePriceBulkWithFiltersConversionRateConfig(
         SharedUnitConversionRateConfig value
     ) => new(value);
 
-    public static implicit operator BulkWithFiltersConversionRateConfig(
+    public static implicit operator AddPricePriceBulkWithFiltersConversionRateConfig(
         SharedTieredConversionRateConfig value
     ) => new(value);
 
@@ -6369,13 +6606,13 @@ public record class BulkWithFiltersConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of BulkWithFiltersConversionRateConfig"
+                "Data did not match any variant of AddPricePriceBulkWithFiltersConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(BulkWithFiltersConversionRateConfig? other) =>
+    public virtual bool Equals(AddPricePriceBulkWithFiltersConversionRateConfig? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -6402,10 +6639,10 @@ public record class BulkWithFiltersConversionRateConfig : ModelBase
     }
 }
 
-sealed class BulkWithFiltersConversionRateConfigConverter
-    : JsonConverter<BulkWithFiltersConversionRateConfig>
+sealed class AddPricePriceBulkWithFiltersConversionRateConfigConverter
+    : JsonConverter<AddPricePriceBulkWithFiltersConversionRateConfig>
 {
-    public override BulkWithFiltersConversionRateConfig? Read(
+    public override AddPricePriceBulkWithFiltersConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -6466,14 +6703,14 @@ sealed class BulkWithFiltersConversionRateConfigConverter
             }
             default:
             {
-                return new BulkWithFiltersConversionRateConfig(element);
+                return new AddPricePriceBulkWithFiltersConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        BulkWithFiltersConversionRateConfig value,
+        AddPricePriceBulkWithFiltersConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -6481,20 +6718,25 @@ sealed class BulkWithFiltersConversionRateConfigConverter
     }
 }
 
-[JsonConverter(typeof(JsonModelConverter<GroupedTieredMatrix, GroupedTieredMatrixFromRaw>))]
-public sealed record class GroupedTieredMatrix : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddPricePriceGroupedTieredMatrix,
+        AddPricePriceGroupedTieredMatrixFromRaw
+    >)
+)]
+public sealed record class AddPricePriceGroupedTieredMatrix : JsonModel
 {
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, GroupedTieredMatrixCadence> Cadence
+    public required ApiEnum<string, AddPricePriceGroupedTieredMatrixCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, GroupedTieredMatrixCadence>>(
-                "cadence"
-            );
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, AddPricePriceGroupedTieredMatrixCadence>
+            >("cadence");
         }
         init { this._rawData.Set("cadence", value); }
     }
@@ -6502,12 +6744,12 @@ public sealed record class GroupedTieredMatrix : JsonModel
     /// <summary>
     /// Configuration for grouped_tiered_matrix pricing
     /// </summary>
-    public required GroupedTieredMatrixConfig GroupedTieredMatrixConfig
+    public required AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig GroupedTieredMatrixConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<GroupedTieredMatrixConfig>(
+            return this._rawData.GetNotNullClass<AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig>(
                 "grouped_tiered_matrix_config"
             );
         }
@@ -6612,12 +6854,12 @@ public sealed record class GroupedTieredMatrix : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public GroupedTieredMatrixConversionRateConfig? ConversionRateConfig
+    public AddPricePriceGroupedTieredMatrixConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<GroupedTieredMatrixConversionRateConfig>(
+            return this._rawData.GetNullableClass<AddPricePriceGroupedTieredMatrixConversionRateConfig>(
                 "conversion_rate_config"
             );
         }
@@ -6792,18 +7034,20 @@ public sealed record class GroupedTieredMatrix : JsonModel
         _ = this.ReferenceID;
     }
 
-    public GroupedTieredMatrix()
+    public AddPricePriceGroupedTieredMatrix()
     {
         this.ModelType = JsonSerializer.SerializeToElement("grouped_tiered_matrix");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public GroupedTieredMatrix(GroupedTieredMatrix groupedTieredMatrix)
-        : base(groupedTieredMatrix) { }
+    public AddPricePriceGroupedTieredMatrix(
+        AddPricePriceGroupedTieredMatrix addPricePriceGroupedTieredMatrix
+    )
+        : base(addPricePriceGroupedTieredMatrix) { }
 #pragma warning restore CS8618
 
-    public GroupedTieredMatrix(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceGroupedTieredMatrix(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
 
@@ -6812,14 +7056,14 @@ public sealed record class GroupedTieredMatrix : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    GroupedTieredMatrix(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceGroupedTieredMatrix(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="GroupedTieredMatrixFromRaw.FromRawUnchecked"/>
-    public static GroupedTieredMatrix FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceGroupedTieredMatrixFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceGroupedTieredMatrix FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -6827,18 +7071,19 @@ public sealed record class GroupedTieredMatrix : JsonModel
     }
 }
 
-class GroupedTieredMatrixFromRaw : IFromRawJson<GroupedTieredMatrix>
+class AddPricePriceGroupedTieredMatrixFromRaw : IFromRawJson<AddPricePriceGroupedTieredMatrix>
 {
     /// <inheritdoc/>
-    public GroupedTieredMatrix FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        GroupedTieredMatrix.FromRawUnchecked(rawData);
+    public AddPricePriceGroupedTieredMatrix FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => AddPricePriceGroupedTieredMatrix.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(GroupedTieredMatrixCadenceConverter))]
-public enum GroupedTieredMatrixCadence
+[JsonConverter(typeof(AddPricePriceGroupedTieredMatrixCadenceConverter))]
+public enum AddPricePriceGroupedTieredMatrixCadence
 {
     OneTime,
     Monthly,
@@ -6848,9 +7093,10 @@ public enum GroupedTieredMatrixCadence
     Custom,
 }
 
-sealed class GroupedTieredMatrixCadenceConverter : JsonConverter<GroupedTieredMatrixCadence>
+sealed class AddPricePriceGroupedTieredMatrixCadenceConverter
+    : JsonConverter<AddPricePriceGroupedTieredMatrixCadence>
 {
-    public override GroupedTieredMatrixCadence Read(
+    public override AddPricePriceGroupedTieredMatrixCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -6858,19 +7104,19 @@ sealed class GroupedTieredMatrixCadenceConverter : JsonConverter<GroupedTieredMa
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => GroupedTieredMatrixCadence.OneTime,
-            "monthly" => GroupedTieredMatrixCadence.Monthly,
-            "quarterly" => GroupedTieredMatrixCadence.Quarterly,
-            "semi_annual" => GroupedTieredMatrixCadence.SemiAnnual,
-            "annual" => GroupedTieredMatrixCadence.Annual,
-            "custom" => GroupedTieredMatrixCadence.Custom,
-            _ => (GroupedTieredMatrixCadence)(-1),
+            "one_time" => AddPricePriceGroupedTieredMatrixCadence.OneTime,
+            "monthly" => AddPricePriceGroupedTieredMatrixCadence.Monthly,
+            "quarterly" => AddPricePriceGroupedTieredMatrixCadence.Quarterly,
+            "semi_annual" => AddPricePriceGroupedTieredMatrixCadence.SemiAnnual,
+            "annual" => AddPricePriceGroupedTieredMatrixCadence.Annual,
+            "custom" => AddPricePriceGroupedTieredMatrixCadence.Custom,
+            _ => (AddPricePriceGroupedTieredMatrixCadence)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        GroupedTieredMatrixCadence value,
+        AddPricePriceGroupedTieredMatrixCadence value,
         JsonSerializerOptions options
     )
     {
@@ -6878,12 +7124,12 @@ sealed class GroupedTieredMatrixCadenceConverter : JsonConverter<GroupedTieredMa
             writer,
             value switch
             {
-                GroupedTieredMatrixCadence.OneTime => "one_time",
-                GroupedTieredMatrixCadence.Monthly => "monthly",
-                GroupedTieredMatrixCadence.Quarterly => "quarterly",
-                GroupedTieredMatrixCadence.SemiAnnual => "semi_annual",
-                GroupedTieredMatrixCadence.Annual => "annual",
-                GroupedTieredMatrixCadence.Custom => "custom",
+                AddPricePriceGroupedTieredMatrixCadence.OneTime => "one_time",
+                AddPricePriceGroupedTieredMatrixCadence.Monthly => "monthly",
+                AddPricePriceGroupedTieredMatrixCadence.Quarterly => "quarterly",
+                AddPricePriceGroupedTieredMatrixCadence.SemiAnnual => "semi_annual",
+                AddPricePriceGroupedTieredMatrixCadence.Annual => "annual",
+                AddPricePriceGroupedTieredMatrixCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -6897,9 +7143,12 @@ sealed class GroupedTieredMatrixCadenceConverter : JsonConverter<GroupedTieredMa
 /// Configuration for grouped_tiered_matrix pricing
 /// </summary>
 [JsonConverter(
-    typeof(JsonModelConverter<GroupedTieredMatrixConfig, GroupedTieredMatrixConfigFromRaw>)
+    typeof(JsonModelConverter<
+        AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig,
+        AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigFromRaw
+    >)
 )]
-public sealed record class GroupedTieredMatrixConfig : JsonModel
+public sealed record class AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig : JsonModel
 {
     /// <summary>
     /// Per unit rate for usage whose dimension value has no configured tiers
@@ -6931,21 +7180,20 @@ public sealed record class GroupedTieredMatrixConfig : JsonModel
     /// Graduated tiers keyed by dimension value; usage for a value is tiered only
     /// against its own rows
     /// </summary>
-    public required IReadOnlyList<GroupedTieredMatrixConfigTier> Tiers
+    public required IReadOnlyList<AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier> Tiers
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<GroupedTieredMatrixConfigTier>>(
-                "tiers"
-            );
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier>
+            >("tiers");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<GroupedTieredMatrixConfigTier>>(
-                "tiers",
-                ImmutableArray.ToImmutableArray(value)
-            );
+            this._rawData.Set<
+                ImmutableArray<AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier>
+            >("tiers", ImmutableArray.ToImmutableArray(value));
         }
     }
 
@@ -6960,29 +7208,35 @@ public sealed record class GroupedTieredMatrixConfig : JsonModel
         }
     }
 
-    public GroupedTieredMatrixConfig() { }
+    public AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public GroupedTieredMatrixConfig(GroupedTieredMatrixConfig groupedTieredMatrixConfig)
-        : base(groupedTieredMatrixConfig) { }
+    public AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig(
+        AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig addPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig
+    )
+        : base(addPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig) { }
 #pragma warning restore CS8618
 
-    public GroupedTieredMatrixConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    GroupedTieredMatrixConfig(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="GroupedTieredMatrixConfigFromRaw.FromRawUnchecked"/>
-    public static GroupedTieredMatrixConfig FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -6990,21 +7244,25 @@ public sealed record class GroupedTieredMatrixConfig : JsonModel
     }
 }
 
-class GroupedTieredMatrixConfigFromRaw : IFromRawJson<GroupedTieredMatrixConfig>
+class AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigFromRaw
+    : IFromRawJson<AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig>
 {
     /// <inheritdoc/>
-    public GroupedTieredMatrixConfig FromRawUnchecked(
+    public AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => GroupedTieredMatrixConfig.FromRawUnchecked(rawData);
+    ) => AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfig.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// Configuration for a single tier scoped to a dimension value
 /// </summary>
 [JsonConverter(
-    typeof(JsonModelConverter<GroupedTieredMatrixConfigTier, GroupedTieredMatrixConfigTierFromRaw>)
+    typeof(JsonModelConverter<
+        AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier,
+        AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTierFromRaw
+    >)
 )]
-public sealed record class GroupedTieredMatrixConfigTier : JsonModel
+public sealed record class AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier : JsonModel
 {
     /// <summary>
     /// The dimension value this tier applies to
@@ -7050,31 +7308,35 @@ public sealed record class GroupedTieredMatrixConfigTier : JsonModel
         _ = this.UnitAmount;
     }
 
-    public GroupedTieredMatrixConfigTier() { }
+    public AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public GroupedTieredMatrixConfigTier(
-        GroupedTieredMatrixConfigTier groupedTieredMatrixConfigTier
+    public AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier(
+        AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier addPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier
     )
-        : base(groupedTieredMatrixConfigTier) { }
+        : base(addPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier) { }
 #pragma warning restore CS8618
 
-    public GroupedTieredMatrixConfigTier(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    GroupedTieredMatrixConfigTier(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="GroupedTieredMatrixConfigTierFromRaw.FromRawUnchecked"/>
-    public static GroupedTieredMatrixConfigTier FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTierFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -7082,16 +7344,17 @@ public sealed record class GroupedTieredMatrixConfigTier : JsonModel
     }
 }
 
-class GroupedTieredMatrixConfigTierFromRaw : IFromRawJson<GroupedTieredMatrixConfigTier>
+class AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTierFromRaw
+    : IFromRawJson<AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier>
 {
     /// <inheritdoc/>
-    public GroupedTieredMatrixConfigTier FromRawUnchecked(
+    public AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => GroupedTieredMatrixConfigTier.FromRawUnchecked(rawData);
+    ) => AddPricePriceGroupedTieredMatrixGroupedTieredMatrixConfigTier.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(GroupedTieredMatrixConversionRateConfigConverter))]
-public record class GroupedTieredMatrixConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPricePriceGroupedTieredMatrixConversionRateConfigConverter))]
+public record class AddPricePriceGroupedTieredMatrixConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -7108,7 +7371,7 @@ public record class GroupedTieredMatrixConversionRateConfig : ModelBase
         }
     }
 
-    public GroupedTieredMatrixConversionRateConfig(
+    public AddPricePriceGroupedTieredMatrixConversionRateConfig(
         SharedUnitConversionRateConfig value,
         JsonElement? element = null
     )
@@ -7117,7 +7380,7 @@ public record class GroupedTieredMatrixConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public GroupedTieredMatrixConversionRateConfig(
+    public AddPricePriceGroupedTieredMatrixConversionRateConfig(
         SharedTieredConversionRateConfig value,
         JsonElement? element = null
     )
@@ -7126,7 +7389,7 @@ public record class GroupedTieredMatrixConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public GroupedTieredMatrixConversionRateConfig(JsonElement element)
+    public AddPricePriceGroupedTieredMatrixConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -7208,7 +7471,7 @@ public record class GroupedTieredMatrixConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of GroupedTieredMatrixConversionRateConfig"
+                    "Data did not match any variant of AddPricePriceGroupedTieredMatrixConversionRateConfig"
                 );
         }
     }
@@ -7244,16 +7507,16 @@ public record class GroupedTieredMatrixConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of GroupedTieredMatrixConversionRateConfig"
+                "Data did not match any variant of AddPricePriceGroupedTieredMatrixConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator GroupedTieredMatrixConversionRateConfig(
+    public static implicit operator AddPricePriceGroupedTieredMatrixConversionRateConfig(
         SharedUnitConversionRateConfig value
     ) => new(value);
 
-    public static implicit operator GroupedTieredMatrixConversionRateConfig(
+    public static implicit operator AddPricePriceGroupedTieredMatrixConversionRateConfig(
         SharedTieredConversionRateConfig value
     ) => new(value);
 
@@ -7272,13 +7535,13 @@ public record class GroupedTieredMatrixConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of GroupedTieredMatrixConversionRateConfig"
+                "Data did not match any variant of AddPricePriceGroupedTieredMatrixConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(GroupedTieredMatrixConversionRateConfig? other) =>
+    public virtual bool Equals(AddPricePriceGroupedTieredMatrixConversionRateConfig? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -7305,10 +7568,10 @@ public record class GroupedTieredMatrixConversionRateConfig : ModelBase
     }
 }
 
-sealed class GroupedTieredMatrixConversionRateConfigConverter
-    : JsonConverter<GroupedTieredMatrixConversionRateConfig>
+sealed class AddPricePriceGroupedTieredMatrixConversionRateConfigConverter
+    : JsonConverter<AddPricePriceGroupedTieredMatrixConversionRateConfig>
 {
-    public override GroupedTieredMatrixConversionRateConfig? Read(
+    public override AddPricePriceGroupedTieredMatrixConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -7369,14 +7632,14 @@ sealed class GroupedTieredMatrixConversionRateConfigConverter
             }
             default:
             {
-                return new GroupedTieredMatrixConversionRateConfig(element);
+                return new AddPricePriceGroupedTieredMatrixConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        GroupedTieredMatrixConversionRateConfig value,
+        AddPricePriceGroupedTieredMatrixConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -7385,20 +7648,23 @@ sealed class GroupedTieredMatrixConversionRateConfigConverter
 }
 
 [JsonConverter(
-    typeof(JsonModelConverter<TieredMatrixWithAllocation, TieredMatrixWithAllocationFromRaw>)
+    typeof(JsonModelConverter<
+        AddPricePriceTieredMatrixWithAllocation,
+        AddPricePriceTieredMatrixWithAllocationFromRaw
+    >)
 )]
-public sealed record class TieredMatrixWithAllocation : JsonModel
+public sealed record class AddPricePriceTieredMatrixWithAllocation : JsonModel
 {
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, TieredMatrixWithAllocationCadence> Cadence
+    public required ApiEnum<string, AddPricePriceTieredMatrixWithAllocationCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
             return this._rawData.GetNotNullClass<
-                ApiEnum<string, TieredMatrixWithAllocationCadence>
+                ApiEnum<string, AddPricePriceTieredMatrixWithAllocationCadence>
             >("cadence");
         }
         init { this._rawData.Set("cadence", value); }
@@ -7446,12 +7712,12 @@ public sealed record class TieredMatrixWithAllocation : JsonModel
     /// <summary>
     /// Configuration for tiered_matrix_with_allocation pricing
     /// </summary>
-    public required TieredMatrixWithAllocationConfig TieredMatrixWithAllocationConfig
+    public required AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig TieredMatrixWithAllocationConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<TieredMatrixWithAllocationConfig>(
+            return this._rawData.GetNotNullClass<AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig>(
                 "tiered_matrix_with_allocation_config"
             );
         }
@@ -7517,12 +7783,12 @@ public sealed record class TieredMatrixWithAllocation : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public TieredMatrixWithAllocationConversionRateConfig? ConversionRateConfig
+    public AddPricePriceTieredMatrixWithAllocationConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TieredMatrixWithAllocationConversionRateConfig>(
+            return this._rawData.GetNullableClass<AddPricePriceTieredMatrixWithAllocationConversionRateConfig>(
                 "conversion_rate_config"
             );
         }
@@ -7697,18 +7963,20 @@ public sealed record class TieredMatrixWithAllocation : JsonModel
         _ = this.ReferenceID;
     }
 
-    public TieredMatrixWithAllocation()
+    public AddPricePriceTieredMatrixWithAllocation()
     {
         this.ModelType = JsonSerializer.SerializeToElement("tiered_matrix_with_allocation");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TieredMatrixWithAllocation(TieredMatrixWithAllocation tieredMatrixWithAllocation)
-        : base(tieredMatrixWithAllocation) { }
+    public AddPricePriceTieredMatrixWithAllocation(
+        AddPricePriceTieredMatrixWithAllocation addPricePriceTieredMatrixWithAllocation
+    )
+        : base(addPricePriceTieredMatrixWithAllocation) { }
 #pragma warning restore CS8618
 
-    public TieredMatrixWithAllocation(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceTieredMatrixWithAllocation(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
 
@@ -7717,14 +7985,14 @@ public sealed record class TieredMatrixWithAllocation : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TieredMatrixWithAllocation(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceTieredMatrixWithAllocation(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="TieredMatrixWithAllocationFromRaw.FromRawUnchecked"/>
-    public static TieredMatrixWithAllocation FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceTieredMatrixWithAllocationFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceTieredMatrixWithAllocation FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -7732,19 +8000,20 @@ public sealed record class TieredMatrixWithAllocation : JsonModel
     }
 }
 
-class TieredMatrixWithAllocationFromRaw : IFromRawJson<TieredMatrixWithAllocation>
+class AddPricePriceTieredMatrixWithAllocationFromRaw
+    : IFromRawJson<AddPricePriceTieredMatrixWithAllocation>
 {
     /// <inheritdoc/>
-    public TieredMatrixWithAllocation FromRawUnchecked(
+    public AddPricePriceTieredMatrixWithAllocation FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => TieredMatrixWithAllocation.FromRawUnchecked(rawData);
+    ) => AddPricePriceTieredMatrixWithAllocation.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(TieredMatrixWithAllocationCadenceConverter))]
-public enum TieredMatrixWithAllocationCadence
+[JsonConverter(typeof(AddPricePriceTieredMatrixWithAllocationCadenceConverter))]
+public enum AddPricePriceTieredMatrixWithAllocationCadence
 {
     OneTime,
     Monthly,
@@ -7754,10 +8023,10 @@ public enum TieredMatrixWithAllocationCadence
     Custom,
 }
 
-sealed class TieredMatrixWithAllocationCadenceConverter
-    : JsonConverter<TieredMatrixWithAllocationCadence>
+sealed class AddPricePriceTieredMatrixWithAllocationCadenceConverter
+    : JsonConverter<AddPricePriceTieredMatrixWithAllocationCadence>
 {
-    public override TieredMatrixWithAllocationCadence Read(
+    public override AddPricePriceTieredMatrixWithAllocationCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -7765,19 +8034,19 @@ sealed class TieredMatrixWithAllocationCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => TieredMatrixWithAllocationCadence.OneTime,
-            "monthly" => TieredMatrixWithAllocationCadence.Monthly,
-            "quarterly" => TieredMatrixWithAllocationCadence.Quarterly,
-            "semi_annual" => TieredMatrixWithAllocationCadence.SemiAnnual,
-            "annual" => TieredMatrixWithAllocationCadence.Annual,
-            "custom" => TieredMatrixWithAllocationCadence.Custom,
-            _ => (TieredMatrixWithAllocationCadence)(-1),
+            "one_time" => AddPricePriceTieredMatrixWithAllocationCadence.OneTime,
+            "monthly" => AddPricePriceTieredMatrixWithAllocationCadence.Monthly,
+            "quarterly" => AddPricePriceTieredMatrixWithAllocationCadence.Quarterly,
+            "semi_annual" => AddPricePriceTieredMatrixWithAllocationCadence.SemiAnnual,
+            "annual" => AddPricePriceTieredMatrixWithAllocationCadence.Annual,
+            "custom" => AddPricePriceTieredMatrixWithAllocationCadence.Custom,
+            _ => (AddPricePriceTieredMatrixWithAllocationCadence)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        TieredMatrixWithAllocationCadence value,
+        AddPricePriceTieredMatrixWithAllocationCadence value,
         JsonSerializerOptions options
     )
     {
@@ -7785,12 +8054,12 @@ sealed class TieredMatrixWithAllocationCadenceConverter
             writer,
             value switch
             {
-                TieredMatrixWithAllocationCadence.OneTime => "one_time",
-                TieredMatrixWithAllocationCadence.Monthly => "monthly",
-                TieredMatrixWithAllocationCadence.Quarterly => "quarterly",
-                TieredMatrixWithAllocationCadence.SemiAnnual => "semi_annual",
-                TieredMatrixWithAllocationCadence.Annual => "annual",
-                TieredMatrixWithAllocationCadence.Custom => "custom",
+                AddPricePriceTieredMatrixWithAllocationCadence.OneTime => "one_time",
+                AddPricePriceTieredMatrixWithAllocationCadence.Monthly => "monthly",
+                AddPricePriceTieredMatrixWithAllocationCadence.Quarterly => "quarterly",
+                AddPricePriceTieredMatrixWithAllocationCadence.SemiAnnual => "semi_annual",
+                AddPricePriceTieredMatrixWithAllocationCadence.Annual => "annual",
+                AddPricePriceTieredMatrixWithAllocationCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -7805,11 +8074,12 @@ sealed class TieredMatrixWithAllocationCadenceConverter
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<
-        TieredMatrixWithAllocationConfig,
-        TieredMatrixWithAllocationConfigFromRaw
+        AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig,
+        AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigFromRaw
     >)
 )]
-public sealed record class TieredMatrixWithAllocationConfig : JsonModel
+public sealed record class AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig
+    : JsonModel
 {
     /// <summary>
     /// Usage allocation, pooled across all matrix cells
@@ -7860,21 +8130,20 @@ public sealed record class TieredMatrixWithAllocationConfig : JsonModel
     /// Graduated tiers keyed by matrix cell; usage in a cell is tiered only against
     /// its own rows
     /// </summary>
-    public required IReadOnlyList<TieredMatrixWithAllocationConfigTier> Tiers
+    public required IReadOnlyList<AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier> Tiers
     {
         get
         {
             this._rawData.Freeze();
             return this._rawData.GetNotNullStruct<
-                ImmutableArray<TieredMatrixWithAllocationConfigTier>
+                ImmutableArray<AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier>
             >("tiers");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<TieredMatrixWithAllocationConfigTier>>(
-                "tiers",
-                ImmutableArray.ToImmutableArray(value)
-            );
+            this._rawData.Set<
+                ImmutableArray<AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier>
+            >("tiers", ImmutableArray.ToImmutableArray(value));
         }
     }
 
@@ -7890,31 +8159,35 @@ public sealed record class TieredMatrixWithAllocationConfig : JsonModel
         }
     }
 
-    public TieredMatrixWithAllocationConfig() { }
+    public AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TieredMatrixWithAllocationConfig(
-        TieredMatrixWithAllocationConfig tieredMatrixWithAllocationConfig
+    public AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig(
+        AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig addPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig
     )
-        : base(tieredMatrixWithAllocationConfig) { }
+        : base(addPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig) { }
 #pragma warning restore CS8618
 
-    public TieredMatrixWithAllocationConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TieredMatrixWithAllocationConfig(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="TieredMatrixWithAllocationConfigFromRaw.FromRawUnchecked"/>
-    public static TieredMatrixWithAllocationConfig FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -7922,12 +8195,16 @@ public sealed record class TieredMatrixWithAllocationConfig : JsonModel
     }
 }
 
-class TieredMatrixWithAllocationConfigFromRaw : IFromRawJson<TieredMatrixWithAllocationConfig>
+class AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigFromRaw
+    : IFromRawJson<AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig>
 {
     /// <inheritdoc/>
-    public TieredMatrixWithAllocationConfig FromRawUnchecked(
+    public AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => TieredMatrixWithAllocationConfig.FromRawUnchecked(rawData);
+    ) =>
+        AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfig.FromRawUnchecked(
+            rawData
+        );
 }
 
 /// <summary>
@@ -7935,11 +8212,12 @@ class TieredMatrixWithAllocationConfigFromRaw : IFromRawJson<TieredMatrixWithAll
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<
-        TieredMatrixWithAllocationConfigTier,
-        TieredMatrixWithAllocationConfigTierFromRaw
+        AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier,
+        AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTierFromRaw
     >)
 )]
-public sealed record class TieredMatrixWithAllocationConfigTier : JsonModel
+public sealed record class AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier
+    : JsonModel
 {
     /// <summary>
     /// The matrix cell this tier applies to, as one or two dimension values
@@ -7995,31 +8273,35 @@ public sealed record class TieredMatrixWithAllocationConfigTier : JsonModel
         _ = this.UnitAmount;
     }
 
-    public TieredMatrixWithAllocationConfigTier() { }
+    public AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TieredMatrixWithAllocationConfigTier(
-        TieredMatrixWithAllocationConfigTier tieredMatrixWithAllocationConfigTier
+    public AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier(
+        AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier addPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier
     )
-        : base(tieredMatrixWithAllocationConfigTier) { }
+        : base(addPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier) { }
 #pragma warning restore CS8618
 
-    public TieredMatrixWithAllocationConfigTier(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TieredMatrixWithAllocationConfigTier(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="TieredMatrixWithAllocationConfigTierFromRaw.FromRawUnchecked"/>
-    public static TieredMatrixWithAllocationConfigTier FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTierFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -8027,17 +8309,20 @@ public sealed record class TieredMatrixWithAllocationConfigTier : JsonModel
     }
 }
 
-class TieredMatrixWithAllocationConfigTierFromRaw
-    : IFromRawJson<TieredMatrixWithAllocationConfigTier>
+class AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTierFromRaw
+    : IFromRawJson<AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier>
 {
     /// <inheritdoc/>
-    public TieredMatrixWithAllocationConfigTier FromRawUnchecked(
+    public AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => TieredMatrixWithAllocationConfigTier.FromRawUnchecked(rawData);
+    ) =>
+        AddPricePriceTieredMatrixWithAllocationTieredMatrixWithAllocationConfigTier.FromRawUnchecked(
+            rawData
+        );
 }
 
-[JsonConverter(typeof(TieredMatrixWithAllocationConversionRateConfigConverter))]
-public record class TieredMatrixWithAllocationConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPricePriceTieredMatrixWithAllocationConversionRateConfigConverter))]
+public record class AddPricePriceTieredMatrixWithAllocationConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -8054,7 +8339,7 @@ public record class TieredMatrixWithAllocationConversionRateConfig : ModelBase
         }
     }
 
-    public TieredMatrixWithAllocationConversionRateConfig(
+    public AddPricePriceTieredMatrixWithAllocationConversionRateConfig(
         SharedUnitConversionRateConfig value,
         JsonElement? element = null
     )
@@ -8063,7 +8348,7 @@ public record class TieredMatrixWithAllocationConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public TieredMatrixWithAllocationConversionRateConfig(
+    public AddPricePriceTieredMatrixWithAllocationConversionRateConfig(
         SharedTieredConversionRateConfig value,
         JsonElement? element = null
     )
@@ -8072,7 +8357,7 @@ public record class TieredMatrixWithAllocationConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public TieredMatrixWithAllocationConversionRateConfig(JsonElement element)
+    public AddPricePriceTieredMatrixWithAllocationConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -8154,7 +8439,7 @@ public record class TieredMatrixWithAllocationConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of TieredMatrixWithAllocationConversionRateConfig"
+                    "Data did not match any variant of AddPricePriceTieredMatrixWithAllocationConversionRateConfig"
                 );
         }
     }
@@ -8190,16 +8475,16 @@ public record class TieredMatrixWithAllocationConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of TieredMatrixWithAllocationConversionRateConfig"
+                "Data did not match any variant of AddPricePriceTieredMatrixWithAllocationConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator TieredMatrixWithAllocationConversionRateConfig(
+    public static implicit operator AddPricePriceTieredMatrixWithAllocationConversionRateConfig(
         SharedUnitConversionRateConfig value
     ) => new(value);
 
-    public static implicit operator TieredMatrixWithAllocationConversionRateConfig(
+    public static implicit operator AddPricePriceTieredMatrixWithAllocationConversionRateConfig(
         SharedTieredConversionRateConfig value
     ) => new(value);
 
@@ -8218,13 +8503,15 @@ public record class TieredMatrixWithAllocationConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of TieredMatrixWithAllocationConversionRateConfig"
+                "Data did not match any variant of AddPricePriceTieredMatrixWithAllocationConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(TieredMatrixWithAllocationConversionRateConfig? other) =>
+    public virtual bool Equals(
+        AddPricePriceTieredMatrixWithAllocationConversionRateConfig? other
+    ) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -8251,10 +8538,10 @@ public record class TieredMatrixWithAllocationConversionRateConfig : ModelBase
     }
 }
 
-sealed class TieredMatrixWithAllocationConversionRateConfigConverter
-    : JsonConverter<TieredMatrixWithAllocationConversionRateConfig>
+sealed class AddPricePriceTieredMatrixWithAllocationConversionRateConfigConverter
+    : JsonConverter<AddPricePriceTieredMatrixWithAllocationConversionRateConfig>
 {
-    public override TieredMatrixWithAllocationConversionRateConfig? Read(
+    public override AddPricePriceTieredMatrixWithAllocationConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -8315,14 +8602,14 @@ sealed class TieredMatrixWithAllocationConversionRateConfigConverter
             }
             default:
             {
-                return new TieredMatrixWithAllocationConversionRateConfig(element);
+                return new AddPricePriceTieredMatrixWithAllocationConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        TieredMatrixWithAllocationConversionRateConfig value,
+        AddPricePriceTieredMatrixWithAllocationConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -8331,20 +8618,23 @@ sealed class TieredMatrixWithAllocationConversionRateConfigConverter
 }
 
 [JsonConverter(
-    typeof(JsonModelConverter<MatrixWithThresholdDiscounts, MatrixWithThresholdDiscountsFromRaw>)
+    typeof(JsonModelConverter<
+        AddPricePriceMatrixWithThresholdDiscounts,
+        AddPricePriceMatrixWithThresholdDiscountsFromRaw
+    >)
 )]
-public sealed record class MatrixWithThresholdDiscounts : JsonModel
+public sealed record class AddPricePriceMatrixWithThresholdDiscounts : JsonModel
 {
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, MatrixWithThresholdDiscountsCadence> Cadence
+    public required ApiEnum<string, AddPricePriceMatrixWithThresholdDiscountsCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
             return this._rawData.GetNotNullClass<
-                ApiEnum<string, MatrixWithThresholdDiscountsCadence>
+                ApiEnum<string, AddPricePriceMatrixWithThresholdDiscountsCadence>
             >("cadence");
         }
         init { this._rawData.Set("cadence", value); }
@@ -8366,12 +8656,12 @@ public sealed record class MatrixWithThresholdDiscounts : JsonModel
     /// <summary>
     /// Configuration for matrix_with_threshold_discounts pricing
     /// </summary>
-    public required MatrixWithThresholdDiscountsConfig MatrixWithThresholdDiscountsConfig
+    public required AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig MatrixWithThresholdDiscountsConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<MatrixWithThresholdDiscountsConfig>(
+            return this._rawData.GetNotNullClass<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig>(
                 "matrix_with_threshold_discounts_config"
             );
         }
@@ -8463,12 +8753,12 @@ public sealed record class MatrixWithThresholdDiscounts : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public MatrixWithThresholdDiscountsConversionRateConfig? ConversionRateConfig
+    public AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<MatrixWithThresholdDiscountsConversionRateConfig>(
+            return this._rawData.GetNullableClass<AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig>(
                 "conversion_rate_config"
             );
         }
@@ -8643,18 +8933,22 @@ public sealed record class MatrixWithThresholdDiscounts : JsonModel
         _ = this.ReferenceID;
     }
 
-    public MatrixWithThresholdDiscounts()
+    public AddPricePriceMatrixWithThresholdDiscounts()
     {
         this.ModelType = JsonSerializer.SerializeToElement("matrix_with_threshold_discounts");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MatrixWithThresholdDiscounts(MatrixWithThresholdDiscounts matrixWithThresholdDiscounts)
-        : base(matrixWithThresholdDiscounts) { }
+    public AddPricePriceMatrixWithThresholdDiscounts(
+        AddPricePriceMatrixWithThresholdDiscounts addPricePriceMatrixWithThresholdDiscounts
+    )
+        : base(addPricePriceMatrixWithThresholdDiscounts) { }
 #pragma warning restore CS8618
 
-    public MatrixWithThresholdDiscounts(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceMatrixWithThresholdDiscounts(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
 
@@ -8663,14 +8957,14 @@ public sealed record class MatrixWithThresholdDiscounts : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    MatrixWithThresholdDiscounts(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceMatrixWithThresholdDiscounts(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="MatrixWithThresholdDiscountsFromRaw.FromRawUnchecked"/>
-    public static MatrixWithThresholdDiscounts FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceMatrixWithThresholdDiscountsFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceMatrixWithThresholdDiscounts FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -8678,19 +8972,20 @@ public sealed record class MatrixWithThresholdDiscounts : JsonModel
     }
 }
 
-class MatrixWithThresholdDiscountsFromRaw : IFromRawJson<MatrixWithThresholdDiscounts>
+class AddPricePriceMatrixWithThresholdDiscountsFromRaw
+    : IFromRawJson<AddPricePriceMatrixWithThresholdDiscounts>
 {
     /// <inheritdoc/>
-    public MatrixWithThresholdDiscounts FromRawUnchecked(
+    public AddPricePriceMatrixWithThresholdDiscounts FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => MatrixWithThresholdDiscounts.FromRawUnchecked(rawData);
+    ) => AddPricePriceMatrixWithThresholdDiscounts.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(MatrixWithThresholdDiscountsCadenceConverter))]
-public enum MatrixWithThresholdDiscountsCadence
+[JsonConverter(typeof(AddPricePriceMatrixWithThresholdDiscountsCadenceConverter))]
+public enum AddPricePriceMatrixWithThresholdDiscountsCadence
 {
     OneTime,
     Monthly,
@@ -8700,10 +8995,10 @@ public enum MatrixWithThresholdDiscountsCadence
     Custom,
 }
 
-sealed class MatrixWithThresholdDiscountsCadenceConverter
-    : JsonConverter<MatrixWithThresholdDiscountsCadence>
+sealed class AddPricePriceMatrixWithThresholdDiscountsCadenceConverter
+    : JsonConverter<AddPricePriceMatrixWithThresholdDiscountsCadence>
 {
-    public override MatrixWithThresholdDiscountsCadence Read(
+    public override AddPricePriceMatrixWithThresholdDiscountsCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -8711,19 +9006,19 @@ sealed class MatrixWithThresholdDiscountsCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => MatrixWithThresholdDiscountsCadence.OneTime,
-            "monthly" => MatrixWithThresholdDiscountsCadence.Monthly,
-            "quarterly" => MatrixWithThresholdDiscountsCadence.Quarterly,
-            "semi_annual" => MatrixWithThresholdDiscountsCadence.SemiAnnual,
-            "annual" => MatrixWithThresholdDiscountsCadence.Annual,
-            "custom" => MatrixWithThresholdDiscountsCadence.Custom,
-            _ => (MatrixWithThresholdDiscountsCadence)(-1),
+            "one_time" => AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime,
+            "monthly" => AddPricePriceMatrixWithThresholdDiscountsCadence.Monthly,
+            "quarterly" => AddPricePriceMatrixWithThresholdDiscountsCadence.Quarterly,
+            "semi_annual" => AddPricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual,
+            "annual" => AddPricePriceMatrixWithThresholdDiscountsCadence.Annual,
+            "custom" => AddPricePriceMatrixWithThresholdDiscountsCadence.Custom,
+            _ => (AddPricePriceMatrixWithThresholdDiscountsCadence)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        MatrixWithThresholdDiscountsCadence value,
+        AddPricePriceMatrixWithThresholdDiscountsCadence value,
         JsonSerializerOptions options
     )
     {
@@ -8731,12 +9026,12 @@ sealed class MatrixWithThresholdDiscountsCadenceConverter
             writer,
             value switch
             {
-                MatrixWithThresholdDiscountsCadence.OneTime => "one_time",
-                MatrixWithThresholdDiscountsCadence.Monthly => "monthly",
-                MatrixWithThresholdDiscountsCadence.Quarterly => "quarterly",
-                MatrixWithThresholdDiscountsCadence.SemiAnnual => "semi_annual",
-                MatrixWithThresholdDiscountsCadence.Annual => "annual",
-                MatrixWithThresholdDiscountsCadence.Custom => "custom",
+                AddPricePriceMatrixWithThresholdDiscountsCadence.OneTime => "one_time",
+                AddPricePriceMatrixWithThresholdDiscountsCadence.Monthly => "monthly",
+                AddPricePriceMatrixWithThresholdDiscountsCadence.Quarterly => "quarterly",
+                AddPricePriceMatrixWithThresholdDiscountsCadence.SemiAnnual => "semi_annual",
+                AddPricePriceMatrixWithThresholdDiscountsCadence.Annual => "annual",
+                AddPricePriceMatrixWithThresholdDiscountsCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -8751,11 +9046,12 @@ sealed class MatrixWithThresholdDiscountsCadenceConverter
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<
-        MatrixWithThresholdDiscountsConfig,
-        MatrixWithThresholdDiscountsConfigFromRaw
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig,
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigFromRaw
     >)
 )]
-public sealed record class MatrixWithThresholdDiscountsConfig : JsonModel
+public sealed record class AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
+    : JsonModel
 {
     /// <summary>
     /// Unit price used for usage that does not match any defined matrix cell.
@@ -8786,19 +9082,20 @@ public sealed record class MatrixWithThresholdDiscountsConfig : JsonModel
     /// <summary>
     /// Per-cell unit prices.
     /// </summary>
-    public required IReadOnlyList<MatrixValue> MatrixValues
+    public required IReadOnlyList<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue> MatrixValues
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<MatrixValue>>("matrix_values");
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue>
+            >("matrix_values");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<MatrixValue>>(
-                "matrix_values",
-                ImmutableArray.ToImmutableArray(value)
-            );
+            this._rawData.Set<
+                ImmutableArray<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue>
+            >("matrix_values", ImmutableArray.ToImmutableArray(value));
         }
     }
 
@@ -8815,14 +9112,14 @@ public sealed record class MatrixWithThresholdDiscountsConfig : JsonModel
         init { this._rawData.Set("second_dimension", value); }
     }
 
-    public IReadOnlyList<ThresholdDiscountGroup>? ThresholdDiscountGroups
+    public IReadOnlyList<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup>? ThresholdDiscountGroups
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<ThresholdDiscountGroup>>(
-                "threshold_discount_groups"
-            );
+            return this._rawData.GetNullableStruct<
+                ImmutableArray<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup>
+            >("threshold_discount_groups");
         }
         init
         {
@@ -8831,7 +9128,7 @@ public sealed record class MatrixWithThresholdDiscountsConfig : JsonModel
                 return;
             }
 
-            this._rawData.Set<ImmutableArray<ThresholdDiscountGroup>?>(
+            this._rawData.Set<ImmutableArray<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup>?>(
                 "threshold_discount_groups",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -8854,31 +9151,35 @@ public sealed record class MatrixWithThresholdDiscountsConfig : JsonModel
         }
     }
 
-    public MatrixWithThresholdDiscountsConfig() { }
+    public AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MatrixWithThresholdDiscountsConfig(
-        MatrixWithThresholdDiscountsConfig matrixWithThresholdDiscountsConfig
+    public AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig(
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig addPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig
     )
-        : base(matrixWithThresholdDiscountsConfig) { }
+        : base(addPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig) { }
 #pragma warning restore CS8618
 
-    public MatrixWithThresholdDiscountsConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    MatrixWithThresholdDiscountsConfig(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="MatrixWithThresholdDiscountsConfigFromRaw.FromRawUnchecked"/>
-    public static MatrixWithThresholdDiscountsConfig FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -8886,16 +9187,26 @@ public sealed record class MatrixWithThresholdDiscountsConfig : JsonModel
     }
 }
 
-class MatrixWithThresholdDiscountsConfigFromRaw : IFromRawJson<MatrixWithThresholdDiscountsConfig>
+class AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigFromRaw
+    : IFromRawJson<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig>
 {
     /// <inheritdoc/>
-    public MatrixWithThresholdDiscountsConfig FromRawUnchecked(
+    public AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => MatrixWithThresholdDiscountsConfig.FromRawUnchecked(rawData);
+    ) =>
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfig.FromRawUnchecked(
+            rawData
+        );
 }
 
-[JsonConverter(typeof(JsonModelConverter<MatrixValue, MatrixValueFromRaw>))]
-public sealed record class MatrixValue : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue,
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValueFromRaw
+    >)
+)]
+public sealed record class AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue
+    : JsonModel
 {
     public required string FirstDimensionValue
     {
@@ -8935,43 +9246,65 @@ public sealed record class MatrixValue : JsonModel
         _ = this.SecondDimensionValue;
     }
 
-    public MatrixValue() { }
+    public AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue()
+    { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MatrixValue(MatrixValue matrixValue)
-        : base(matrixValue) { }
+    public AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue(
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue addPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue
+    )
+        : base(
+            addPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue
+        ) { }
 #pragma warning restore CS8618
 
-    public MatrixValue(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    MatrixValue(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="MatrixValueFromRaw.FromRawUnchecked"/>
-    public static MatrixValue FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    /// <inheritdoc cref="AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValueFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-class MatrixValueFromRaw : IFromRawJson<MatrixValue>
+class AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValueFromRaw
+    : IFromRawJson<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue>
 {
     /// <inheritdoc/>
-    public MatrixValue FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        MatrixValue.FromRawUnchecked(rawData);
+    public AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) =>
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigMatrixValue.FromRawUnchecked(
+            rawData
+        );
 }
 
-[JsonConverter(typeof(JsonModelConverter<ThresholdDiscountGroup, ThresholdDiscountGroupFromRaw>))]
-public sealed record class ThresholdDiscountGroup : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup,
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroupFromRaw
+    >)
+)]
+public sealed record class AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+    : JsonModel
 {
     /// <summary>
     /// Discount rate applied to spend above the threshold.
@@ -9045,29 +9378,38 @@ public sealed record class ThresholdDiscountGroup : JsonModel
         _ = this.Description;
     }
 
-    public ThresholdDiscountGroup() { }
+    public AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup()
+    { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ThresholdDiscountGroup(ThresholdDiscountGroup thresholdDiscountGroup)
-        : base(thresholdDiscountGroup) { }
+    public AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup(
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup addPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+    )
+        : base(
+            addPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+        ) { }
 #pragma warning restore CS8618
 
-    public ThresholdDiscountGroup(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ThresholdDiscountGroup(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="ThresholdDiscountGroupFromRaw.FromRawUnchecked"/>
-    public static ThresholdDiscountGroup FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroupFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -9075,16 +9417,20 @@ public sealed record class ThresholdDiscountGroup : JsonModel
     }
 }
 
-class ThresholdDiscountGroupFromRaw : IFromRawJson<ThresholdDiscountGroup>
+class AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroupFromRaw
+    : IFromRawJson<AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup>
 {
     /// <inheritdoc/>
-    public ThresholdDiscountGroup FromRawUnchecked(
+    public AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => ThresholdDiscountGroup.FromRawUnchecked(rawData);
+    ) =>
+        AddPricePriceMatrixWithThresholdDiscountsMatrixWithThresholdDiscountsConfigThresholdDiscountGroup.FromRawUnchecked(
+            rawData
+        );
 }
 
-[JsonConverter(typeof(MatrixWithThresholdDiscountsConversionRateConfigConverter))]
-public record class MatrixWithThresholdDiscountsConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPricePriceMatrixWithThresholdDiscountsConversionRateConfigConverter))]
+public record class AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -9101,7 +9447,7 @@ public record class MatrixWithThresholdDiscountsConversionRateConfig : ModelBase
         }
     }
 
-    public MatrixWithThresholdDiscountsConversionRateConfig(
+    public AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig(
         SharedUnitConversionRateConfig value,
         JsonElement? element = null
     )
@@ -9110,7 +9456,7 @@ public record class MatrixWithThresholdDiscountsConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public MatrixWithThresholdDiscountsConversionRateConfig(
+    public AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig(
         SharedTieredConversionRateConfig value,
         JsonElement? element = null
     )
@@ -9119,7 +9465,7 @@ public record class MatrixWithThresholdDiscountsConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public MatrixWithThresholdDiscountsConversionRateConfig(JsonElement element)
+    public AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -9201,7 +9547,7 @@ public record class MatrixWithThresholdDiscountsConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of MatrixWithThresholdDiscountsConversionRateConfig"
+                    "Data did not match any variant of AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig"
                 );
         }
     }
@@ -9237,16 +9583,16 @@ public record class MatrixWithThresholdDiscountsConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of MatrixWithThresholdDiscountsConversionRateConfig"
+                "Data did not match any variant of AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator MatrixWithThresholdDiscountsConversionRateConfig(
+    public static implicit operator AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig(
         SharedUnitConversionRateConfig value
     ) => new(value);
 
-    public static implicit operator MatrixWithThresholdDiscountsConversionRateConfig(
+    public static implicit operator AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig(
         SharedTieredConversionRateConfig value
     ) => new(value);
 
@@ -9265,13 +9611,15 @@ public record class MatrixWithThresholdDiscountsConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of MatrixWithThresholdDiscountsConversionRateConfig"
+                "Data did not match any variant of AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(MatrixWithThresholdDiscountsConversionRateConfig? other) =>
+    public virtual bool Equals(
+        AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig? other
+    ) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -9298,10 +9646,10 @@ public record class MatrixWithThresholdDiscountsConversionRateConfig : ModelBase
     }
 }
 
-sealed class MatrixWithThresholdDiscountsConversionRateConfigConverter
-    : JsonConverter<MatrixWithThresholdDiscountsConversionRateConfig>
+sealed class AddPricePriceMatrixWithThresholdDiscountsConversionRateConfigConverter
+    : JsonConverter<AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig>
 {
-    public override MatrixWithThresholdDiscountsConversionRateConfig? Read(
+    public override AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -9362,14 +9710,14 @@ sealed class MatrixWithThresholdDiscountsConversionRateConfigConverter
             }
             default:
             {
-                return new MatrixWithThresholdDiscountsConversionRateConfig(element);
+                return new AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        MatrixWithThresholdDiscountsConversionRateConfig value,
+        AddPricePriceMatrixWithThresholdDiscountsConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -9377,20 +9725,25 @@ sealed class MatrixWithThresholdDiscountsConversionRateConfigConverter
     }
 }
 
-[JsonConverter(typeof(JsonModelConverter<TieredWithProration, TieredWithProrationFromRaw>))]
-public sealed record class TieredWithProration : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddPricePriceTieredWithProration,
+        AddPricePriceTieredWithProrationFromRaw
+    >)
+)]
+public sealed record class AddPricePriceTieredWithProration : JsonModel
 {
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, TieredWithProrationCadence> Cadence
+    public required ApiEnum<string, AddPricePriceTieredWithProrationCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, TieredWithProrationCadence>>(
-                "cadence"
-            );
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, AddPricePriceTieredWithProrationCadence>
+            >("cadence");
         }
         init { this._rawData.Set("cadence", value); }
     }
@@ -9437,12 +9790,12 @@ public sealed record class TieredWithProration : JsonModel
     /// <summary>
     /// Configuration for tiered_with_proration pricing
     /// </summary>
-    public required TieredWithProrationConfig TieredWithProrationConfig
+    public required AddPricePriceTieredWithProrationTieredWithProrationConfig TieredWithProrationConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<TieredWithProrationConfig>(
+            return this._rawData.GetNotNullClass<AddPricePriceTieredWithProrationTieredWithProrationConfig>(
                 "tiered_with_proration_config"
             );
         }
@@ -9508,12 +9861,12 @@ public sealed record class TieredWithProration : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public TieredWithProrationConversionRateConfig? ConversionRateConfig
+    public AddPricePriceTieredWithProrationConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<TieredWithProrationConversionRateConfig>(
+            return this._rawData.GetNullableClass<AddPricePriceTieredWithProrationConversionRateConfig>(
                 "conversion_rate_config"
             );
         }
@@ -9688,18 +10041,20 @@ public sealed record class TieredWithProration : JsonModel
         _ = this.ReferenceID;
     }
 
-    public TieredWithProration()
+    public AddPricePriceTieredWithProration()
     {
         this.ModelType = JsonSerializer.SerializeToElement("tiered_with_proration");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TieredWithProration(TieredWithProration tieredWithProration)
-        : base(tieredWithProration) { }
+    public AddPricePriceTieredWithProration(
+        AddPricePriceTieredWithProration addPricePriceTieredWithProration
+    )
+        : base(addPricePriceTieredWithProration) { }
 #pragma warning restore CS8618
 
-    public TieredWithProration(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceTieredWithProration(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
 
@@ -9708,14 +10063,14 @@ public sealed record class TieredWithProration : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TieredWithProration(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceTieredWithProration(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="TieredWithProrationFromRaw.FromRawUnchecked"/>
-    public static TieredWithProration FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceTieredWithProrationFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceTieredWithProration FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -9723,18 +10078,19 @@ public sealed record class TieredWithProration : JsonModel
     }
 }
 
-class TieredWithProrationFromRaw : IFromRawJson<TieredWithProration>
+class AddPricePriceTieredWithProrationFromRaw : IFromRawJson<AddPricePriceTieredWithProration>
 {
     /// <inheritdoc/>
-    public TieredWithProration FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        TieredWithProration.FromRawUnchecked(rawData);
+    public AddPricePriceTieredWithProration FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => AddPricePriceTieredWithProration.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(TieredWithProrationCadenceConverter))]
-public enum TieredWithProrationCadence
+[JsonConverter(typeof(AddPricePriceTieredWithProrationCadenceConverter))]
+public enum AddPricePriceTieredWithProrationCadence
 {
     OneTime,
     Monthly,
@@ -9744,9 +10100,10 @@ public enum TieredWithProrationCadence
     Custom,
 }
 
-sealed class TieredWithProrationCadenceConverter : JsonConverter<TieredWithProrationCadence>
+sealed class AddPricePriceTieredWithProrationCadenceConverter
+    : JsonConverter<AddPricePriceTieredWithProrationCadence>
 {
-    public override TieredWithProrationCadence Read(
+    public override AddPricePriceTieredWithProrationCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -9754,19 +10111,19 @@ sealed class TieredWithProrationCadenceConverter : JsonConverter<TieredWithProra
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => TieredWithProrationCadence.OneTime,
-            "monthly" => TieredWithProrationCadence.Monthly,
-            "quarterly" => TieredWithProrationCadence.Quarterly,
-            "semi_annual" => TieredWithProrationCadence.SemiAnnual,
-            "annual" => TieredWithProrationCadence.Annual,
-            "custom" => TieredWithProrationCadence.Custom,
-            _ => (TieredWithProrationCadence)(-1),
+            "one_time" => AddPricePriceTieredWithProrationCadence.OneTime,
+            "monthly" => AddPricePriceTieredWithProrationCadence.Monthly,
+            "quarterly" => AddPricePriceTieredWithProrationCadence.Quarterly,
+            "semi_annual" => AddPricePriceTieredWithProrationCadence.SemiAnnual,
+            "annual" => AddPricePriceTieredWithProrationCadence.Annual,
+            "custom" => AddPricePriceTieredWithProrationCadence.Custom,
+            _ => (AddPricePriceTieredWithProrationCadence)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        TieredWithProrationCadence value,
+        AddPricePriceTieredWithProrationCadence value,
         JsonSerializerOptions options
     )
     {
@@ -9774,12 +10131,12 @@ sealed class TieredWithProrationCadenceConverter : JsonConverter<TieredWithProra
             writer,
             value switch
             {
-                TieredWithProrationCadence.OneTime => "one_time",
-                TieredWithProrationCadence.Monthly => "monthly",
-                TieredWithProrationCadence.Quarterly => "quarterly",
-                TieredWithProrationCadence.SemiAnnual => "semi_annual",
-                TieredWithProrationCadence.Annual => "annual",
-                TieredWithProrationCadence.Custom => "custom",
+                AddPricePriceTieredWithProrationCadence.OneTime => "one_time",
+                AddPricePriceTieredWithProrationCadence.Monthly => "monthly",
+                AddPricePriceTieredWithProrationCadence.Quarterly => "quarterly",
+                AddPricePriceTieredWithProrationCadence.SemiAnnual => "semi_annual",
+                AddPricePriceTieredWithProrationCadence.Annual => "annual",
+                AddPricePriceTieredWithProrationCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -9793,29 +10150,31 @@ sealed class TieredWithProrationCadenceConverter : JsonConverter<TieredWithProra
 /// Configuration for tiered_with_proration pricing
 /// </summary>
 [JsonConverter(
-    typeof(JsonModelConverter<TieredWithProrationConfig, TieredWithProrationConfigFromRaw>)
+    typeof(JsonModelConverter<
+        AddPricePriceTieredWithProrationTieredWithProrationConfig,
+        AddPricePriceTieredWithProrationTieredWithProrationConfigFromRaw
+    >)
 )]
-public sealed record class TieredWithProrationConfig : JsonModel
+public sealed record class AddPricePriceTieredWithProrationTieredWithProrationConfig : JsonModel
 {
     /// <summary>
     /// Tiers for rating based on total usage quantities into the specified tier
     /// with proration
     /// </summary>
-    public required IReadOnlyList<TieredWithProrationConfigTier> Tiers
+    public required IReadOnlyList<AddPricePriceTieredWithProrationTieredWithProrationConfigTier> Tiers
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<TieredWithProrationConfigTier>>(
-                "tiers"
-            );
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<AddPricePriceTieredWithProrationTieredWithProrationConfigTier>
+            >("tiers");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<TieredWithProrationConfigTier>>(
-                "tiers",
-                ImmutableArray.ToImmutableArray(value)
-            );
+            this._rawData.Set<
+                ImmutableArray<AddPricePriceTieredWithProrationTieredWithProrationConfigTier>
+            >("tiers", ImmutableArray.ToImmutableArray(value));
         }
     }
 
@@ -9828,29 +10187,35 @@ public sealed record class TieredWithProrationConfig : JsonModel
         }
     }
 
-    public TieredWithProrationConfig() { }
+    public AddPricePriceTieredWithProrationTieredWithProrationConfig() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TieredWithProrationConfig(TieredWithProrationConfig tieredWithProrationConfig)
-        : base(tieredWithProrationConfig) { }
+    public AddPricePriceTieredWithProrationTieredWithProrationConfig(
+        AddPricePriceTieredWithProrationTieredWithProrationConfig addPricePriceTieredWithProrationTieredWithProrationConfig
+    )
+        : base(addPricePriceTieredWithProrationTieredWithProrationConfig) { }
 #pragma warning restore CS8618
 
-    public TieredWithProrationConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceTieredWithProrationTieredWithProrationConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TieredWithProrationConfig(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceTieredWithProrationTieredWithProrationConfig(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="TieredWithProrationConfigFromRaw.FromRawUnchecked"/>
-    public static TieredWithProrationConfig FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceTieredWithProrationTieredWithProrationConfigFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceTieredWithProrationTieredWithProrationConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -9858,28 +10223,34 @@ public sealed record class TieredWithProrationConfig : JsonModel
     }
 
     [SetsRequiredMembers]
-    public TieredWithProrationConfig(IReadOnlyList<TieredWithProrationConfigTier> tiers)
+    public AddPricePriceTieredWithProrationTieredWithProrationConfig(
+        IReadOnlyList<AddPricePriceTieredWithProrationTieredWithProrationConfigTier> tiers
+    )
         : this()
     {
         this.Tiers = tiers;
     }
 }
 
-class TieredWithProrationConfigFromRaw : IFromRawJson<TieredWithProrationConfig>
+class AddPricePriceTieredWithProrationTieredWithProrationConfigFromRaw
+    : IFromRawJson<AddPricePriceTieredWithProrationTieredWithProrationConfig>
 {
     /// <inheritdoc/>
-    public TieredWithProrationConfig FromRawUnchecked(
+    public AddPricePriceTieredWithProrationTieredWithProrationConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => TieredWithProrationConfig.FromRawUnchecked(rawData);
+    ) => AddPricePriceTieredWithProrationTieredWithProrationConfig.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// Configuration for a single tiered with proration tier
 /// </summary>
 [JsonConverter(
-    typeof(JsonModelConverter<TieredWithProrationConfigTier, TieredWithProrationConfigTierFromRaw>)
+    typeof(JsonModelConverter<
+        AddPricePriceTieredWithProrationTieredWithProrationConfigTier,
+        AddPricePriceTieredWithProrationTieredWithProrationConfigTierFromRaw
+    >)
 )]
-public sealed record class TieredWithProrationConfigTier : JsonModel
+public sealed record class AddPricePriceTieredWithProrationTieredWithProrationConfigTier : JsonModel
 {
     /// <summary>
     /// Inclusive tier starting value
@@ -9914,31 +10285,35 @@ public sealed record class TieredWithProrationConfigTier : JsonModel
         _ = this.UnitAmount;
     }
 
-    public TieredWithProrationConfigTier() { }
+    public AddPricePriceTieredWithProrationTieredWithProrationConfigTier() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public TieredWithProrationConfigTier(
-        TieredWithProrationConfigTier tieredWithProrationConfigTier
+    public AddPricePriceTieredWithProrationTieredWithProrationConfigTier(
+        AddPricePriceTieredWithProrationTieredWithProrationConfigTier addPricePriceTieredWithProrationTieredWithProrationConfigTier
     )
-        : base(tieredWithProrationConfigTier) { }
+        : base(addPricePriceTieredWithProrationTieredWithProrationConfigTier) { }
 #pragma warning restore CS8618
 
-    public TieredWithProrationConfigTier(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceTieredWithProrationTieredWithProrationConfigTier(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TieredWithProrationConfigTier(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceTieredWithProrationTieredWithProrationConfigTier(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="TieredWithProrationConfigTierFromRaw.FromRawUnchecked"/>
-    public static TieredWithProrationConfigTier FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceTieredWithProrationTieredWithProrationConfigTierFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceTieredWithProrationTieredWithProrationConfigTier FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -9946,16 +10321,17 @@ public sealed record class TieredWithProrationConfigTier : JsonModel
     }
 }
 
-class TieredWithProrationConfigTierFromRaw : IFromRawJson<TieredWithProrationConfigTier>
+class AddPricePriceTieredWithProrationTieredWithProrationConfigTierFromRaw
+    : IFromRawJson<AddPricePriceTieredWithProrationTieredWithProrationConfigTier>
 {
     /// <inheritdoc/>
-    public TieredWithProrationConfigTier FromRawUnchecked(
+    public AddPricePriceTieredWithProrationTieredWithProrationConfigTier FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => TieredWithProrationConfigTier.FromRawUnchecked(rawData);
+    ) => AddPricePriceTieredWithProrationTieredWithProrationConfigTier.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(TieredWithProrationConversionRateConfigConverter))]
-public record class TieredWithProrationConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPricePriceTieredWithProrationConversionRateConfigConverter))]
+public record class AddPricePriceTieredWithProrationConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -9972,7 +10348,7 @@ public record class TieredWithProrationConversionRateConfig : ModelBase
         }
     }
 
-    public TieredWithProrationConversionRateConfig(
+    public AddPricePriceTieredWithProrationConversionRateConfig(
         SharedUnitConversionRateConfig value,
         JsonElement? element = null
     )
@@ -9981,7 +10357,7 @@ public record class TieredWithProrationConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public TieredWithProrationConversionRateConfig(
+    public AddPricePriceTieredWithProrationConversionRateConfig(
         SharedTieredConversionRateConfig value,
         JsonElement? element = null
     )
@@ -9990,7 +10366,7 @@ public record class TieredWithProrationConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public TieredWithProrationConversionRateConfig(JsonElement element)
+    public AddPricePriceTieredWithProrationConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -10072,7 +10448,7 @@ public record class TieredWithProrationConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of TieredWithProrationConversionRateConfig"
+                    "Data did not match any variant of AddPricePriceTieredWithProrationConversionRateConfig"
                 );
         }
     }
@@ -10108,16 +10484,16 @@ public record class TieredWithProrationConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of TieredWithProrationConversionRateConfig"
+                "Data did not match any variant of AddPricePriceTieredWithProrationConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator TieredWithProrationConversionRateConfig(
+    public static implicit operator AddPricePriceTieredWithProrationConversionRateConfig(
         SharedUnitConversionRateConfig value
     ) => new(value);
 
-    public static implicit operator TieredWithProrationConversionRateConfig(
+    public static implicit operator AddPricePriceTieredWithProrationConversionRateConfig(
         SharedTieredConversionRateConfig value
     ) => new(value);
 
@@ -10136,13 +10512,13 @@ public record class TieredWithProrationConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of TieredWithProrationConversionRateConfig"
+                "Data did not match any variant of AddPricePriceTieredWithProrationConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(TieredWithProrationConversionRateConfig? other) =>
+    public virtual bool Equals(AddPricePriceTieredWithProrationConversionRateConfig? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -10169,10 +10545,10 @@ public record class TieredWithProrationConversionRateConfig : ModelBase
     }
 }
 
-sealed class TieredWithProrationConversionRateConfigConverter
-    : JsonConverter<TieredWithProrationConversionRateConfig>
+sealed class AddPricePriceTieredWithProrationConversionRateConfigConverter
+    : JsonConverter<AddPricePriceTieredWithProrationConversionRateConfig>
 {
-    public override TieredWithProrationConversionRateConfig? Read(
+    public override AddPricePriceTieredWithProrationConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -10233,14 +10609,14 @@ sealed class TieredWithProrationConversionRateConfigConverter
             }
             default:
             {
-                return new TieredWithProrationConversionRateConfig(element);
+                return new AddPricePriceTieredWithProrationConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        TieredWithProrationConversionRateConfig value,
+        AddPricePriceTieredWithProrationConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -10249,20 +10625,23 @@ sealed class TieredWithProrationConversionRateConfigConverter
 }
 
 [JsonConverter(
-    typeof(JsonModelConverter<GroupedWithMinMaxThresholds, GroupedWithMinMaxThresholdsFromRaw>)
+    typeof(JsonModelConverter<
+        AddPricePriceGroupedWithMinMaxThresholds,
+        AddPricePriceGroupedWithMinMaxThresholdsFromRaw
+    >)
 )]
-public sealed record class GroupedWithMinMaxThresholds : JsonModel
+public sealed record class AddPricePriceGroupedWithMinMaxThresholds : JsonModel
 {
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, GroupedWithMinMaxThresholdsCadence> Cadence
+    public required ApiEnum<string, AddPricePriceGroupedWithMinMaxThresholdsCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
             return this._rawData.GetNotNullClass<
-                ApiEnum<string, GroupedWithMinMaxThresholdsCadence>
+                ApiEnum<string, AddPricePriceGroupedWithMinMaxThresholdsCadence>
             >("cadence");
         }
         init { this._rawData.Set("cadence", value); }
@@ -10271,12 +10650,12 @@ public sealed record class GroupedWithMinMaxThresholds : JsonModel
     /// <summary>
     /// Configuration for grouped_with_min_max_thresholds pricing
     /// </summary>
-    public required GroupedWithMinMaxThresholdsConfig GroupedWithMinMaxThresholdsConfig
+    public required AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig GroupedWithMinMaxThresholdsConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<GroupedWithMinMaxThresholdsConfig>(
+            return this._rawData.GetNotNullClass<AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig>(
                 "grouped_with_min_max_thresholds_config"
             );
         }
@@ -10381,12 +10760,12 @@ public sealed record class GroupedWithMinMaxThresholds : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public GroupedWithMinMaxThresholdsConversionRateConfig? ConversionRateConfig
+    public AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<GroupedWithMinMaxThresholdsConversionRateConfig>(
+            return this._rawData.GetNullableClass<AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig>(
                 "conversion_rate_config"
             );
         }
@@ -10561,18 +10940,22 @@ public sealed record class GroupedWithMinMaxThresholds : JsonModel
         _ = this.ReferenceID;
     }
 
-    public GroupedWithMinMaxThresholds()
+    public AddPricePriceGroupedWithMinMaxThresholds()
     {
         this.ModelType = JsonSerializer.SerializeToElement("grouped_with_min_max_thresholds");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public GroupedWithMinMaxThresholds(GroupedWithMinMaxThresholds groupedWithMinMaxThresholds)
-        : base(groupedWithMinMaxThresholds) { }
+    public AddPricePriceGroupedWithMinMaxThresholds(
+        AddPricePriceGroupedWithMinMaxThresholds addPricePriceGroupedWithMinMaxThresholds
+    )
+        : base(addPricePriceGroupedWithMinMaxThresholds) { }
 #pragma warning restore CS8618
 
-    public GroupedWithMinMaxThresholds(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceGroupedWithMinMaxThresholds(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
 
@@ -10581,14 +10964,14 @@ public sealed record class GroupedWithMinMaxThresholds : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    GroupedWithMinMaxThresholds(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceGroupedWithMinMaxThresholds(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="GroupedWithMinMaxThresholdsFromRaw.FromRawUnchecked"/>
-    public static GroupedWithMinMaxThresholds FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceGroupedWithMinMaxThresholdsFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceGroupedWithMinMaxThresholds FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -10596,19 +10979,20 @@ public sealed record class GroupedWithMinMaxThresholds : JsonModel
     }
 }
 
-class GroupedWithMinMaxThresholdsFromRaw : IFromRawJson<GroupedWithMinMaxThresholds>
+class AddPricePriceGroupedWithMinMaxThresholdsFromRaw
+    : IFromRawJson<AddPricePriceGroupedWithMinMaxThresholds>
 {
     /// <inheritdoc/>
-    public GroupedWithMinMaxThresholds FromRawUnchecked(
+    public AddPricePriceGroupedWithMinMaxThresholds FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => GroupedWithMinMaxThresholds.FromRawUnchecked(rawData);
+    ) => AddPricePriceGroupedWithMinMaxThresholds.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(GroupedWithMinMaxThresholdsCadenceConverter))]
-public enum GroupedWithMinMaxThresholdsCadence
+[JsonConverter(typeof(AddPricePriceGroupedWithMinMaxThresholdsCadenceConverter))]
+public enum AddPricePriceGroupedWithMinMaxThresholdsCadence
 {
     OneTime,
     Monthly,
@@ -10618,10 +11002,10 @@ public enum GroupedWithMinMaxThresholdsCadence
     Custom,
 }
 
-sealed class GroupedWithMinMaxThresholdsCadenceConverter
-    : JsonConverter<GroupedWithMinMaxThresholdsCadence>
+sealed class AddPricePriceGroupedWithMinMaxThresholdsCadenceConverter
+    : JsonConverter<AddPricePriceGroupedWithMinMaxThresholdsCadence>
 {
-    public override GroupedWithMinMaxThresholdsCadence Read(
+    public override AddPricePriceGroupedWithMinMaxThresholdsCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -10629,19 +11013,19 @@ sealed class GroupedWithMinMaxThresholdsCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => GroupedWithMinMaxThresholdsCadence.OneTime,
-            "monthly" => GroupedWithMinMaxThresholdsCadence.Monthly,
-            "quarterly" => GroupedWithMinMaxThresholdsCadence.Quarterly,
-            "semi_annual" => GroupedWithMinMaxThresholdsCadence.SemiAnnual,
-            "annual" => GroupedWithMinMaxThresholdsCadence.Annual,
-            "custom" => GroupedWithMinMaxThresholdsCadence.Custom,
-            _ => (GroupedWithMinMaxThresholdsCadence)(-1),
+            "one_time" => AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime,
+            "monthly" => AddPricePriceGroupedWithMinMaxThresholdsCadence.Monthly,
+            "quarterly" => AddPricePriceGroupedWithMinMaxThresholdsCadence.Quarterly,
+            "semi_annual" => AddPricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual,
+            "annual" => AddPricePriceGroupedWithMinMaxThresholdsCadence.Annual,
+            "custom" => AddPricePriceGroupedWithMinMaxThresholdsCadence.Custom,
+            _ => (AddPricePriceGroupedWithMinMaxThresholdsCadence)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        GroupedWithMinMaxThresholdsCadence value,
+        AddPricePriceGroupedWithMinMaxThresholdsCadence value,
         JsonSerializerOptions options
     )
     {
@@ -10649,12 +11033,12 @@ sealed class GroupedWithMinMaxThresholdsCadenceConverter
             writer,
             value switch
             {
-                GroupedWithMinMaxThresholdsCadence.OneTime => "one_time",
-                GroupedWithMinMaxThresholdsCadence.Monthly => "monthly",
-                GroupedWithMinMaxThresholdsCadence.Quarterly => "quarterly",
-                GroupedWithMinMaxThresholdsCadence.SemiAnnual => "semi_annual",
-                GroupedWithMinMaxThresholdsCadence.Annual => "annual",
-                GroupedWithMinMaxThresholdsCadence.Custom => "custom",
+                AddPricePriceGroupedWithMinMaxThresholdsCadence.OneTime => "one_time",
+                AddPricePriceGroupedWithMinMaxThresholdsCadence.Monthly => "monthly",
+                AddPricePriceGroupedWithMinMaxThresholdsCadence.Quarterly => "quarterly",
+                AddPricePriceGroupedWithMinMaxThresholdsCadence.SemiAnnual => "semi_annual",
+                AddPricePriceGroupedWithMinMaxThresholdsCadence.Annual => "annual",
+                AddPricePriceGroupedWithMinMaxThresholdsCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -10669,11 +11053,12 @@ sealed class GroupedWithMinMaxThresholdsCadenceConverter
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<
-        GroupedWithMinMaxThresholdsConfig,
-        GroupedWithMinMaxThresholdsConfigFromRaw
+        AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig,
+        AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfigFromRaw
     >)
 )]
-public sealed record class GroupedWithMinMaxThresholdsConfig : JsonModel
+public sealed record class AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig
+    : JsonModel
 {
     /// <summary>
     /// The event property used to group before applying thresholds
@@ -10736,31 +11121,35 @@ public sealed record class GroupedWithMinMaxThresholdsConfig : JsonModel
         _ = this.PerUnitRate;
     }
 
-    public GroupedWithMinMaxThresholdsConfig() { }
+    public AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public GroupedWithMinMaxThresholdsConfig(
-        GroupedWithMinMaxThresholdsConfig groupedWithMinMaxThresholdsConfig
+    public AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig(
+        AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig addPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig
     )
-        : base(groupedWithMinMaxThresholdsConfig) { }
+        : base(addPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig) { }
 #pragma warning restore CS8618
 
-    public GroupedWithMinMaxThresholdsConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    GroupedWithMinMaxThresholdsConfig(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="GroupedWithMinMaxThresholdsConfigFromRaw.FromRawUnchecked"/>
-    public static GroupedWithMinMaxThresholdsConfig FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfigFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -10768,16 +11157,20 @@ public sealed record class GroupedWithMinMaxThresholdsConfig : JsonModel
     }
 }
 
-class GroupedWithMinMaxThresholdsConfigFromRaw : IFromRawJson<GroupedWithMinMaxThresholdsConfig>
+class AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfigFromRaw
+    : IFromRawJson<AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig>
 {
     /// <inheritdoc/>
-    public GroupedWithMinMaxThresholdsConfig FromRawUnchecked(
+    public AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => GroupedWithMinMaxThresholdsConfig.FromRawUnchecked(rawData);
+    ) =>
+        AddPricePriceGroupedWithMinMaxThresholdsGroupedWithMinMaxThresholdsConfig.FromRawUnchecked(
+            rawData
+        );
 }
 
-[JsonConverter(typeof(GroupedWithMinMaxThresholdsConversionRateConfigConverter))]
-public record class GroupedWithMinMaxThresholdsConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfigConverter))]
+public record class AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -10794,7 +11187,7 @@ public record class GroupedWithMinMaxThresholdsConversionRateConfig : ModelBase
         }
     }
 
-    public GroupedWithMinMaxThresholdsConversionRateConfig(
+    public AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig(
         SharedUnitConversionRateConfig value,
         JsonElement? element = null
     )
@@ -10803,7 +11196,7 @@ public record class GroupedWithMinMaxThresholdsConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public GroupedWithMinMaxThresholdsConversionRateConfig(
+    public AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig(
         SharedTieredConversionRateConfig value,
         JsonElement? element = null
     )
@@ -10812,7 +11205,7 @@ public record class GroupedWithMinMaxThresholdsConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public GroupedWithMinMaxThresholdsConversionRateConfig(JsonElement element)
+    public AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -10894,7 +11287,7 @@ public record class GroupedWithMinMaxThresholdsConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of GroupedWithMinMaxThresholdsConversionRateConfig"
+                    "Data did not match any variant of AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig"
                 );
         }
     }
@@ -10930,16 +11323,16 @@ public record class GroupedWithMinMaxThresholdsConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of GroupedWithMinMaxThresholdsConversionRateConfig"
+                "Data did not match any variant of AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator GroupedWithMinMaxThresholdsConversionRateConfig(
+    public static implicit operator AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig(
         SharedUnitConversionRateConfig value
     ) => new(value);
 
-    public static implicit operator GroupedWithMinMaxThresholdsConversionRateConfig(
+    public static implicit operator AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig(
         SharedTieredConversionRateConfig value
     ) => new(value);
 
@@ -10958,13 +11351,15 @@ public record class GroupedWithMinMaxThresholdsConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of GroupedWithMinMaxThresholdsConversionRateConfig"
+                "Data did not match any variant of AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(GroupedWithMinMaxThresholdsConversionRateConfig? other) =>
+    public virtual bool Equals(
+        AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig? other
+    ) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -10991,10 +11386,10 @@ public record class GroupedWithMinMaxThresholdsConversionRateConfig : ModelBase
     }
 }
 
-sealed class GroupedWithMinMaxThresholdsConversionRateConfigConverter
-    : JsonConverter<GroupedWithMinMaxThresholdsConversionRateConfig>
+sealed class AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfigConverter
+    : JsonConverter<AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig>
 {
-    public override GroupedWithMinMaxThresholdsConversionRateConfig? Read(
+    public override AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -11055,14 +11450,14 @@ sealed class GroupedWithMinMaxThresholdsConversionRateConfigConverter
             }
             default:
             {
-                return new GroupedWithMinMaxThresholdsConversionRateConfig(element);
+                return new AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        GroupedWithMinMaxThresholdsConversionRateConfig value,
+        AddPricePriceGroupedWithMinMaxThresholdsConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -11071,20 +11466,23 @@ sealed class GroupedWithMinMaxThresholdsConversionRateConfigConverter
 }
 
 [JsonConverter(
-    typeof(JsonModelConverter<CumulativeGroupedAllocation, CumulativeGroupedAllocationFromRaw>)
+    typeof(JsonModelConverter<
+        AddPricePriceCumulativeGroupedAllocation,
+        AddPricePriceCumulativeGroupedAllocationFromRaw
+    >)
 )]
-public sealed record class CumulativeGroupedAllocation : JsonModel
+public sealed record class AddPricePriceCumulativeGroupedAllocation : JsonModel
 {
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, CumulativeGroupedAllocationCadence> Cadence
+    public required ApiEnum<string, AddPricePriceCumulativeGroupedAllocationCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
             return this._rawData.GetNotNullClass<
-                ApiEnum<string, CumulativeGroupedAllocationCadence>
+                ApiEnum<string, AddPricePriceCumulativeGroupedAllocationCadence>
             >("cadence");
         }
         init { this._rawData.Set("cadence", value); }
@@ -11093,12 +11491,12 @@ public sealed record class CumulativeGroupedAllocation : JsonModel
     /// <summary>
     /// Configuration for cumulative_grouped_allocation pricing
     /// </summary>
-    public required CumulativeGroupedAllocationConfig CumulativeGroupedAllocationConfig
+    public required AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig CumulativeGroupedAllocationConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<CumulativeGroupedAllocationConfig>(
+            return this._rawData.GetNotNullClass<AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig>(
                 "cumulative_grouped_allocation_config"
             );
         }
@@ -11203,12 +11601,12 @@ public sealed record class CumulativeGroupedAllocation : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public CumulativeGroupedAllocationConversionRateConfig? ConversionRateConfig
+    public AddPricePriceCumulativeGroupedAllocationConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<CumulativeGroupedAllocationConversionRateConfig>(
+            return this._rawData.GetNullableClass<AddPricePriceCumulativeGroupedAllocationConversionRateConfig>(
                 "conversion_rate_config"
             );
         }
@@ -11383,18 +11781,22 @@ public sealed record class CumulativeGroupedAllocation : JsonModel
         _ = this.ReferenceID;
     }
 
-    public CumulativeGroupedAllocation()
+    public AddPricePriceCumulativeGroupedAllocation()
     {
         this.ModelType = JsonSerializer.SerializeToElement("cumulative_grouped_allocation");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public CumulativeGroupedAllocation(CumulativeGroupedAllocation cumulativeGroupedAllocation)
-        : base(cumulativeGroupedAllocation) { }
+    public AddPricePriceCumulativeGroupedAllocation(
+        AddPricePriceCumulativeGroupedAllocation addPricePriceCumulativeGroupedAllocation
+    )
+        : base(addPricePriceCumulativeGroupedAllocation) { }
 #pragma warning restore CS8618
 
-    public CumulativeGroupedAllocation(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceCumulativeGroupedAllocation(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
 
@@ -11403,14 +11805,14 @@ public sealed record class CumulativeGroupedAllocation : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    CumulativeGroupedAllocation(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceCumulativeGroupedAllocation(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="CumulativeGroupedAllocationFromRaw.FromRawUnchecked"/>
-    public static CumulativeGroupedAllocation FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceCumulativeGroupedAllocationFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceCumulativeGroupedAllocation FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -11418,19 +11820,20 @@ public sealed record class CumulativeGroupedAllocation : JsonModel
     }
 }
 
-class CumulativeGroupedAllocationFromRaw : IFromRawJson<CumulativeGroupedAllocation>
+class AddPricePriceCumulativeGroupedAllocationFromRaw
+    : IFromRawJson<AddPricePriceCumulativeGroupedAllocation>
 {
     /// <inheritdoc/>
-    public CumulativeGroupedAllocation FromRawUnchecked(
+    public AddPricePriceCumulativeGroupedAllocation FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => CumulativeGroupedAllocation.FromRawUnchecked(rawData);
+    ) => AddPricePriceCumulativeGroupedAllocation.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(CumulativeGroupedAllocationCadenceConverter))]
-public enum CumulativeGroupedAllocationCadence
+[JsonConverter(typeof(AddPricePriceCumulativeGroupedAllocationCadenceConverter))]
+public enum AddPricePriceCumulativeGroupedAllocationCadence
 {
     OneTime,
     Monthly,
@@ -11440,10 +11843,10 @@ public enum CumulativeGroupedAllocationCadence
     Custom,
 }
 
-sealed class CumulativeGroupedAllocationCadenceConverter
-    : JsonConverter<CumulativeGroupedAllocationCadence>
+sealed class AddPricePriceCumulativeGroupedAllocationCadenceConverter
+    : JsonConverter<AddPricePriceCumulativeGroupedAllocationCadence>
 {
-    public override CumulativeGroupedAllocationCadence Read(
+    public override AddPricePriceCumulativeGroupedAllocationCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -11451,19 +11854,19 @@ sealed class CumulativeGroupedAllocationCadenceConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => CumulativeGroupedAllocationCadence.OneTime,
-            "monthly" => CumulativeGroupedAllocationCadence.Monthly,
-            "quarterly" => CumulativeGroupedAllocationCadence.Quarterly,
-            "semi_annual" => CumulativeGroupedAllocationCadence.SemiAnnual,
-            "annual" => CumulativeGroupedAllocationCadence.Annual,
-            "custom" => CumulativeGroupedAllocationCadence.Custom,
-            _ => (CumulativeGroupedAllocationCadence)(-1),
+            "one_time" => AddPricePriceCumulativeGroupedAllocationCadence.OneTime,
+            "monthly" => AddPricePriceCumulativeGroupedAllocationCadence.Monthly,
+            "quarterly" => AddPricePriceCumulativeGroupedAllocationCadence.Quarterly,
+            "semi_annual" => AddPricePriceCumulativeGroupedAllocationCadence.SemiAnnual,
+            "annual" => AddPricePriceCumulativeGroupedAllocationCadence.Annual,
+            "custom" => AddPricePriceCumulativeGroupedAllocationCadence.Custom,
+            _ => (AddPricePriceCumulativeGroupedAllocationCadence)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        CumulativeGroupedAllocationCadence value,
+        AddPricePriceCumulativeGroupedAllocationCadence value,
         JsonSerializerOptions options
     )
     {
@@ -11471,12 +11874,12 @@ sealed class CumulativeGroupedAllocationCadenceConverter
             writer,
             value switch
             {
-                CumulativeGroupedAllocationCadence.OneTime => "one_time",
-                CumulativeGroupedAllocationCadence.Monthly => "monthly",
-                CumulativeGroupedAllocationCadence.Quarterly => "quarterly",
-                CumulativeGroupedAllocationCadence.SemiAnnual => "semi_annual",
-                CumulativeGroupedAllocationCadence.Annual => "annual",
-                CumulativeGroupedAllocationCadence.Custom => "custom",
+                AddPricePriceCumulativeGroupedAllocationCadence.OneTime => "one_time",
+                AddPricePriceCumulativeGroupedAllocationCadence.Monthly => "monthly",
+                AddPricePriceCumulativeGroupedAllocationCadence.Quarterly => "quarterly",
+                AddPricePriceCumulativeGroupedAllocationCadence.SemiAnnual => "semi_annual",
+                AddPricePriceCumulativeGroupedAllocationCadence.Annual => "annual",
+                AddPricePriceCumulativeGroupedAllocationCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -11491,11 +11894,12 @@ sealed class CumulativeGroupedAllocationCadenceConverter
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<
-        CumulativeGroupedAllocationConfig,
-        CumulativeGroupedAllocationConfigFromRaw
+        AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig,
+        AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfigFromRaw
     >)
 )]
-public sealed record class CumulativeGroupedAllocationConfig : JsonModel
+public sealed record class AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig
+    : JsonModel
 {
     /// <summary>
     /// The overall allocation across all groups
@@ -11558,31 +11962,35 @@ public sealed record class CumulativeGroupedAllocationConfig : JsonModel
         _ = this.UnitAmount;
     }
 
-    public CumulativeGroupedAllocationConfig() { }
+    public AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public CumulativeGroupedAllocationConfig(
-        CumulativeGroupedAllocationConfig cumulativeGroupedAllocationConfig
+    public AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig(
+        AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig addPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig
     )
-        : base(cumulativeGroupedAllocationConfig) { }
+        : base(addPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig) { }
 #pragma warning restore CS8618
 
-    public CumulativeGroupedAllocationConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    CumulativeGroupedAllocationConfig(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="CumulativeGroupedAllocationConfigFromRaw.FromRawUnchecked"/>
-    public static CumulativeGroupedAllocationConfig FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfigFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -11590,16 +11998,20 @@ public sealed record class CumulativeGroupedAllocationConfig : JsonModel
     }
 }
 
-class CumulativeGroupedAllocationConfigFromRaw : IFromRawJson<CumulativeGroupedAllocationConfig>
+class AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfigFromRaw
+    : IFromRawJson<AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig>
 {
     /// <inheritdoc/>
-    public CumulativeGroupedAllocationConfig FromRawUnchecked(
+    public AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => CumulativeGroupedAllocationConfig.FromRawUnchecked(rawData);
+    ) =>
+        AddPricePriceCumulativeGroupedAllocationCumulativeGroupedAllocationConfig.FromRawUnchecked(
+            rawData
+        );
 }
 
-[JsonConverter(typeof(CumulativeGroupedAllocationConversionRateConfigConverter))]
-public record class CumulativeGroupedAllocationConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPricePriceCumulativeGroupedAllocationConversionRateConfigConverter))]
+public record class AddPricePriceCumulativeGroupedAllocationConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -11616,7 +12028,7 @@ public record class CumulativeGroupedAllocationConversionRateConfig : ModelBase
         }
     }
 
-    public CumulativeGroupedAllocationConversionRateConfig(
+    public AddPricePriceCumulativeGroupedAllocationConversionRateConfig(
         SharedUnitConversionRateConfig value,
         JsonElement? element = null
     )
@@ -11625,7 +12037,7 @@ public record class CumulativeGroupedAllocationConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public CumulativeGroupedAllocationConversionRateConfig(
+    public AddPricePriceCumulativeGroupedAllocationConversionRateConfig(
         SharedTieredConversionRateConfig value,
         JsonElement? element = null
     )
@@ -11634,7 +12046,7 @@ public record class CumulativeGroupedAllocationConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public CumulativeGroupedAllocationConversionRateConfig(JsonElement element)
+    public AddPricePriceCumulativeGroupedAllocationConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -11716,7 +12128,7 @@ public record class CumulativeGroupedAllocationConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of CumulativeGroupedAllocationConversionRateConfig"
+                    "Data did not match any variant of AddPricePriceCumulativeGroupedAllocationConversionRateConfig"
                 );
         }
     }
@@ -11752,16 +12164,16 @@ public record class CumulativeGroupedAllocationConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of CumulativeGroupedAllocationConversionRateConfig"
+                "Data did not match any variant of AddPricePriceCumulativeGroupedAllocationConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator CumulativeGroupedAllocationConversionRateConfig(
+    public static implicit operator AddPricePriceCumulativeGroupedAllocationConversionRateConfig(
         SharedUnitConversionRateConfig value
     ) => new(value);
 
-    public static implicit operator CumulativeGroupedAllocationConversionRateConfig(
+    public static implicit operator AddPricePriceCumulativeGroupedAllocationConversionRateConfig(
         SharedTieredConversionRateConfig value
     ) => new(value);
 
@@ -11780,13 +12192,15 @@ public record class CumulativeGroupedAllocationConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of CumulativeGroupedAllocationConversionRateConfig"
+                "Data did not match any variant of AddPricePriceCumulativeGroupedAllocationConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(CumulativeGroupedAllocationConversionRateConfig? other) =>
+    public virtual bool Equals(
+        AddPricePriceCumulativeGroupedAllocationConversionRateConfig? other
+    ) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -11813,10 +12227,10 @@ public record class CumulativeGroupedAllocationConversionRateConfig : ModelBase
     }
 }
 
-sealed class CumulativeGroupedAllocationConversionRateConfigConverter
-    : JsonConverter<CumulativeGroupedAllocationConversionRateConfig>
+sealed class AddPricePriceCumulativeGroupedAllocationConversionRateConfigConverter
+    : JsonConverter<AddPricePriceCumulativeGroupedAllocationConversionRateConfig>
 {
-    public override CumulativeGroupedAllocationConversionRateConfig? Read(
+    public override AddPricePriceCumulativeGroupedAllocationConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -11877,14 +12291,14 @@ sealed class CumulativeGroupedAllocationConversionRateConfigConverter
             }
             default:
             {
-                return new CumulativeGroupedAllocationConversionRateConfig(element);
+                return new AddPricePriceCumulativeGroupedAllocationConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        CumulativeGroupedAllocationConversionRateConfig value,
+        AddPricePriceCumulativeGroupedAllocationConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -11892,20 +12306,25 @@ sealed class CumulativeGroupedAllocationConversionRateConfigConverter
     }
 }
 
-[JsonConverter(typeof(JsonModelConverter<DailyCreditAllowance, DailyCreditAllowanceFromRaw>))]
-public sealed record class DailyCreditAllowance : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddPricePriceDailyCreditAllowance,
+        AddPricePriceDailyCreditAllowanceFromRaw
+    >)
+)]
+public sealed record class AddPricePriceDailyCreditAllowance : JsonModel
 {
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, DailyCreditAllowanceCadence> Cadence
+    public required ApiEnum<string, AddPricePriceDailyCreditAllowanceCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, DailyCreditAllowanceCadence>>(
-                "cadence"
-            );
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, AddPricePriceDailyCreditAllowanceCadence>
+            >("cadence");
         }
         init { this._rawData.Set("cadence", value); }
     }
@@ -11913,12 +12332,12 @@ public sealed record class DailyCreditAllowance : JsonModel
     /// <summary>
     /// Configuration for daily_credit_allowance pricing
     /// </summary>
-    public required DailyCreditAllowanceConfig DailyCreditAllowanceConfig
+    public required AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig DailyCreditAllowanceConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<DailyCreditAllowanceConfig>(
+            return this._rawData.GetNotNullClass<AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig>(
                 "daily_credit_allowance_config"
             );
         }
@@ -12023,12 +12442,12 @@ public sealed record class DailyCreditAllowance : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public DailyCreditAllowanceConversionRateConfig? ConversionRateConfig
+    public AddPricePriceDailyCreditAllowanceConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<DailyCreditAllowanceConversionRateConfig>(
+            return this._rawData.GetNullableClass<AddPricePriceDailyCreditAllowanceConversionRateConfig>(
                 "conversion_rate_config"
             );
         }
@@ -12203,18 +12622,20 @@ public sealed record class DailyCreditAllowance : JsonModel
         _ = this.ReferenceID;
     }
 
-    public DailyCreditAllowance()
+    public AddPricePriceDailyCreditAllowance()
     {
         this.ModelType = JsonSerializer.SerializeToElement("daily_credit_allowance");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public DailyCreditAllowance(DailyCreditAllowance dailyCreditAllowance)
-        : base(dailyCreditAllowance) { }
+    public AddPricePriceDailyCreditAllowance(
+        AddPricePriceDailyCreditAllowance addPricePriceDailyCreditAllowance
+    )
+        : base(addPricePriceDailyCreditAllowance) { }
 #pragma warning restore CS8618
 
-    public DailyCreditAllowance(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceDailyCreditAllowance(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
 
@@ -12223,14 +12644,14 @@ public sealed record class DailyCreditAllowance : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    DailyCreditAllowance(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceDailyCreditAllowance(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="DailyCreditAllowanceFromRaw.FromRawUnchecked"/>
-    public static DailyCreditAllowance FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceDailyCreditAllowanceFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceDailyCreditAllowance FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -12238,19 +12659,19 @@ public sealed record class DailyCreditAllowance : JsonModel
     }
 }
 
-class DailyCreditAllowanceFromRaw : IFromRawJson<DailyCreditAllowance>
+class AddPricePriceDailyCreditAllowanceFromRaw : IFromRawJson<AddPricePriceDailyCreditAllowance>
 {
     /// <inheritdoc/>
-    public DailyCreditAllowance FromRawUnchecked(
+    public AddPricePriceDailyCreditAllowance FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => DailyCreditAllowance.FromRawUnchecked(rawData);
+    ) => AddPricePriceDailyCreditAllowance.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(DailyCreditAllowanceCadenceConverter))]
-public enum DailyCreditAllowanceCadence
+[JsonConverter(typeof(AddPricePriceDailyCreditAllowanceCadenceConverter))]
+public enum AddPricePriceDailyCreditAllowanceCadence
 {
     OneTime,
     Monthly,
@@ -12260,9 +12681,10 @@ public enum DailyCreditAllowanceCadence
     Custom,
 }
 
-sealed class DailyCreditAllowanceCadenceConverter : JsonConverter<DailyCreditAllowanceCadence>
+sealed class AddPricePriceDailyCreditAllowanceCadenceConverter
+    : JsonConverter<AddPricePriceDailyCreditAllowanceCadence>
 {
-    public override DailyCreditAllowanceCadence Read(
+    public override AddPricePriceDailyCreditAllowanceCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -12270,19 +12692,19 @@ sealed class DailyCreditAllowanceCadenceConverter : JsonConverter<DailyCreditAll
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => DailyCreditAllowanceCadence.OneTime,
-            "monthly" => DailyCreditAllowanceCadence.Monthly,
-            "quarterly" => DailyCreditAllowanceCadence.Quarterly,
-            "semi_annual" => DailyCreditAllowanceCadence.SemiAnnual,
-            "annual" => DailyCreditAllowanceCadence.Annual,
-            "custom" => DailyCreditAllowanceCadence.Custom,
-            _ => (DailyCreditAllowanceCadence)(-1),
+            "one_time" => AddPricePriceDailyCreditAllowanceCadence.OneTime,
+            "monthly" => AddPricePriceDailyCreditAllowanceCadence.Monthly,
+            "quarterly" => AddPricePriceDailyCreditAllowanceCadence.Quarterly,
+            "semi_annual" => AddPricePriceDailyCreditAllowanceCadence.SemiAnnual,
+            "annual" => AddPricePriceDailyCreditAllowanceCadence.Annual,
+            "custom" => AddPricePriceDailyCreditAllowanceCadence.Custom,
+            _ => (AddPricePriceDailyCreditAllowanceCadence)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        DailyCreditAllowanceCadence value,
+        AddPricePriceDailyCreditAllowanceCadence value,
         JsonSerializerOptions options
     )
     {
@@ -12290,12 +12712,12 @@ sealed class DailyCreditAllowanceCadenceConverter : JsonConverter<DailyCreditAll
             writer,
             value switch
             {
-                DailyCreditAllowanceCadence.OneTime => "one_time",
-                DailyCreditAllowanceCadence.Monthly => "monthly",
-                DailyCreditAllowanceCadence.Quarterly => "quarterly",
-                DailyCreditAllowanceCadence.SemiAnnual => "semi_annual",
-                DailyCreditAllowanceCadence.Annual => "annual",
-                DailyCreditAllowanceCadence.Custom => "custom",
+                AddPricePriceDailyCreditAllowanceCadence.OneTime => "one_time",
+                AddPricePriceDailyCreditAllowanceCadence.Monthly => "monthly",
+                AddPricePriceDailyCreditAllowanceCadence.Quarterly => "quarterly",
+                AddPricePriceDailyCreditAllowanceCadence.SemiAnnual => "semi_annual",
+                AddPricePriceDailyCreditAllowanceCadence.Annual => "annual",
+                AddPricePriceDailyCreditAllowanceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -12309,9 +12731,12 @@ sealed class DailyCreditAllowanceCadenceConverter : JsonConverter<DailyCreditAll
 /// Configuration for daily_credit_allowance pricing
 /// </summary>
 [JsonConverter(
-    typeof(JsonModelConverter<DailyCreditAllowanceConfig, DailyCreditAllowanceConfigFromRaw>)
+    typeof(JsonModelConverter<
+        AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig,
+        AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigFromRaw
+    >)
 )]
-public sealed record class DailyCreditAllowanceConfig : JsonModel
+public sealed record class AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig : JsonModel
 {
     /// <summary>
     /// Credits granted per day. Lose-it-or-use-it; does not roll over.
@@ -12376,21 +12801,20 @@ public sealed record class DailyCreditAllowanceConfig : JsonModel
     /// <summary>
     /// Per-dimension credit rates
     /// </summary>
-    public required IReadOnlyList<DailyCreditAllowanceConfigMatrixValue> MatrixValues
+    public required IReadOnlyList<AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue> MatrixValues
     {
         get
         {
             this._rawData.Freeze();
             return this._rawData.GetNotNullStruct<
-                ImmutableArray<DailyCreditAllowanceConfigMatrixValue>
+                ImmutableArray<AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue>
             >("matrix_values");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<DailyCreditAllowanceConfigMatrixValue>>(
-                "matrix_values",
-                ImmutableArray.ToImmutableArray(value)
-            );
+            this._rawData.Set<
+                ImmutableArray<AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue>
+            >("matrix_values", ImmutableArray.ToImmutableArray(value));
         }
     }
 
@@ -12407,29 +12831,35 @@ public sealed record class DailyCreditAllowanceConfig : JsonModel
         }
     }
 
-    public DailyCreditAllowanceConfig() { }
+    public AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public DailyCreditAllowanceConfig(DailyCreditAllowanceConfig dailyCreditAllowanceConfig)
-        : base(dailyCreditAllowanceConfig) { }
+    public AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig(
+        AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig addPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig
+    )
+        : base(addPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig) { }
 #pragma warning restore CS8618
 
-    public DailyCreditAllowanceConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    DailyCreditAllowanceConfig(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="DailyCreditAllowanceConfigFromRaw.FromRawUnchecked"/>
-    public static DailyCreditAllowanceConfig FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -12437,12 +12867,13 @@ public sealed record class DailyCreditAllowanceConfig : JsonModel
     }
 }
 
-class DailyCreditAllowanceConfigFromRaw : IFromRawJson<DailyCreditAllowanceConfig>
+class AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigFromRaw
+    : IFromRawJson<AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig>
 {
     /// <inheritdoc/>
-    public DailyCreditAllowanceConfig FromRawUnchecked(
+    public AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => DailyCreditAllowanceConfig.FromRawUnchecked(rawData);
+    ) => AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfig.FromRawUnchecked(rawData);
 }
 
 /// <summary>
@@ -12450,11 +12881,12 @@ class DailyCreditAllowanceConfigFromRaw : IFromRawJson<DailyCreditAllowanceConfi
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<
-        DailyCreditAllowanceConfigMatrixValue,
-        DailyCreditAllowanceConfigMatrixValueFromRaw
+        AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue,
+        AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValueFromRaw
     >)
 )]
-public sealed record class DailyCreditAllowanceConfigMatrixValue : JsonModel
+public sealed record class AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue
+    : JsonModel
 {
     /// <summary>
     /// One or two matrix keys to filter usage to this value by. For example, ["model"]
@@ -12496,31 +12928,35 @@ public sealed record class DailyCreditAllowanceConfigMatrixValue : JsonModel
         _ = this.UnitAmount;
     }
 
-    public DailyCreditAllowanceConfigMatrixValue() { }
+    public AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public DailyCreditAllowanceConfigMatrixValue(
-        DailyCreditAllowanceConfigMatrixValue dailyCreditAllowanceConfigMatrixValue
+    public AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue(
+        AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue addPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue
     )
-        : base(dailyCreditAllowanceConfigMatrixValue) { }
+        : base(addPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue) { }
 #pragma warning restore CS8618
 
-    public DailyCreditAllowanceConfigMatrixValue(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    DailyCreditAllowanceConfigMatrixValue(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="DailyCreditAllowanceConfigMatrixValueFromRaw.FromRawUnchecked"/>
-    public static DailyCreditAllowanceConfigMatrixValue FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValueFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -12528,17 +12964,20 @@ public sealed record class DailyCreditAllowanceConfigMatrixValue : JsonModel
     }
 }
 
-class DailyCreditAllowanceConfigMatrixValueFromRaw
-    : IFromRawJson<DailyCreditAllowanceConfigMatrixValue>
+class AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValueFromRaw
+    : IFromRawJson<AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue>
 {
     /// <inheritdoc/>
-    public DailyCreditAllowanceConfigMatrixValue FromRawUnchecked(
+    public AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => DailyCreditAllowanceConfigMatrixValue.FromRawUnchecked(rawData);
+    ) =>
+        AddPricePriceDailyCreditAllowanceDailyCreditAllowanceConfigMatrixValue.FromRawUnchecked(
+            rawData
+        );
 }
 
-[JsonConverter(typeof(DailyCreditAllowanceConversionRateConfigConverter))]
-public record class DailyCreditAllowanceConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPricePriceDailyCreditAllowanceConversionRateConfigConverter))]
+public record class AddPricePriceDailyCreditAllowanceConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -12555,7 +12994,7 @@ public record class DailyCreditAllowanceConversionRateConfig : ModelBase
         }
     }
 
-    public DailyCreditAllowanceConversionRateConfig(
+    public AddPricePriceDailyCreditAllowanceConversionRateConfig(
         SharedUnitConversionRateConfig value,
         JsonElement? element = null
     )
@@ -12564,7 +13003,7 @@ public record class DailyCreditAllowanceConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public DailyCreditAllowanceConversionRateConfig(
+    public AddPricePriceDailyCreditAllowanceConversionRateConfig(
         SharedTieredConversionRateConfig value,
         JsonElement? element = null
     )
@@ -12573,7 +13012,7 @@ public record class DailyCreditAllowanceConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public DailyCreditAllowanceConversionRateConfig(JsonElement element)
+    public AddPricePriceDailyCreditAllowanceConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -12655,7 +13094,7 @@ public record class DailyCreditAllowanceConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of DailyCreditAllowanceConversionRateConfig"
+                    "Data did not match any variant of AddPricePriceDailyCreditAllowanceConversionRateConfig"
                 );
         }
     }
@@ -12691,16 +13130,16 @@ public record class DailyCreditAllowanceConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of DailyCreditAllowanceConversionRateConfig"
+                "Data did not match any variant of AddPricePriceDailyCreditAllowanceConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator DailyCreditAllowanceConversionRateConfig(
+    public static implicit operator AddPricePriceDailyCreditAllowanceConversionRateConfig(
         SharedUnitConversionRateConfig value
     ) => new(value);
 
-    public static implicit operator DailyCreditAllowanceConversionRateConfig(
+    public static implicit operator AddPricePriceDailyCreditAllowanceConversionRateConfig(
         SharedTieredConversionRateConfig value
     ) => new(value);
 
@@ -12719,13 +13158,13 @@ public record class DailyCreditAllowanceConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of DailyCreditAllowanceConversionRateConfig"
+                "Data did not match any variant of AddPricePriceDailyCreditAllowanceConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(DailyCreditAllowanceConversionRateConfig? other) =>
+    public virtual bool Equals(AddPricePriceDailyCreditAllowanceConversionRateConfig? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -12752,10 +13191,10 @@ public record class DailyCreditAllowanceConversionRateConfig : ModelBase
     }
 }
 
-sealed class DailyCreditAllowanceConversionRateConfigConverter
-    : JsonConverter<DailyCreditAllowanceConversionRateConfig>
+sealed class AddPricePriceDailyCreditAllowanceConversionRateConfigConverter
+    : JsonConverter<AddPricePriceDailyCreditAllowanceConversionRateConfig>
 {
-    public override DailyCreditAllowanceConversionRateConfig? Read(
+    public override AddPricePriceDailyCreditAllowanceConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -12816,14 +13255,14 @@ sealed class DailyCreditAllowanceConversionRateConfigConverter
             }
             default:
             {
-                return new DailyCreditAllowanceConversionRateConfig(element);
+                return new AddPricePriceDailyCreditAllowanceConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        DailyCreditAllowanceConversionRateConfig value,
+        AddPricePriceDailyCreditAllowanceConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -12831,20 +13270,22 @@ sealed class DailyCreditAllowanceConversionRateConfigConverter
     }
 }
 
-[JsonConverter(typeof(JsonModelConverter<MeteredAllowance, MeteredAllowanceFromRaw>))]
-public sealed record class MeteredAllowance : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<AddPricePriceMeteredAllowance, AddPricePriceMeteredAllowanceFromRaw>)
+)]
+public sealed record class AddPricePriceMeteredAllowance : JsonModel
 {
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, MeteredAllowanceCadence> Cadence
+    public required ApiEnum<string, AddPricePriceMeteredAllowanceCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, MeteredAllowanceCadence>>(
-                "cadence"
-            );
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, AddPricePriceMeteredAllowanceCadence>
+            >("cadence");
         }
         init { this._rawData.Set("cadence", value); }
     }
@@ -12865,12 +13306,12 @@ public sealed record class MeteredAllowance : JsonModel
     /// <summary>
     /// Configuration for metered_allowance pricing
     /// </summary>
-    public required MeteredAllowanceConfig MeteredAllowanceConfig
+    public required AddPricePriceMeteredAllowanceMeteredAllowanceConfig MeteredAllowanceConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<MeteredAllowanceConfig>(
+            return this._rawData.GetNotNullClass<AddPricePriceMeteredAllowanceMeteredAllowanceConfig>(
                 "metered_allowance_config"
             );
         }
@@ -12962,12 +13403,12 @@ public sealed record class MeteredAllowance : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public MeteredAllowanceConversionRateConfig? ConversionRateConfig
+    public AddPricePriceMeteredAllowanceConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<MeteredAllowanceConversionRateConfig>(
+            return this._rawData.GetNullableClass<AddPricePriceMeteredAllowanceConversionRateConfig>(
                 "conversion_rate_config"
             );
         }
@@ -13142,18 +13583,20 @@ public sealed record class MeteredAllowance : JsonModel
         _ = this.ReferenceID;
     }
 
-    public MeteredAllowance()
+    public AddPricePriceMeteredAllowance()
     {
         this.ModelType = JsonSerializer.SerializeToElement("metered_allowance");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MeteredAllowance(MeteredAllowance meteredAllowance)
-        : base(meteredAllowance) { }
+    public AddPricePriceMeteredAllowance(
+        AddPricePriceMeteredAllowance addPricePriceMeteredAllowance
+    )
+        : base(addPricePriceMeteredAllowance) { }
 #pragma warning restore CS8618
 
-    public MeteredAllowance(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceMeteredAllowance(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
 
@@ -13162,14 +13605,14 @@ public sealed record class MeteredAllowance : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    MeteredAllowance(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceMeteredAllowance(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="MeteredAllowanceFromRaw.FromRawUnchecked"/>
-    public static MeteredAllowance FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceMeteredAllowanceFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceMeteredAllowance FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -13177,18 +13620,19 @@ public sealed record class MeteredAllowance : JsonModel
     }
 }
 
-class MeteredAllowanceFromRaw : IFromRawJson<MeteredAllowance>
+class AddPricePriceMeteredAllowanceFromRaw : IFromRawJson<AddPricePriceMeteredAllowance>
 {
     /// <inheritdoc/>
-    public MeteredAllowance FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        MeteredAllowance.FromRawUnchecked(rawData);
+    public AddPricePriceMeteredAllowance FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => AddPricePriceMeteredAllowance.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(MeteredAllowanceCadenceConverter))]
-public enum MeteredAllowanceCadence
+[JsonConverter(typeof(AddPricePriceMeteredAllowanceCadenceConverter))]
+public enum AddPricePriceMeteredAllowanceCadence
 {
     OneTime,
     Monthly,
@@ -13198,9 +13642,10 @@ public enum MeteredAllowanceCadence
     Custom,
 }
 
-sealed class MeteredAllowanceCadenceConverter : JsonConverter<MeteredAllowanceCadence>
+sealed class AddPricePriceMeteredAllowanceCadenceConverter
+    : JsonConverter<AddPricePriceMeteredAllowanceCadence>
 {
-    public override MeteredAllowanceCadence Read(
+    public override AddPricePriceMeteredAllowanceCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -13208,19 +13653,19 @@ sealed class MeteredAllowanceCadenceConverter : JsonConverter<MeteredAllowanceCa
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => MeteredAllowanceCadence.OneTime,
-            "monthly" => MeteredAllowanceCadence.Monthly,
-            "quarterly" => MeteredAllowanceCadence.Quarterly,
-            "semi_annual" => MeteredAllowanceCadence.SemiAnnual,
-            "annual" => MeteredAllowanceCadence.Annual,
-            "custom" => MeteredAllowanceCadence.Custom,
-            _ => (MeteredAllowanceCadence)(-1),
+            "one_time" => AddPricePriceMeteredAllowanceCadence.OneTime,
+            "monthly" => AddPricePriceMeteredAllowanceCadence.Monthly,
+            "quarterly" => AddPricePriceMeteredAllowanceCadence.Quarterly,
+            "semi_annual" => AddPricePriceMeteredAllowanceCadence.SemiAnnual,
+            "annual" => AddPricePriceMeteredAllowanceCadence.Annual,
+            "custom" => AddPricePriceMeteredAllowanceCadence.Custom,
+            _ => (AddPricePriceMeteredAllowanceCadence)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        MeteredAllowanceCadence value,
+        AddPricePriceMeteredAllowanceCadence value,
         JsonSerializerOptions options
     )
     {
@@ -13228,12 +13673,12 @@ sealed class MeteredAllowanceCadenceConverter : JsonConverter<MeteredAllowanceCa
             writer,
             value switch
             {
-                MeteredAllowanceCadence.OneTime => "one_time",
-                MeteredAllowanceCadence.Monthly => "monthly",
-                MeteredAllowanceCadence.Quarterly => "quarterly",
-                MeteredAllowanceCadence.SemiAnnual => "semi_annual",
-                MeteredAllowanceCadence.Annual => "annual",
-                MeteredAllowanceCadence.Custom => "custom",
+                AddPricePriceMeteredAllowanceCadence.OneTime => "one_time",
+                AddPricePriceMeteredAllowanceCadence.Monthly => "monthly",
+                AddPricePriceMeteredAllowanceCadence.Quarterly => "quarterly",
+                AddPricePriceMeteredAllowanceCadence.SemiAnnual => "semi_annual",
+                AddPricePriceMeteredAllowanceCadence.Annual => "annual",
+                AddPricePriceMeteredAllowanceCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -13246,8 +13691,13 @@ sealed class MeteredAllowanceCadenceConverter : JsonConverter<MeteredAllowanceCa
 /// <summary>
 /// Configuration for metered_allowance pricing
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<MeteredAllowanceConfig, MeteredAllowanceConfigFromRaw>))]
-public sealed record class MeteredAllowanceConfig : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddPricePriceMeteredAllowanceMeteredAllowanceConfig,
+        AddPricePriceMeteredAllowanceMeteredAllowanceConfigFromRaw
+    >)
+)]
+public sealed record class AddPricePriceMeteredAllowanceMeteredAllowanceConfig : JsonModel
 {
     /// <summary>
     /// The grouping_key value whose summed quantity represents the allowance for
@@ -13359,29 +13809,35 @@ public sealed record class MeteredAllowanceConfig : JsonModel
         _ = this.ConsumptionDisplayName;
     }
 
-    public MeteredAllowanceConfig() { }
+    public AddPricePriceMeteredAllowanceMeteredAllowanceConfig() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public MeteredAllowanceConfig(MeteredAllowanceConfig meteredAllowanceConfig)
-        : base(meteredAllowanceConfig) { }
+    public AddPricePriceMeteredAllowanceMeteredAllowanceConfig(
+        AddPricePriceMeteredAllowanceMeteredAllowanceConfig addPricePriceMeteredAllowanceMeteredAllowanceConfig
+    )
+        : base(addPricePriceMeteredAllowanceMeteredAllowanceConfig) { }
 #pragma warning restore CS8618
 
-    public MeteredAllowanceConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceMeteredAllowanceMeteredAllowanceConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    MeteredAllowanceConfig(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceMeteredAllowanceMeteredAllowanceConfig(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="MeteredAllowanceConfigFromRaw.FromRawUnchecked"/>
-    public static MeteredAllowanceConfig FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceMeteredAllowanceMeteredAllowanceConfigFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceMeteredAllowanceMeteredAllowanceConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -13389,16 +13845,17 @@ public sealed record class MeteredAllowanceConfig : JsonModel
     }
 }
 
-class MeteredAllowanceConfigFromRaw : IFromRawJson<MeteredAllowanceConfig>
+class AddPricePriceMeteredAllowanceMeteredAllowanceConfigFromRaw
+    : IFromRawJson<AddPricePriceMeteredAllowanceMeteredAllowanceConfig>
 {
     /// <inheritdoc/>
-    public MeteredAllowanceConfig FromRawUnchecked(
+    public AddPricePriceMeteredAllowanceMeteredAllowanceConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => MeteredAllowanceConfig.FromRawUnchecked(rawData);
+    ) => AddPricePriceMeteredAllowanceMeteredAllowanceConfig.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(MeteredAllowanceConversionRateConfigConverter))]
-public record class MeteredAllowanceConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPricePriceMeteredAllowanceConversionRateConfigConverter))]
+public record class AddPricePriceMeteredAllowanceConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -13415,7 +13872,7 @@ public record class MeteredAllowanceConversionRateConfig : ModelBase
         }
     }
 
-    public MeteredAllowanceConversionRateConfig(
+    public AddPricePriceMeteredAllowanceConversionRateConfig(
         SharedUnitConversionRateConfig value,
         JsonElement? element = null
     )
@@ -13424,7 +13881,7 @@ public record class MeteredAllowanceConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public MeteredAllowanceConversionRateConfig(
+    public AddPricePriceMeteredAllowanceConversionRateConfig(
         SharedTieredConversionRateConfig value,
         JsonElement? element = null
     )
@@ -13433,7 +13890,7 @@ public record class MeteredAllowanceConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public MeteredAllowanceConversionRateConfig(JsonElement element)
+    public AddPricePriceMeteredAllowanceConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -13515,7 +13972,7 @@ public record class MeteredAllowanceConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of MeteredAllowanceConversionRateConfig"
+                    "Data did not match any variant of AddPricePriceMeteredAllowanceConversionRateConfig"
                 );
         }
     }
@@ -13551,16 +14008,16 @@ public record class MeteredAllowanceConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of MeteredAllowanceConversionRateConfig"
+                "Data did not match any variant of AddPricePriceMeteredAllowanceConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator MeteredAllowanceConversionRateConfig(
+    public static implicit operator AddPricePriceMeteredAllowanceConversionRateConfig(
         SharedUnitConversionRateConfig value
     ) => new(value);
 
-    public static implicit operator MeteredAllowanceConversionRateConfig(
+    public static implicit operator AddPricePriceMeteredAllowanceConversionRateConfig(
         SharedTieredConversionRateConfig value
     ) => new(value);
 
@@ -13579,13 +14036,13 @@ public record class MeteredAllowanceConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of MeteredAllowanceConversionRateConfig"
+                "Data did not match any variant of AddPricePriceMeteredAllowanceConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(MeteredAllowanceConversionRateConfig? other) =>
+    public virtual bool Equals(AddPricePriceMeteredAllowanceConversionRateConfig? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -13612,10 +14069,10 @@ public record class MeteredAllowanceConversionRateConfig : ModelBase
     }
 }
 
-sealed class MeteredAllowanceConversionRateConfigConverter
-    : JsonConverter<MeteredAllowanceConversionRateConfig>
+sealed class AddPricePriceMeteredAllowanceConversionRateConfigConverter
+    : JsonConverter<AddPricePriceMeteredAllowanceConversionRateConfig>
 {
-    public override MeteredAllowanceConversionRateConfig? Read(
+    public override AddPricePriceMeteredAllowanceConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -13676,14 +14133,14 @@ sealed class MeteredAllowanceConversionRateConfigConverter
             }
             default:
             {
-                return new MeteredAllowanceConversionRateConfig(element);
+                return new AddPricePriceMeteredAllowanceConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        MeteredAllowanceConversionRateConfig value,
+        AddPricePriceMeteredAllowanceConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -13691,18 +14148,20 @@ sealed class MeteredAllowanceConversionRateConfigConverter
     }
 }
 
-[JsonConverter(typeof(JsonModelConverter<Percent, PercentFromRaw>))]
-public sealed record class Percent : JsonModel
+[JsonConverter(typeof(JsonModelConverter<AddPricePricePercent, AddPricePricePercentFromRaw>))]
+public sealed record class AddPricePricePercent : JsonModel
 {
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, PercentCadence> Cadence
+    public required ApiEnum<string, AddPricePricePercentCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, PercentCadence>>("cadence");
+            return this._rawData.GetNotNullClass<ApiEnum<string, AddPricePricePercentCadence>>(
+                "cadence"
+            );
         }
         init { this._rawData.Set("cadence", value); }
     }
@@ -13749,12 +14208,14 @@ public sealed record class Percent : JsonModel
     /// <summary>
     /// Configuration for percent pricing
     /// </summary>
-    public required PercentConfig PercentConfig
+    public required AddPricePricePercentPercentConfig PercentConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<PercentConfig>("percent_config");
+            return this._rawData.GetNotNullClass<AddPricePricePercentPercentConfig>(
+                "percent_config"
+            );
         }
         init { this._rawData.Set("percent_config", value); }
     }
@@ -13818,12 +14279,12 @@ public sealed record class Percent : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public PercentConversionRateConfig? ConversionRateConfig
+    public AddPricePricePercentConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<PercentConversionRateConfig>(
+            return this._rawData.GetNullableClass<AddPricePricePercentConversionRateConfig>(
                 "conversion_rate_config"
             );
         }
@@ -13993,18 +14454,18 @@ public sealed record class Percent : JsonModel
         _ = this.ReferenceID;
     }
 
-    public Percent()
+    public AddPricePricePercent()
     {
         this.ModelType = JsonSerializer.SerializeToElement("percent");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Percent(Percent percent)
-        : base(percent) { }
+    public AddPricePricePercent(AddPricePricePercent addPricePricePercent)
+        : base(addPricePricePercent) { }
 #pragma warning restore CS8618
 
-    public Percent(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePricePercent(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
 
@@ -14013,31 +14474,34 @@ public sealed record class Percent : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Percent(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePricePercent(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="PercentFromRaw.FromRawUnchecked"/>
-    public static Percent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    /// <inheritdoc cref="AddPricePricePercentFromRaw.FromRawUnchecked"/>
+    public static AddPricePricePercent FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-class PercentFromRaw : IFromRawJson<Percent>
+class AddPricePricePercentFromRaw : IFromRawJson<AddPricePricePercent>
 {
     /// <inheritdoc/>
-    public Percent FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        Percent.FromRawUnchecked(rawData);
+    public AddPricePricePercent FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => AddPricePricePercent.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(PercentCadenceConverter))]
-public enum PercentCadence
+[JsonConverter(typeof(AddPricePricePercentCadenceConverter))]
+public enum AddPricePricePercentCadence
 {
     OneTime,
     Monthly,
@@ -14047,9 +14511,9 @@ public enum PercentCadence
     Custom,
 }
 
-sealed class PercentCadenceConverter : JsonConverter<PercentCadence>
+sealed class AddPricePricePercentCadenceConverter : JsonConverter<AddPricePricePercentCadence>
 {
-    public override PercentCadence Read(
+    public override AddPricePricePercentCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -14057,19 +14521,19 @@ sealed class PercentCadenceConverter : JsonConverter<PercentCadence>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => PercentCadence.OneTime,
-            "monthly" => PercentCadence.Monthly,
-            "quarterly" => PercentCadence.Quarterly,
-            "semi_annual" => PercentCadence.SemiAnnual,
-            "annual" => PercentCadence.Annual,
-            "custom" => PercentCadence.Custom,
-            _ => (PercentCadence)(-1),
+            "one_time" => AddPricePricePercentCadence.OneTime,
+            "monthly" => AddPricePricePercentCadence.Monthly,
+            "quarterly" => AddPricePricePercentCadence.Quarterly,
+            "semi_annual" => AddPricePricePercentCadence.SemiAnnual,
+            "annual" => AddPricePricePercentCadence.Annual,
+            "custom" => AddPricePricePercentCadence.Custom,
+            _ => (AddPricePricePercentCadence)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        PercentCadence value,
+        AddPricePricePercentCadence value,
         JsonSerializerOptions options
     )
     {
@@ -14077,12 +14541,12 @@ sealed class PercentCadenceConverter : JsonConverter<PercentCadence>
             writer,
             value switch
             {
-                PercentCadence.OneTime => "one_time",
-                PercentCadence.Monthly => "monthly",
-                PercentCadence.Quarterly => "quarterly",
-                PercentCadence.SemiAnnual => "semi_annual",
-                PercentCadence.Annual => "annual",
-                PercentCadence.Custom => "custom",
+                AddPricePricePercentCadence.OneTime => "one_time",
+                AddPricePricePercentCadence.Monthly => "monthly",
+                AddPricePricePercentCadence.Quarterly => "quarterly",
+                AddPricePricePercentCadence.SemiAnnual => "semi_annual",
+                AddPricePricePercentCadence.Annual => "annual",
+                AddPricePricePercentCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -14095,8 +14559,13 @@ sealed class PercentCadenceConverter : JsonConverter<PercentCadence>
 /// <summary>
 /// Configuration for percent pricing
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<PercentConfig, PercentConfigFromRaw>))]
-public sealed record class PercentConfig : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddPricePricePercentPercentConfig,
+        AddPricePricePercentPercentConfigFromRaw
+    >)
+)]
+public sealed record class AddPricePricePercentPercentConfig : JsonModel
 {
     /// <summary>
     /// Fraction of the component subtotals to charge (0 &lt; percent &lt;= 1).
@@ -14169,50 +14638,55 @@ public sealed record class PercentConfig : JsonModel
         _ = this.Prorated;
     }
 
-    public PercentConfig() { }
+    public AddPricePricePercentPercentConfig() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public PercentConfig(PercentConfig percentConfig)
-        : base(percentConfig) { }
+    public AddPricePricePercentPercentConfig(
+        AddPricePricePercentPercentConfig addPricePricePercentPercentConfig
+    )
+        : base(addPricePricePercentPercentConfig) { }
 #pragma warning restore CS8618
 
-    public PercentConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePricePercentPercentConfig(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    PercentConfig(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePricePercentPercentConfig(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="PercentConfigFromRaw.FromRawUnchecked"/>
-    public static PercentConfig FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    /// <inheritdoc cref="AddPricePricePercentPercentConfigFromRaw.FromRawUnchecked"/>
+    public static AddPricePricePercentPercentConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 
     [SetsRequiredMembers]
-    public PercentConfig(double percent)
+    public AddPricePricePercentPercentConfig(double percent)
         : this()
     {
         this.Percent = percent;
     }
 }
 
-class PercentConfigFromRaw : IFromRawJson<PercentConfig>
+class AddPricePricePercentPercentConfigFromRaw : IFromRawJson<AddPricePricePercentPercentConfig>
 {
     /// <inheritdoc/>
-    public PercentConfig FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        PercentConfig.FromRawUnchecked(rawData);
+    public AddPricePricePercentPercentConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => AddPricePricePercentPercentConfig.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(PercentConversionRateConfigConverter))]
-public record class PercentConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPricePricePercentConversionRateConfigConverter))]
+public record class AddPricePricePercentConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -14229,7 +14703,7 @@ public record class PercentConversionRateConfig : ModelBase
         }
     }
 
-    public PercentConversionRateConfig(
+    public AddPricePricePercentConversionRateConfig(
         SharedUnitConversionRateConfig value,
         JsonElement? element = null
     )
@@ -14238,7 +14712,7 @@ public record class PercentConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public PercentConversionRateConfig(
+    public AddPricePricePercentConversionRateConfig(
         SharedTieredConversionRateConfig value,
         JsonElement? element = null
     )
@@ -14247,7 +14721,7 @@ public record class PercentConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public PercentConversionRateConfig(JsonElement element)
+    public AddPricePricePercentConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -14329,7 +14803,7 @@ public record class PercentConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of PercentConversionRateConfig"
+                    "Data did not match any variant of AddPricePricePercentConversionRateConfig"
                 );
         }
     }
@@ -14365,16 +14839,16 @@ public record class PercentConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of PercentConversionRateConfig"
+                "Data did not match any variant of AddPricePricePercentConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator PercentConversionRateConfig(
+    public static implicit operator AddPricePricePercentConversionRateConfig(
         SharedUnitConversionRateConfig value
     ) => new(value);
 
-    public static implicit operator PercentConversionRateConfig(
+    public static implicit operator AddPricePricePercentConversionRateConfig(
         SharedTieredConversionRateConfig value
     ) => new(value);
 
@@ -14393,13 +14867,13 @@ public record class PercentConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of PercentConversionRateConfig"
+                "Data did not match any variant of AddPricePricePercentConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(PercentConversionRateConfig? other) =>
+    public virtual bool Equals(AddPricePricePercentConversionRateConfig? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -14426,9 +14900,10 @@ public record class PercentConversionRateConfig : ModelBase
     }
 }
 
-sealed class PercentConversionRateConfigConverter : JsonConverter<PercentConversionRateConfig>
+sealed class AddPricePricePercentConversionRateConfigConverter
+    : JsonConverter<AddPricePricePercentConversionRateConfig>
 {
-    public override PercentConversionRateConfig? Read(
+    public override AddPricePricePercentConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -14489,14 +14964,14 @@ sealed class PercentConversionRateConfigConverter : JsonConverter<PercentConvers
             }
             default:
             {
-                return new PercentConversionRateConfig(element);
+                return new AddPricePricePercentConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        PercentConversionRateConfig value,
+        AddPricePricePercentConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -14504,18 +14979,22 @@ sealed class PercentConversionRateConfigConverter : JsonConverter<PercentConvers
     }
 }
 
-[JsonConverter(typeof(JsonModelConverter<EventOutput, EventOutputFromRaw>))]
-public sealed record class EventOutput : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<AddPricePriceEventOutput, AddPricePriceEventOutputFromRaw>)
+)]
+public sealed record class AddPricePriceEventOutput : JsonModel
 {
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, EventOutputCadence> Cadence
+    public required ApiEnum<string, AddPricePriceEventOutputCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, EventOutputCadence>>("cadence");
+            return this._rawData.GetNotNullClass<ApiEnum<string, AddPricePriceEventOutputCadence>>(
+                "cadence"
+            );
         }
         init { this._rawData.Set("cadence", value); }
     }
@@ -14523,12 +15002,14 @@ public sealed record class EventOutput : JsonModel
     /// <summary>
     /// Configuration for event_output pricing
     /// </summary>
-    public required EventOutputConfig EventOutputConfig
+    public required AddPricePriceEventOutputEventOutputConfig EventOutputConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<EventOutputConfig>("event_output_config");
+            return this._rawData.GetNotNullClass<AddPricePriceEventOutputEventOutputConfig>(
+                "event_output_config"
+            );
         }
         init { this._rawData.Set("event_output_config", value); }
     }
@@ -14631,12 +15112,12 @@ public sealed record class EventOutput : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public EventOutputConversionRateConfig? ConversionRateConfig
+    public AddPricePriceEventOutputConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<EventOutputConversionRateConfig>(
+            return this._rawData.GetNullableClass<AddPricePriceEventOutputConversionRateConfig>(
                 "conversion_rate_config"
             );
         }
@@ -14811,18 +15292,18 @@ public sealed record class EventOutput : JsonModel
         _ = this.ReferenceID;
     }
 
-    public EventOutput()
+    public AddPricePriceEventOutput()
     {
         this.ModelType = JsonSerializer.SerializeToElement("event_output");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public EventOutput(EventOutput eventOutput)
-        : base(eventOutput) { }
+    public AddPricePriceEventOutput(AddPricePriceEventOutput addPricePriceEventOutput)
+        : base(addPricePriceEventOutput) { }
 #pragma warning restore CS8618
 
-    public EventOutput(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceEventOutput(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
 
@@ -14831,31 +15312,34 @@ public sealed record class EventOutput : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    EventOutput(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceEventOutput(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="EventOutputFromRaw.FromRawUnchecked"/>
-    public static EventOutput FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    /// <inheritdoc cref="AddPricePriceEventOutputFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceEventOutput FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-class EventOutputFromRaw : IFromRawJson<EventOutput>
+class AddPricePriceEventOutputFromRaw : IFromRawJson<AddPricePriceEventOutput>
 {
     /// <inheritdoc/>
-    public EventOutput FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        EventOutput.FromRawUnchecked(rawData);
+    public AddPricePriceEventOutput FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => AddPricePriceEventOutput.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(EventOutputCadenceConverter))]
-public enum EventOutputCadence
+[JsonConverter(typeof(AddPricePriceEventOutputCadenceConverter))]
+public enum AddPricePriceEventOutputCadence
 {
     OneTime,
     Monthly,
@@ -14865,9 +15349,10 @@ public enum EventOutputCadence
     Custom,
 }
 
-sealed class EventOutputCadenceConverter : JsonConverter<EventOutputCadence>
+sealed class AddPricePriceEventOutputCadenceConverter
+    : JsonConverter<AddPricePriceEventOutputCadence>
 {
-    public override EventOutputCadence Read(
+    public override AddPricePriceEventOutputCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -14875,19 +15360,19 @@ sealed class EventOutputCadenceConverter : JsonConverter<EventOutputCadence>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => EventOutputCadence.OneTime,
-            "monthly" => EventOutputCadence.Monthly,
-            "quarterly" => EventOutputCadence.Quarterly,
-            "semi_annual" => EventOutputCadence.SemiAnnual,
-            "annual" => EventOutputCadence.Annual,
-            "custom" => EventOutputCadence.Custom,
-            _ => (EventOutputCadence)(-1),
+            "one_time" => AddPricePriceEventOutputCadence.OneTime,
+            "monthly" => AddPricePriceEventOutputCadence.Monthly,
+            "quarterly" => AddPricePriceEventOutputCadence.Quarterly,
+            "semi_annual" => AddPricePriceEventOutputCadence.SemiAnnual,
+            "annual" => AddPricePriceEventOutputCadence.Annual,
+            "custom" => AddPricePriceEventOutputCadence.Custom,
+            _ => (AddPricePriceEventOutputCadence)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        EventOutputCadence value,
+        AddPricePriceEventOutputCadence value,
         JsonSerializerOptions options
     )
     {
@@ -14895,12 +15380,12 @@ sealed class EventOutputCadenceConverter : JsonConverter<EventOutputCadence>
             writer,
             value switch
             {
-                EventOutputCadence.OneTime => "one_time",
-                EventOutputCadence.Monthly => "monthly",
-                EventOutputCadence.Quarterly => "quarterly",
-                EventOutputCadence.SemiAnnual => "semi_annual",
-                EventOutputCadence.Annual => "annual",
-                EventOutputCadence.Custom => "custom",
+                AddPricePriceEventOutputCadence.OneTime => "one_time",
+                AddPricePriceEventOutputCadence.Monthly => "monthly",
+                AddPricePriceEventOutputCadence.Quarterly => "quarterly",
+                AddPricePriceEventOutputCadence.SemiAnnual => "semi_annual",
+                AddPricePriceEventOutputCadence.Annual => "annual",
+                AddPricePriceEventOutputCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -14913,8 +15398,13 @@ sealed class EventOutputCadenceConverter : JsonConverter<EventOutputCadence>
 /// <summary>
 /// Configuration for event_output pricing
 /// </summary>
-[JsonConverter(typeof(JsonModelConverter<EventOutputConfig, EventOutputConfigFromRaw>))]
-public sealed record class EventOutputConfig : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddPricePriceEventOutputEventOutputConfig,
+        AddPricePriceEventOutputEventOutputConfigFromRaw
+    >)
+)]
+public sealed record class AddPricePriceEventOutputEventOutputConfig : JsonModel
 {
     /// <summary>
     /// The key in the event data to extract the unit rate from.
@@ -14966,29 +15456,33 @@ public sealed record class EventOutputConfig : JsonModel
         _ = this.GroupingKey;
     }
 
-    public EventOutputConfig() { }
+    public AddPricePriceEventOutputEventOutputConfig() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public EventOutputConfig(EventOutputConfig eventOutputConfig)
-        : base(eventOutputConfig) { }
+    public AddPricePriceEventOutputEventOutputConfig(
+        AddPricePriceEventOutputEventOutputConfig addPricePriceEventOutputEventOutputConfig
+    )
+        : base(addPricePriceEventOutputEventOutputConfig) { }
 #pragma warning restore CS8618
 
-    public EventOutputConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceEventOutputEventOutputConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    EventOutputConfig(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceEventOutputEventOutputConfig(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="EventOutputConfigFromRaw.FromRawUnchecked"/>
-    public static EventOutputConfig FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceEventOutputEventOutputConfigFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceEventOutputEventOutputConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -14996,22 +15490,24 @@ public sealed record class EventOutputConfig : JsonModel
     }
 
     [SetsRequiredMembers]
-    public EventOutputConfig(string unitRatingKey)
+    public AddPricePriceEventOutputEventOutputConfig(string unitRatingKey)
         : this()
     {
         this.UnitRatingKey = unitRatingKey;
     }
 }
 
-class EventOutputConfigFromRaw : IFromRawJson<EventOutputConfig>
+class AddPricePriceEventOutputEventOutputConfigFromRaw
+    : IFromRawJson<AddPricePriceEventOutputEventOutputConfig>
 {
     /// <inheritdoc/>
-    public EventOutputConfig FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        EventOutputConfig.FromRawUnchecked(rawData);
+    public AddPricePriceEventOutputEventOutputConfig FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => AddPricePriceEventOutputEventOutputConfig.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(EventOutputConversionRateConfigConverter))]
-public record class EventOutputConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPricePriceEventOutputConversionRateConfigConverter))]
+public record class AddPricePriceEventOutputConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -15028,7 +15524,7 @@ public record class EventOutputConversionRateConfig : ModelBase
         }
     }
 
-    public EventOutputConversionRateConfig(
+    public AddPricePriceEventOutputConversionRateConfig(
         SharedUnitConversionRateConfig value,
         JsonElement? element = null
     )
@@ -15037,7 +15533,7 @@ public record class EventOutputConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public EventOutputConversionRateConfig(
+    public AddPricePriceEventOutputConversionRateConfig(
         SharedTieredConversionRateConfig value,
         JsonElement? element = null
     )
@@ -15046,7 +15542,7 @@ public record class EventOutputConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public EventOutputConversionRateConfig(JsonElement element)
+    public AddPricePriceEventOutputConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -15128,7 +15624,7 @@ public record class EventOutputConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of EventOutputConversionRateConfig"
+                    "Data did not match any variant of AddPricePriceEventOutputConversionRateConfig"
                 );
         }
     }
@@ -15164,16 +15660,16 @@ public record class EventOutputConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of EventOutputConversionRateConfig"
+                "Data did not match any variant of AddPricePriceEventOutputConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator EventOutputConversionRateConfig(
+    public static implicit operator AddPricePriceEventOutputConversionRateConfig(
         SharedUnitConversionRateConfig value
     ) => new(value);
 
-    public static implicit operator EventOutputConversionRateConfig(
+    public static implicit operator AddPricePriceEventOutputConversionRateConfig(
         SharedTieredConversionRateConfig value
     ) => new(value);
 
@@ -15192,13 +15688,13 @@ public record class EventOutputConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of EventOutputConversionRateConfig"
+                "Data did not match any variant of AddPricePriceEventOutputConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(EventOutputConversionRateConfig? other) =>
+    public virtual bool Equals(AddPricePriceEventOutputConversionRateConfig? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -15225,10 +15721,10 @@ public record class EventOutputConversionRateConfig : ModelBase
     }
 }
 
-sealed class EventOutputConversionRateConfigConverter
-    : JsonConverter<EventOutputConversionRateConfig>
+sealed class AddPricePriceEventOutputConversionRateConfigConverter
+    : JsonConverter<AddPricePriceEventOutputConversionRateConfig>
 {
-    public override EventOutputConversionRateConfig? Read(
+    public override AddPricePriceEventOutputConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -15289,14 +15785,14 @@ sealed class EventOutputConversionRateConfigConverter
             }
             default:
             {
-                return new EventOutputConversionRateConfig(element);
+                return new AddPricePriceEventOutputConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        EventOutputConversionRateConfig value,
+        AddPricePriceEventOutputConversionRateConfig value,
         JsonSerializerOptions options
     )
     {
@@ -15304,20 +15800,25 @@ sealed class EventOutputConversionRateConfigConverter
     }
 }
 
-[JsonConverter(typeof(JsonModelConverter<UnitWithMultiplier, UnitWithMultiplierFromRaw>))]
-public sealed record class UnitWithMultiplier : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        AddPricePriceUnitWithMultiplier,
+        AddPricePriceUnitWithMultiplierFromRaw
+    >)
+)]
+public sealed record class AddPricePriceUnitWithMultiplier : JsonModel
 {
     /// <summary>
     /// The cadence to bill for this price on.
     /// </summary>
-    public required ApiEnum<string, UnitWithMultiplierCadence> Cadence
+    public required ApiEnum<string, AddPricePriceUnitWithMultiplierCadence> Cadence
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, UnitWithMultiplierCadence>>(
-                "cadence"
-            );
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, AddPricePriceUnitWithMultiplierCadence>
+            >("cadence");
         }
         init { this._rawData.Set("cadence", value); }
     }
@@ -15364,12 +15865,12 @@ public sealed record class UnitWithMultiplier : JsonModel
     /// <summary>
     /// Configuration for unit_with_multiplier pricing
     /// </summary>
-    public required UnitWithMultiplierConfig UnitWithMultiplierConfig
+    public required AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig UnitWithMultiplierConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<UnitWithMultiplierConfig>(
+            return this._rawData.GetNotNullClass<AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig>(
                 "unit_with_multiplier_config"
             );
         }
@@ -15435,12 +15936,12 @@ public sealed record class UnitWithMultiplier : JsonModel
     /// <summary>
     /// The configuration for the rate of the price currency to the invoicing currency.
     /// </summary>
-    public UnitWithMultiplierConversionRateConfig? ConversionRateConfig
+    public AddPricePriceUnitWithMultiplierConversionRateConfig? ConversionRateConfig
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<UnitWithMultiplierConversionRateConfig>(
+            return this._rawData.GetNullableClass<AddPricePriceUnitWithMultiplierConversionRateConfig>(
                 "conversion_rate_config"
             );
         }
@@ -15615,18 +16116,20 @@ public sealed record class UnitWithMultiplier : JsonModel
         _ = this.ReferenceID;
     }
 
-    public UnitWithMultiplier()
+    public AddPricePriceUnitWithMultiplier()
     {
         this.ModelType = JsonSerializer.SerializeToElement("unit_with_multiplier");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public UnitWithMultiplier(UnitWithMultiplier unitWithMultiplier)
-        : base(unitWithMultiplier) { }
+    public AddPricePriceUnitWithMultiplier(
+        AddPricePriceUnitWithMultiplier addPricePriceUnitWithMultiplier
+    )
+        : base(addPricePriceUnitWithMultiplier) { }
 #pragma warning restore CS8618
 
-    public UnitWithMultiplier(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceUnitWithMultiplier(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
 
@@ -15635,14 +16138,14 @@ public sealed record class UnitWithMultiplier : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    UnitWithMultiplier(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceUnitWithMultiplier(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="UnitWithMultiplierFromRaw.FromRawUnchecked"/>
-    public static UnitWithMultiplier FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceUnitWithMultiplierFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceUnitWithMultiplier FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -15650,18 +16153,19 @@ public sealed record class UnitWithMultiplier : JsonModel
     }
 }
 
-class UnitWithMultiplierFromRaw : IFromRawJson<UnitWithMultiplier>
+class AddPricePriceUnitWithMultiplierFromRaw : IFromRawJson<AddPricePriceUnitWithMultiplier>
 {
     /// <inheritdoc/>
-    public UnitWithMultiplier FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        UnitWithMultiplier.FromRawUnchecked(rawData);
+    public AddPricePriceUnitWithMultiplier FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => AddPricePriceUnitWithMultiplier.FromRawUnchecked(rawData);
 }
 
 /// <summary>
 /// The cadence to bill for this price on.
 /// </summary>
-[JsonConverter(typeof(UnitWithMultiplierCadenceConverter))]
-public enum UnitWithMultiplierCadence
+[JsonConverter(typeof(AddPricePriceUnitWithMultiplierCadenceConverter))]
+public enum AddPricePriceUnitWithMultiplierCadence
 {
     OneTime,
     Monthly,
@@ -15671,9 +16175,10 @@ public enum UnitWithMultiplierCadence
     Custom,
 }
 
-sealed class UnitWithMultiplierCadenceConverter : JsonConverter<UnitWithMultiplierCadence>
+sealed class AddPricePriceUnitWithMultiplierCadenceConverter
+    : JsonConverter<AddPricePriceUnitWithMultiplierCadence>
 {
-    public override UnitWithMultiplierCadence Read(
+    public override AddPricePriceUnitWithMultiplierCadence Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -15681,19 +16186,19 @@ sealed class UnitWithMultiplierCadenceConverter : JsonConverter<UnitWithMultipli
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "one_time" => UnitWithMultiplierCadence.OneTime,
-            "monthly" => UnitWithMultiplierCadence.Monthly,
-            "quarterly" => UnitWithMultiplierCadence.Quarterly,
-            "semi_annual" => UnitWithMultiplierCadence.SemiAnnual,
-            "annual" => UnitWithMultiplierCadence.Annual,
-            "custom" => UnitWithMultiplierCadence.Custom,
-            _ => (UnitWithMultiplierCadence)(-1),
+            "one_time" => AddPricePriceUnitWithMultiplierCadence.OneTime,
+            "monthly" => AddPricePriceUnitWithMultiplierCadence.Monthly,
+            "quarterly" => AddPricePriceUnitWithMultiplierCadence.Quarterly,
+            "semi_annual" => AddPricePriceUnitWithMultiplierCadence.SemiAnnual,
+            "annual" => AddPricePriceUnitWithMultiplierCadence.Annual,
+            "custom" => AddPricePriceUnitWithMultiplierCadence.Custom,
+            _ => (AddPricePriceUnitWithMultiplierCadence)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        UnitWithMultiplierCadence value,
+        AddPricePriceUnitWithMultiplierCadence value,
         JsonSerializerOptions options
     )
     {
@@ -15701,12 +16206,12 @@ sealed class UnitWithMultiplierCadenceConverter : JsonConverter<UnitWithMultipli
             writer,
             value switch
             {
-                UnitWithMultiplierCadence.OneTime => "one_time",
-                UnitWithMultiplierCadence.Monthly => "monthly",
-                UnitWithMultiplierCadence.Quarterly => "quarterly",
-                UnitWithMultiplierCadence.SemiAnnual => "semi_annual",
-                UnitWithMultiplierCadence.Annual => "annual",
-                UnitWithMultiplierCadence.Custom => "custom",
+                AddPricePriceUnitWithMultiplierCadence.OneTime => "one_time",
+                AddPricePriceUnitWithMultiplierCadence.Monthly => "monthly",
+                AddPricePriceUnitWithMultiplierCadence.Quarterly => "quarterly",
+                AddPricePriceUnitWithMultiplierCadence.SemiAnnual => "semi_annual",
+                AddPricePriceUnitWithMultiplierCadence.Annual => "annual",
+                AddPricePriceUnitWithMultiplierCadence.Custom => "custom",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -15720,9 +16225,12 @@ sealed class UnitWithMultiplierCadenceConverter : JsonConverter<UnitWithMultipli
 /// Configuration for unit_with_multiplier pricing
 /// </summary>
 [JsonConverter(
-    typeof(JsonModelConverter<UnitWithMultiplierConfig, UnitWithMultiplierConfigFromRaw>)
+    typeof(JsonModelConverter<
+        AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig,
+        AddPricePriceUnitWithMultiplierUnitWithMultiplierConfigFromRaw
+    >)
 )]
-public sealed record class UnitWithMultiplierConfig : JsonModel
+public sealed record class AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig : JsonModel
 {
     /// <summary>
     /// Sub-line label for list-price events that don't set display_name_key. Unlabeled
@@ -15788,29 +16296,35 @@ public sealed record class UnitWithMultiplierConfig : JsonModel
         _ = this.UnitAmount;
     }
 
-    public UnitWithMultiplierConfig() { }
+    public AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public UnitWithMultiplierConfig(UnitWithMultiplierConfig unitWithMultiplierConfig)
-        : base(unitWithMultiplierConfig) { }
+    public AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig(
+        AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig addPricePriceUnitWithMultiplierUnitWithMultiplierConfig
+    )
+        : base(addPricePriceUnitWithMultiplierUnitWithMultiplierConfig) { }
 #pragma warning restore CS8618
 
-    public UnitWithMultiplierConfig(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    UnitWithMultiplierConfig(FrozenDictionary<string, JsonElement> rawData)
+    AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="UnitWithMultiplierConfigFromRaw.FromRawUnchecked"/>
-    public static UnitWithMultiplierConfig FromRawUnchecked(
+    /// <inheritdoc cref="AddPricePriceUnitWithMultiplierUnitWithMultiplierConfigFromRaw.FromRawUnchecked"/>
+    public static AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -15818,16 +16332,17 @@ public sealed record class UnitWithMultiplierConfig : JsonModel
     }
 }
 
-class UnitWithMultiplierConfigFromRaw : IFromRawJson<UnitWithMultiplierConfig>
+class AddPricePriceUnitWithMultiplierUnitWithMultiplierConfigFromRaw
+    : IFromRawJson<AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig>
 {
     /// <inheritdoc/>
-    public UnitWithMultiplierConfig FromRawUnchecked(
+    public AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => UnitWithMultiplierConfig.FromRawUnchecked(rawData);
+    ) => AddPricePriceUnitWithMultiplierUnitWithMultiplierConfig.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(UnitWithMultiplierConversionRateConfigConverter))]
-public record class UnitWithMultiplierConversionRateConfig : ModelBase
+[JsonConverter(typeof(AddPricePriceUnitWithMultiplierConversionRateConfigConverter))]
+public record class AddPricePriceUnitWithMultiplierConversionRateConfig : ModelBase
 {
     public object? Value { get; } = null;
 
@@ -15844,7 +16359,7 @@ public record class UnitWithMultiplierConversionRateConfig : ModelBase
         }
     }
 
-    public UnitWithMultiplierConversionRateConfig(
+    public AddPricePriceUnitWithMultiplierConversionRateConfig(
         SharedUnitConversionRateConfig value,
         JsonElement? element = null
     )
@@ -15853,7 +16368,7 @@ public record class UnitWithMultiplierConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public UnitWithMultiplierConversionRateConfig(
+    public AddPricePriceUnitWithMultiplierConversionRateConfig(
         SharedTieredConversionRateConfig value,
         JsonElement? element = null
     )
@@ -15862,7 +16377,7 @@ public record class UnitWithMultiplierConversionRateConfig : ModelBase
         this._element = element;
     }
 
-    public UnitWithMultiplierConversionRateConfig(JsonElement element)
+    public AddPricePriceUnitWithMultiplierConversionRateConfig(JsonElement element)
     {
         this._element = element;
     }
@@ -15944,7 +16459,7 @@ public record class UnitWithMultiplierConversionRateConfig : ModelBase
                 break;
             default:
                 throw new OrbInvalidDataException(
-                    "Data did not match any variant of UnitWithMultiplierConversionRateConfig"
+                    "Data did not match any variant of AddPricePriceUnitWithMultiplierConversionRateConfig"
                 );
         }
     }
@@ -15980,16 +16495,16 @@ public record class UnitWithMultiplierConversionRateConfig : ModelBase
             SharedUnitConversionRateConfig value => unit(value),
             SharedTieredConversionRateConfig value => tiered(value),
             _ => throw new OrbInvalidDataException(
-                "Data did not match any variant of UnitWithMultiplierConversionRateConfig"
+                "Data did not match any variant of AddPricePriceUnitWithMultiplierConversionRateConfig"
             ),
         };
     }
 
-    public static implicit operator UnitWithMultiplierConversionRateConfig(
+    public static implicit operator AddPricePriceUnitWithMultiplierConversionRateConfig(
         SharedUnitConversionRateConfig value
     ) => new(value);
 
-    public static implicit operator UnitWithMultiplierConversionRateConfig(
+    public static implicit operator AddPricePriceUnitWithMultiplierConversionRateConfig(
         SharedTieredConversionRateConfig value
     ) => new(value);
 
@@ -16008,13 +16523,13 @@ public record class UnitWithMultiplierConversionRateConfig : ModelBase
         if (this.Value == null)
         {
             throw new OrbInvalidDataException(
-                "Data did not match any variant of UnitWithMultiplierConversionRateConfig"
+                "Data did not match any variant of AddPricePriceUnitWithMultiplierConversionRateConfig"
             );
         }
         this.Switch((unit) => unit.Validate(), (tiered) => tiered.Validate());
     }
 
-    public virtual bool Equals(UnitWithMultiplierConversionRateConfig? other) =>
+    public virtual bool Equals(AddPricePriceUnitWithMultiplierConversionRateConfig? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -16041,10 +16556,10 @@ public record class UnitWithMultiplierConversionRateConfig : ModelBase
     }
 }
 
-sealed class UnitWithMultiplierConversionRateConfigConverter
-    : JsonConverter<UnitWithMultiplierConversionRateConfig>
+sealed class AddPricePriceUnitWithMultiplierConversionRateConfigConverter
+    : JsonConverter<AddPricePriceUnitWithMultiplierConversionRateConfig>
 {
-    public override UnitWithMultiplierConversionRateConfig? Read(
+    public override AddPricePriceUnitWithMultiplierConversionRateConfig? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -16105,14 +16620,14 @@ sealed class UnitWithMultiplierConversionRateConfigConverter
             }
             default:
             {
-                return new UnitWithMultiplierConversionRateConfig(element);
+                return new AddPricePriceUnitWithMultiplierConversionRateConfig(element);
             }
         }
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        UnitWithMultiplierConversionRateConfig value,
+        AddPricePriceUnitWithMultiplierConversionRateConfig value,
         JsonSerializerOptions options
     )
     {

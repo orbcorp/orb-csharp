@@ -10,7 +10,7 @@ using Orb.Core;
 using Orb.Exceptions;
 using System = System;
 
-namespace Orb.Models.Beta.ExternalPlanID;
+namespace Orb.Models.Plans.ExternalPlanID;
 
 /// <summary>
 /// This endpoint allows the creation of a new plan version for an existing plan.

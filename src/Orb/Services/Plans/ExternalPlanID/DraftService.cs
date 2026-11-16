@@ -4,7 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Orb.Core;
 using Orb.Exceptions;
-using Orb.Models.Beta;
+using Orb.Models.Plans;
 using Orb.Models.Plans.ExternalPlanID.Draft;
 using Draft = Orb.Models.Plans.Draft;
 

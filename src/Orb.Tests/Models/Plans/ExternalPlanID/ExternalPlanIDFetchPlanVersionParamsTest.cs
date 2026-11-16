@@ -1,7 +1,7 @@
 using System;
-using Orb.Models.Beta.ExternalPlanID;
+using Orb.Models.Plans.ExternalPlanID;
 
-namespace Orb.Tests.Models.Beta.ExternalPlanID;
+namespace Orb.Tests.Models.Plans.ExternalPlanID;
 
 public class ExternalPlanIDFetchPlanVersionParamsTest : TestBase
 {

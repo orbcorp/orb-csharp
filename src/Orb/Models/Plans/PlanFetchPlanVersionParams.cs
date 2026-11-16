@@ -3,97 +3,75 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
-using System.Text;
 using System.Text.Json;
 using Orb.Core;
 
-namespace Orb.Models.Beta.ExternalPlanID;
+namespace Orb.Models.Plans;
 
 /// <summary>
-/// This endpoint allows setting the default version of a plan.
+/// This endpoint is used to fetch a plan version. It returns the phases, prices,
+/// and adjustments present on this version of the plan.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
 /// cause existing derived classes to break.</para>
 /// </summary>
-public record class ExternalPlanIDSetDefaultPlanVersionParams : ParamsBase
+public record class PlanFetchPlanVersionParams : ParamsBase
 {
-    readonly JsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, JsonElement> RawBodyData
-    {
-        get { return this._rawBodyData.Freeze(); }
-    }
+    public required string PlanID { get; init; }
 
-    public string? ExternalPlanID { get; init; }
+    public string? Version { get; init; }
 
-    /// <summary>
-    /// Plan version to set as the default.
-    /// </summary>
-    public required long Version
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullStruct<long>("version");
-        }
-        init { this._rawBodyData.Set("version", value); }
-    }
-
-    public ExternalPlanIDSetDefaultPlanVersionParams() { }
+    public PlanFetchPlanVersionParams() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ExternalPlanIDSetDefaultPlanVersionParams(
-        ExternalPlanIDSetDefaultPlanVersionParams externalPlanIDSetDefaultPlanVersionParams
-    )
-        : base(externalPlanIDSetDefaultPlanVersionParams)
+    public PlanFetchPlanVersionParams(PlanFetchPlanVersionParams planFetchPlanVersionParams)
+        : base(planFetchPlanVersionParams)
     {
-        this.ExternalPlanID = externalPlanIDSetDefaultPlanVersionParams.ExternalPlanID;
-
-        this._rawBodyData = new(externalPlanIDSetDefaultPlanVersionParams._rawBodyData);
+        this.PlanID = planFetchPlanVersionParams.PlanID;
+        this.Version = planFetchPlanVersionParams.Version;
     }
 #pragma warning restore CS8618
 
-    public ExternalPlanIDSetDefaultPlanVersionParams(
+    public PlanFetchPlanVersionParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
-        IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        IReadOnlyDictionary<string, JsonElement> rawBodyData
+        IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
     {
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
-        this._rawBodyData = new(rawBodyData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ExternalPlanIDSetDefaultPlanVersionParams(
+    PlanFetchPlanVersionParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
-        FrozenDictionary<string, JsonElement> rawBodyData,
-        string externalPlanID
+        string planID,
+        string version
     )
     {
         this._rawHeaderData = new(rawHeaderData);
         this._rawQueryData = new(rawQueryData);
-        this._rawBodyData = new(rawBodyData);
-        this.ExternalPlanID = externalPlanID;
+        this.PlanID = planID;
+        this.Version = version;
     }
 #pragma warning restore CS8618
 
     /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
-    public static ExternalPlanIDSetDefaultPlanVersionParams FromRawUnchecked(
+    public static PlanFetchPlanVersionParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        IReadOnlyDictionary<string, JsonElement> rawBodyData,
-        string externalPlanID
+        string planID,
+        string version
     )
     {
         return new(
             FrozenDictionary.ToFrozenDictionary(rawHeaderData),
             FrozenDictionary.ToFrozenDictionary(rawQueryData),
-            FrozenDictionary.ToFrozenDictionary(rawBodyData),
-            externalPlanID
+            planID,
+            version
         );
     }
 
@@ -102,52 +80,40 @@ public record class ExternalPlanIDSetDefaultPlanVersionParams : ParamsBase
             FriendlyJsonPrinter.PrintValue(
                 new Dictionary<string, JsonElement>()
                 {
-                    ["ExternalPlanID"] = JsonSerializer.SerializeToElement(this.ExternalPlanID),
+                    ["PlanID"] = JsonSerializer.SerializeToElement(this.PlanID),
+                    ["Version"] = JsonSerializer.SerializeToElement(this.Version),
                     ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
                         JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
                     ),
                     ["QueryData"] = FriendlyJsonPrinter.PrintValue(
                         JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
                     ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
                 }
             ),
             ModelBase.ToStringSerializerOptions
         );
 
-    public virtual bool Equals(ExternalPlanIDSetDefaultPlanVersionParams? other)
+    public virtual bool Equals(PlanFetchPlanVersionParams? other)
     {
         if (other == null)
         {
             return false;
         }
-        return (this.ExternalPlanID?.Equals(other.ExternalPlanID) ?? other.ExternalPlanID == null)
+        return this.PlanID.Equals(other.PlanID)
+            && (this.Version?.Equals(other.Version) ?? other.Version == null)
             && this._rawHeaderData.Equals(other._rawHeaderData)
-            && this._rawQueryData.Equals(other._rawQueryData)
-            && this._rawBodyData.Equals(other._rawBodyData);
+            && this._rawQueryData.Equals(other._rawQueryData);
     }
 
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format(
-                    "/plans/external_plan_id/{0}/set_default_version",
-                    this.ExternalPlanID
-                )
+                + string.Format("/plans/{0}/versions/{1}", this.PlanID, this.Version)
         )
         {
             Query = this.QueryString(options),
         }.Uri;
-    }
-
-    internal override HttpContent? BodyContent()
-    {
-        return new StringContent(
-            JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
-            Encoding.UTF8,
-            "application/json"
-        );
     }
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)

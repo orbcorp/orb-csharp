@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Orb.Core;
 using Orb.Exceptions;
-using Orb.Models.Beta.ExternalPlanID;
+using Orb.Models.Plans.ExternalPlanID;
 using Models = Orb.Models;
 
-namespace Orb.Tests.Models.Beta.ExternalPlanID;
+namespace Orb.Tests.Models.Plans.ExternalPlanID;
 
 public class ExternalPlanIDCreatePlanVersionParamsTest : TestBase
 {
