@@ -26,6 +26,7 @@ public class MigrationCreateParamsTest : TestBase
             PlanID = "plan_id",
             PlanVersionNumbers = [0],
             Reason = "reason",
+            SkipGracePeriod = true,
             Statuses = [Status.Active],
         };
 
@@ -41,6 +42,7 @@ public class MigrationCreateParamsTest : TestBase
         string expectedPlanID = "plan_id";
         List<long> expectedPlanVersionNumbers = [0];
         string expectedReason = "reason";
+        bool expectedSkipGracePeriod = true;
         List<ApiEnum<string, Status>> expectedStatuses = [Status.Active];
 
         Assert.Equal(expectedEffectiveTime, parameters.EffectiveTime);
@@ -76,6 +78,7 @@ public class MigrationCreateParamsTest : TestBase
             Assert.Equal(expectedPlanVersionNumbers[i], parameters.PlanVersionNumbers[i]);
         }
         Assert.Equal(expectedReason, parameters.Reason);
+        Assert.Equal(expectedSkipGracePeriod, parameters.SkipGracePeriod);
         Assert.NotNull(parameters.Statuses);
         Assert.Equal(expectedStatuses.Count, parameters.Statuses.Count);
         for (int i = 0; i < expectedStatuses.Count; i++)
@@ -105,6 +108,8 @@ public class MigrationCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("allow_invoice_credit_or_void"));
         Assert.Null(parameters.CanDeferBilling);
         Assert.False(parameters.RawBodyData.ContainsKey("can_defer_billing"));
+        Assert.Null(parameters.SkipGracePeriod);
+        Assert.False(parameters.RawBodyData.ContainsKey("skip_grace_period"));
         Assert.Null(parameters.Statuses);
         Assert.False(parameters.RawBodyData.ContainsKey("statuses"));
     }
@@ -128,6 +133,7 @@ public class MigrationCreateParamsTest : TestBase
             // Null should be interpreted as omitted for these properties
             AllowInvoiceCreditOrVoid = null,
             CanDeferBilling = null,
+            SkipGracePeriod = null,
             Statuses = null,
         };
 
@@ -135,6 +141,8 @@ public class MigrationCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("allow_invoice_credit_or_void"));
         Assert.Null(parameters.CanDeferBilling);
         Assert.False(parameters.RawBodyData.ContainsKey("can_defer_billing"));
+        Assert.Null(parameters.SkipGracePeriod);
+        Assert.False(parameters.RawBodyData.ContainsKey("skip_grace_period"));
         Assert.Null(parameters.Statuses);
         Assert.False(parameters.RawBodyData.ContainsKey("statuses"));
     }
@@ -148,6 +156,7 @@ public class MigrationCreateParamsTest : TestBase
             TargetPlanVersionNumber = 0,
             AllowInvoiceCreditOrVoid = true,
             CanDeferBilling = true,
+            SkipGracePeriod = true,
             Statuses = [Status.Active],
         };
 
@@ -178,6 +187,7 @@ public class MigrationCreateParamsTest : TestBase
             TargetPlanVersionNumber = 0,
             AllowInvoiceCreditOrVoid = true,
             CanDeferBilling = true,
+            SkipGracePeriod = true,
             Statuses = [Status.Active],
 
             EffectiveDate = null,
@@ -239,6 +249,7 @@ public class MigrationCreateParamsTest : TestBase
             PlanID = "plan_id",
             PlanVersionNumbers = [0],
             Reason = "reason",
+            SkipGracePeriod = true,
             Statuses = [Status.Active],
         };
 

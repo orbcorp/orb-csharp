@@ -237,6 +237,28 @@ public record class MigrationCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// A new migration waits 5 minutes before it changes any subscriptions, so it
+    /// can be canceled. When true, it starts right away instead.
+    /// </summary>
+    public bool? SkipGracePeriod
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<bool>("skip_grace_period");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawBodyData.Set("skip_grace_period", value);
+        }
+    }
+
+    /// <summary>
     /// Migrate subscriptions with these statuses. Defaults to active subscriptions.
     /// </summary>
     public IReadOnlyList<ApiEnum<string, Status>>? Statuses
