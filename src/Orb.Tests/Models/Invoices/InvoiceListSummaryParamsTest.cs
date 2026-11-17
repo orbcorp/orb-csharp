@@ -30,7 +30,7 @@ public class InvoiceListSummaryParamsTest : TestBase
             InvoiceDateLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsRecurring = true,
             Limit = 1,
-            Status = InvoiceListSummaryParamsStatus.Draft,
+            Status = InvoiceStatusFilter.Draft,
             SubscriptionID = "subscription_id",
         };
 
@@ -52,8 +52,7 @@ public class InvoiceListSummaryParamsTest : TestBase
         DateTimeOffset expectedInvoiceDateLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsRecurring = true;
         long expectedLimit = 1;
-        ApiEnum<string, InvoiceListSummaryParamsStatus> expectedStatus =
-            InvoiceListSummaryParamsStatus.Draft;
+        InvoiceListSummaryParamsStatus expectedStatus = InvoiceStatusFilter.Draft;
         string expectedSubscriptionID = "subscription_id";
 
         Assert.Equal(expectedAmount, parameters.Amount);
@@ -98,7 +97,7 @@ public class InvoiceListSummaryParamsTest : TestBase
             InvoiceDateLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             InvoiceDateLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsRecurring = true,
-            Status = InvoiceListSummaryParamsStatus.Draft,
+            Status = InvoiceStatusFilter.Draft,
             SubscriptionID = "subscription_id",
         };
 
@@ -127,7 +126,7 @@ public class InvoiceListSummaryParamsTest : TestBase
             InvoiceDateLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             InvoiceDateLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsRecurring = true,
-            Status = InvoiceListSummaryParamsStatus.Draft,
+            Status = InvoiceStatusFilter.Draft,
             SubscriptionID = "subscription_id",
 
             // Null should be interpreted as omitted for these properties
@@ -268,7 +267,7 @@ public class InvoiceListSummaryParamsTest : TestBase
             InvoiceDateLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             IsRecurring = true,
             Limit = 1,
-            Status = InvoiceListSummaryParamsStatus.Draft,
+            Status = InvoiceStatusFilter.Draft,
             SubscriptionID = "subscription_id",
         };
 
@@ -306,7 +305,7 @@ public class InvoiceListSummaryParamsTest : TestBase
             InvoiceDateLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsRecurring = true,
             Limit = 1,
-            Status = InvoiceListSummaryParamsStatus.Draft,
+            Status = InvoiceStatusFilter.Draft,
             SubscriptionID = "subscription_id",
         };
 
@@ -374,61 +373,42 @@ public class InvoiceListSummaryParamsDateTypeTest : TestBase
 
 public class InvoiceListSummaryParamsStatusTest : TestBase
 {
-    [Theory]
-    [InlineData(InvoiceListSummaryParamsStatus.Draft)]
-    [InlineData(InvoiceListSummaryParamsStatus.Issued)]
-    [InlineData(InvoiceListSummaryParamsStatus.Paid)]
-    [InlineData(InvoiceListSummaryParamsStatus.Synced)]
-    [InlineData(InvoiceListSummaryParamsStatus.Void)]
-    public void Validation_Works(InvoiceListSummaryParamsStatus rawValue)
+    [Fact]
+    public void InvoiceStatusFilterValidationWorks()
     {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, InvoiceListSummaryParamsStatus> value = rawValue;
+        InvoiceListSummaryParamsStatus value = InvoiceStatusFilter.Draft;
         value.Validate();
     }
 
     [Fact]
-    public void InvalidEnumValidationThrows_Works()
+    public void InvoiceStatusFiltersValidationWorks()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, InvoiceListSummaryParamsStatus>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-
-        Assert.NotNull(value);
-        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+        InvoiceListSummaryParamsStatus value = new([InvoiceStatusFilter.Draft]);
+        value.Validate();
     }
 
-    [Theory]
-    [InlineData(InvoiceListSummaryParamsStatus.Draft)]
-    [InlineData(InvoiceListSummaryParamsStatus.Issued)]
-    [InlineData(InvoiceListSummaryParamsStatus.Paid)]
-    [InlineData(InvoiceListSummaryParamsStatus.Synced)]
-    [InlineData(InvoiceListSummaryParamsStatus.Void)]
-    public void SerializationRoundtrip_Works(InvoiceListSummaryParamsStatus rawValue)
+    [Fact]
+    public void InvoiceStatusFilterSerializationRoundtripWorks()
     {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, InvoiceListSummaryParamsStatus> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, InvoiceListSummaryParamsStatus>
-        >(json, ModelBase.SerializerOptions);
+        InvoiceListSummaryParamsStatus value = InvoiceStatusFilter.Draft;
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<InvoiceListSummaryParamsStatus>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
 
     [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
+    public void InvoiceStatusFiltersSerializationRoundtripWorks()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, InvoiceListSummaryParamsStatus>>(
-            JsonSerializer.SerializeToElement("invalid value"),
+        InvoiceListSummaryParamsStatus value = new([InvoiceStatusFilter.Draft]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<InvoiceListSummaryParamsStatus>(
+            element,
             ModelBase.SerializerOptions
         );
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, InvoiceListSummaryParamsStatus>
-        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }

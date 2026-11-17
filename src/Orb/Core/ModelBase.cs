@@ -1270,6 +1270,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Backfills::Status>(),
             new ApiEnumConverter<string, InvoiceLineItems::Field>(),
             new ApiEnumConverter<string, InvoiceLineItems::Operator>(),
+            new ApiEnumConverter<string, Invoices::InvoiceStatusFilter>(),
             new ApiEnumConverter<string, Invoices::Action>(),
             new ApiEnumConverter<string, Invoices::Type>(),
             new ApiEnumConverter<string, Invoices::InvoiceSource>(),
@@ -1307,9 +1308,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Invoices::InvoiceListSummaryResponseStatus>(),
             new ApiEnumConverter<string, Invoices::ModelType>(),
             new ApiEnumConverter<string, Invoices::DateType>(),
-            new ApiEnumConverter<string, Invoices::Status>(),
             new ApiEnumConverter<string, Invoices::InvoiceListSummaryParamsDateType>(),
-            new ApiEnumConverter<string, Invoices::InvoiceListSummaryParamsStatus>(),
             new ApiEnumConverter<string, ItemExternalConnectionExternalConnectionName>(),
             new ApiEnumConverter<string, ExternalConnectionName>(),
             new ApiEnumConverter<string, WebhookEndpointPayloadStyle>(),
@@ -1926,6 +1925,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, ModelsSubscriptions::TieredPercentageFilterField>(),
             new ApiEnumConverter<string, ModelsSubscriptions::TieredPercentageFilterOperator>(),
             new ApiEnumConverter<string, ModelsSubscriptions::SubscriptionStatus>(),
+            new ApiEnumConverter<string, ModelsSubscriptions::SubscriptionStatusFilter>(),
             new ApiEnumConverter<string, ModelsSubscriptions::DataViewMode>(),
             new ApiEnumConverter<
                 string,
@@ -2016,17 +2016,12 @@ public abstract record class ModelBase
                 string,
                 ModelsSubscriptions::ReplacePricePriceUnitWithMultiplierCadence
             >(),
-            new ApiEnumConverter<string, ModelsSubscriptions::Status>(),
             new ApiEnumConverter<string, ModelsSubscriptions::CancelOption>(),
             new ApiEnumConverter<string, ModelsSubscriptions::ViewMode>(),
             new ApiEnumConverter<string, ModelsSubscriptions::Granularity>(),
             new ApiEnumConverter<
                 string,
                 ModelsSubscriptions::SubscriptionFetchUsageParamsViewMode
-            >(),
-            new ApiEnumConverter<
-                string,
-                ModelsSubscriptions::SubscriptionListSummaryParamsStatus
             >(),
             new ApiEnumConverter<string, ModelsSubscriptions::PriceModelBulkWithFiltersCadence>(),
             new ApiEnumConverter<

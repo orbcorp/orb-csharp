@@ -1,7 +1,6 @@
 using System;
 using System.Text.Json;
 using Orb.Core;
-using Orb.Exceptions;
 using Orb.Models.Subscriptions;
 
 namespace Orb.Tests.Models.Subscriptions;
@@ -18,12 +17,12 @@ public class SubscriptionListSummaryParamsTest : TestBase
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Cursor = "cursor",
-            CustomerID = "customer_id",
-            ExternalCustomerID = "external_customer_id",
+            CustomerID = "string",
+            ExternalCustomerID = "string",
             ExternalPlanID = "external_plan_id",
             Limit = 1,
             PlanID = "plan_id",
-            Status = SubscriptionListSummaryParamsStatus.Active,
+            Status = SubscriptionStatusFilter.Active,
         };
 
         DateTimeOffset expectedCreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -31,13 +30,12 @@ public class SubscriptionListSummaryParamsTest : TestBase
         DateTimeOffset expectedCreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedCreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCursor = "cursor";
-        string expectedCustomerID = "customer_id";
-        string expectedExternalCustomerID = "external_customer_id";
+        SubscriptionListSummaryParamsCustomerID expectedCustomerID = "string";
+        SubscriptionListSummaryParamsExternalCustomerID expectedExternalCustomerID = "string";
         string expectedExternalPlanID = "external_plan_id";
         long expectedLimit = 1;
         string expectedPlanID = "plan_id";
-        ApiEnum<string, SubscriptionListSummaryParamsStatus> expectedStatus =
-            SubscriptionListSummaryParamsStatus.Active;
+        SubscriptionListSummaryParamsStatus expectedStatus = SubscriptionStatusFilter.Active;
 
         Assert.Equal(expectedCreatedAtGt, parameters.CreatedAtGt);
         Assert.Equal(expectedCreatedAtGte, parameters.CreatedAtGte);
@@ -62,11 +60,11 @@ public class SubscriptionListSummaryParamsTest : TestBase
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Cursor = "cursor",
-            CustomerID = "customer_id",
-            ExternalCustomerID = "external_customer_id",
+            CustomerID = "string",
+            ExternalCustomerID = "string",
             ExternalPlanID = "external_plan_id",
             PlanID = "plan_id",
-            Status = SubscriptionListSummaryParamsStatus.Active,
+            Status = SubscriptionStatusFilter.Active,
         };
 
         Assert.Null(parameters.Limit);
@@ -83,11 +81,11 @@ public class SubscriptionListSummaryParamsTest : TestBase
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Cursor = "cursor",
-            CustomerID = "customer_id",
-            ExternalCustomerID = "external_customer_id",
+            CustomerID = "string",
+            ExternalCustomerID = "string",
             ExternalPlanID = "external_plan_id",
             PlanID = "plan_id",
-            Status = SubscriptionListSummaryParamsStatus.Active,
+            Status = SubscriptionStatusFilter.Active,
 
             // Null should be interpreted as omitted for these properties
             Limit = null,
@@ -175,12 +173,12 @@ public class SubscriptionListSummaryParamsTest : TestBase
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             Cursor = "cursor",
-            CustomerID = "customer_id",
-            ExternalCustomerID = "external_customer_id",
+            CustomerID = "string",
+            ExternalCustomerID = "string",
             ExternalPlanID = "external_plan_id",
             Limit = 1,
             PlanID = "plan_id",
-            Status = SubscriptionListSummaryParamsStatus.Active,
+            Status = SubscriptionStatusFilter.Active,
         };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
@@ -188,7 +186,7 @@ public class SubscriptionListSummaryParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.withorb.com/v1/subscriptions/summary?created_at%5bgt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5bgte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&cursor=cursor&customer_id=customer_id&external_customer_id=external_customer_id&external_plan_id=external_plan_id&limit=1&plan_id=plan_id&status=active"
+                    "https://api.withorb.com/v1/subscriptions/summary?created_at%5bgt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5bgte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&cursor=cursor&customer_id=string&external_customer_id=string&external_plan_id=external_plan_id&limit=1&plan_id=plan_id&status=active"
                 ),
                 url
             )
@@ -205,12 +203,12 @@ public class SubscriptionListSummaryParamsTest : TestBase
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Cursor = "cursor",
-            CustomerID = "customer_id",
-            ExternalCustomerID = "external_customer_id",
+            CustomerID = "string",
+            ExternalCustomerID = "string",
             ExternalPlanID = "external_plan_id",
             Limit = 1,
             PlanID = "plan_id",
-            Status = SubscriptionListSummaryParamsStatus.Active,
+            Status = SubscriptionStatusFilter.Active,
         };
 
         SubscriptionListSummaryParams copied = new(parameters);
@@ -219,57 +217,132 @@ public class SubscriptionListSummaryParamsTest : TestBase
     }
 }
 
-public class SubscriptionListSummaryParamsStatusTest : TestBase
+public class SubscriptionListSummaryParamsCustomerIDTest : TestBase
 {
-    [Theory]
-    [InlineData(SubscriptionListSummaryParamsStatus.Active)]
-    [InlineData(SubscriptionListSummaryParamsStatus.Ended)]
-    [InlineData(SubscriptionListSummaryParamsStatus.Upcoming)]
-    public void Validation_Works(SubscriptionListSummaryParamsStatus rawValue)
+    [Fact]
+    public void StringValidationWorks()
     {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, SubscriptionListSummaryParamsStatus> value = rawValue;
+        SubscriptionListSummaryParamsCustomerID value = "string";
         value.Validate();
     }
 
     [Fact]
-    public void InvalidEnumValidationThrows_Works()
+    public void StringsValidationWorks()
     {
-        var value = JsonSerializer.Deserialize<
-            ApiEnum<string, SubscriptionListSummaryParamsStatus>
-        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+        SubscriptionListSummaryParamsCustomerID value = new(["string"]);
+        value.Validate();
     }
 
-    [Theory]
-    [InlineData(SubscriptionListSummaryParamsStatus.Active)]
-    [InlineData(SubscriptionListSummaryParamsStatus.Ended)]
-    [InlineData(SubscriptionListSummaryParamsStatus.Upcoming)]
-    public void SerializationRoundtrip_Works(SubscriptionListSummaryParamsStatus rawValue)
+    [Fact]
+    public void StringSerializationRoundtripWorks()
     {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, SubscriptionListSummaryParamsStatus> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, SubscriptionListSummaryParamsStatus>
-        >(json, ModelBase.SerializerOptions);
+        SubscriptionListSummaryParamsCustomerID value = "string";
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<SubscriptionListSummaryParamsCustomerID>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }
 
     [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
+    public void StringsSerializationRoundtripWorks()
     {
-        var value = JsonSerializer.Deserialize<
-            ApiEnum<string, SubscriptionListSummaryParamsStatus>
-        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, SubscriptionListSummaryParamsStatus>
-        >(json, ModelBase.SerializerOptions);
+        SubscriptionListSummaryParamsCustomerID value = new(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<SubscriptionListSummaryParamsCustomerID>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class SubscriptionListSummaryParamsExternalCustomerIDTest : TestBase
+{
+    [Fact]
+    public void StringValidationWorks()
+    {
+        SubscriptionListSummaryParamsExternalCustomerID value = "string";
+        value.Validate();
+    }
+
+    [Fact]
+    public void StringsValidationWorks()
+    {
+        SubscriptionListSummaryParamsExternalCustomerID value = new(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void StringSerializationRoundtripWorks()
+    {
+        SubscriptionListSummaryParamsExternalCustomerID value = "string";
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<SubscriptionListSummaryParamsExternalCustomerID>(
+                element,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void StringsSerializationRoundtripWorks()
+    {
+        SubscriptionListSummaryParamsExternalCustomerID value = new(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<SubscriptionListSummaryParamsExternalCustomerID>(
+                element,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class SubscriptionListSummaryParamsStatusTest : TestBase
+{
+    [Fact]
+    public void SubscriptionStatusFilterValidationWorks()
+    {
+        SubscriptionListSummaryParamsStatus value = SubscriptionStatusFilter.Active;
+        value.Validate();
+    }
+
+    [Fact]
+    public void SubscriptionStatusFiltersValidationWorks()
+    {
+        SubscriptionListSummaryParamsStatus value = new([SubscriptionStatusFilter.Active]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void SubscriptionStatusFilterSerializationRoundtripWorks()
+    {
+        SubscriptionListSummaryParamsStatus value = SubscriptionStatusFilter.Active;
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<SubscriptionListSummaryParamsStatus>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void SubscriptionStatusFiltersSerializationRoundtripWorks()
+    {
+        SubscriptionListSummaryParamsStatus value = new([SubscriptionStatusFilter.Active]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<SubscriptionListSummaryParamsStatus>(
+            element,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(value, deserialized);
     }

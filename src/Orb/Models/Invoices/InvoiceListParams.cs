@@ -245,22 +245,14 @@ public record class InvoiceListParams : ParamsBase
         }
     }
 
-    public IReadOnlyList<ApiEnum<string, Status>>? Status
+    public Status? Status
     {
         get
         {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<ImmutableArray<ApiEnum<string, Status>>>(
-                "status"
-            );
+            return this._rawQueryData.GetNullableClass<Status>("status");
         }
-        init
-        {
-            this._rawQueryData.Set<ImmutableArray<ApiEnum<string, Status>>?>(
-                "status",
-                value == null ? null : ImmutableArray.ToImmutableArray(value)
-            );
-        }
+        init { this._rawQueryData.Set("status", value); }
     }
 
     public string? SubscriptionID
@@ -404,50 +396,276 @@ sealed class DateTypeConverter : JsonConverter<DateType>
 }
 
 [JsonConverter(typeof(StatusConverter))]
-public enum Status
+public record class Status : ModelBase
 {
-    Draft,
-    Issued,
-    Paid,
-    Synced,
-    Void,
+    public object? Value { get; } = null;
+
+    JsonElement? _element = null;
+
+    public JsonElement Json
+    {
+        get
+        {
+            return this._element ??= JsonSerializer.SerializeToElement(
+                this.Value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public Status(ApiEnum<string, InvoiceStatusFilter> value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Status(
+        IReadOnlyList<ApiEnum<string, InvoiceStatusFilter>> value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = ImmutableArray.ToImmutableArray(value);
+        this._element = element;
+    }
+
+    public Status(JsonElement element)
+    {
+        this._element = element;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="ApiEnum{TRaw, TEnum}"/> with a <c>TRaw</c> of <c>string</c> and a <c>TEnum</c> of InvoiceStatusFilter>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickInvoiceStatusFilter(out var value)) {
+    ///     // `value` is of type `ApiEnum&lt;string, InvoiceStatusFilter&gt;`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickInvoiceStatusFilter(
+        [NotNullWhen(true)] out ApiEnum<string, InvoiceStatusFilter>? value
+    )
+    {
+        value = this.Value as ApiEnum<string, InvoiceStatusFilter>;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="List{T}"/> where <c>T</c> is a <c>ApiEnum&lt;string, InvoiceStatusFilter&gt;</c>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickInvoiceStatusFilters(out var value)) {
+    ///     // `value` is of type `IReadOnlyList&lt;ApiEnum&lt;string, InvoiceStatusFilter&gt;&gt;`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickInvoiceStatusFilters(
+        [NotNullWhen(true)] out IReadOnlyList<ApiEnum<string, InvoiceStatusFilter>>? value
+    )
+    {
+        value = this.Value as IReadOnlyList<ApiEnum<string, InvoiceStatusFilter>>;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
+    /// if you need your function parameters to return something.</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// instance.Switch(
+    ///     (ApiEnum&lt;string, InvoiceStatusFilter&gt; value) =&gt; {...},
+    ///     (IReadOnlyList&lt;ApiEnum&lt;string, InvoiceStatusFilter&gt;&gt; value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public void Switch(
+        System::Action<ApiEnum<string, InvoiceStatusFilter>> invoiceStatusFilter,
+        System::Action<IReadOnlyList<ApiEnum<string, InvoiceStatusFilter>>> invoiceStatusFilters
+    )
+    {
+        switch (this.Value)
+        {
+            case ApiEnum<string, InvoiceStatusFilter> value:
+                invoiceStatusFilter(value);
+                break;
+            case IReadOnlyList<ApiEnum<string, InvoiceStatusFilter>> value:
+                invoiceStatusFilters(value);
+                break;
+            default:
+                throw new OrbInvalidDataException("Data did not match any variant of Status");
+        }
+    }
+
+    /// <summary>
+    /// Calls the function parameter corresponding to the variant the instance was constructed with and
+    /// returns its result.
+    ///
+    /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
+    /// if you don't need your function parameters to return a value.</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
+    /// that doesn't match any variant's expected shape).
+    /// </exception>
+    ///
+    /// <example>
+    /// <code>
+    /// var result = instance.Match(
+    ///     (ApiEnum&lt;string, InvoiceStatusFilter&gt; value) =&gt; {...},
+    ///     (IReadOnlyList&lt;ApiEnum&lt;string, InvoiceStatusFilter&gt;&gt; value) =&gt; {...}
+    /// );
+    /// </code>
+    /// </example>
+    /// </summary>
+    public T Match<T>(
+        System::Func<ApiEnum<string, InvoiceStatusFilter>, T> invoiceStatusFilter,
+        System::Func<IReadOnlyList<ApiEnum<string, InvoiceStatusFilter>>, T> invoiceStatusFilters
+    )
+    {
+        return this.Value switch
+        {
+            ApiEnum<string, InvoiceStatusFilter> value => invoiceStatusFilter(value),
+            IReadOnlyList<ApiEnum<string, InvoiceStatusFilter>> value => invoiceStatusFilters(
+                value
+            ),
+            _ => throw new OrbInvalidDataException("Data did not match any variant of Status"),
+        };
+    }
+
+    public static implicit operator Status(ApiEnum<string, InvoiceStatusFilter> value) =>
+        new(value);
+
+    public static implicit operator Status(InvoiceStatusFilter value) => new(value);
+
+    public static implicit operator Status(List<ApiEnum<string, InvoiceStatusFilter>> value) =>
+        new((IReadOnlyList<ApiEnum<string, InvoiceStatusFilter>>)value);
+
+    /// <summary>
+    /// Validates that the instance was constructed with a known variant and that this variant is valid
+    /// (based on its own <c>Validate</c> method).
+    ///
+    /// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
+    ///
+    /// <exception cref="OrbInvalidDataException">
+    /// Thrown when the instance does not pass validation.
+    /// </exception>
+    /// </summary>
+    public override void Validate()
+    {
+        if (this.Value == null)
+        {
+            throw new OrbInvalidDataException("Data did not match any variant of Status");
+        }
+        this.Switch(
+            (invoiceStatusFilter) => invoiceStatusFilter.Validate(),
+            (invoiceStatusFilters) =>
+            {
+                foreach (var item in invoiceStatusFilters)
+                {
+                    item.Validate();
+                }
+            }
+        );
+    }
+
+    public virtual bool Equals(Status? other) =>
+        other != null
+        && this.VariantIndex() == other.VariantIndex()
+        && JsonElement.DeepEquals(this.Json, other.Json);
+
+    public override int GetHashCode()
+    {
+        return 0;
+    }
+
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(this.Json),
+            ModelBase.ToStringSerializerOptions
+        );
+
+    int VariantIndex()
+    {
+        return this.Value switch
+        {
+            ApiEnum<string, InvoiceStatusFilter> _ => 0,
+            IReadOnlyList<ApiEnum<string, InvoiceStatusFilter>> _ => 1,
+            _ => -1,
+        };
+    }
 }
 
-sealed class StatusConverter : JsonConverter<Status>
+sealed class StatusConverter : JsonConverter<Status?>
 {
-    public override Status Read(
+    public override Status? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
     )
     {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        try
         {
-            "draft" => Status.Draft,
-            "issued" => Status.Issued,
-            "paid" => Status.Paid,
-            "synced" => Status.Synced,
-            "void" => Status.Void,
-            _ => (Status)(-1),
-        };
+            var deserialized = JsonSerializer.Deserialize<ApiEnum<string, InvoiceStatusFilter>>(
+                element,
+                options
+            );
+            if (deserialized != null)
+            {
+                deserialized.Validate();
+                return new(deserialized, element);
+            }
+        }
+        catch (System::Exception e) when (e is JsonException || e is OrbInvalidDataException)
+        {
+            // ignore
+        }
+
+        try
+        {
+            var deserialized = JsonSerializer.Deserialize<
+                List<ApiEnum<string, InvoiceStatusFilter>>
+            >(element, options);
+            if (deserialized != null)
+            {
+                foreach (var item in deserialized)
+                {
+                    item.Validate();
+                }
+                return new(deserialized, element);
+            }
+        }
+        catch (System::Exception e) when (e is JsonException || e is OrbInvalidDataException)
+        {
+            // ignore
+        }
+
+        return new(element);
     }
 
-    public override void Write(Utf8JsonWriter writer, Status value, JsonSerializerOptions options)
+    public override void Write(Utf8JsonWriter writer, Status? value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(
-            writer,
-            value switch
-            {
-                Status.Draft => "draft",
-                Status.Issued => "issued",
-                Status.Paid => "paid",
-                Status.Synced => "synced",
-                Status.Void => "void",
-                _ => throw new OrbInvalidDataException(
-                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
-                ),
-            },
-            options
-        );
+        JsonSerializer.Serialize(writer, value?.Json, options);
     }
 }

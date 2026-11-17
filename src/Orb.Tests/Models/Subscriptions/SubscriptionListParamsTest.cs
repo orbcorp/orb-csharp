@@ -1,8 +1,6 @@
 using System;
-using System.Collections.Generic;
 using System.Text.Json;
 using Orb.Core;
-using Orb.Exceptions;
 using Orb.Models.Subscriptions;
 
 namespace Orb.Tests.Models.Subscriptions;
@@ -19,12 +17,12 @@ public class SubscriptionListParamsTest : TestBase
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Cursor = "cursor",
-            CustomerID = ["string"],
-            ExternalCustomerID = ["string"],
+            CustomerID = "string",
+            ExternalCustomerID = "string",
             ExternalPlanID = "external_plan_id",
             Limit = 1,
             PlanID = "plan_id",
-            Status = Status.Active,
+            Status = SubscriptionStatusFilter.Active,
         };
 
         DateTimeOffset expectedCreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -32,30 +30,20 @@ public class SubscriptionListParamsTest : TestBase
         DateTimeOffset expectedCreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedCreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCursor = "cursor";
-        List<string> expectedCustomerID = ["string"];
-        List<string> expectedExternalCustomerID = ["string"];
+        CustomerID expectedCustomerID = "string";
+        ExternalCustomerID expectedExternalCustomerID = "string";
         string expectedExternalPlanID = "external_plan_id";
         long expectedLimit = 1;
         string expectedPlanID = "plan_id";
-        ApiEnum<string, Status> expectedStatus = Status.Active;
+        Status expectedStatus = SubscriptionStatusFilter.Active;
 
         Assert.Equal(expectedCreatedAtGt, parameters.CreatedAtGt);
         Assert.Equal(expectedCreatedAtGte, parameters.CreatedAtGte);
         Assert.Equal(expectedCreatedAtLt, parameters.CreatedAtLt);
         Assert.Equal(expectedCreatedAtLte, parameters.CreatedAtLte);
         Assert.Equal(expectedCursor, parameters.Cursor);
-        Assert.NotNull(parameters.CustomerID);
-        Assert.Equal(expectedCustomerID.Count, parameters.CustomerID.Count);
-        for (int i = 0; i < expectedCustomerID.Count; i++)
-        {
-            Assert.Equal(expectedCustomerID[i], parameters.CustomerID[i]);
-        }
-        Assert.NotNull(parameters.ExternalCustomerID);
-        Assert.Equal(expectedExternalCustomerID.Count, parameters.ExternalCustomerID.Count);
-        for (int i = 0; i < expectedExternalCustomerID.Count; i++)
-        {
-            Assert.Equal(expectedExternalCustomerID[i], parameters.ExternalCustomerID[i]);
-        }
+        Assert.Equal(expectedCustomerID, parameters.CustomerID);
+        Assert.Equal(expectedExternalCustomerID, parameters.ExternalCustomerID);
         Assert.Equal(expectedExternalPlanID, parameters.ExternalPlanID);
         Assert.Equal(expectedLimit, parameters.Limit);
         Assert.Equal(expectedPlanID, parameters.PlanID);
@@ -72,11 +60,11 @@ public class SubscriptionListParamsTest : TestBase
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Cursor = "cursor",
-            CustomerID = ["string"],
-            ExternalCustomerID = ["string"],
+            CustomerID = "string",
+            ExternalCustomerID = "string",
             ExternalPlanID = "external_plan_id",
             PlanID = "plan_id",
-            Status = Status.Active,
+            Status = SubscriptionStatusFilter.Active,
         };
 
         Assert.Null(parameters.Limit);
@@ -93,11 +81,11 @@ public class SubscriptionListParamsTest : TestBase
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Cursor = "cursor",
-            CustomerID = ["string"],
-            ExternalCustomerID = ["string"],
+            CustomerID = "string",
+            ExternalCustomerID = "string",
             ExternalPlanID = "external_plan_id",
             PlanID = "plan_id",
-            Status = Status.Active,
+            Status = SubscriptionStatusFilter.Active,
 
             // Null should be interpreted as omitted for these properties
             Limit = null,
@@ -185,12 +173,12 @@ public class SubscriptionListParamsTest : TestBase
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             Cursor = "cursor",
-            CustomerID = ["string"],
-            ExternalCustomerID = ["string"],
+            CustomerID = "string",
+            ExternalCustomerID = "string",
             ExternalPlanID = "external_plan_id",
             Limit = 1,
             PlanID = "plan_id",
-            Status = Status.Active,
+            Status = SubscriptionStatusFilter.Active,
         };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
@@ -198,7 +186,7 @@ public class SubscriptionListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.withorb.com/v1/subscriptions?created_at%5bgt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5bgte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&cursor=cursor&customer_id%5b%5d=string&external_customer_id%5b%5d=string&external_plan_id=external_plan_id&limit=1&plan_id=plan_id&status=active"
+                    "https://api.withorb.com/v1/subscriptions?created_at%5bgt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5bgte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&cursor=cursor&customer_id=string&external_customer_id=string&external_plan_id=external_plan_id&limit=1&plan_id=plan_id&status=active"
                 ),
                 url
             )
@@ -215,12 +203,12 @@ public class SubscriptionListParamsTest : TestBase
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Cursor = "cursor",
-            CustomerID = ["string"],
-            ExternalCustomerID = ["string"],
+            CustomerID = "string",
+            ExternalCustomerID = "string",
             ExternalPlanID = "external_plan_id",
             Limit = 1,
             PlanID = "plan_id",
-            Status = Status.Active,
+            Status = SubscriptionStatusFilter.Active,
         };
 
         SubscriptionListParams copied = new(parameters);
@@ -229,43 +217,29 @@ public class SubscriptionListParamsTest : TestBase
     }
 }
 
-public class StatusTest : TestBase
+public class CustomerIDTest : TestBase
 {
-    [Theory]
-    [InlineData(Status.Active)]
-    [InlineData(Status.Ended)]
-    [InlineData(Status.Upcoming)]
-    public void Validation_Works(Status rawValue)
+    [Fact]
+    public void StringValidationWorks()
     {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Status> value = rawValue;
+        CustomerID value = "string";
         value.Validate();
     }
 
     [Fact]
-    public void InvalidEnumValidationThrows_Works()
+    public void StringsValidationWorks()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-
-        Assert.NotNull(value);
-        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+        CustomerID value = new(["string"]);
+        value.Validate();
     }
 
-    [Theory]
-    [InlineData(Status.Active)]
-    [InlineData(Status.Ended)]
-    [InlineData(Status.Upcoming)]
-    public void SerializationRoundtrip_Works(Status rawValue)
+    [Fact]
+    public void StringSerializationRoundtripWorks()
     {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Status> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            json,
+        CustomerID value = "string";
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CustomerID>(
+            element,
             ModelBase.SerializerOptions
         );
 
@@ -273,17 +247,94 @@ public class StatusTest : TestBase
     }
 
     [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
+    public void StringsSerializationRoundtripWorks()
     {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            JsonSerializer.SerializeToElement("invalid value"),
+        CustomerID value = new(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CustomerID>(
+            element,
             ModelBase.SerializerOptions
         );
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            json,
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ExternalCustomerIDTest : TestBase
+{
+    [Fact]
+    public void StringValidationWorks()
+    {
+        ExternalCustomerID value = "string";
+        value.Validate();
+    }
+
+    [Fact]
+    public void StringsValidationWorks()
+    {
+        ExternalCustomerID value = new(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void StringSerializationRoundtripWorks()
+    {
+        ExternalCustomerID value = "string";
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ExternalCustomerID>(
+            element,
             ModelBase.SerializerOptions
         );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void StringsSerializationRoundtripWorks()
+    {
+        ExternalCustomerID value = new(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ExternalCustomerID>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class StatusTest : TestBase
+{
+    [Fact]
+    public void SubscriptionStatusFilterValidationWorks()
+    {
+        Status value = SubscriptionStatusFilter.Active;
+        value.Validate();
+    }
+
+    [Fact]
+    public void SubscriptionStatusFiltersValidationWorks()
+    {
+        Status value = new([SubscriptionStatusFilter.Active]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void SubscriptionStatusFilterSerializationRoundtripWorks()
+    {
+        Status value = SubscriptionStatusFilter.Active;
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Status>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void SubscriptionStatusFiltersSerializationRoundtripWorks()
+    {
+        Status value = new([SubscriptionStatusFilter.Active]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Status>(element, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }
