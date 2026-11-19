@@ -58,9 +58,23 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up .NET
+        id: setup-dotnet
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '8.0.x'
+
+      - name: Pin .NET SDK
+        # Without a global.json, `dotnet` picks the newest SDK on the runner
+        # image rather than the 8.0.x SDK installed above. Since the image
+        # started shipping SDK 11, whose vstest no longer runs .NET Framework
+        # tests through mono, the net472 pass aborts with "Running .NET
+        # Framework tests on this operating system relied on Mono, which is no
+        # longer supported". Pin to the SDK setup-dotnet installed. Written
+        # here rather than committed so local and devcontainer builds keep
+        # using whatever SDK they have.
+        run: |
+          echo '{"sdk":{"version":"${{ steps.setup-dotnet.outputs.dotnet-version }}","rollForward":"disable"}}' > global.json
+          dotnet --version
 
       - name: Install mono
         # Orb.Tests targets net8.0;net472 — the net472 pass exercises the SDK's
