@@ -257,10 +257,11 @@ public sealed record class Plan : JsonModel
     }
 
     /// <summary>
-    /// Determines the difference between the invoice issue date and the due date.
-    /// A value of "0" here signifies that invoices are due on issue, whereas a value
-    /// of "30" means that the customer has a month to pay the invoice before its
-    /// overdue. Note that individual subscriptions or invoices may set a different
+    /// The number of days until invoices are due, counting the start date set by
+    /// the account's [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+    /// as day 1. A value of "0" here signifies that invoices are due on issue, whereas
+    /// a value of "30" means that the customer has a month to pay the invoice before
+    /// its overdue. Note that individual subscriptions or invoices may set a different
     /// net terms configuration.
     /// </summary>
     public required long? NetTerms

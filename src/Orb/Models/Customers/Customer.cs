@@ -929,7 +929,7 @@ public sealed record class DefaultPaymentMethod : JsonModel
     }
 
     /// <summary>
-    /// Whether this is the customer's default payment method.
+    /// Whether this is the customer's default payment method on its payment gateway connection.
     /// </summary>
     public required bool Default
     {
