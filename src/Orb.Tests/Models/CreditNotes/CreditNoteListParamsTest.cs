@@ -10,6 +10,7 @@ public class CreditNoteListParamsTest : TestBase
     {
         var parameters = new CreditNoteListParams
         {
+            BillingEntityID = "billing_entity_id",
             CreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -18,6 +19,7 @@ public class CreditNoteListParamsTest : TestBase
             Limit = 1,
         };
 
+        string expectedBillingEntityID = "billing_entity_id";
         DateTimeOffset expectedCreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedCreatedAtGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedCreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -25,6 +27,7 @@ public class CreditNoteListParamsTest : TestBase
         string expectedCursor = "cursor";
         long expectedLimit = 1;
 
+        Assert.Equal(expectedBillingEntityID, parameters.BillingEntityID);
         Assert.Equal(expectedCreatedAtGt, parameters.CreatedAtGt);
         Assert.Equal(expectedCreatedAtGte, parameters.CreatedAtGte);
         Assert.Equal(expectedCreatedAtLt, parameters.CreatedAtLt);
@@ -38,6 +41,7 @@ public class CreditNoteListParamsTest : TestBase
     {
         var parameters = new CreditNoteListParams
         {
+            BillingEntityID = "billing_entity_id",
             CreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -54,6 +58,7 @@ public class CreditNoteListParamsTest : TestBase
     {
         var parameters = new CreditNoteListParams
         {
+            BillingEntityID = "billing_entity_id",
             CreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -73,6 +78,8 @@ public class CreditNoteListParamsTest : TestBase
     {
         var parameters = new CreditNoteListParams { Limit = 1 };
 
+        Assert.Null(parameters.BillingEntityID);
+        Assert.False(parameters.RawQueryData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.CreatedAtGt);
         Assert.False(parameters.RawQueryData.ContainsKey("created_at[gt]"));
         Assert.Null(parameters.CreatedAtGte);
@@ -92,6 +99,7 @@ public class CreditNoteListParamsTest : TestBase
         {
             Limit = 1,
 
+            BillingEntityID = null,
             CreatedAtGt = null,
             CreatedAtGte = null,
             CreatedAtLt = null,
@@ -99,6 +107,8 @@ public class CreditNoteListParamsTest : TestBase
             Cursor = null,
         };
 
+        Assert.Null(parameters.BillingEntityID);
+        Assert.True(parameters.RawQueryData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.CreatedAtGt);
         Assert.True(parameters.RawQueryData.ContainsKey("created_at[gt]"));
         Assert.Null(parameters.CreatedAtGte);
@@ -116,6 +126,7 @@ public class CreditNoteListParamsTest : TestBase
     {
         CreditNoteListParams parameters = new()
         {
+            BillingEntityID = "billing_entity_id",
             CreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             CreatedAtGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
@@ -129,7 +140,7 @@ public class CreditNoteListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.withorb.com/v1/credit_notes?created_at%5bgt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5bgte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&cursor=cursor&limit=1"
+                    "https://api.withorb.com/v1/credit_notes?billing_entity_id=billing_entity_id&created_at%5bgt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5bgte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&cursor=cursor&limit=1"
                 ),
                 url
             )
@@ -141,6 +152,7 @@ public class CreditNoteListParamsTest : TestBase
     {
         var parameters = new CreditNoteListParams
         {
+            BillingEntityID = "billing_entity_id",
             CreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),

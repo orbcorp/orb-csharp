@@ -21,6 +21,7 @@ public class PlanDefaultVersionSetWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             Properties = new() { NewDefaultVersionNumber = 0, PreviousDefaultVersionNumber = 0 },
             Type = PlanDefaultVersionSetWebhookEventType.PlanDefaultVersionSet,
@@ -35,6 +36,7 @@ public class PlanDefaultVersionSetWebhookEventTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
         PlanDefaultVersionSetWebhookEventProperties expectedProperties = new()
         {
@@ -65,6 +67,7 @@ public class PlanDefaultVersionSetWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             Properties = new() { NewDefaultVersionNumber = 0, PreviousDefaultVersionNumber = 0 },
             Type = PlanDefaultVersionSetWebhookEventType.PlanDefaultVersionSet,
@@ -92,6 +95,7 @@ public class PlanDefaultVersionSetWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             Properties = new() { NewDefaultVersionNumber = 0, PreviousDefaultVersionNumber = 0 },
             Type = PlanDefaultVersionSetWebhookEventType.PlanDefaultVersionSet,
@@ -113,6 +117,7 @@ public class PlanDefaultVersionSetWebhookEventTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
         PlanDefaultVersionSetWebhookEventProperties expectedProperties = new()
         {
@@ -143,6 +148,7 @@ public class PlanDefaultVersionSetWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             Properties = new() { NewDefaultVersionNumber = 0, PreviousDefaultVersionNumber = 0 },
             Type = PlanDefaultVersionSetWebhookEventType.PlanDefaultVersionSet,
@@ -164,6 +170,7 @@ public class PlanDefaultVersionSetWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             Properties = new() { NewDefaultVersionNumber = 0, PreviousDefaultVersionNumber = 0 },
             Type = PlanDefaultVersionSetWebhookEventType.PlanDefaultVersionSet,
@@ -239,15 +246,18 @@ public class PlanDefaultVersionSetWebhookEventPlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         string expectedID = "m2t5akQeh2obwxeU";
         string expectedExternalPlanID = "m2t5akQeh2obwxeU";
         string expectedName = "Example plan";
+        string expectedBillingEntityID = "billing_entity_id";
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedExternalPlanID, model.ExternalPlanID);
         Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedBillingEntityID, model.BillingEntityID);
     }
 
     [Fact]
@@ -258,6 +268,7 @@ public class PlanDefaultVersionSetWebhookEventPlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -277,6 +288,7 @@ public class PlanDefaultVersionSetWebhookEventPlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -289,10 +301,12 @@ public class PlanDefaultVersionSetWebhookEventPlanTest : TestBase
         string expectedID = "m2t5akQeh2obwxeU";
         string expectedExternalPlanID = "m2t5akQeh2obwxeU";
         string expectedName = "Example plan";
+        string expectedBillingEntityID = "billing_entity_id";
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedExternalPlanID, deserialized.ExternalPlanID);
         Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedBillingEntityID, deserialized.BillingEntityID);
     }
 
     [Fact]
@@ -303,6 +317,65 @@ public class PlanDefaultVersionSetWebhookEventPlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new PlanDefaultVersionSetWebhookEventPlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+        };
+
+        Assert.Null(model.BillingEntityID);
+        Assert.False(model.RawData.ContainsKey("billing_entity_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new PlanDefaultVersionSetWebhookEventPlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new PlanDefaultVersionSetWebhookEventPlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+
+            BillingEntityID = null,
+        };
+
+        Assert.Null(model.BillingEntityID);
+        Assert.True(model.RawData.ContainsKey("billing_entity_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new PlanDefaultVersionSetWebhookEventPlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+
+            BillingEntityID = null,
         };
 
         model.Validate();
@@ -316,6 +389,7 @@ public class PlanDefaultVersionSetWebhookEventPlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         PlanDefaultVersionSetWebhookEventPlan copied = new(model);

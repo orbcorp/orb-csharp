@@ -314,6 +314,7 @@ public class UnwrapWebhookEventTest : TestBase
                 CreditNote = new()
                 {
                     ID = "id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditNoteNumber = "credit_note_number",
                     CreditNotePdf = "credit_note_pdf",
@@ -422,6 +423,7 @@ public class UnwrapWebhookEventTest : TestBase
                 CreditNote = new()
                 {
                     ID = "id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditNoteNumber = "credit_note_number",
                     CreditNotePdf = "credit_note_pdf",
@@ -510,6 +512,7 @@ public class UnwrapWebhookEventTest : TestBase
             CreditNote = new()
             {
                 ID = "id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditNoteNumber = "credit_note_number",
                 CreditNotePdf = "credit_note_pdf",
@@ -596,6 +599,7 @@ public class UnwrapWebhookEventTest : TestBase
             CreditNote = new()
             {
                 ID = "id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditNoteNumber = "credit_note_number",
                 CreditNotePdf = "credit_note_pdf",
@@ -758,6 +762,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -882,6 +887,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -988,6 +994,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -1104,6 +1111,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -1208,6 +1216,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -1251,6 +1260,7 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
                             PlanVersion = "plan_version",
+                            BillingEntityID = "billing_entity_id",
                         },
                         Subscription = new("VDGsT23osdLb84KD"),
                         Thresholds = [new("value")],
@@ -1366,6 +1376,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -1409,6 +1420,7 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
                             PlanVersion = "plan_version",
+                            BillingEntityID = "billing_entity_id",
                         },
                         Subscription = new("VDGsT23osdLb84KD"),
                         Thresholds = [new("value")],
@@ -1528,6 +1540,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -1571,6 +1584,7 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
                             PlanVersion = "plan_version",
+                            BillingEntityID = "billing_entity_id",
                         },
                         Subscription = new("VDGsT23osdLb84KD"),
                         Thresholds = [new("value")],
@@ -1689,6 +1703,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -1849,6 +1864,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -1888,6 +1904,7 @@ public class UnwrapWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethodID = "default_payment_method_id",
                     Email = "email",
                     EmailDelivery = true,
@@ -2049,6 +2066,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -2436,6 +2454,7 @@ public class UnwrapWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                     CreditNotes =
                     [
@@ -2879,6 +2898,7 @@ public class UnwrapWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                     CreditNotes =
                     [
@@ -3275,6 +3295,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -3667,6 +3688,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -4055,6 +4077,7 @@ public class UnwrapWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                     CreditNotes =
                     [
@@ -4437,6 +4460,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -5077,6 +5101,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -5443,6 +5468,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -5809,6 +5835,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -5929,6 +5956,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -6301,6 +6329,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -6668,6 +6697,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -7039,6 +7069,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -7409,6 +7440,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -7781,6 +7813,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -8151,6 +8184,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -8521,6 +8555,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -9005,6 +9040,7 @@ public class UnwrapWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::PlanCreatedWebhookEventType.PlanCreated,
@@ -9025,6 +9061,7 @@ public class UnwrapWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             Properties = new() { NewDefaultVersionNumber = 0, PreviousDefaultVersionNumber = 0 },
             Type = Webhooks::PlanDefaultVersionSetWebhookEventType.PlanDefaultVersionSet,
@@ -9072,8 +9109,10 @@ public class UnwrapWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 BasePlanID = "base_plan_id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "currency",
                 DefaultInvoiceMemo = "default_invoice_memo",
@@ -9336,6 +9375,7 @@ public class UnwrapWebhookEventTest : TestBase
             Properties = new(
                 new Webhooks::PlanEditedWebhookEventPropertiesPreviousAttributes()
                 {
+                    BillingEntityID = "billing_entity_id",
                     Description = "description",
                     ExternalPlanID = "external_plan_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -9362,6 +9402,7 @@ public class UnwrapWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             Properties = new()
             {
@@ -9571,6 +9612,7 @@ public class UnwrapWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                     CreditNotes =
                     [
@@ -9961,6 +10003,7 @@ public class UnwrapWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                     CreditNotes =
                     [
@@ -10379,6 +10422,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -10452,6 +10496,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -10585,8 +10630,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -11094,6 +11141,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -11167,6 +11215,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -11300,8 +11349,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -11762,6 +11813,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -11808,6 +11860,7 @@ public class UnwrapWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = Webhooks::SubscriptionStatus.Active,
@@ -11873,6 +11926,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -11946,6 +12000,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -12079,8 +12134,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -12573,6 +12630,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -12646,6 +12704,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -12779,8 +12838,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -13241,6 +13302,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -13323,6 +13385,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -13390,6 +13453,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -13523,8 +13587,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -14012,6 +14078,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -14079,6 +14146,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -14212,8 +14280,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -14711,6 +14781,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -14778,6 +14849,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -14911,8 +14983,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -15400,6 +15474,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -15467,6 +15542,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -15600,8 +15676,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -16097,6 +16175,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -16170,6 +16249,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -16303,8 +16383,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -16767,6 +16849,7 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
                             PlanVersion = "plan_version",
+                            BillingEntityID = "billing_entity_id",
                         },
                         Subscription = new("VDGsT23osdLb84KD"),
                         Thresholds = [new("value")],
@@ -16822,6 +16905,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status =
@@ -16860,6 +16944,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status =
@@ -16905,6 +16990,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status =
@@ -16942,6 +17028,7 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
                             PlanVersion = "plan_version",
+                            BillingEntityID = "billing_entity_id",
                         },
                         Subscription = new("VDGsT23osdLb84KD"),
                         Thresholds = [new("value")],
@@ -16996,6 +17083,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status =
@@ -17068,6 +17156,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -17141,6 +17230,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -17274,8 +17364,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -17766,6 +17858,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -17833,6 +17926,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -17966,8 +18060,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -18462,6 +18558,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -18535,6 +18632,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -18668,8 +18766,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -19167,6 +19267,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -19240,6 +19341,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -19373,8 +19475,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -19835,6 +19939,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -19917,6 +20022,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -19984,6 +20090,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -20117,8 +20224,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -20606,6 +20715,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -20673,6 +20783,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -20806,8 +20917,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -21295,6 +21408,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -21362,6 +21476,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -21495,8 +21610,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -21954,6 +22071,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -22037,6 +22155,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -22104,6 +22223,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -22237,8 +22357,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -23093,6 +23215,7 @@ public class UnwrapWebhookEventTest : TestBase
                 CreditNote = new()
                 {
                     ID = "id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditNoteNumber = "credit_note_number",
                     CreditNotePdf = "credit_note_pdf",
@@ -23207,6 +23330,7 @@ public class UnwrapWebhookEventTest : TestBase
                 CreditNote = new()
                 {
                     ID = "id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditNoteNumber = "credit_note_number",
                     CreditNotePdf = "credit_note_pdf",
@@ -23301,6 +23425,7 @@ public class UnwrapWebhookEventTest : TestBase
             CreditNote = new()
             {
                 ID = "id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditNoteNumber = "credit_note_number",
                 CreditNotePdf = "credit_note_pdf",
@@ -23393,6 +23518,7 @@ public class UnwrapWebhookEventTest : TestBase
             CreditNote = new()
             {
                 ID = "id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditNoteNumber = "credit_note_number",
                 CreditNotePdf = "credit_note_pdf",
@@ -23561,6 +23687,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -23691,6 +23818,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -23803,6 +23931,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -23925,6 +24054,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -24035,6 +24165,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -24078,6 +24209,7 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
                             PlanVersion = "plan_version",
+                            BillingEntityID = "billing_entity_id",
                         },
                         Subscription = new("VDGsT23osdLb84KD"),
                         Thresholds = [new("value")],
@@ -24199,6 +24331,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -24242,6 +24375,7 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
                             PlanVersion = "plan_version",
+                            BillingEntityID = "billing_entity_id",
                         },
                         Subscription = new("VDGsT23osdLb84KD"),
                         Thresholds = [new("value")],
@@ -24367,6 +24501,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -24410,6 +24545,7 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
                             PlanVersion = "plan_version",
+                            BillingEntityID = "billing_entity_id",
                         },
                         Subscription = new("VDGsT23osdLb84KD"),
                         Thresholds = [new("value")],
@@ -24534,6 +24670,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -24700,6 +24837,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -24739,6 +24877,7 @@ public class UnwrapWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethodID = "default_payment_method_id",
                     Email = "email",
                     EmailDelivery = true,
@@ -24930,6 +25069,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -25323,6 +25463,7 @@ public class UnwrapWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                     CreditNotes =
                     [
@@ -25784,6 +25925,7 @@ public class UnwrapWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                     CreditNotes =
                     [
@@ -26186,6 +26328,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -26584,6 +26727,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -26978,6 +27122,7 @@ public class UnwrapWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                     CreditNotes =
                     [
@@ -27366,6 +27511,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -28018,6 +28164,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -28390,6 +28537,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -28762,6 +28910,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -28888,6 +29037,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -29266,6 +29416,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -29639,6 +29790,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -30016,6 +30168,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -30392,6 +30545,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -30770,6 +30924,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -31146,6 +31301,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -31522,6 +31678,7 @@ public class UnwrapWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -32048,6 +32205,7 @@ public class UnwrapWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
             Type = Webhooks::PlanCreatedWebhookEventType.PlanCreated,
@@ -32074,6 +32232,7 @@ public class UnwrapWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             Properties = new() { NewDefaultVersionNumber = 0, PreviousDefaultVersionNumber = 0 },
             Type = Webhooks::PlanDefaultVersionSetWebhookEventType.PlanDefaultVersionSet,
@@ -32127,8 +32286,10 @@ public class UnwrapWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 BasePlanID = "base_plan_id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "currency",
                 DefaultInvoiceMemo = "default_invoice_memo",
@@ -32391,6 +32552,7 @@ public class UnwrapWebhookEventTest : TestBase
             Properties = new(
                 new Webhooks::PlanEditedWebhookEventPropertiesPreviousAttributes()
                 {
+                    BillingEntityID = "billing_entity_id",
                     Description = "description",
                     ExternalPlanID = "external_plan_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -32423,6 +32585,7 @@ public class UnwrapWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             Properties = new()
             {
@@ -32650,6 +32813,7 @@ public class UnwrapWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                     CreditNotes =
                     [
@@ -33046,6 +33210,7 @@ public class UnwrapWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                     CreditNotes =
                     [
@@ -33470,6 +33635,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -33543,6 +33709,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -33676,8 +33843,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -34191,6 +34360,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -34264,6 +34434,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -34397,8 +34568,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -34865,6 +35038,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -34911,6 +35085,7 @@ public class UnwrapWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = Webhooks::SubscriptionStatus.Active,
@@ -34982,6 +35157,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -35055,6 +35231,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -35188,8 +35365,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -35688,6 +35867,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -35761,6 +35941,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -35894,8 +36075,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -36362,6 +36545,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -36444,6 +36628,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -36511,6 +36696,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -36644,8 +36830,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -37139,6 +37327,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -37206,6 +37395,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -37339,8 +37529,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -37844,6 +38036,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -37911,6 +38104,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -38044,8 +38238,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -38539,6 +38735,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -38606,6 +38803,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -38739,8 +38937,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -39242,6 +39442,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -39315,6 +39516,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -39448,8 +39650,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -39918,6 +40122,7 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
                             PlanVersion = "plan_version",
+                            BillingEntityID = "billing_entity_id",
                         },
                         Subscription = new("VDGsT23osdLb84KD"),
                         Thresholds = [new("value")],
@@ -39973,6 +40178,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status =
@@ -40017,6 +40223,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status =
@@ -40068,6 +40275,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status =
@@ -40111,6 +40319,7 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
                             PlanVersion = "plan_version",
+                            BillingEntityID = "billing_entity_id",
                         },
                         Subscription = new("VDGsT23osdLb84KD"),
                         Thresholds = [new("value")],
@@ -40165,6 +40374,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Status =
@@ -40243,6 +40453,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -40316,6 +40527,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -40449,8 +40661,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -40947,6 +41161,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -41014,6 +41229,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -41147,8 +41363,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -41649,6 +41867,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -41722,6 +41941,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -41855,8 +42075,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -42360,6 +42582,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -42433,6 +42656,7 @@ public class UnwrapWebhookEventTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -42566,8 +42790,10 @@ public class UnwrapWebhookEventTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -43034,6 +43260,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -43116,6 +43343,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -43183,6 +43411,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -43316,8 +43545,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -43811,6 +44042,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -43878,6 +44110,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -44011,8 +44244,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -44506,6 +44741,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -44573,6 +44809,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -44706,8 +44943,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -45171,6 +45410,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -45254,6 +45494,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -45321,6 +45562,7 @@ public class UnwrapWebhookEventTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -45454,8 +45696,10 @@ public class UnwrapWebhookEventTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",

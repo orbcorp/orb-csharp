@@ -79,6 +79,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -230,6 +231,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
                 Excluded = true,
             },
             AutomaticTaxEnabled = true,
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethod = new()
             {
                 ID = "id",
@@ -396,6 +398,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -561,6 +564,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -719,6 +723,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
                 Excluded = true,
             },
             AutomaticTaxEnabled = true,
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethod = new()
             {
                 ID = "id",
@@ -885,6 +890,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -1044,6 +1050,7 @@ public class CustomerCreditLedgerIncrementedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",

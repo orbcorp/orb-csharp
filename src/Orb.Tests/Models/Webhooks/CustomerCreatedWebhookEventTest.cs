@@ -79,6 +79,7 @@ public class CustomerCreatedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -172,6 +173,7 @@ public class CustomerCreatedWebhookEventTest : TestBase
                 Excluded = true,
             },
             AutomaticTaxEnabled = true,
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethod = new()
             {
                 ID = "id",
@@ -279,6 +281,7 @@ public class CustomerCreatedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -386,6 +389,7 @@ public class CustomerCreatedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -486,6 +490,7 @@ public class CustomerCreatedWebhookEventTest : TestBase
                 Excluded = true,
             },
             AutomaticTaxEnabled = true,
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethod = new()
             {
                 ID = "id",
@@ -593,6 +598,7 @@ public class CustomerCreatedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -694,6 +700,7 @@ public class CustomerCreatedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",

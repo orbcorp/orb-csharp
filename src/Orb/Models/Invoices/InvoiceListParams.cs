@@ -66,6 +66,21 @@ public record class InvoiceListParams : ParamsBase
     }
 
     /// <summary>
+    /// Filters to objects issued by this billing entity. Filtering on the account's
+    /// default billing entity also matches objects created before the account had
+    /// billing entities.
+    /// </summary>
+    public string? BillingEntityID
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawQueryData.Set("billing_entity_id", value); }
+    }
+
+    /// <summary>
     /// Cursor for pagination. This can be populated by the `next_cursor` value returned
     /// from the initial request.
     /// </summary>

@@ -40,6 +40,7 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             Currency = "currency",
             DefaultPaymentMethodID = "default_payment_method_id",
             Email = "dev@stainless.com",
@@ -117,6 +118,7 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
             PostalCode = "postal_code",
             State = "state",
         };
+        string expectedBillingEntityID = "billing_entity_id";
         string expectedCurrency = "currency";
         string expectedDefaultPaymentMethodID = "default_payment_method_id";
         string expectedEmail = "dev@stainless.com";
@@ -181,6 +183,7 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
         Assert.Equal(expectedAutoCollection, parameters.AutoCollection);
         Assert.Equal(expectedAutoIssuance, parameters.AutoIssuance);
         Assert.Equal(expectedBillingAddress, parameters.BillingAddress);
+        Assert.Equal(expectedBillingEntityID, parameters.BillingEntityID);
         Assert.Equal(expectedCurrency, parameters.Currency);
         Assert.Equal(expectedDefaultPaymentMethodID, parameters.DefaultPaymentMethodID);
         Assert.Equal(expectedEmail, parameters.Email);
@@ -220,6 +223,8 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("auto_issuance"));
         Assert.Null(parameters.BillingAddress);
         Assert.False(parameters.RawBodyData.ContainsKey("billing_address"));
+        Assert.Null(parameters.BillingEntityID);
+        Assert.False(parameters.RawBodyData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.Currency);
         Assert.False(parameters.RawBodyData.ContainsKey("currency"));
         Assert.Null(parameters.DefaultPaymentMethodID);
@@ -264,6 +269,7 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
             AutoCollection = null,
             AutoIssuance = null,
             BillingAddress = null,
+            BillingEntityID = null,
             Currency = null,
             DefaultPaymentMethodID = null,
             Email = null,
@@ -291,6 +297,8 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("auto_issuance"));
         Assert.Null(parameters.BillingAddress);
         Assert.True(parameters.RawBodyData.ContainsKey("billing_address"));
+        Assert.Null(parameters.BillingEntityID);
+        Assert.True(parameters.RawBodyData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.Currency);
         Assert.True(parameters.RawBodyData.ContainsKey("currency"));
         Assert.Null(parameters.DefaultPaymentMethodID);
@@ -370,6 +378,7 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             Currency = "currency",
             DefaultPaymentMethodID = "default_payment_method_id",
             Email = "dev@stainless.com",

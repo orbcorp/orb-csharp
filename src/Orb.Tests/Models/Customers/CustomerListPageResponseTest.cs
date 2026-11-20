@@ -80,6 +80,7 @@ public class CustomerListPageResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -172,6 +173,7 @@ public class CustomerListPageResponseTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -283,6 +285,7 @@ public class CustomerListPageResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -392,6 +395,7 @@ public class CustomerListPageResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -491,6 +495,7 @@ public class CustomerListPageResponseTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -602,6 +607,7 @@ public class CustomerListPageResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -705,6 +711,7 @@ public class CustomerListPageResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",

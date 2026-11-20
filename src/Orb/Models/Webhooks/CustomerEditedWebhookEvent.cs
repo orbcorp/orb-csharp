@@ -322,6 +322,16 @@ public sealed record class CustomerEditedWebhookEventPropertiesPreviousAttribute
         init { this._rawData.Set("billing_address", value); }
     }
 
+    public string? BillingEntityID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawData.Set("billing_entity_id", value); }
+    }
+
     public string? DefaultPaymentMethodID
     {
         get
@@ -542,6 +552,7 @@ public sealed record class CustomerEditedWebhookEventPropertiesPreviousAttribute
     {
         _ = this.AutoCollection;
         this.BillingAddress?.Validate();
+        _ = this.BillingEntityID;
         _ = this.DefaultPaymentMethodID;
         _ = this.Email;
         _ = this.EmailDelivery;

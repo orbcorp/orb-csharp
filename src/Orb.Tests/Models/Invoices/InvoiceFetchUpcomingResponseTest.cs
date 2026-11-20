@@ -33,6 +33,7 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
             CreditNotes =
             [
@@ -384,6 +385,7 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
             PostalCode = "postal_code",
             State = "state",
         };
+        string expectedBillingEntityID = "billing_entity_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00");
         List<Invoices::CreditNote> expectedCreditNotes =
         [
@@ -726,6 +728,7 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
         Assert.Equal(expectedAmountDue, model.AmountDue);
         Assert.Equal(expectedAutoCollection, model.AutoCollection);
         Assert.Equal(expectedBillingAddress, model.BillingAddress);
+        Assert.Equal(expectedBillingEntityID, model.BillingEntityID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCreditNotes.Count, model.CreditNotes.Count);
         for (int i = 0; i < expectedCreditNotes.Count; i++)
@@ -824,6 +827,7 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
             CreditNotes =
             [
@@ -1189,6 +1193,7 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
             CreditNotes =
             [
@@ -1547,6 +1552,7 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
             PostalCode = "postal_code",
             State = "state",
         };
+        string expectedBillingEntityID = "billing_entity_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00");
         List<Invoices::CreditNote> expectedCreditNotes =
         [
@@ -1889,6 +1895,7 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
         Assert.Equal(expectedAmountDue, deserialized.AmountDue);
         Assert.Equal(expectedAutoCollection, deserialized.AutoCollection);
         Assert.Equal(expectedBillingAddress, deserialized.BillingAddress);
+        Assert.Equal(expectedBillingEntityID, deserialized.BillingEntityID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCreditNotes.Count, deserialized.CreditNotes.Count);
         for (int i = 0; i < expectedCreditNotes.Count; i++)
@@ -1987,6 +1994,7 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
             CreditNotes =
             [
@@ -2346,6 +2354,7 @@ public class InvoiceFetchUpcomingResponseTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
             CreditNotes =
             [

@@ -19,6 +19,7 @@ public class CreditNoteListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditNoteNumber = "credit_note_number",
                     CreditNotePdf = "credit_note_pdf",
@@ -97,6 +98,7 @@ public class CreditNoteListPageResponseTest : TestBase
             new()
             {
                 ID = "id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditNoteNumber = "credit_note_number",
                 CreditNotePdf = "credit_note_pdf",
@@ -191,6 +193,7 @@ public class CreditNoteListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditNoteNumber = "credit_note_number",
                     CreditNotePdf = "credit_note_pdf",
@@ -283,6 +286,7 @@ public class CreditNoteListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditNoteNumber = "credit_note_number",
                     CreditNotePdf = "credit_note_pdf",
@@ -368,6 +372,7 @@ public class CreditNoteListPageResponseTest : TestBase
             new()
             {
                 ID = "id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditNoteNumber = "credit_note_number",
                 CreditNotePdf = "credit_note_pdf",
@@ -462,6 +467,7 @@ public class CreditNoteListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditNoteNumber = "credit_note_number",
                     CreditNotePdf = "credit_note_pdf",
@@ -548,6 +554,7 @@ public class CreditNoteListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditNoteNumber = "credit_note_number",
                     CreditNotePdf = "credit_note_pdf",

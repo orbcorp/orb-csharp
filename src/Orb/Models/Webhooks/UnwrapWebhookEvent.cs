@@ -4864,10 +4864,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
 
         try
         {
-            var deserialized = JsonSerializer.Deserialize<CustomerCreditBalanceDroppedWebhookEvent>(
-                element,
-                options
-            );
+            var deserialized = JsonSerializer.Deserialize<PlanEditedWebhookEvent>(element, options);
             if (deserialized != null)
             {
                 deserialized.Validate();
@@ -4881,7 +4878,10 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
 
         try
         {
-            var deserialized = JsonSerializer.Deserialize<PlanEditedWebhookEvent>(element, options);
+            var deserialized = JsonSerializer.Deserialize<CustomerCreditBalanceDroppedWebhookEvent>(
+                element,
+                options
+            );
             if (deserialized != null)
             {
                 deserialized.Validate();
@@ -5021,7 +5021,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
         try
         {
             var deserialized =
-                JsonSerializer.Deserialize<SubscriptionGroupedCostExceededWebhookEvent>(
+                JsonSerializer.Deserialize<CreditNoteAccountingSyncSucceededWebhookEvent>(
                     element,
                     options
                 );
@@ -5039,7 +5039,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
         try
         {
             var deserialized =
-                JsonSerializer.Deserialize<CreditNoteAccountingSyncSucceededWebhookEvent>(
+                JsonSerializer.Deserialize<SubscriptionGroupedCostExceededWebhookEvent>(
                     element,
                     options
                 );

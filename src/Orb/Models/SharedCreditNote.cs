@@ -31,6 +31,19 @@ public sealed record class SharedCreditNote : JsonModel
     }
 
     /// <summary>
+    /// The id of the billing entity of the credit note's invoice.
+    /// </summary>
+    public required string? BillingEntityID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawData.Set("billing_entity_id", value); }
+    }
+
+    /// <summary>
     /// The creation time of the resource in Orb.
     /// </summary>
     public required System::DateTimeOffset CreatedAt
@@ -243,6 +256,7 @@ public sealed record class SharedCreditNote : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.BillingEntityID;
         _ = this.CreatedAt;
         _ = this.CreditNoteNumber;
         _ = this.CreditNotePdf;

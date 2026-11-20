@@ -63,6 +63,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -136,6 +137,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -269,8 +271,10 @@ public class SubscriptionSubscriptionsTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -752,6 +756,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -819,6 +824,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -952,8 +958,10 @@ public class SubscriptionSubscriptionsTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -1449,6 +1457,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -1522,6 +1531,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -1655,8 +1665,10 @@ public class SubscriptionSubscriptionsTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -2152,6 +2164,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -2225,6 +2238,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -2358,8 +2372,10 @@ public class SubscriptionSubscriptionsTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -2848,6 +2864,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2915,6 +2932,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -3048,8 +3066,10 @@ public class SubscriptionSubscriptionsTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -3545,6 +3565,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -3618,6 +3639,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -3751,8 +3773,10 @@ public class SubscriptionSubscriptionsTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",
@@ -4242,6 +4266,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                         Year = 0,
                     },
                     BillingCycleDay = 1,
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CurrentBillingPeriodStartDate = DateTimeOffset.Parse(
@@ -4315,6 +4340,7 @@ public class SubscriptionSubscriptionsTest : TestBase
                             Excluded = true,
                         },
                         AutomaticTaxEnabled = true,
+                        BillingEntityID = "billing_entity_id",
                         DefaultPaymentMethod = new()
                         {
                             ID = "id",
@@ -4448,8 +4474,10 @@ public class SubscriptionSubscriptionsTest : TestBase
                             ID = "m2t5akQeh2obwxeU",
                             ExternalPlanID = "m2t5akQeh2obwxeU",
                             Name = "Example plan",
+                            BillingEntityID = "billing_entity_id",
                         },
                         BasePlanID = "base_plan_id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DefaultInvoiceMemo = "default_invoice_memo",

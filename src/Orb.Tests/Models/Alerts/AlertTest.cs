@@ -27,6 +27,7 @@ public class AlertTest : TestBase
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new(0)],
@@ -70,6 +71,7 @@ public class AlertTest : TestBase
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
         };
         Models::SubscriptionMinified expectedSubscription = new("VDGsT23osdLb84KD");
         List<Threshold> expectedThresholds = [new(0)];
@@ -158,6 +160,7 @@ public class AlertTest : TestBase
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new(0)],
@@ -208,6 +211,7 @@ public class AlertTest : TestBase
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new(0)],
@@ -255,6 +259,7 @@ public class AlertTest : TestBase
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
         };
         Models::SubscriptionMinified expectedSubscription = new("VDGsT23osdLb84KD");
         List<Threshold> expectedThresholds = [new(0)];
@@ -343,6 +348,7 @@ public class AlertTest : TestBase
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new(0)],
@@ -390,6 +396,7 @@ public class AlertTest : TestBase
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new(0)],
@@ -425,6 +432,7 @@ public class AlertTest : TestBase
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new(0)],
@@ -451,6 +459,7 @@ public class AlertTest : TestBase
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new(0)],
@@ -492,6 +501,7 @@ public class AlertTest : TestBase
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new(0)],
@@ -524,6 +534,7 @@ public class AlertTest : TestBase
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new(0)],
@@ -624,17 +635,20 @@ public class PlanTest : TestBase
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
         };
 
         string expectedID = "m2t5akQeh2obwxeU";
         string expectedExternalPlanID = "m2t5akQeh2obwxeU";
         string expectedName = "Example plan";
         string expectedPlanVersion = "plan_version";
+        string expectedBillingEntityID = "billing_entity_id";
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedExternalPlanID, model.ExternalPlanID);
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedPlanVersion, model.PlanVersion);
+        Assert.Equal(expectedBillingEntityID, model.BillingEntityID);
     }
 
     [Fact]
@@ -646,6 +660,7 @@ public class PlanTest : TestBase
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -663,6 +678,7 @@ public class PlanTest : TestBase
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -673,11 +689,13 @@ public class PlanTest : TestBase
         string expectedExternalPlanID = "m2t5akQeh2obwxeU";
         string expectedName = "Example plan";
         string expectedPlanVersion = "plan_version";
+        string expectedBillingEntityID = "billing_entity_id";
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedExternalPlanID, deserialized.ExternalPlanID);
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedPlanVersion, deserialized.PlanVersion);
+        Assert.Equal(expectedBillingEntityID, deserialized.BillingEntityID);
     }
 
     [Fact]
@@ -689,6 +707,69 @@ public class PlanTest : TestBase
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Plan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+            PlanVersion = "plan_version",
+        };
+
+        Assert.Null(model.BillingEntityID);
+        Assert.False(model.RawData.ContainsKey("billing_entity_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Plan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+            PlanVersion = "plan_version",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new Plan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+            PlanVersion = "plan_version",
+
+            BillingEntityID = null,
+        };
+
+        Assert.Null(model.BillingEntityID);
+        Assert.True(model.RawData.ContainsKey("billing_entity_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Plan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+            PlanVersion = "plan_version",
+
+            BillingEntityID = null,
         };
 
         model.Validate();
@@ -703,6 +784,7 @@ public class PlanTest : TestBase
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
         };
 
         Plan copied = new(model);

@@ -284,6 +284,16 @@ class PlanEditedWebhookEventPropertiesFromRaw : IFromRawJson<PlanEditedWebhookEv
 )]
 public sealed record class PlanEditedWebhookEventPropertiesPreviousAttributes : JsonModel
 {
+    public string? BillingEntityID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawData.Set("billing_entity_id", value); }
+    }
+
     public string? Description
     {
         get
@@ -345,6 +355,7 @@ public sealed record class PlanEditedWebhookEventPropertiesPreviousAttributes : 
     /// <inheritdoc/>
     public override void Validate()
     {
+        _ = this.BillingEntityID;
         _ = this.Description;
         _ = this.ExternalPlanID;
         _ = this.Metadata;

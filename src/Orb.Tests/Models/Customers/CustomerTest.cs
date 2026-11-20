@@ -74,6 +74,7 @@ public class CustomerTest : TestBase
                 Excluded = true,
             },
             AutomaticTaxEnabled = true,
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethod = new()
             {
                 ID = "id",
@@ -160,6 +161,7 @@ public class CustomerTest : TestBase
             Excluded = true,
         };
         bool expectedAutomaticTaxEnabled = true;
+        string expectedBillingEntityID = "billing_entity_id";
         DefaultPaymentMethod expectedDefaultPaymentMethod = new()
         {
             ID = "id",
@@ -217,6 +219,7 @@ public class CustomerTest : TestBase
         Assert.Equal(expectedTimezone, model.Timezone);
         Assert.Equal(expectedAccountingSyncConfiguration, model.AccountingSyncConfiguration);
         Assert.Equal(expectedAutomaticTaxEnabled, model.AutomaticTaxEnabled);
+        Assert.Equal(expectedBillingEntityID, model.BillingEntityID);
         Assert.Equal(expectedDefaultPaymentMethod, model.DefaultPaymentMethod);
         Assert.Equal(expectedPaymentConfiguration, model.PaymentConfiguration);
         Assert.Equal(expectedReportingConfiguration, model.ReportingConfiguration);
@@ -286,6 +289,7 @@ public class CustomerTest : TestBase
                 Excluded = true,
             },
             AutomaticTaxEnabled = true,
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethod = new()
             {
                 ID = "id",
@@ -382,6 +386,7 @@ public class CustomerTest : TestBase
                 Excluded = true,
             },
             AutomaticTaxEnabled = true,
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethod = new()
             {
                 ID = "id",
@@ -475,6 +480,7 @@ public class CustomerTest : TestBase
             Excluded = true,
         };
         bool expectedAutomaticTaxEnabled = true;
+        string expectedBillingEntityID = "billing_entity_id";
         DefaultPaymentMethod expectedDefaultPaymentMethod = new()
         {
             ID = "id",
@@ -532,6 +538,7 @@ public class CustomerTest : TestBase
         Assert.Equal(expectedTimezone, deserialized.Timezone);
         Assert.Equal(expectedAccountingSyncConfiguration, deserialized.AccountingSyncConfiguration);
         Assert.Equal(expectedAutomaticTaxEnabled, deserialized.AutomaticTaxEnabled);
+        Assert.Equal(expectedBillingEntityID, deserialized.BillingEntityID);
         Assert.Equal(expectedDefaultPaymentMethod, deserialized.DefaultPaymentMethod);
         Assert.Equal(expectedPaymentConfiguration, deserialized.PaymentConfiguration);
         Assert.Equal(expectedReportingConfiguration, deserialized.ReportingConfiguration);
@@ -601,6 +608,7 @@ public class CustomerTest : TestBase
                 Excluded = true,
             },
             AutomaticTaxEnabled = true,
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethod = new()
             {
                 ID = "id",
@@ -687,6 +695,8 @@ public class CustomerTest : TestBase
         Assert.False(model.RawData.ContainsKey("accounting_sync_configuration"));
         Assert.Null(model.AutomaticTaxEnabled);
         Assert.False(model.RawData.ContainsKey("automatic_tax_enabled"));
+        Assert.Null(model.BillingEntityID);
+        Assert.False(model.RawData.ContainsKey("billing_entity_id"));
         Assert.Null(model.DefaultPaymentMethod);
         Assert.False(model.RawData.ContainsKey("default_payment_method"));
         Assert.Null(model.PaymentConfiguration);
@@ -805,6 +815,7 @@ public class CustomerTest : TestBase
 
             AccountingSyncConfiguration = null,
             AutomaticTaxEnabled = null,
+            BillingEntityID = null,
             DefaultPaymentMethod = null,
             PaymentConfiguration = null,
             ReportingConfiguration = null,
@@ -814,6 +825,8 @@ public class CustomerTest : TestBase
         Assert.True(model.RawData.ContainsKey("accounting_sync_configuration"));
         Assert.Null(model.AutomaticTaxEnabled);
         Assert.True(model.RawData.ContainsKey("automatic_tax_enabled"));
+        Assert.Null(model.BillingEntityID);
+        Assert.True(model.RawData.ContainsKey("billing_entity_id"));
         Assert.Null(model.DefaultPaymentMethod);
         Assert.True(model.RawData.ContainsKey("default_payment_method"));
         Assert.Null(model.PaymentConfiguration);
@@ -876,6 +889,7 @@ public class CustomerTest : TestBase
 
             AccountingSyncConfiguration = null,
             AutomaticTaxEnabled = null,
+            BillingEntityID = null,
             DefaultPaymentMethod = null,
             PaymentConfiguration = null,
             ReportingConfiguration = null,
@@ -948,6 +962,7 @@ public class CustomerTest : TestBase
                 Excluded = true,
             },
             AutomaticTaxEnabled = true,
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethod = new()
             {
                 ID = "id",

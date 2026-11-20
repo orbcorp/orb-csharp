@@ -91,6 +91,19 @@ public record class PlanCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// The Orb ID of the active billing entity to set as this plan's default entity.
+    /// </summary>
+    public string? BillingEntityID
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawBodyData.Set("billing_entity_id", value); }
+    }
+
+    /// <summary>
     /// Free-form text which is available on the invoice PDF and the Orb invoice portal.
     /// </summary>
     public string? DefaultInvoiceMemo

@@ -137,6 +137,19 @@ public record class CustomerCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// The Orb ID of the active billing entity to set as this customer's default entity.
+    /// </summary>
+    public string? BillingEntityID
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawBodyData.Set("billing_entity_id", value); }
+    }
+
+    /// <summary>
     /// An ISO 4217 currency string used for the customer's invoices and balance.
     /// If not set at creation time, will be set at subscription creation time.
     /// </summary>

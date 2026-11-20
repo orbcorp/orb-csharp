@@ -12,6 +12,7 @@ public class PlanUpdateParamsTest : TestBase
         var parameters = new PlanUpdateParams
         {
             PlanID = "plan_id",
+            BillingEntityID = "billing_entity_id",
             Description = "description",
             ExternalPlanID = "external_plan_id",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -19,12 +20,14 @@ public class PlanUpdateParamsTest : TestBase
         };
 
         string expectedPlanID = "plan_id";
+        string expectedBillingEntityID = "billing_entity_id";
         string expectedDescription = "description";
         string expectedExternalPlanID = "external_plan_id";
         Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
         string expectedName = "name";
 
         Assert.Equal(expectedPlanID, parameters.PlanID);
+        Assert.Equal(expectedBillingEntityID, parameters.BillingEntityID);
         Assert.Equal(expectedDescription, parameters.Description);
         Assert.Equal(expectedExternalPlanID, parameters.ExternalPlanID);
         Assert.NotNull(parameters.Metadata);
@@ -43,6 +46,8 @@ public class PlanUpdateParamsTest : TestBase
     {
         var parameters = new PlanUpdateParams { PlanID = "plan_id" };
 
+        Assert.Null(parameters.BillingEntityID);
+        Assert.False(parameters.RawBodyData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.Description);
         Assert.False(parameters.RawBodyData.ContainsKey("description"));
         Assert.Null(parameters.ExternalPlanID);
@@ -60,12 +65,15 @@ public class PlanUpdateParamsTest : TestBase
         {
             PlanID = "plan_id",
 
+            BillingEntityID = null,
             Description = null,
             ExternalPlanID = null,
             Metadata = null,
             Name = null,
         };
 
+        Assert.Null(parameters.BillingEntityID);
+        Assert.True(parameters.RawBodyData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.Description);
         Assert.True(parameters.RawBodyData.ContainsKey("description"));
         Assert.Null(parameters.ExternalPlanID);
@@ -92,6 +100,7 @@ public class PlanUpdateParamsTest : TestBase
         var parameters = new PlanUpdateParams
         {
             PlanID = "plan_id",
+            BillingEntityID = "billing_entity_id",
             Description = "description",
             ExternalPlanID = "external_plan_id",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },

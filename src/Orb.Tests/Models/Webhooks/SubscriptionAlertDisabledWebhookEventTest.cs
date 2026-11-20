@@ -34,6 +34,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -80,6 +81,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = SubscriptionStatus.Active,
@@ -107,6 +109,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
                     PlanVersion = "plan_version",
+                    BillingEntityID = "billing_entity_id",
                 },
                 Subscription = new("VDGsT23osdLb84KD"),
                 Thresholds = [new("value")],
@@ -150,6 +153,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionStatus.Active,
@@ -189,6 +193,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -235,6 +240,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = SubscriptionStatus.Active,
@@ -275,6 +281,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -321,6 +328,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = SubscriptionStatus.Active,
@@ -355,6 +363,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
                     PlanVersion = "plan_version",
+                    BillingEntityID = "billing_entity_id",
                 },
                 Subscription = new("VDGsT23osdLb84KD"),
                 Thresholds = [new("value")],
@@ -398,6 +407,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionStatus.Active,
@@ -437,6 +447,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -483,6 +494,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = SubscriptionStatus.Active,
@@ -517,6 +529,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
                         PlanVersion = "plan_version",
+                        BillingEntityID = "billing_entity_id",
                     },
                     Subscription = new("VDGsT23osdLb84KD"),
                     Thresholds = [new("value")],
@@ -563,6 +576,7 @@ public class SubscriptionAlertDisabledWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Status = SubscriptionStatus.Active,
@@ -653,6 +667,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesTest : TestBase
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
                     PlanVersion = "plan_version",
+                    BillingEntityID = "billing_entity_id",
                 },
                 Subscription = new("VDGsT23osdLb84KD"),
                 Thresholds = [new("value")],
@@ -702,6 +717,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesTest : TestBase
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
                     PlanVersion = "plan_version",
+                    BillingEntityID = "billing_entity_id",
                 },
                 Subscription = new("VDGsT23osdLb84KD"),
                 Thresholds = [new("value")],
@@ -760,6 +776,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesTest : TestBase
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
                     PlanVersion = "plan_version",
+                    BillingEntityID = "billing_entity_id",
                 },
                 Subscription = new("VDGsT23osdLb84KD"),
                 Thresholds = [new("value")],
@@ -823,6 +840,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesTest : TestBase
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
                     PlanVersion = "plan_version",
+                    BillingEntityID = "billing_entity_id",
                 },
                 Subscription = new("VDGsT23osdLb84KD"),
                 Thresholds = [new("value")],
@@ -880,6 +898,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesTest : TestBase
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
                     PlanVersion = "plan_version",
+                    BillingEntityID = "billing_entity_id",
                 },
                 Subscription = new("VDGsT23osdLb84KD"),
                 Thresholds = [new("value")],
@@ -938,6 +957,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesTest : TestBase
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
                     PlanVersion = "plan_version",
+                    BillingEntityID = "billing_entity_id",
                 },
                 Subscription = new("VDGsT23osdLb84KD"),
                 Thresholds = [new("value")],
@@ -994,6 +1014,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesTest : TestBase
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
                     PlanVersion = "plan_version",
+                    BillingEntityID = "billing_entity_id",
                 },
                 Subscription = new("VDGsT23osdLb84KD"),
                 Thresholds = [new("value")],
@@ -1053,6 +1074,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationTe
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new("value")],
@@ -1100,6 +1122,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationTe
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
         };
         Models::SubscriptionMinified expectedSubscription = new("VDGsT23osdLb84KD");
         List<SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationThreshold> expectedThresholds =
@@ -1198,6 +1221,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationTe
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new("value")],
@@ -1255,6 +1279,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationTe
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new("value")],
@@ -1310,6 +1335,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationTe
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
         };
         Models::SubscriptionMinified expectedSubscription = new("VDGsT23osdLb84KD");
         List<SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationThreshold> expectedThresholds =
@@ -1408,6 +1434,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationTe
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new("value")],
@@ -1458,6 +1485,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationTe
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new("value")],
@@ -1494,6 +1522,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationTe
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new("value")],
@@ -1521,6 +1550,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationTe
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new("value")],
@@ -1563,6 +1593,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationTe
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new("value")],
@@ -1596,6 +1627,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationTe
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
                 PlanVersion = "plan_version",
+                BillingEntityID = "billing_entity_id",
             },
             Subscription = new("VDGsT23osdLb84KD"),
             Thresholds = [new("value")],
@@ -1722,17 +1754,20 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationPl
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
         };
 
         string expectedID = "m2t5akQeh2obwxeU";
         string expectedExternalPlanID = "m2t5akQeh2obwxeU";
         string expectedName = "Example plan";
         string expectedPlanVersion = "plan_version";
+        string expectedBillingEntityID = "billing_entity_id";
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedExternalPlanID, model.ExternalPlanID);
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedPlanVersion, model.PlanVersion);
+        Assert.Equal(expectedBillingEntityID, model.BillingEntityID);
     }
 
     [Fact]
@@ -1744,6 +1779,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationPl
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -1765,6 +1801,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationPl
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -1779,11 +1816,13 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationPl
         string expectedExternalPlanID = "m2t5akQeh2obwxeU";
         string expectedName = "Example plan";
         string expectedPlanVersion = "plan_version";
+        string expectedBillingEntityID = "billing_entity_id";
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedExternalPlanID, deserialized.ExternalPlanID);
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedPlanVersion, deserialized.PlanVersion);
+        Assert.Equal(expectedBillingEntityID, deserialized.BillingEntityID);
     }
 
     [Fact]
@@ -1795,6 +1834,69 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationPl
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationPlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+            PlanVersion = "plan_version",
+        };
+
+        Assert.Null(model.BillingEntityID);
+        Assert.False(model.RawData.ContainsKey("billing_entity_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationPlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+            PlanVersion = "plan_version",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationPlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+            PlanVersion = "plan_version",
+
+            BillingEntityID = null,
+        };
+
+        Assert.Null(model.BillingEntityID);
+        Assert.True(model.RawData.ContainsKey("billing_entity_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationPlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+            PlanVersion = "plan_version",
+
+            BillingEntityID = null,
         };
 
         model.Validate();
@@ -1809,6 +1911,7 @@ public class SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationPl
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
             PlanVersion = "plan_version",
+            BillingEntityID = "billing_entity_id",
         };
 
         SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationPlan copied = new(model);
@@ -2849,6 +2952,7 @@ public class SubscriptionTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionStatus.Active,
@@ -2866,6 +2970,7 @@ public class SubscriptionTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
         DateTimeOffset expectedStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, SubscriptionStatus> expectedStatus = SubscriptionStatus.Active;
@@ -2891,6 +2996,7 @@ public class SubscriptionTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionStatus.Active,
@@ -2918,6 +3024,7 @@ public class SubscriptionTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionStatus.Active,
@@ -2942,6 +3049,7 @@ public class SubscriptionTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
         DateTimeOffset expectedStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, SubscriptionStatus> expectedStatus = SubscriptionStatus.Active;
@@ -2967,6 +3075,7 @@ public class SubscriptionTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionStatus.Active,
@@ -2988,6 +3097,7 @@ public class SubscriptionTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionStatus.Active,
@@ -3009,15 +3119,18 @@ public class SubscriptionPlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         string expectedID = "m2t5akQeh2obwxeU";
         string expectedExternalPlanID = "m2t5akQeh2obwxeU";
         string expectedName = "Example plan";
+        string expectedBillingEntityID = "billing_entity_id";
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedExternalPlanID, model.ExternalPlanID);
         Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedBillingEntityID, model.BillingEntityID);
     }
 
     [Fact]
@@ -3028,6 +3141,7 @@ public class SubscriptionPlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -3047,6 +3161,7 @@ public class SubscriptionPlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -3059,10 +3174,12 @@ public class SubscriptionPlanTest : TestBase
         string expectedID = "m2t5akQeh2obwxeU";
         string expectedExternalPlanID = "m2t5akQeh2obwxeU";
         string expectedName = "Example plan";
+        string expectedBillingEntityID = "billing_entity_id";
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedExternalPlanID, deserialized.ExternalPlanID);
         Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedBillingEntityID, deserialized.BillingEntityID);
     }
 
     [Fact]
@@ -3073,6 +3190,65 @@ public class SubscriptionPlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new SubscriptionPlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+        };
+
+        Assert.Null(model.BillingEntityID);
+        Assert.False(model.RawData.ContainsKey("billing_entity_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new SubscriptionPlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new SubscriptionPlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+
+            BillingEntityID = null,
+        };
+
+        Assert.Null(model.BillingEntityID);
+        Assert.True(model.RawData.ContainsKey("billing_entity_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new SubscriptionPlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+
+            BillingEntityID = null,
         };
 
         model.Validate();
@@ -3086,6 +3262,7 @@ public class SubscriptionPlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         SubscriptionPlan copied = new(model);

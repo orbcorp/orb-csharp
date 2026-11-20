@@ -79,6 +79,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -118,6 +119,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethodID = "default_payment_method_id",
                     Email = "email",
                     EmailDelivery = true,
@@ -209,6 +211,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                 Excluded = true,
             },
             AutomaticTaxEnabled = true,
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethod = new()
             {
                 ID = "id",
@@ -249,6 +252,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethodID = "default_payment_method_id",
                 Email = "email",
                 EmailDelivery = true,
@@ -353,6 +357,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -392,6 +397,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethodID = "default_payment_method_id",
                     Email = "email",
                     EmailDelivery = true,
@@ -497,6 +503,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -536,6 +543,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethodID = "default_payment_method_id",
                     Email = "email",
                     EmailDelivery = true,
@@ -634,6 +642,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                 Excluded = true,
             },
             AutomaticTaxEnabled = true,
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethod = new()
             {
                 ID = "id",
@@ -674,6 +683,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethodID = "default_payment_method_id",
                 Email = "email",
                 EmailDelivery = true,
@@ -778,6 +788,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -817,6 +828,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethodID = "default_payment_method_id",
                     Email = "email",
                     EmailDelivery = true,
@@ -916,6 +928,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -955,6 +968,7 @@ public class CustomerEditedWebhookEventTest : TestBase
                         PostalCode = "postal_code",
                         State = "state",
                     },
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethodID = "default_payment_method_id",
                     Email = "email",
                     EmailDelivery = true,
@@ -1062,6 +1076,7 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethodID = "default_payment_method_id",
                 Email = "email",
                 EmailDelivery = true,
@@ -1100,6 +1115,7 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethodID = "default_payment_method_id",
             Email = "email",
             EmailDelivery = true,
@@ -1145,6 +1161,7 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethodID = "default_payment_method_id",
                 Email = "email",
                 EmailDelivery = true,
@@ -1197,6 +1214,7 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethodID = "default_payment_method_id",
                 Email = "email",
                 EmailDelivery = true,
@@ -1242,6 +1260,7 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethodID = "default_payment_method_id",
             Email = "email",
             EmailDelivery = true,
@@ -1287,6 +1306,7 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethodID = "default_payment_method_id",
                 Email = "email",
                 EmailDelivery = true,
@@ -1333,6 +1353,7 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethodID = "default_payment_method_id",
                 Email = "email",
                 EmailDelivery = true,
@@ -1382,6 +1403,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethodID = "default_payment_method_id",
             Email = "email",
             EmailDelivery = true,
@@ -1417,6 +1439,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
             PostalCode = "postal_code",
             State = "state",
         };
+        string expectedBillingEntityID = "billing_entity_id";
         string expectedDefaultPaymentMethodID = "default_payment_method_id";
         string expectedEmail = "email";
         bool expectedEmailDelivery = true;
@@ -1443,6 +1466,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
 
         Assert.Equal(expectedAutoCollection, model.AutoCollection);
         Assert.Equal(expectedBillingAddress, model.BillingAddress);
+        Assert.Equal(expectedBillingEntityID, model.BillingEntityID);
         Assert.Equal(expectedDefaultPaymentMethodID, model.DefaultPaymentMethodID);
         Assert.Equal(expectedEmail, model.Email);
         Assert.Equal(expectedEmailDelivery, model.EmailDelivery);
@@ -1477,6 +1501,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethodID = "default_payment_method_id",
             Email = "email",
             EmailDelivery = true,
@@ -1527,6 +1552,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethodID = "default_payment_method_id",
             Email = "email",
             EmailDelivery = true,
@@ -1570,6 +1596,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
             PostalCode = "postal_code",
             State = "state",
         };
+        string expectedBillingEntityID = "billing_entity_id";
         string expectedDefaultPaymentMethodID = "default_payment_method_id";
         string expectedEmail = "email";
         bool expectedEmailDelivery = true;
@@ -1596,6 +1623,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
 
         Assert.Equal(expectedAutoCollection, deserialized.AutoCollection);
         Assert.Equal(expectedBillingAddress, deserialized.BillingAddress);
+        Assert.Equal(expectedBillingEntityID, deserialized.BillingEntityID);
         Assert.Equal(expectedDefaultPaymentMethodID, deserialized.DefaultPaymentMethodID);
         Assert.Equal(expectedEmail, deserialized.Email);
         Assert.Equal(expectedEmailDelivery, deserialized.EmailDelivery);
@@ -1630,6 +1658,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethodID = "default_payment_method_id",
             Email = "email",
             EmailDelivery = true,
@@ -1667,6 +1696,8 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
         Assert.False(model.RawData.ContainsKey("auto_collection"));
         Assert.Null(model.BillingAddress);
         Assert.False(model.RawData.ContainsKey("billing_address"));
+        Assert.Null(model.BillingEntityID);
+        Assert.False(model.RawData.ContainsKey("billing_entity_id"));
         Assert.Null(model.DefaultPaymentMethodID);
         Assert.False(model.RawData.ContainsKey("default_payment_method_id"));
         Assert.Null(model.Email);
@@ -1704,6 +1735,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
         {
             AutoCollection = null,
             BillingAddress = null,
+            BillingEntityID = null,
             DefaultPaymentMethodID = null,
             Email = null,
             EmailDelivery = null,
@@ -1720,6 +1752,8 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
         Assert.True(model.RawData.ContainsKey("auto_collection"));
         Assert.Null(model.BillingAddress);
         Assert.True(model.RawData.ContainsKey("billing_address"));
+        Assert.Null(model.BillingEntityID);
+        Assert.True(model.RawData.ContainsKey("billing_entity_id"));
         Assert.Null(model.DefaultPaymentMethodID);
         Assert.True(model.RawData.ContainsKey("default_payment_method_id"));
         Assert.Null(model.Email);
@@ -1749,6 +1783,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
         {
             AutoCollection = null,
             BillingAddress = null,
+            BillingEntityID = null,
             DefaultPaymentMethodID = null,
             Email = null,
             EmailDelivery = null,
@@ -1779,6 +1814,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             DefaultPaymentMethodID = "default_payment_method_id",
             Email = "email",
             EmailDelivery = true,

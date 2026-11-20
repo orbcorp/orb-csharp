@@ -79,6 +79,19 @@ public sealed record class Plan : JsonModel
         init { this._rawData.Set("base_plan_id", value); }
     }
 
+    /// <summary>
+    /// The id of the default billing entity of this plan.
+    /// </summary>
+    public required string? BillingEntityID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawData.Set("billing_entity_id", value); }
+    }
+
     public required System::DateTimeOffset CreatedAt
     {
         get
@@ -360,6 +373,7 @@ public sealed record class Plan : JsonModel
         }
         this.BasePlan?.Validate();
         _ = this.BasePlanID;
+        _ = this.BillingEntityID;
         _ = this.CreatedAt;
         _ = this.Currency;
         _ = this.DefaultInvoiceMemo;
@@ -1655,12 +1669,26 @@ public sealed record class BasePlan : JsonModel
         init { this._rawData.Set("name", value); }
     }
 
+    /// <summary>
+    /// The id of the default billing entity of this plan.
+    /// </summary>
+    public string? BillingEntityID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawData.Set("billing_entity_id", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
         _ = this.ExternalPlanID;
         _ = this.Name;
+        _ = this.BillingEntityID;
     }
 
     public BasePlan() { }

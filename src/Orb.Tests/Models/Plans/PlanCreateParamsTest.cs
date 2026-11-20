@@ -176,6 +176,7 @@ public class PlanCreateParamsTest : TestBase
                     PlanPhaseOrder = 0,
                 },
             ],
+            BillingEntityID = "billing_entity_id",
             DefaultInvoiceMemo = "default_invoice_memo",
             Description = "description",
             ExternalPlanID = "external_plan_id",
@@ -354,6 +355,7 @@ public class PlanCreateParamsTest : TestBase
                 PlanPhaseOrder = 0,
             },
         ];
+        string expectedBillingEntityID = "billing_entity_id";
         string expectedDefaultInvoiceMemo = "default_invoice_memo";
         string expectedDescription = "description";
         string expectedExternalPlanID = "external_plan_id";
@@ -384,6 +386,7 @@ public class PlanCreateParamsTest : TestBase
         {
             Assert.Equal(expectedAdjustments[i], parameters.Adjustments[i]);
         }
+        Assert.Equal(expectedBillingEntityID, parameters.BillingEntityID);
         Assert.Equal(expectedDefaultInvoiceMemo, parameters.DefaultInvoiceMemo);
         Assert.Equal(expectedDescription, parameters.Description);
         Assert.Equal(expectedExternalPlanID, parameters.ExternalPlanID);
@@ -571,6 +574,7 @@ public class PlanCreateParamsTest : TestBase
                     PlanPhaseOrder = 0,
                 },
             ],
+            BillingEntityID = "billing_entity_id",
             DefaultInvoiceMemo = "default_invoice_memo",
             Description = "description",
             ExternalPlanID = "external_plan_id",
@@ -758,6 +762,7 @@ public class PlanCreateParamsTest : TestBase
                     PlanPhaseOrder = 0,
                 },
             ],
+            BillingEntityID = "billing_entity_id",
             DefaultInvoiceMemo = "default_invoice_memo",
             Description = "description",
             ExternalPlanID = "external_plan_id",
@@ -925,6 +930,8 @@ public class PlanCreateParamsTest : TestBase
 
         Assert.Null(parameters.Adjustments);
         Assert.False(parameters.RawBodyData.ContainsKey("adjustments"));
+        Assert.Null(parameters.BillingEntityID);
+        Assert.False(parameters.RawBodyData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.DefaultInvoiceMemo);
         Assert.False(parameters.RawBodyData.ContainsKey("default_invoice_memo"));
         Assert.Null(parameters.Description);
@@ -1080,6 +1087,7 @@ public class PlanCreateParamsTest : TestBase
             Status = Status.Active,
 
             Adjustments = null,
+            BillingEntityID = null,
             DefaultInvoiceMemo = null,
             Description = null,
             ExternalPlanID = null,
@@ -1090,6 +1098,8 @@ public class PlanCreateParamsTest : TestBase
 
         Assert.Null(parameters.Adjustments);
         Assert.True(parameters.RawBodyData.ContainsKey("adjustments"));
+        Assert.Null(parameters.BillingEntityID);
+        Assert.True(parameters.RawBodyData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.DefaultInvoiceMemo);
         Assert.True(parameters.RawBodyData.ContainsKey("default_invoice_memo"));
         Assert.Null(parameters.Description);
@@ -1415,6 +1425,7 @@ public class PlanCreateParamsTest : TestBase
                     PlanPhaseOrder = 0,
                 },
             ],
+            BillingEntityID = "billing_entity_id",
             DefaultInvoiceMemo = "default_invoice_memo",
             Description = "description",
             ExternalPlanID = "external_plan_id",

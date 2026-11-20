@@ -36,6 +36,7 @@ public class InvoiceCreateParamsTest : TestBase
                 },
             ],
             AutoCollection = true,
+            BillingEntityID = "billing_entity_id",
             CustomerID = "4khy3nwzktxv7",
             Discount = new Models::PercentageDiscount()
             {
@@ -54,6 +55,7 @@ public class InvoiceCreateParamsTest : TestBase
                 Reason = "reason",
             },
             DueDate = "2025-09-22",
+            ExternalBillingEntityID = "external_billing_entity_id",
             ExternalCustomerID = "external-customer-id",
             Memo = "An optional memo for my invoice.",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -82,6 +84,7 @@ public class InvoiceCreateParamsTest : TestBase
             },
         ];
         bool expectedAutoCollection = true;
+        string expectedBillingEntityID = "billing_entity_id";
         string expectedCustomerID = "4khy3nwzktxv7";
         Models::SharedDiscount expectedDiscount = new Models::PercentageDiscount()
         {
@@ -100,6 +103,7 @@ public class InvoiceCreateParamsTest : TestBase
             Reason = "reason",
         };
         DueDate expectedDueDate = "2025-09-22";
+        string expectedExternalBillingEntityID = "external_billing_entity_id";
         string expectedExternalCustomerID = "external-customer-id";
         string expectedMemo = "An optional memo for my invoice.";
         Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
@@ -114,9 +118,11 @@ public class InvoiceCreateParamsTest : TestBase
             Assert.Equal(expectedLineItems[i], parameters.LineItems[i]);
         }
         Assert.Equal(expectedAutoCollection, parameters.AutoCollection);
+        Assert.Equal(expectedBillingEntityID, parameters.BillingEntityID);
         Assert.Equal(expectedCustomerID, parameters.CustomerID);
         Assert.Equal(expectedDiscount, parameters.Discount);
         Assert.Equal(expectedDueDate, parameters.DueDate);
+        Assert.Equal(expectedExternalBillingEntityID, parameters.ExternalBillingEntityID);
         Assert.Equal(expectedExternalCustomerID, parameters.ExternalCustomerID);
         Assert.Equal(expectedMemo, parameters.Memo);
         Assert.NotNull(parameters.Metadata);
@@ -157,6 +163,7 @@ public class InvoiceCreateParamsTest : TestBase
                 },
             ],
             AutoCollection = true,
+            BillingEntityID = "billing_entity_id",
             CustomerID = "4khy3nwzktxv7",
             Discount = new Models::PercentageDiscount()
             {
@@ -175,6 +182,7 @@ public class InvoiceCreateParamsTest : TestBase
                 Reason = "reason",
             },
             DueDate = "2025-09-22",
+            ExternalBillingEntityID = "external_billing_entity_id",
             ExternalCustomerID = "external-customer-id",
             Memo = "An optional memo for my invoice.",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -211,6 +219,7 @@ public class InvoiceCreateParamsTest : TestBase
                 },
             ],
             AutoCollection = true,
+            BillingEntityID = "billing_entity_id",
             CustomerID = "4khy3nwzktxv7",
             Discount = new Models::PercentageDiscount()
             {
@@ -229,6 +238,7 @@ public class InvoiceCreateParamsTest : TestBase
                 Reason = "reason",
             },
             DueDate = "2025-09-22",
+            ExternalBillingEntityID = "external_billing_entity_id",
             ExternalCustomerID = "external-customer-id",
             Memo = "An optional memo for my invoice.",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -272,12 +282,16 @@ public class InvoiceCreateParamsTest : TestBase
 
         Assert.Null(parameters.AutoCollection);
         Assert.False(parameters.RawBodyData.ContainsKey("auto_collection"));
+        Assert.Null(parameters.BillingEntityID);
+        Assert.False(parameters.RawBodyData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.CustomerID);
         Assert.False(parameters.RawBodyData.ContainsKey("customer_id"));
         Assert.Null(parameters.Discount);
         Assert.False(parameters.RawBodyData.ContainsKey("discount"));
         Assert.Null(parameters.DueDate);
         Assert.False(parameters.RawBodyData.ContainsKey("due_date"));
+        Assert.Null(parameters.ExternalBillingEntityID);
+        Assert.False(parameters.RawBodyData.ContainsKey("external_billing_entity_id"));
         Assert.Null(parameters.ExternalCustomerID);
         Assert.False(parameters.RawBodyData.ContainsKey("external_customer_id"));
         Assert.Null(parameters.Memo);
@@ -316,9 +330,11 @@ public class InvoiceCreateParamsTest : TestBase
             WillAutoIssue = false,
 
             AutoCollection = null,
+            BillingEntityID = null,
             CustomerID = null,
             Discount = null,
             DueDate = null,
+            ExternalBillingEntityID = null,
             ExternalCustomerID = null,
             Memo = null,
             Metadata = null,
@@ -327,12 +343,16 @@ public class InvoiceCreateParamsTest : TestBase
 
         Assert.Null(parameters.AutoCollection);
         Assert.True(parameters.RawBodyData.ContainsKey("auto_collection"));
+        Assert.Null(parameters.BillingEntityID);
+        Assert.True(parameters.RawBodyData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.CustomerID);
         Assert.True(parameters.RawBodyData.ContainsKey("customer_id"));
         Assert.Null(parameters.Discount);
         Assert.True(parameters.RawBodyData.ContainsKey("discount"));
         Assert.Null(parameters.DueDate);
         Assert.True(parameters.RawBodyData.ContainsKey("due_date"));
+        Assert.Null(parameters.ExternalBillingEntityID);
+        Assert.True(parameters.RawBodyData.ContainsKey("external_billing_entity_id"));
         Assert.Null(parameters.ExternalCustomerID);
         Assert.True(parameters.RawBodyData.ContainsKey("external_customer_id"));
         Assert.Null(parameters.Memo);
@@ -401,6 +421,7 @@ public class InvoiceCreateParamsTest : TestBase
                 },
             ],
             AutoCollection = true,
+            BillingEntityID = "billing_entity_id",
             CustomerID = "4khy3nwzktxv7",
             Discount = new Models::PercentageDiscount()
             {
@@ -419,6 +440,7 @@ public class InvoiceCreateParamsTest : TestBase
                 Reason = "reason",
             },
             DueDate = "2025-09-22",
+            ExternalBillingEntityID = "external_billing_entity_id",
             ExternalCustomerID = "external-customer-id",
             Memo = "An optional memo for my invoice.",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },

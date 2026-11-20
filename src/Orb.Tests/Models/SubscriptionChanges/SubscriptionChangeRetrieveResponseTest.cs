@@ -67,6 +67,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -134,6 +135,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -268,8 +270,10 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -703,6 +707,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -807,6 +812,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -1172,6 +1178,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -1276,6 +1283,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -1697,6 +1705,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                 Year = 0,
             },
             BillingCycleDay = 1,
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1761,6 +1770,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -1894,8 +1904,10 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 BasePlanID = "base_plan_id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "currency",
                 DefaultInvoiceMemo = "default_invoice_memo",
@@ -2324,6 +2336,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     new()
                     {
                         ID = "id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         CreditNoteNumber = "credit_note_number",
                         CreditNotePdf = "credit_note_pdf",
@@ -2421,6 +2434,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                             PostalCode = "postal_code",
                             State = "state",
                         },
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                         CreditNotes =
                         [
@@ -2776,6 +2790,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     new()
                     {
                         ID = "id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         CreditNoteNumber = "credit_note_number",
                         CreditNotePdf = "credit_note_pdf",
@@ -2873,6 +2888,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                             PostalCode = "postal_code",
                             State = "state",
                         },
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                         CreditNotes =
                         [
@@ -3301,6 +3317,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3368,6 +3385,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -3502,8 +3520,10 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -3937,6 +3957,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -4041,6 +4062,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -4406,6 +4428,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -4510,6 +4533,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -4945,6 +4969,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -5012,6 +5037,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -5146,8 +5172,10 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -5581,6 +5609,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -5685,6 +5714,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -6050,6 +6080,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -6154,6 +6185,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -6582,6 +6614,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                 Year = 0,
             },
             BillingCycleDay = 1,
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -6646,6 +6679,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     Excluded = true,
                 },
                 AutomaticTaxEnabled = true,
+                BillingEntityID = "billing_entity_id",
                 DefaultPaymentMethod = new()
                 {
                     ID = "id",
@@ -6779,8 +6813,10 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 BasePlanID = "base_plan_id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "currency",
                 DefaultInvoiceMemo = "default_invoice_memo",
@@ -7209,6 +7245,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     new()
                     {
                         ID = "id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         CreditNoteNumber = "credit_note_number",
                         CreditNotePdf = "credit_note_pdf",
@@ -7306,6 +7343,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                             PostalCode = "postal_code",
                             State = "state",
                         },
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                         CreditNotes =
                         [
@@ -7661,6 +7699,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     new()
                     {
                         ID = "id",
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         CreditNoteNumber = "credit_note_number",
                         CreditNotePdf = "credit_note_pdf",
@@ -7758,6 +7797,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                             PostalCode = "postal_code",
                             State = "state",
                         },
+                        BillingEntityID = "billing_entity_id",
                         CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                         CreditNotes =
                         [
@@ -8186,6 +8226,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -8253,6 +8294,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -8387,8 +8429,10 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -8822,6 +8866,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -8926,6 +8971,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -9291,6 +9337,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -9395,6 +9442,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -9824,6 +9872,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -9891,6 +9940,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -10025,8 +10075,10 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -10460,6 +10512,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -10564,6 +10617,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -10929,6 +10983,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -11033,6 +11088,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -11467,6 +11523,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -11534,6 +11591,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -11668,8 +11726,10 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -12103,6 +12163,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -12207,6 +12268,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -12572,6 +12634,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -12676,6 +12739,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -13099,6 +13163,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -13166,6 +13231,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -13300,8 +13366,10 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -13735,6 +13803,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -13839,6 +13908,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -14204,6 +14274,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -14308,6 +14379,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -14749,6 +14821,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -14816,6 +14889,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -14950,8 +15024,10 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -15385,6 +15461,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -15489,6 +15566,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -15854,6 +15932,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -15958,6 +16037,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -16388,6 +16468,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                     Year = 0,
                 },
                 BillingCycleDay = 1,
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CurrentBillingPeriodStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -16455,6 +16536,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         Excluded = true,
                     },
                     AutomaticTaxEnabled = true,
+                    BillingEntityID = "billing_entity_id",
                     DefaultPaymentMethod = new()
                     {
                         ID = "id",
@@ -16589,8 +16671,10 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         ID = "m2t5akQeh2obwxeU",
                         ExternalPlanID = "m2t5akQeh2obwxeU",
                         Name = "Example plan",
+                        BillingEntityID = "billing_entity_id",
                     },
                     BasePlanID = "base_plan_id",
+                    BillingEntityID = "billing_entity_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DefaultInvoiceMemo = "default_invoice_memo",
@@ -17024,6 +17108,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -17128,6 +17213,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [
@@ -17493,6 +17579,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                         new()
                         {
                             ID = "id",
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                             CreditNoteNumber = "credit_note_number",
                             CreditNotePdf = "credit_note_pdf",
@@ -17597,6 +17684,7 @@ public class SubscriptionChangeRetrieveResponseTest : TestBase
                                 PostalCode = "postal_code",
                                 State = "state",
                             },
+                            BillingEntityID = "billing_entity_id",
                             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                             CreditNotes =
                             [

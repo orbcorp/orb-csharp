@@ -30,6 +30,20 @@ public record class PlanUpdateParams : ParamsBase
     public string? PlanID { get; init; }
 
     /// <summary>
+    /// The Orb ID of the active billing entity to set as this plan's default entity.
+    /// Pass `null` to clear it.
+    /// </summary>
+    public string? BillingEntityID
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawBodyData.Set("billing_entity_id", value); }
+    }
+
+    /// <summary>
     /// An optional user-defined description of the plan.
     /// </summary>
     public string? Description

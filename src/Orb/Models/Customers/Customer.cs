@@ -438,6 +438,19 @@ public sealed record class Customer : JsonModel
     }
 
     /// <summary>
+    /// The id of the default billing entity of this customer.
+    /// </summary>
+    public string? BillingEntityID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawData.Set("billing_entity_id", value); }
+    }
+
+    /// <summary>
     /// A payment method represents a customer's stored payment instrument held with
     /// an external payment provider (such as Adyen or Stripe).
     ///
@@ -508,6 +521,7 @@ public sealed record class Customer : JsonModel
         _ = this.Timezone;
         this.AccountingSyncConfiguration?.Validate();
         _ = this.AutomaticTaxEnabled;
+        _ = this.BillingEntityID;
         this.DefaultPaymentMethod?.Validate();
         this.PaymentConfiguration?.Validate();
         this.ReportingConfiguration?.Validate();

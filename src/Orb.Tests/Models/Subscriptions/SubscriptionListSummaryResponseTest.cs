@@ -26,6 +26,7 @@ public class SubscriptionListSummaryResponseTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionListSummaryResponseStatus.Active,
@@ -46,6 +47,7 @@ public class SubscriptionListSummaryResponseTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
         DateTimeOffset expectedStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, SubscriptionListSummaryResponseStatus> expectedStatus =
@@ -84,6 +86,7 @@ public class SubscriptionListSummaryResponseTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionListSummaryResponseStatus.Active,
@@ -114,6 +117,7 @@ public class SubscriptionListSummaryResponseTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionListSummaryResponseStatus.Active,
@@ -141,6 +145,7 @@ public class SubscriptionListSummaryResponseTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
         DateTimeOffset expectedStartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, SubscriptionListSummaryResponseStatus> expectedStatus =
@@ -179,6 +184,7 @@ public class SubscriptionListSummaryResponseTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionListSummaryResponseStatus.Active,
@@ -203,6 +209,7 @@ public class SubscriptionListSummaryResponseTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionListSummaryResponseStatus.Active,
@@ -224,15 +231,18 @@ public class SubscriptionListSummaryResponsePlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         string expectedID = "m2t5akQeh2obwxeU";
         string expectedExternalPlanID = "m2t5akQeh2obwxeU";
         string expectedName = "Example plan";
+        string expectedBillingEntityID = "billing_entity_id";
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedExternalPlanID, model.ExternalPlanID);
         Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedBillingEntityID, model.BillingEntityID);
     }
 
     [Fact]
@@ -243,6 +253,7 @@ public class SubscriptionListSummaryResponsePlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -262,6 +273,7 @@ public class SubscriptionListSummaryResponsePlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -274,10 +286,12 @@ public class SubscriptionListSummaryResponsePlanTest : TestBase
         string expectedID = "m2t5akQeh2obwxeU";
         string expectedExternalPlanID = "m2t5akQeh2obwxeU";
         string expectedName = "Example plan";
+        string expectedBillingEntityID = "billing_entity_id";
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedExternalPlanID, deserialized.ExternalPlanID);
         Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedBillingEntityID, deserialized.BillingEntityID);
     }
 
     [Fact]
@@ -288,6 +302,65 @@ public class SubscriptionListSummaryResponsePlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new SubscriptionListSummaryResponsePlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+        };
+
+        Assert.Null(model.BillingEntityID);
+        Assert.False(model.RawData.ContainsKey("billing_entity_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new SubscriptionListSummaryResponsePlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new SubscriptionListSummaryResponsePlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+
+            BillingEntityID = null,
+        };
+
+        Assert.Null(model.BillingEntityID);
+        Assert.True(model.RawData.ContainsKey("billing_entity_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new SubscriptionListSummaryResponsePlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+
+            BillingEntityID = null,
         };
 
         model.Validate();
@@ -301,6 +374,7 @@ public class SubscriptionListSummaryResponsePlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         SubscriptionListSummaryResponsePlan copied = new(model);

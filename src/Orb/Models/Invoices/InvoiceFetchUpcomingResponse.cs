@@ -60,6 +60,19 @@ public sealed record class InvoiceFetchUpcomingResponse : JsonModel
     }
 
     /// <summary>
+    /// The id of the billing entity that issues this invoice.
+    /// </summary>
+    public required string? BillingEntityID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawData.Set("billing_entity_id", value); }
+    }
+
+    /// <summary>
     /// The creation time of the resource in Orb.
     /// </summary>
     public required System::DateTimeOffset CreatedAt
@@ -754,6 +767,7 @@ public sealed record class InvoiceFetchUpcomingResponse : JsonModel
         _ = this.AmountDue;
         this.AutoCollection.Validate();
         this.BillingAddress?.Validate();
+        _ = this.BillingEntityID;
         _ = this.CreatedAt;
         foreach (var item in this.CreditNotes)
         {

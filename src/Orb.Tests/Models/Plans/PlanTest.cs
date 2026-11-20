@@ -46,8 +46,10 @@ public class PlanTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             BasePlanID = "base_plan_id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             DefaultInvoiceMemo = "default_invoice_memo",
@@ -334,8 +336,10 @@ public class PlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
         string expectedBasePlanID = "base_plan_id";
+        string expectedBillingEntityID = "billing_entity_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCurrency = "currency";
         string expectedDefaultInvoiceMemo = "default_invoice_memo";
@@ -603,6 +607,7 @@ public class PlanTest : TestBase
         }
         Assert.Equal(expectedBasePlan, model.BasePlan);
         Assert.Equal(expectedBasePlanID, model.BasePlanID);
+        Assert.Equal(expectedBillingEntityID, model.BillingEntityID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCurrency, model.Currency);
         Assert.Equal(expectedDefaultInvoiceMemo, model.DefaultInvoiceMemo);
@@ -677,8 +682,10 @@ public class PlanTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             BasePlanID = "base_plan_id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             DefaultInvoiceMemo = "default_invoice_memo",
@@ -977,8 +984,10 @@ public class PlanTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             BasePlanID = "base_plan_id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             DefaultInvoiceMemo = "default_invoice_memo",
@@ -1269,8 +1278,10 @@ public class PlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
         string expectedBasePlanID = "base_plan_id";
+        string expectedBillingEntityID = "billing_entity_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCurrency = "currency";
         string expectedDefaultInvoiceMemo = "default_invoice_memo";
@@ -1538,6 +1549,7 @@ public class PlanTest : TestBase
         }
         Assert.Equal(expectedBasePlan, deserialized.BasePlan);
         Assert.Equal(expectedBasePlanID, deserialized.BasePlanID);
+        Assert.Equal(expectedBillingEntityID, deserialized.BillingEntityID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.Equal(expectedDefaultInvoiceMemo, deserialized.DefaultInvoiceMemo);
@@ -1612,8 +1624,10 @@ public class PlanTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             BasePlanID = "base_plan_id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             DefaultInvoiceMemo = "default_invoice_memo",
@@ -1909,8 +1923,10 @@ public class PlanTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             BasePlanID = "base_plan_id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             DefaultInvoiceMemo = "default_invoice_memo",
@@ -3210,15 +3226,18 @@ public class BasePlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         string expectedID = "m2t5akQeh2obwxeU";
         string expectedExternalPlanID = "m2t5akQeh2obwxeU";
         string expectedName = "Example plan";
+        string expectedBillingEntityID = "billing_entity_id";
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedExternalPlanID, model.ExternalPlanID);
         Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedBillingEntityID, model.BillingEntityID);
     }
 
     [Fact]
@@ -3229,6 +3248,7 @@ public class BasePlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -3245,6 +3265,7 @@ public class BasePlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -3257,10 +3278,12 @@ public class BasePlanTest : TestBase
         string expectedID = "m2t5akQeh2obwxeU";
         string expectedExternalPlanID = "m2t5akQeh2obwxeU";
         string expectedName = "Example plan";
+        string expectedBillingEntityID = "billing_entity_id";
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedExternalPlanID, deserialized.ExternalPlanID);
         Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedBillingEntityID, deserialized.BillingEntityID);
     }
 
     [Fact]
@@ -3271,6 +3294,65 @@ public class BasePlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new BasePlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+        };
+
+        Assert.Null(model.BillingEntityID);
+        Assert.False(model.RawData.ContainsKey("billing_entity_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new BasePlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new BasePlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+
+            BillingEntityID = null,
+        };
+
+        Assert.Null(model.BillingEntityID);
+        Assert.True(model.RawData.ContainsKey("billing_entity_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new BasePlan
+        {
+            ID = "m2t5akQeh2obwxeU",
+            ExternalPlanID = "m2t5akQeh2obwxeU",
+            Name = "Example plan",
+
+            BillingEntityID = null,
         };
 
         model.Validate();
@@ -3284,6 +3366,7 @@ public class BasePlanTest : TestBase
             ID = "m2t5akQeh2obwxeU",
             ExternalPlanID = "m2t5akQeh2obwxeU",
             Name = "Example plan",
+            BillingEntityID = "billing_entity_id",
         };
 
         BasePlan copied = new(model);

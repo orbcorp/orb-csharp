@@ -12,6 +12,7 @@ public class SubscriptionListSummaryParamsTest : TestBase
     {
         var parameters = new SubscriptionListSummaryParams
         {
+            BillingEntityID = "billing_entity_id",
             CreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -25,6 +26,7 @@ public class SubscriptionListSummaryParamsTest : TestBase
             Status = SubscriptionStatusFilter.Active,
         };
 
+        string expectedBillingEntityID = "billing_entity_id";
         DateTimeOffset expectedCreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedCreatedAtGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedCreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -37,6 +39,7 @@ public class SubscriptionListSummaryParamsTest : TestBase
         string expectedPlanID = "plan_id";
         SubscriptionListSummaryParamsStatus expectedStatus = SubscriptionStatusFilter.Active;
 
+        Assert.Equal(expectedBillingEntityID, parameters.BillingEntityID);
         Assert.Equal(expectedCreatedAtGt, parameters.CreatedAtGt);
         Assert.Equal(expectedCreatedAtGte, parameters.CreatedAtGte);
         Assert.Equal(expectedCreatedAtLt, parameters.CreatedAtLt);
@@ -55,6 +58,7 @@ public class SubscriptionListSummaryParamsTest : TestBase
     {
         var parameters = new SubscriptionListSummaryParams
         {
+            BillingEntityID = "billing_entity_id",
             CreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -76,6 +80,7 @@ public class SubscriptionListSummaryParamsTest : TestBase
     {
         var parameters = new SubscriptionListSummaryParams
         {
+            BillingEntityID = "billing_entity_id",
             CreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -100,6 +105,8 @@ public class SubscriptionListSummaryParamsTest : TestBase
     {
         var parameters = new SubscriptionListSummaryParams { Limit = 1 };
 
+        Assert.Null(parameters.BillingEntityID);
+        Assert.False(parameters.RawQueryData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.CreatedAtGt);
         Assert.False(parameters.RawQueryData.ContainsKey("created_at[gt]"));
         Assert.Null(parameters.CreatedAtGte);
@@ -129,6 +136,7 @@ public class SubscriptionListSummaryParamsTest : TestBase
         {
             Limit = 1,
 
+            BillingEntityID = null,
             CreatedAtGt = null,
             CreatedAtGte = null,
             CreatedAtLt = null,
@@ -141,6 +149,8 @@ public class SubscriptionListSummaryParamsTest : TestBase
             Status = null,
         };
 
+        Assert.Null(parameters.BillingEntityID);
+        Assert.True(parameters.RawQueryData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.CreatedAtGt);
         Assert.True(parameters.RawQueryData.ContainsKey("created_at[gt]"));
         Assert.Null(parameters.CreatedAtGte);
@@ -168,6 +178,7 @@ public class SubscriptionListSummaryParamsTest : TestBase
     {
         SubscriptionListSummaryParams parameters = new()
         {
+            BillingEntityID = "billing_entity_id",
             CreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             CreatedAtGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
@@ -186,7 +197,7 @@ public class SubscriptionListSummaryParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.withorb.com/v1/subscriptions/summary?created_at%5bgt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5bgte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&cursor=cursor&customer_id=string&external_customer_id=string&external_plan_id=external_plan_id&limit=1&plan_id=plan_id&status=active"
+                    "https://api.withorb.com/v1/subscriptions/summary?billing_entity_id=billing_entity_id&created_at%5bgt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5bgte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blt%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&cursor=cursor&customer_id=string&external_customer_id=string&external_plan_id=external_plan_id&limit=1&plan_id=plan_id&status=active"
                 ),
                 url
             )
@@ -198,6 +209,7 @@ public class SubscriptionListSummaryParamsTest : TestBase
     {
         var parameters = new SubscriptionListSummaryParams
         {
+            BillingEntityID = "billing_entity_id",
             CreatedAtGt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAtLt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),

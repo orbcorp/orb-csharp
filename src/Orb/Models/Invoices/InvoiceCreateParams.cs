@@ -89,6 +89,20 @@ public record class InvoiceCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// The id of the active billing entity that issues this invoice. If not specified,
+    /// falls back to the customer's billing entity.
+    /// </summary>
+    public string? BillingEntityID
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawBodyData.Set("billing_entity_id", value); }
+    }
+
+    /// <summary>
     /// The id of the `Customer` to create this invoice for. One of `customer_id`
     /// and `external_customer_id` are required.
     /// </summary>
@@ -127,6 +141,19 @@ public record class InvoiceCreateParams : ParamsBase
             return this._rawBodyData.GetNullableClass<DueDate>("due_date");
         }
         init { this._rawBodyData.Set("due_date", value); }
+    }
+
+    /// <summary>
+    /// The external id of the active billing entity that issues this invoice.
+    /// </summary>
+    public string? ExternalBillingEntityID
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("external_billing_entity_id");
+        }
+        init { this._rawBodyData.Set("external_billing_entity_id", value); }
     }
 
     /// <summary>

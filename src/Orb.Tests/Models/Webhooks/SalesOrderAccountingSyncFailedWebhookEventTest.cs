@@ -52,6 +52,7 @@ public class SalesOrderAccountingSyncFailedWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -433,6 +434,7 @@ public class SalesOrderAccountingSyncFailedWebhookEventTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
             CreditNotes =
             [
@@ -829,6 +831,7 @@ public class SalesOrderAccountingSyncFailedWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -1223,6 +1226,7 @@ public class SalesOrderAccountingSyncFailedWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -1611,6 +1615,7 @@ public class SalesOrderAccountingSyncFailedWebhookEventTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
             CreditNotes =
             [
@@ -2007,6 +2012,7 @@ public class SalesOrderAccountingSyncFailedWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [
@@ -2395,6 +2401,7 @@ public class SalesOrderAccountingSyncFailedWebhookEventTest : TestBase
                     PostalCode = "postal_code",
                     State = "state",
                 },
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2022-05-01T07:01:31+00:00"),
                 CreditNotes =
                 [

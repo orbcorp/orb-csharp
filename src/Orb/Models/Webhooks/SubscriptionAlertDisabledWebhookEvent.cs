@@ -804,6 +804,19 @@ public sealed record class SubscriptionAlertDisabledWebhookEventPropertiesAlertC
         init { this._rawData.Set("plan_version", value); }
     }
 
+    /// <summary>
+    /// The id of the default billing entity of this plan.
+    /// </summary>
+    public string? BillingEntityID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawData.Set("billing_entity_id", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -811,6 +824,7 @@ public sealed record class SubscriptionAlertDisabledWebhookEventPropertiesAlertC
         _ = this.ExternalPlanID;
         _ = this.Name;
         _ = this.PlanVersion;
+        _ = this.BillingEntityID;
     }
 
     public SubscriptionAlertDisabledWebhookEventPropertiesAlertConfigurationPlan() { }
@@ -1879,12 +1893,26 @@ public sealed record class SubscriptionPlan : JsonModel
         init { this._rawData.Set("name", value); }
     }
 
+    /// <summary>
+    /// The id of the default billing entity of this plan.
+    /// </summary>
+    public string? BillingEntityID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawData.Set("billing_entity_id", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
         _ = this.ExternalPlanID;
         _ = this.Name;
+        _ = this.BillingEntityID;
     }
 
     public SubscriptionPlan() { }

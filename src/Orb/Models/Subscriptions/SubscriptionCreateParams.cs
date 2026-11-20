@@ -336,6 +336,21 @@ public record class SubscriptionCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// The id of the active billing entity that issues this subscription's invoices.
+    /// If not specified, falls back to the customer's billing entity, then the plan's,
+    /// then the account's default. This cannot be changed after creation.
+    /// </summary>
+    public string? BillingEntityID
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawBodyData.Set("billing_entity_id", value); }
+    }
+
+    /// <summary>
     /// Redemption code to be used for this subscription. If the coupon cannot be
     /// found by its redemption code, or cannot be redeemed, an error response will
     /// be returned and the subscription creation or plan change will not be scheduled.
@@ -407,6 +422,19 @@ public record class SubscriptionCreateParams : ParamsBase
             return this._rawBodyData.GetNullableStruct<System::DateTimeOffset>("end_date");
         }
         init { this._rawBodyData.Set("end_date", value); }
+    }
+
+    /// <summary>
+    /// The external id of the active billing entity that issues this subscription's invoices.
+    /// </summary>
+    public string? ExternalBillingEntityID
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("external_billing_entity_id");
+        }
+        init { this._rawBodyData.Set("external_billing_entity_id", value); }
     }
 
     public string? ExternalCustomerID

@@ -35,6 +35,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
             CreditNote = new()
             {
                 ID = "id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditNoteNumber = "credit_note_number",
                 CreditNotePdf = "credit_note_pdf",
@@ -131,6 +132,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
         Models::SharedCreditNote expectedCreditNote = new()
         {
             ID = "id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditNoteNumber = "credit_note_number",
             CreditNotePdf = "credit_note_pdf",
@@ -244,6 +246,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
             CreditNote = new()
             {
                 ID = "id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditNoteNumber = "credit_note_number",
                 CreditNotePdf = "credit_note_pdf",
@@ -354,6 +357,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
             CreditNote = new()
             {
                 ID = "id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditNoteNumber = "credit_note_number",
                 CreditNotePdf = "credit_note_pdf",
@@ -458,6 +462,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
         Models::SharedCreditNote expectedCreditNote = new()
         {
             ID = "id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditNoteNumber = "credit_note_number",
             CreditNotePdf = "credit_note_pdf",
@@ -571,6 +576,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
             CreditNote = new()
             {
                 ID = "id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditNoteNumber = "credit_note_number",
                 CreditNotePdf = "credit_note_pdf",
@@ -674,6 +680,7 @@ public class CreditNoteAccountingSyncSucceededWebhookEventTest : TestBase
             CreditNote = new()
             {
                 ID = "id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditNoteNumber = "credit_note_number",
                 CreditNotePdf = "credit_note_pdf",

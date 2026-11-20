@@ -51,8 +51,10 @@ public class PlanEditedWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 BasePlanID = "base_plan_id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "currency",
                 DefaultInvoiceMemo = "default_invoice_memo",
@@ -315,6 +317,7 @@ public class PlanEditedWebhookEventTest : TestBase
             Properties = new(
                 new PlanEditedWebhookEventPropertiesPreviousAttributes()
                 {
+                    BillingEntityID = "billing_entity_id",
                     Description = "description",
                     ExternalPlanID = "external_plan_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -360,8 +363,10 @@ public class PlanEditedWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             BasePlanID = "base_plan_id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             DefaultInvoiceMemo = "default_invoice_memo",
@@ -619,6 +624,7 @@ public class PlanEditedWebhookEventTest : TestBase
         PlanEditedWebhookEventProperties expectedProperties = new(
             new PlanEditedWebhookEventPropertiesPreviousAttributes()
             {
+                BillingEntityID = "billing_entity_id",
                 Description = "description",
                 ExternalPlanID = "external_plan_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -677,8 +683,10 @@ public class PlanEditedWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 BasePlanID = "base_plan_id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "currency",
                 DefaultInvoiceMemo = "default_invoice_memo",
@@ -941,6 +949,7 @@ public class PlanEditedWebhookEventTest : TestBase
             Properties = new(
                 new PlanEditedWebhookEventPropertiesPreviousAttributes()
                 {
+                    BillingEntityID = "billing_entity_id",
                     Description = "description",
                     ExternalPlanID = "external_plan_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -1000,8 +1009,10 @@ public class PlanEditedWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 BasePlanID = "base_plan_id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "currency",
                 DefaultInvoiceMemo = "default_invoice_memo",
@@ -1264,6 +1275,7 @@ public class PlanEditedWebhookEventTest : TestBase
             Properties = new(
                 new PlanEditedWebhookEventPropertiesPreviousAttributes()
                 {
+                    BillingEntityID = "billing_entity_id",
                     Description = "description",
                     ExternalPlanID = "external_plan_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -1316,8 +1328,10 @@ public class PlanEditedWebhookEventTest : TestBase
                 ID = "m2t5akQeh2obwxeU",
                 ExternalPlanID = "m2t5akQeh2obwxeU",
                 Name = "Example plan",
+                BillingEntityID = "billing_entity_id",
             },
             BasePlanID = "base_plan_id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             DefaultInvoiceMemo = "default_invoice_memo",
@@ -1575,6 +1589,7 @@ public class PlanEditedWebhookEventTest : TestBase
         PlanEditedWebhookEventProperties expectedProperties = new(
             new PlanEditedWebhookEventPropertiesPreviousAttributes()
             {
+                BillingEntityID = "billing_entity_id",
                 Description = "description",
                 ExternalPlanID = "external_plan_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -1633,8 +1648,10 @@ public class PlanEditedWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 BasePlanID = "base_plan_id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "currency",
                 DefaultInvoiceMemo = "default_invoice_memo",
@@ -1897,6 +1914,7 @@ public class PlanEditedWebhookEventTest : TestBase
             Properties = new(
                 new PlanEditedWebhookEventPropertiesPreviousAttributes()
                 {
+                    BillingEntityID = "billing_entity_id",
                     Description = "description",
                     ExternalPlanID = "external_plan_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -1950,8 +1968,10 @@ public class PlanEditedWebhookEventTest : TestBase
                     ID = "m2t5akQeh2obwxeU",
                     ExternalPlanID = "m2t5akQeh2obwxeU",
                     Name = "Example plan",
+                    BillingEntityID = "billing_entity_id",
                 },
                 BasePlanID = "base_plan_id",
+                BillingEntityID = "billing_entity_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "currency",
                 DefaultInvoiceMemo = "default_invoice_memo",
@@ -2214,6 +2234,7 @@ public class PlanEditedWebhookEventTest : TestBase
             Properties = new(
                 new PlanEditedWebhookEventPropertiesPreviousAttributes()
                 {
+                    BillingEntityID = "billing_entity_id",
                     Description = "description",
                     ExternalPlanID = "external_plan_id",
                     Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -2295,6 +2316,7 @@ public class PlanEditedWebhookEventPropertiesTest : TestBase
         {
             PreviousAttributes = new()
             {
+                BillingEntityID = "billing_entity_id",
                 Description = "description",
                 ExternalPlanID = "external_plan_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -2305,6 +2327,7 @@ public class PlanEditedWebhookEventPropertiesTest : TestBase
 
         PlanEditedWebhookEventPropertiesPreviousAttributes expectedPreviousAttributes = new()
         {
+            BillingEntityID = "billing_entity_id",
             Description = "description",
             ExternalPlanID = "external_plan_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -2322,6 +2345,7 @@ public class PlanEditedWebhookEventPropertiesTest : TestBase
         {
             PreviousAttributes = new()
             {
+                BillingEntityID = "billing_entity_id",
                 Description = "description",
                 ExternalPlanID = "external_plan_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -2346,6 +2370,7 @@ public class PlanEditedWebhookEventPropertiesTest : TestBase
         {
             PreviousAttributes = new()
             {
+                BillingEntityID = "billing_entity_id",
                 Description = "description",
                 ExternalPlanID = "external_plan_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -2363,6 +2388,7 @@ public class PlanEditedWebhookEventPropertiesTest : TestBase
 
         PlanEditedWebhookEventPropertiesPreviousAttributes expectedPreviousAttributes = new()
         {
+            BillingEntityID = "billing_entity_id",
             Description = "description",
             ExternalPlanID = "external_plan_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -2380,6 +2406,7 @@ public class PlanEditedWebhookEventPropertiesTest : TestBase
         {
             PreviousAttributes = new()
             {
+                BillingEntityID = "billing_entity_id",
                 Description = "description",
                 ExternalPlanID = "external_plan_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -2398,6 +2425,7 @@ public class PlanEditedWebhookEventPropertiesTest : TestBase
         {
             PreviousAttributes = new()
             {
+                BillingEntityID = "billing_entity_id",
                 Description = "description",
                 ExternalPlanID = "external_plan_id",
                 Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -2419,6 +2447,7 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
     {
         var model = new PlanEditedWebhookEventPropertiesPreviousAttributes
         {
+            BillingEntityID = "billing_entity_id",
             Description = "description",
             ExternalPlanID = "external_plan_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -2426,6 +2455,7 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
             Status = PlanEditedWebhookEventPropertiesPreviousAttributesStatus.Active,
         };
 
+        string expectedBillingEntityID = "billing_entity_id";
         string expectedDescription = "description";
         string expectedExternalPlanID = "external_plan_id";
         Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
@@ -2433,6 +2463,7 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
         ApiEnum<string, PlanEditedWebhookEventPropertiesPreviousAttributesStatus> expectedStatus =
             PlanEditedWebhookEventPropertiesPreviousAttributesStatus.Active;
 
+        Assert.Equal(expectedBillingEntityID, model.BillingEntityID);
         Assert.Equal(expectedDescription, model.Description);
         Assert.Equal(expectedExternalPlanID, model.ExternalPlanID);
         Assert.NotNull(model.Metadata);
@@ -2452,6 +2483,7 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
     {
         var model = new PlanEditedWebhookEventPropertiesPreviousAttributes
         {
+            BillingEntityID = "billing_entity_id",
             Description = "description",
             ExternalPlanID = "external_plan_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -2474,6 +2506,7 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
     {
         var model = new PlanEditedWebhookEventPropertiesPreviousAttributes
         {
+            BillingEntityID = "billing_entity_id",
             Description = "description",
             ExternalPlanID = "external_plan_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -2489,6 +2522,7 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
             );
         Assert.NotNull(deserialized);
 
+        string expectedBillingEntityID = "billing_entity_id";
         string expectedDescription = "description";
         string expectedExternalPlanID = "external_plan_id";
         Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
@@ -2496,6 +2530,7 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
         ApiEnum<string, PlanEditedWebhookEventPropertiesPreviousAttributesStatus> expectedStatus =
             PlanEditedWebhookEventPropertiesPreviousAttributesStatus.Active;
 
+        Assert.Equal(expectedBillingEntityID, deserialized.BillingEntityID);
         Assert.Equal(expectedDescription, deserialized.Description);
         Assert.Equal(expectedExternalPlanID, deserialized.ExternalPlanID);
         Assert.NotNull(deserialized.Metadata);
@@ -2515,6 +2550,7 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
     {
         var model = new PlanEditedWebhookEventPropertiesPreviousAttributes
         {
+            BillingEntityID = "billing_entity_id",
             Description = "description",
             ExternalPlanID = "external_plan_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -2530,6 +2566,8 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
     {
         var model = new PlanEditedWebhookEventPropertiesPreviousAttributes { };
 
+        Assert.Null(model.BillingEntityID);
+        Assert.False(model.RawData.ContainsKey("billing_entity_id"));
         Assert.Null(model.Description);
         Assert.False(model.RawData.ContainsKey("description"));
         Assert.Null(model.ExternalPlanID);
@@ -2555,6 +2593,7 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
     {
         var model = new PlanEditedWebhookEventPropertiesPreviousAttributes
         {
+            BillingEntityID = null,
             Description = null,
             ExternalPlanID = null,
             Metadata = null,
@@ -2562,6 +2601,8 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
             Status = null,
         };
 
+        Assert.Null(model.BillingEntityID);
+        Assert.True(model.RawData.ContainsKey("billing_entity_id"));
         Assert.Null(model.Description);
         Assert.True(model.RawData.ContainsKey("description"));
         Assert.Null(model.ExternalPlanID);
@@ -2579,6 +2620,7 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
     {
         var model = new PlanEditedWebhookEventPropertiesPreviousAttributes
         {
+            BillingEntityID = null,
             Description = null,
             ExternalPlanID = null,
             Metadata = null,
@@ -2594,6 +2636,7 @@ public class PlanEditedWebhookEventPropertiesPreviousAttributesTest : TestBase
     {
         var model = new PlanEditedWebhookEventPropertiesPreviousAttributes
         {
+            BillingEntityID = "billing_entity_id",
             Description = "description",
             ExternalPlanID = "external_plan_id",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },

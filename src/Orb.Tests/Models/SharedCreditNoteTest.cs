@@ -15,6 +15,7 @@ public class SharedCreditNoteTest : TestBase
         var model = new SharedCreditNote
         {
             ID = "id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditNoteNumber = "credit_note_number",
             CreditNotePdf = "credit_note_pdf",
@@ -86,6 +87,7 @@ public class SharedCreditNoteTest : TestBase
         };
 
         string expectedID = "id";
+        string expectedBillingEntityID = "billing_entity_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCreditNoteNumber = "credit_note_number";
         string expectedCreditNotePdf = "credit_note_pdf";
@@ -160,6 +162,7 @@ public class SharedCreditNoteTest : TestBase
         ];
 
         Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedBillingEntityID, model.BillingEntityID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCreditNoteNumber, model.CreditNoteNumber);
         Assert.Equal(expectedCreditNotePdf, model.CreditNotePdf);
@@ -192,6 +195,7 @@ public class SharedCreditNoteTest : TestBase
         var model = new SharedCreditNote
         {
             ID = "id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditNoteNumber = "credit_note_number",
             CreditNotePdf = "credit_note_pdf",
@@ -277,6 +281,7 @@ public class SharedCreditNoteTest : TestBase
         var model = new SharedCreditNote
         {
             ID = "id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditNoteNumber = "credit_note_number",
             CreditNotePdf = "credit_note_pdf",
@@ -355,6 +360,7 @@ public class SharedCreditNoteTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
+        string expectedBillingEntityID = "billing_entity_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCreditNoteNumber = "credit_note_number";
         string expectedCreditNotePdf = "credit_note_pdf";
@@ -429,6 +435,7 @@ public class SharedCreditNoteTest : TestBase
         ];
 
         Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedBillingEntityID, deserialized.BillingEntityID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCreditNoteNumber, deserialized.CreditNoteNumber);
         Assert.Equal(expectedCreditNotePdf, deserialized.CreditNotePdf);
@@ -461,6 +468,7 @@ public class SharedCreditNoteTest : TestBase
         var model = new SharedCreditNote
         {
             ID = "id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditNoteNumber = "credit_note_number",
             CreditNotePdf = "credit_note_pdf",
@@ -540,6 +548,7 @@ public class SharedCreditNoteTest : TestBase
         var model = new SharedCreditNote
         {
             ID = "id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditNoteNumber = "credit_note_number",
             CreditNotePdf = "credit_note_pdf",
@@ -609,6 +618,7 @@ public class SharedCreditNoteTest : TestBase
         var model = new SharedCreditNote
         {
             ID = "id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditNoteNumber = "credit_note_number",
             CreditNotePdf = "credit_note_pdf",
@@ -677,6 +687,7 @@ public class SharedCreditNoteTest : TestBase
         var model = new SharedCreditNote
         {
             ID = "id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditNoteNumber = "credit_note_number",
             CreditNotePdf = "credit_note_pdf",
@@ -749,6 +760,7 @@ public class SharedCreditNoteTest : TestBase
         var model = new SharedCreditNote
         {
             ID = "id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditNoteNumber = "credit_note_number",
             CreditNotePdf = "credit_note_pdf",
@@ -820,6 +832,7 @@ public class SharedCreditNoteTest : TestBase
         var model = new SharedCreditNote
         {
             ID = "id",
+            BillingEntityID = "billing_entity_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditNoteNumber = "credit_note_number",
             CreditNotePdf = "credit_note_pdf",

@@ -151,12 +151,14 @@ public class SubscriptionCreateParamsTest : TestBase
                 Month = 1,
                 Year = 0,
             },
+            BillingEntityID = "billing_entity_id",
             CouponRedemptionCode = "coupon_redemption_code",
             CreditsOverageRate = 0,
             Currency = "currency",
             CustomerID = "customer_id",
             DefaultInvoiceMemo = "default_invoice_memo",
             EndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalBillingEntityID = "external_billing_entity_id",
             ExternalCustomerID = "external_customer_id",
             ExternalMarketplace = Subscriptions::ExternalMarketplace.Google,
             ExternalMarketplaceReportingID = "external_marketplace_reporting_id",
@@ -445,12 +447,14 @@ public class SubscriptionCreateParamsTest : TestBase
             Month = 1,
             Year = 0,
         };
+        string expectedBillingEntityID = "billing_entity_id";
         string expectedCouponRedemptionCode = "coupon_redemption_code";
         double expectedCreditsOverageRate = 0;
         string expectedCurrency = "currency";
         string expectedCustomerID = "customer_id";
         string expectedDefaultInvoiceMemo = "default_invoice_memo";
         DateTimeOffset expectedEndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedExternalBillingEntityID = "external_billing_entity_id";
         string expectedExternalCustomerID = "external_customer_id";
         ApiEnum<string, Subscriptions::ExternalMarketplace> expectedExternalMarketplace =
             Subscriptions::ExternalMarketplace.Google;
@@ -626,12 +630,14 @@ public class SubscriptionCreateParamsTest : TestBase
             expectedBillingCycleAnchorConfiguration,
             parameters.BillingCycleAnchorConfiguration
         );
+        Assert.Equal(expectedBillingEntityID, parameters.BillingEntityID);
         Assert.Equal(expectedCouponRedemptionCode, parameters.CouponRedemptionCode);
         Assert.Equal(expectedCreditsOverageRate, parameters.CreditsOverageRate);
         Assert.Equal(expectedCurrency, parameters.Currency);
         Assert.Equal(expectedCustomerID, parameters.CustomerID);
         Assert.Equal(expectedDefaultInvoiceMemo, parameters.DefaultInvoiceMemo);
         Assert.Equal(expectedEndDate, parameters.EndDate);
+        Assert.Equal(expectedExternalBillingEntityID, parameters.ExternalBillingEntityID);
         Assert.Equal(expectedExternalCustomerID, parameters.ExternalCustomerID);
         Assert.Equal(expectedExternalMarketplace, parameters.ExternalMarketplace);
         Assert.Equal(
@@ -837,12 +843,14 @@ public class SubscriptionCreateParamsTest : TestBase
                 Month = 1,
                 Year = 0,
             },
+            BillingEntityID = "billing_entity_id",
             CouponRedemptionCode = "coupon_redemption_code",
             CreditsOverageRate = 0,
             Currency = "currency",
             CustomerID = "customer_id",
             DefaultInvoiceMemo = "default_invoice_memo",
             EndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalBillingEntityID = "external_billing_entity_id",
             ExternalCustomerID = "external_customer_id",
             ExternalMarketplace = Subscriptions::ExternalMarketplace.Google,
             ExternalMarketplaceReportingID = "external_marketplace_reporting_id",
@@ -1142,12 +1150,14 @@ public class SubscriptionCreateParamsTest : TestBase
                 Month = 1,
                 Year = 0,
             },
+            BillingEntityID = "billing_entity_id",
             CouponRedemptionCode = "coupon_redemption_code",
             CreditsOverageRate = 0,
             Currency = "currency",
             CustomerID = "customer_id",
             DefaultInvoiceMemo = "default_invoice_memo",
             EndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalBillingEntityID = "external_billing_entity_id",
             ExternalCustomerID = "external_customer_id",
             ExternalMarketplace = Subscriptions::ExternalMarketplace.Google,
             ExternalMarketplaceReportingID = "external_marketplace_reporting_id",
@@ -1330,6 +1340,8 @@ public class SubscriptionCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("aws_region"));
         Assert.Null(parameters.BillingCycleAnchorConfiguration);
         Assert.False(parameters.RawBodyData.ContainsKey("billing_cycle_anchor_configuration"));
+        Assert.Null(parameters.BillingEntityID);
+        Assert.False(parameters.RawBodyData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.CouponRedemptionCode);
         Assert.False(parameters.RawBodyData.ContainsKey("coupon_redemption_code"));
         Assert.Null(parameters.CreditsOverageRate);
@@ -1342,6 +1354,8 @@ public class SubscriptionCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("default_invoice_memo"));
         Assert.Null(parameters.EndDate);
         Assert.False(parameters.RawBodyData.ContainsKey("end_date"));
+        Assert.Null(parameters.ExternalBillingEntityID);
+        Assert.False(parameters.RawBodyData.ContainsKey("external_billing_entity_id"));
         Assert.Null(parameters.ExternalCustomerID);
         Assert.False(parameters.RawBodyData.ContainsKey("external_customer_id"));
         Assert.Null(parameters.ExternalMarketplace);
@@ -1399,12 +1413,14 @@ public class SubscriptionCreateParamsTest : TestBase
             AutoIssuance = null,
             AwsRegion = null,
             BillingCycleAnchorConfiguration = null,
+            BillingEntityID = null,
             CouponRedemptionCode = null,
             CreditsOverageRate = null,
             Currency = null,
             CustomerID = null,
             DefaultInvoiceMemo = null,
             EndDate = null,
+            ExternalBillingEntityID = null,
             ExternalCustomerID = null,
             ExternalMarketplace = null,
             ExternalMarketplaceReportingID = null,
@@ -1440,6 +1456,8 @@ public class SubscriptionCreateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("aws_region"));
         Assert.Null(parameters.BillingCycleAnchorConfiguration);
         Assert.True(parameters.RawBodyData.ContainsKey("billing_cycle_anchor_configuration"));
+        Assert.Null(parameters.BillingEntityID);
+        Assert.True(parameters.RawBodyData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.CouponRedemptionCode);
         Assert.True(parameters.RawBodyData.ContainsKey("coupon_redemption_code"));
         Assert.Null(parameters.CreditsOverageRate);
@@ -1452,6 +1470,8 @@ public class SubscriptionCreateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("default_invoice_memo"));
         Assert.Null(parameters.EndDate);
         Assert.True(parameters.RawBodyData.ContainsKey("end_date"));
+        Assert.Null(parameters.ExternalBillingEntityID);
+        Assert.True(parameters.RawBodyData.ContainsKey("external_billing_entity_id"));
         Assert.Null(parameters.ExternalCustomerID);
         Assert.True(parameters.RawBodyData.ContainsKey("external_customer_id"));
         Assert.Null(parameters.ExternalMarketplace);
@@ -1647,12 +1667,14 @@ public class SubscriptionCreateParamsTest : TestBase
                 Month = 1,
                 Year = 0,
             },
+            BillingEntityID = "billing_entity_id",
             CouponRedemptionCode = "coupon_redemption_code",
             CreditsOverageRate = 0,
             Currency = "currency",
             CustomerID = "customer_id",
             DefaultInvoiceMemo = "default_invoice_memo",
             EndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalBillingEntityID = "external_billing_entity_id",
             ExternalCustomerID = "external_customer_id",
             ExternalMarketplace = Subscriptions::ExternalMarketplace.Google,
             ExternalMarketplaceReportingID = "external_marketplace_reporting_id",

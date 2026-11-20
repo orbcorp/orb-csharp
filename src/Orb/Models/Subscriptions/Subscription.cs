@@ -139,6 +139,19 @@ public sealed record class Subscription : JsonModel
         init { this._rawData.Set("billing_cycle_day", value); }
     }
 
+    /// <summary>
+    /// The id of the billing entity that issues this subscription's invoices.
+    /// </summary>
+    public required string? BillingEntityID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("billing_entity_id");
+        }
+        init { this._rawData.Set("billing_entity_id", value); }
+    }
+
     public required System::DateTimeOffset CreatedAt
     {
         get
@@ -490,6 +503,7 @@ public sealed record class Subscription : JsonModel
         _ = this.AutoIssuance;
         this.BillingCycleAnchorConfiguration.Validate();
         _ = this.BillingCycleDay;
+        _ = this.BillingEntityID;
         _ = this.CreatedAt;
         _ = this.CurrentBillingPeriodEndDate;
         _ = this.CurrentBillingPeriodStartDate;

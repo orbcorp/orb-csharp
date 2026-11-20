@@ -41,6 +41,7 @@ public class CustomerCreateParamsTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             Currency = "currency",
             EmailDelivery = true,
             ExternalCustomerID = "external_customer_id",
@@ -116,6 +117,7 @@ public class CustomerCreateParamsTest : TestBase
             PostalCode = "postal_code",
             State = "state",
         };
+        string expectedBillingEntityID = "billing_entity_id";
         string expectedCurrency = "currency";
         bool expectedEmailDelivery = true;
         string expectedExternalCustomerID = "external_customer_id";
@@ -177,6 +179,7 @@ public class CustomerCreateParamsTest : TestBase
         Assert.Equal(expectedAutoCollection, parameters.AutoCollection);
         Assert.Equal(expectedAutoIssuance, parameters.AutoIssuance);
         Assert.Equal(expectedBillingAddress, parameters.BillingAddress);
+        Assert.Equal(expectedBillingEntityID, parameters.BillingEntityID);
         Assert.Equal(expectedCurrency, parameters.Currency);
         Assert.Equal(expectedEmailDelivery, parameters.EmailDelivery);
         Assert.Equal(expectedExternalCustomerID, parameters.ExternalCustomerID);
@@ -214,6 +217,8 @@ public class CustomerCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("auto_issuance"));
         Assert.Null(parameters.BillingAddress);
         Assert.False(parameters.RawBodyData.ContainsKey("billing_address"));
+        Assert.Null(parameters.BillingEntityID);
+        Assert.False(parameters.RawBodyData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.Currency);
         Assert.False(parameters.RawBodyData.ContainsKey("currency"));
         Assert.Null(parameters.EmailDelivery);
@@ -255,6 +260,7 @@ public class CustomerCreateParamsTest : TestBase
             AutoCollection = null,
             AutoIssuance = null,
             BillingAddress = null,
+            BillingEntityID = null,
             Currency = null,
             EmailDelivery = null,
             ExternalCustomerID = null,
@@ -280,6 +286,8 @@ public class CustomerCreateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("auto_issuance"));
         Assert.Null(parameters.BillingAddress);
         Assert.True(parameters.RawBodyData.ContainsKey("billing_address"));
+        Assert.Null(parameters.BillingEntityID);
+        Assert.True(parameters.RawBodyData.ContainsKey("billing_entity_id"));
         Assert.Null(parameters.Currency);
         Assert.True(parameters.RawBodyData.ContainsKey("currency"));
         Assert.Null(parameters.EmailDelivery);
@@ -349,6 +357,7 @@ public class CustomerCreateParamsTest : TestBase
                 PostalCode = "postal_code",
                 State = "state",
             },
+            BillingEntityID = "billing_entity_id",
             Currency = "currency",
             EmailDelivery = true,
             ExternalCustomerID = "external_customer_id",
