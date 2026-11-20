@@ -9,9 +9,8 @@ using Orb.Core;
 namespace Orb.Models.CreditNotes;
 
 /// <summary>
-/// Get a paginated list of CreditNotes. Users can also filter by customer_id, subscription_id,
-/// or external_customer_id. The credit notes will be returned in reverse chronological
-/// order by `creation_time`.
+/// Get a paginated list of CreditNotes. The credit notes will be returned in reverse
+/// chronological order by `creation_time`.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
