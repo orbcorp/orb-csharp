@@ -26,15 +26,7 @@ public class BillingEntityUpdateParamsTest : TestBase
                 State = "state",
             },
             DefaultPaymentGatewayConnectionID = "default_payment_gateway_connection_id",
-            InvoiceSettings = new()
-            {
-                AutoCollection = true,
-                AutomaticTaxEnabled = true,
-                EmailDelivery = true,
-                ManualIssuance = true,
-                Memo = "memo",
-                NetTerms = 0,
-            },
+            InvoiceSettings = new() { Memo = "memo" },
             LegalName = "x",
             Name = "x",
             PaymentGatewayConnections =
@@ -67,15 +59,7 @@ public class BillingEntityUpdateParamsTest : TestBase
             State = "state",
         };
         string expectedDefaultPaymentGatewayConnectionID = "default_payment_gateway_connection_id";
-        BillingEntityUpdateParamsInvoiceSettings expectedInvoiceSettings = new()
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        BillingEntityUpdateParamsInvoiceSettings expectedInvoiceSettings = new() { Memo = "memo" };
         string expectedLegalName = "x";
         string expectedName = "x";
         List<PaymentGatewayConnection> expectedPaymentGatewayConnections =
@@ -209,15 +193,7 @@ public class BillingEntityUpdateParamsTest : TestBase
                 State = "state",
             },
             DefaultPaymentGatewayConnectionID = "default_payment_gateway_connection_id",
-            InvoiceSettings = new()
-            {
-                AutoCollection = true,
-                AutomaticTaxEnabled = true,
-                EmailDelivery = true,
-                ManualIssuance = true,
-                Memo = "memo",
-                NetTerms = 0,
-            },
+            InvoiceSettings = new() { Memo = "memo" },
             LegalName = "x",
             Name = "x",
             PaymentGatewayConnections =
@@ -250,43 +226,17 @@ public class BillingEntityUpdateParamsInvoiceSettingsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BillingEntityUpdateParamsInvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new BillingEntityUpdateParamsInvoiceSettings { Memo = "memo" };
 
-        bool expectedAutoCollection = true;
-        bool expectedAutomaticTaxEnabled = true;
-        bool expectedEmailDelivery = true;
-        bool expectedManualIssuance = true;
         string expectedMemo = "memo";
-        long expectedNetTerms = 0;
 
-        Assert.Equal(expectedAutoCollection, model.AutoCollection);
-        Assert.Equal(expectedAutomaticTaxEnabled, model.AutomaticTaxEnabled);
-        Assert.Equal(expectedEmailDelivery, model.EmailDelivery);
-        Assert.Equal(expectedManualIssuance, model.ManualIssuance);
         Assert.Equal(expectedMemo, model.Memo);
-        Assert.Equal(expectedNetTerms, model.NetTerms);
     }
 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BillingEntityUpdateParamsInvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new BillingEntityUpdateParamsInvoiceSettings { Memo = "memo" };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BillingEntityUpdateParamsInvoiceSettings>(
@@ -300,15 +250,7 @@ public class BillingEntityUpdateParamsInvoiceSettingsTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BillingEntityUpdateParamsInvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new BillingEntityUpdateParamsInvoiceSettings { Memo = "memo" };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BillingEntityUpdateParamsInvoiceSettings>(
@@ -317,33 +259,15 @@ public class BillingEntityUpdateParamsInvoiceSettingsTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        bool expectedAutoCollection = true;
-        bool expectedAutomaticTaxEnabled = true;
-        bool expectedEmailDelivery = true;
-        bool expectedManualIssuance = true;
         string expectedMemo = "memo";
-        long expectedNetTerms = 0;
 
-        Assert.Equal(expectedAutoCollection, deserialized.AutoCollection);
-        Assert.Equal(expectedAutomaticTaxEnabled, deserialized.AutomaticTaxEnabled);
-        Assert.Equal(expectedEmailDelivery, deserialized.EmailDelivery);
-        Assert.Equal(expectedManualIssuance, deserialized.ManualIssuance);
         Assert.Equal(expectedMemo, deserialized.Memo);
-        Assert.Equal(expectedNetTerms, deserialized.NetTerms);
     }
 
     [Fact]
     public void Validation_Works()
     {
-        var model = new BillingEntityUpdateParamsInvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new BillingEntityUpdateParamsInvoiceSettings { Memo = "memo" };
 
         model.Validate();
     }
@@ -353,18 +277,8 @@ public class BillingEntityUpdateParamsInvoiceSettingsTest : TestBase
     {
         var model = new BillingEntityUpdateParamsInvoiceSettings { };
 
-        Assert.Null(model.AutoCollection);
-        Assert.False(model.RawData.ContainsKey("auto_collection"));
-        Assert.Null(model.AutomaticTaxEnabled);
-        Assert.False(model.RawData.ContainsKey("automatic_tax_enabled"));
-        Assert.Null(model.EmailDelivery);
-        Assert.False(model.RawData.ContainsKey("email_delivery"));
-        Assert.Null(model.ManualIssuance);
-        Assert.False(model.RawData.ContainsKey("manual_issuance"));
         Assert.Null(model.Memo);
         Assert.False(model.RawData.ContainsKey("memo"));
-        Assert.Null(model.NetTerms);
-        Assert.False(model.RawData.ContainsKey("net_terms"));
     }
 
     [Fact]
@@ -378,42 +292,16 @@ public class BillingEntityUpdateParamsInvoiceSettingsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new BillingEntityUpdateParamsInvoiceSettings
-        {
-            AutoCollection = null,
-            AutomaticTaxEnabled = null,
-            EmailDelivery = null,
-            ManualIssuance = null,
-            Memo = null,
-            NetTerms = null,
-        };
+        var model = new BillingEntityUpdateParamsInvoiceSettings { Memo = null };
 
-        Assert.Null(model.AutoCollection);
-        Assert.True(model.RawData.ContainsKey("auto_collection"));
-        Assert.Null(model.AutomaticTaxEnabled);
-        Assert.True(model.RawData.ContainsKey("automatic_tax_enabled"));
-        Assert.Null(model.EmailDelivery);
-        Assert.True(model.RawData.ContainsKey("email_delivery"));
-        Assert.Null(model.ManualIssuance);
-        Assert.True(model.RawData.ContainsKey("manual_issuance"));
         Assert.Null(model.Memo);
         Assert.True(model.RawData.ContainsKey("memo"));
-        Assert.Null(model.NetTerms);
-        Assert.True(model.RawData.ContainsKey("net_terms"));
     }
 
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new BillingEntityUpdateParamsInvoiceSettings
-        {
-            AutoCollection = null,
-            AutomaticTaxEnabled = null,
-            EmailDelivery = null,
-            ManualIssuance = null,
-            Memo = null,
-            NetTerms = null,
-        };
+        var model = new BillingEntityUpdateParamsInvoiceSettings { Memo = null };
 
         model.Validate();
     }
@@ -421,15 +309,7 @@ public class BillingEntityUpdateParamsInvoiceSettingsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BillingEntityUpdateParamsInvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new BillingEntityUpdateParamsInvoiceSettings { Memo = "memo" };
 
         BillingEntityUpdateParamsInvoiceSettings copied = new(model);
 

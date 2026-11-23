@@ -26,15 +26,7 @@ public class BillingEntityCreateParamsTest : TestBase
             LegalName = "x",
             Name = "x",
             ExternalBillingEntityID = "x",
-            InvoiceSettings = new()
-            {
-                AutoCollection = true,
-                AutomaticTaxEnabled = true,
-                EmailDelivery = true,
-                ManualIssuance = true,
-                Memo = "memo",
-                NetTerms = 0,
-            },
+            InvoiceSettings = new() { Memo = "memo" },
             TaxRegistrations =
             [
                 new()
@@ -58,15 +50,7 @@ public class BillingEntityCreateParamsTest : TestBase
         string expectedLegalName = "x";
         string expectedName = "x";
         string expectedExternalBillingEntityID = "x";
-        InvoiceSettings expectedInvoiceSettings = new()
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        InvoiceSettings expectedInvoiceSettings = new() { Memo = "memo" };
         List<TaxRegistration> expectedTaxRegistrations =
         [
             new()
@@ -107,15 +91,7 @@ public class BillingEntityCreateParamsTest : TestBase
             LegalName = "x",
             Name = "x",
             ExternalBillingEntityID = "x",
-            InvoiceSettings = new()
-            {
-                AutoCollection = true,
-                AutomaticTaxEnabled = true,
-                EmailDelivery = true,
-                ManualIssuance = true,
-                Memo = "memo",
-                NetTerms = 0,
-            },
+            InvoiceSettings = new() { Memo = "memo" },
         };
 
         Assert.Null(parameters.TaxRegistrations);
@@ -139,15 +115,7 @@ public class BillingEntityCreateParamsTest : TestBase
             LegalName = "x",
             Name = "x",
             ExternalBillingEntityID = "x",
-            InvoiceSettings = new()
-            {
-                AutoCollection = true,
-                AutomaticTaxEnabled = true,
-                EmailDelivery = true,
-                ManualIssuance = true,
-                Memo = "memo",
-                NetTerms = 0,
-            },
+            InvoiceSettings = new() { Memo = "memo" },
 
             // Null should be interpreted as omitted for these properties
             TaxRegistrations = null,
@@ -268,15 +236,7 @@ public class BillingEntityCreateParamsTest : TestBase
             LegalName = "x",
             Name = "x",
             ExternalBillingEntityID = "x",
-            InvoiceSettings = new()
-            {
-                AutoCollection = true,
-                AutomaticTaxEnabled = true,
-                EmailDelivery = true,
-                ManualIssuance = true,
-                Memo = "memo",
-                NetTerms = 0,
-            },
+            InvoiceSettings = new() { Memo = "memo" },
             TaxRegistrations =
             [
                 new()
@@ -299,43 +259,17 @@ public class InvoiceSettingsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new InvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new InvoiceSettings { Memo = "memo" };
 
-        bool expectedAutoCollection = true;
-        bool expectedAutomaticTaxEnabled = true;
-        bool expectedEmailDelivery = true;
-        bool expectedManualIssuance = true;
         string expectedMemo = "memo";
-        long expectedNetTerms = 0;
 
-        Assert.Equal(expectedAutoCollection, model.AutoCollection);
-        Assert.Equal(expectedAutomaticTaxEnabled, model.AutomaticTaxEnabled);
-        Assert.Equal(expectedEmailDelivery, model.EmailDelivery);
-        Assert.Equal(expectedManualIssuance, model.ManualIssuance);
         Assert.Equal(expectedMemo, model.Memo);
-        Assert.Equal(expectedNetTerms, model.NetTerms);
     }
 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new InvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new InvoiceSettings { Memo = "memo" };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<InvoiceSettings>(
@@ -349,15 +283,7 @@ public class InvoiceSettingsTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new InvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new InvoiceSettings { Memo = "memo" };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<InvoiceSettings>(
@@ -366,33 +292,15 @@ public class InvoiceSettingsTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        bool expectedAutoCollection = true;
-        bool expectedAutomaticTaxEnabled = true;
-        bool expectedEmailDelivery = true;
-        bool expectedManualIssuance = true;
         string expectedMemo = "memo";
-        long expectedNetTerms = 0;
 
-        Assert.Equal(expectedAutoCollection, deserialized.AutoCollection);
-        Assert.Equal(expectedAutomaticTaxEnabled, deserialized.AutomaticTaxEnabled);
-        Assert.Equal(expectedEmailDelivery, deserialized.EmailDelivery);
-        Assert.Equal(expectedManualIssuance, deserialized.ManualIssuance);
         Assert.Equal(expectedMemo, deserialized.Memo);
-        Assert.Equal(expectedNetTerms, deserialized.NetTerms);
     }
 
     [Fact]
     public void Validation_Works()
     {
-        var model = new InvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new InvoiceSettings { Memo = "memo" };
 
         model.Validate();
     }
@@ -402,18 +310,8 @@ public class InvoiceSettingsTest : TestBase
     {
         var model = new InvoiceSettings { };
 
-        Assert.Null(model.AutoCollection);
-        Assert.False(model.RawData.ContainsKey("auto_collection"));
-        Assert.Null(model.AutomaticTaxEnabled);
-        Assert.False(model.RawData.ContainsKey("automatic_tax_enabled"));
-        Assert.Null(model.EmailDelivery);
-        Assert.False(model.RawData.ContainsKey("email_delivery"));
-        Assert.Null(model.ManualIssuance);
-        Assert.False(model.RawData.ContainsKey("manual_issuance"));
         Assert.Null(model.Memo);
         Assert.False(model.RawData.ContainsKey("memo"));
-        Assert.Null(model.NetTerms);
-        Assert.False(model.RawData.ContainsKey("net_terms"));
     }
 
     [Fact]
@@ -427,42 +325,16 @@ public class InvoiceSettingsTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new InvoiceSettings
-        {
-            AutoCollection = null,
-            AutomaticTaxEnabled = null,
-            EmailDelivery = null,
-            ManualIssuance = null,
-            Memo = null,
-            NetTerms = null,
-        };
+        var model = new InvoiceSettings { Memo = null };
 
-        Assert.Null(model.AutoCollection);
-        Assert.True(model.RawData.ContainsKey("auto_collection"));
-        Assert.Null(model.AutomaticTaxEnabled);
-        Assert.True(model.RawData.ContainsKey("automatic_tax_enabled"));
-        Assert.Null(model.EmailDelivery);
-        Assert.True(model.RawData.ContainsKey("email_delivery"));
-        Assert.Null(model.ManualIssuance);
-        Assert.True(model.RawData.ContainsKey("manual_issuance"));
         Assert.Null(model.Memo);
         Assert.True(model.RawData.ContainsKey("memo"));
-        Assert.Null(model.NetTerms);
-        Assert.True(model.RawData.ContainsKey("net_terms"));
     }
 
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new InvoiceSettings
-        {
-            AutoCollection = null,
-            AutomaticTaxEnabled = null,
-            EmailDelivery = null,
-            ManualIssuance = null,
-            Memo = null,
-            NetTerms = null,
-        };
+        var model = new InvoiceSettings { Memo = null };
 
         model.Validate();
     }
@@ -470,15 +342,7 @@ public class InvoiceSettingsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new InvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new InvoiceSettings { Memo = "memo" };
 
         InvoiceSettings copied = new(model);
 

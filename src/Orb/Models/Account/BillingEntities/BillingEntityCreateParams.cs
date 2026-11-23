@@ -235,58 +235,6 @@ public record class BillingEntityCreateParams : ParamsBase
 public sealed record class InvoiceSettings : JsonModel
 {
     /// <summary>
-    /// Whether Orb charges the customer's payment method automatically.
-    /// </summary>
-    public bool? AutoCollection
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("auto_collection");
-        }
-        init { this._rawData.Set("auto_collection", value); }
-    }
-
-    /// <summary>
-    /// Whether Orb calculates tax through the tax provider.
-    /// </summary>
-    public bool? AutomaticTaxEnabled
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("automatic_tax_enabled");
-        }
-        init { this._rawData.Set("automatic_tax_enabled", value); }
-    }
-
-    /// <summary>
-    /// Whether Orb emails invoices to customers.
-    /// </summary>
-    public bool? EmailDelivery
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("email_delivery");
-        }
-        init { this._rawData.Set("email_delivery", value); }
-    }
-
-    /// <summary>
-    /// Whether invoices stay in draft until issued by hand.
-    /// </summary>
-    public bool? ManualIssuance
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("manual_issuance");
-        }
-        init { this._rawData.Set("manual_issuance", value); }
-    }
-
-    /// <summary>
     /// The memo printed on the entity's invoices.
     /// </summary>
     public string? Memo
@@ -299,31 +247,10 @@ public sealed record class InvoiceSettings : JsonModel
         init { this._rawData.Set("memo", value); }
     }
 
-    /// <summary>
-    /// The number of days until payment is due, counting the start date as day 1,
-    /// so net 30 from October 1 is due October 30. The account's [due date calculation
-    /// method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
-    /// sets whether the start date is the invoice date or the issuance date.
-    /// </summary>
-    public long? NetTerms
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<long>("net_terms");
-        }
-        init { this._rawData.Set("net_terms", value); }
-    }
-
     /// <inheritdoc/>
     public override void Validate()
     {
-        _ = this.AutoCollection;
-        _ = this.AutomaticTaxEnabled;
-        _ = this.EmailDelivery;
-        _ = this.ManualIssuance;
         _ = this.Memo;
-        _ = this.NetTerms;
     }
 
     public InvoiceSettings() { }

@@ -28,15 +28,7 @@ public class BillingEntityTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DefaultPaymentGatewayConnectionID = "default_payment_gateway_connection_id",
             ExternalBillingEntityID = "external_billing_entity_id",
-            InvoiceSettings = new()
-            {
-                AutoCollection = true,
-                AutomaticTaxEnabled = true,
-                EmailDelivery = true,
-                ManualIssuance = true,
-                Memo = "memo",
-                NetTerms = 0,
-            },
+            InvoiceSettings = new("memo"),
             IsDefault = true,
             LegalName = "legal_name",
             Name = "name",
@@ -75,15 +67,7 @@ public class BillingEntityTest : TestBase
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedDefaultPaymentGatewayConnectionID = "default_payment_gateway_connection_id";
         string expectedExternalBillingEntityID = "external_billing_entity_id";
-        BillingEntityInvoiceSettings expectedInvoiceSettings = new()
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        BillingEntityInvoiceSettings expectedInvoiceSettings = new("memo");
         bool expectedIsDefault = true;
         string expectedLegalName = "legal_name";
         string expectedName = "name";
@@ -154,15 +138,7 @@ public class BillingEntityTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DefaultPaymentGatewayConnectionID = "default_payment_gateway_connection_id",
             ExternalBillingEntityID = "external_billing_entity_id",
-            InvoiceSettings = new()
-            {
-                AutoCollection = true,
-                AutomaticTaxEnabled = true,
-                EmailDelivery = true,
-                ManualIssuance = true,
-                Memo = "memo",
-                NetTerms = 0,
-            },
+            InvoiceSettings = new("memo"),
             IsDefault = true,
             LegalName = "legal_name",
             Name = "name",
@@ -215,15 +191,7 @@ public class BillingEntityTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DefaultPaymentGatewayConnectionID = "default_payment_gateway_connection_id",
             ExternalBillingEntityID = "external_billing_entity_id",
-            InvoiceSettings = new()
-            {
-                AutoCollection = true,
-                AutomaticTaxEnabled = true,
-                EmailDelivery = true,
-                ManualIssuance = true,
-                Memo = "memo",
-                NetTerms = 0,
-            },
+            InvoiceSettings = new("memo"),
             IsDefault = true,
             LegalName = "legal_name",
             Name = "name",
@@ -269,15 +237,7 @@ public class BillingEntityTest : TestBase
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedDefaultPaymentGatewayConnectionID = "default_payment_gateway_connection_id";
         string expectedExternalBillingEntityID = "external_billing_entity_id";
-        BillingEntityInvoiceSettings expectedInvoiceSettings = new()
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        BillingEntityInvoiceSettings expectedInvoiceSettings = new("memo");
         bool expectedIsDefault = true;
         string expectedLegalName = "legal_name";
         string expectedName = "name";
@@ -351,15 +311,7 @@ public class BillingEntityTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DefaultPaymentGatewayConnectionID = "default_payment_gateway_connection_id",
             ExternalBillingEntityID = "external_billing_entity_id",
-            InvoiceSettings = new()
-            {
-                AutoCollection = true,
-                AutomaticTaxEnabled = true,
-                EmailDelivery = true,
-                ManualIssuance = true,
-                Memo = "memo",
-                NetTerms = 0,
-            },
+            InvoiceSettings = new("memo"),
             IsDefault = true,
             LegalName = "legal_name",
             Name = "name",
@@ -406,15 +358,7 @@ public class BillingEntityTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DefaultPaymentGatewayConnectionID = "default_payment_gateway_connection_id",
             ExternalBillingEntityID = "external_billing_entity_id",
-            InvoiceSettings = new()
-            {
-                AutoCollection = true,
-                AutomaticTaxEnabled = true,
-                EmailDelivery = true,
-                ManualIssuance = true,
-                Memo = "memo",
-                NetTerms = 0,
-            },
+            InvoiceSettings = new("memo"),
             IsDefault = true,
             LegalName = "legal_name",
             Name = "name",
@@ -451,43 +395,17 @@ public class BillingEntityInvoiceSettingsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BillingEntityInvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new BillingEntityInvoiceSettings { Memo = "memo" };
 
-        bool expectedAutoCollection = true;
-        bool expectedAutomaticTaxEnabled = true;
-        bool expectedEmailDelivery = true;
-        bool expectedManualIssuance = true;
         string expectedMemo = "memo";
-        long expectedNetTerms = 0;
 
-        Assert.Equal(expectedAutoCollection, model.AutoCollection);
-        Assert.Equal(expectedAutomaticTaxEnabled, model.AutomaticTaxEnabled);
-        Assert.Equal(expectedEmailDelivery, model.EmailDelivery);
-        Assert.Equal(expectedManualIssuance, model.ManualIssuance);
         Assert.Equal(expectedMemo, model.Memo);
-        Assert.Equal(expectedNetTerms, model.NetTerms);
     }
 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BillingEntityInvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new BillingEntityInvoiceSettings { Memo = "memo" };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BillingEntityInvoiceSettings>(
@@ -501,15 +419,7 @@ public class BillingEntityInvoiceSettingsTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BillingEntityInvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new BillingEntityInvoiceSettings { Memo = "memo" };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BillingEntityInvoiceSettings>(
@@ -518,33 +428,15 @@ public class BillingEntityInvoiceSettingsTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        bool expectedAutoCollection = true;
-        bool expectedAutomaticTaxEnabled = true;
-        bool expectedEmailDelivery = true;
-        bool expectedManualIssuance = true;
         string expectedMemo = "memo";
-        long expectedNetTerms = 0;
 
-        Assert.Equal(expectedAutoCollection, deserialized.AutoCollection);
-        Assert.Equal(expectedAutomaticTaxEnabled, deserialized.AutomaticTaxEnabled);
-        Assert.Equal(expectedEmailDelivery, deserialized.EmailDelivery);
-        Assert.Equal(expectedManualIssuance, deserialized.ManualIssuance);
         Assert.Equal(expectedMemo, deserialized.Memo);
-        Assert.Equal(expectedNetTerms, deserialized.NetTerms);
     }
 
     [Fact]
     public void Validation_Works()
     {
-        var model = new BillingEntityInvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new BillingEntityInvoiceSettings { Memo = "memo" };
 
         model.Validate();
     }
@@ -552,15 +444,7 @@ public class BillingEntityInvoiceSettingsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BillingEntityInvoiceSettings
-        {
-            AutoCollection = true,
-            AutomaticTaxEnabled = true,
-            EmailDelivery = true,
-            ManualIssuance = true,
-            Memo = "memo",
-            NetTerms = 0,
-        };
+        var model = new BillingEntityInvoiceSettings { Memo = "memo" };
 
         BillingEntityInvoiceSettings copied = new(model);
 
