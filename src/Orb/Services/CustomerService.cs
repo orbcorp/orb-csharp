@@ -36,6 +36,7 @@ public sealed class CustomerService : ICustomerService
         _costs = new(() => new CostService(client));
         _credits = new(() => new CreditService(client));
         _balanceTransactions = new(() => new BalanceTransactionService(client));
+        _paymentGatewayConnections = new(() => new PaymentGatewayConnectionService(client));
     }
 
     readonly Lazy<ICostService> _costs;
@@ -54,6 +55,12 @@ public sealed class CustomerService : ICustomerService
     public IBalanceTransactionService BalanceTransactions
     {
         get { return _balanceTransactions.Value; }
+    }
+
+    readonly Lazy<IPaymentGatewayConnectionService> _paymentGatewayConnections;
+    public IPaymentGatewayConnectionService PaymentGatewayConnections
+    {
+        get { return _paymentGatewayConnections.Value; }
     }
 
     /// <inheritdoc/>
@@ -342,6 +349,9 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
         _costs = new(() => new CostServiceWithRawResponse(client));
         _credits = new(() => new CreditServiceWithRawResponse(client));
         _balanceTransactions = new(() => new BalanceTransactionServiceWithRawResponse(client));
+        _paymentGatewayConnections = new(() =>
+            new PaymentGatewayConnectionServiceWithRawResponse(client)
+        );
     }
 
     readonly Lazy<ICostServiceWithRawResponse> _costs;
@@ -360,6 +370,12 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
     public IBalanceTransactionServiceWithRawResponse BalanceTransactions
     {
         get { return _balanceTransactions.Value; }
+    }
+
+    readonly Lazy<IPaymentGatewayConnectionServiceWithRawResponse> _paymentGatewayConnections;
+    public IPaymentGatewayConnectionServiceWithRawResponse PaymentGatewayConnections
+    {
+        get { return _paymentGatewayConnections.Value; }
     }
 
     /// <inheritdoc/>

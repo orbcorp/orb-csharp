@@ -103,6 +103,12 @@ public sealed class OrbClient : IOrbClient
         get { return _creditNotes.Value; }
     }
 
+    readonly Lazy<IAccountService> _account;
+    public IAccountService Account
+    {
+        get { return _account.Value; }
+    }
+
     readonly Lazy<ICustomerService> _customers;
     public ICustomerService Customers
     {
@@ -216,6 +222,7 @@ public sealed class OrbClient : IOrbClient
         _topLevel = new(() => new TopLevelService(this));
         _coupons = new(() => new CouponService(this));
         _creditNotes = new(() => new CreditNoteService(this));
+        _account = new(() => new AccountService(this));
         _customers = new(() => new CustomerService(this));
         _events = new(() => new EventService(this));
         _invoiceLineItems = new(() => new InvoiceLineItemService(this));
@@ -335,6 +342,12 @@ public sealed class OrbClientWithRawResponse : IOrbClientWithRawResponse
     public ICreditNoteServiceWithRawResponse CreditNotes
     {
         get { return _creditNotes.Value; }
+    }
+
+    readonly Lazy<IAccountServiceWithRawResponse> _account;
+    public IAccountServiceWithRawResponse Account
+    {
+        get { return _account.Value; }
     }
 
     readonly Lazy<ICustomerServiceWithRawResponse> _customers;
@@ -652,6 +665,7 @@ public sealed class OrbClientWithRawResponse : IOrbClientWithRawResponse
         _topLevel = new(() => new TopLevelServiceWithRawResponse(this));
         _coupons = new(() => new CouponServiceWithRawResponse(this));
         _creditNotes = new(() => new CreditNoteServiceWithRawResponse(this));
+        _account = new(() => new AccountServiceWithRawResponse(this));
         _customers = new(() => new CustomerServiceWithRawResponse(this));
         _events = new(() => new EventServiceWithRawResponse(this));
         _invoiceLineItems = new(() => new InvoiceLineItemServiceWithRawResponse(this));

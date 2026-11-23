@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Orb.Exceptions;
 using Orb.Models;
+using Orb.Models.Account.PaymentGatewayConnections;
 using Orb.Models.Customers.Costs;
 using Orb.Models.Customers.Credits.TopUps;
 using Orb.Models.Items;
@@ -8,6 +9,7 @@ using Orb.Models.WebhookEndpoints;
 using Alerts = Orb.Models.Alerts;
 using Backfills = Orb.Models.Events.Backfills;
 using BalanceTransactions = Orb.Models.Customers.BalanceTransactions;
+using BillingEntities = Orb.Models.Account.BillingEntities;
 using CreditBlocks = Orb.Models.CreditBlocks;
 using CreditNotes = Orb.Models.CreditNotes;
 using Credits = Orb.Models.Customers.Credits;
@@ -23,6 +25,7 @@ using Metrics = Orb.Models.Metrics;
 using Migrations = Orb.Models.Plans.Migrations;
 using ModelsMigrations = Orb.Models.Migrations;
 using ModelsSubscriptions = Orb.Models.Subscriptions;
+using PaymentGatewayConnections = Orb.Models.Customers.PaymentGatewayConnections;
 using Plans = Orb.Models.Plans;
 using PlansDraft = Orb.Models.Plans.Draft;
 using Prices = Orb.Models.Prices;
@@ -1161,6 +1164,19 @@ public abstract record class ModelBase
                 Webhooks::TransactionAccountingSyncSucceededWebhookEventType
             >(),
             new ApiEnumConverter<string, CreditNotes::Reason>(),
+            new ApiEnumConverter<
+                string,
+                BillingEntities::BillingEntityPaymentGatewayConnectionPaymentProviderType
+            >(),
+            new ApiEnumConverter<string, BillingEntities::BillingEntityStatus>(),
+            new ApiEnumConverter<string, BillingEntities::PaymentProviderType>(),
+            new ApiEnumConverter<string, BillingEntities::Status>(),
+            new ApiEnumConverter<
+                string,
+                BillingEntities::BillingEntityUpdateByExternalIDParamsPaymentGatewayConnectionPaymentProviderType
+            >(),
+            new ApiEnumConverter<string, PaymentGatewayConnectionProviderType>(),
+            new ApiEnumConverter<string, ProviderType>(),
             new ApiEnumConverter<string, Customers::AccountingProviderConfigProviderType>(),
             new ApiEnumConverter<string, Customers::CustomerPaymentProvider>(),
             new ApiEnumConverter<string, Customers::AccountingProviderProviderType>(),
@@ -1262,6 +1278,12 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<string, BalanceTransactions::BalanceTransactionListResponseType>(),
             new ApiEnumConverter<string, BalanceTransactions::Type>(),
+            new ApiEnumConverter<string, PaymentGatewayConnections::ProviderType>(),
+            new ApiEnumConverter<bool, PaymentGatewayConnections::IsDefault>(),
+            new ApiEnumConverter<
+                bool,
+                PaymentGatewayConnections::PaymentGatewayConnectionUpdateByExternalIDParamsIsDefault
+            >(),
             new ApiEnumConverter<string, Backfills::BackfillCreateResponseStatus>(),
             new ApiEnumConverter<string, Backfills::BackfillListResponseStatus>(),
             new ApiEnumConverter<string, Backfills::BackfillCloseResponseStatus>(),

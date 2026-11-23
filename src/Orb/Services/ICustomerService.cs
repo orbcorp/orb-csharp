@@ -49,6 +49,8 @@ public interface ICustomerService
 
     IBalanceTransactionService BalanceTransactions { get; }
 
+    IPaymentGatewayConnectionService PaymentGatewayConnections { get; }
+
     /// <summary>
     /// This operation is used to create an Orb customer, who is party to the core
     /// billing relationship. See [Customer](/core-concepts##customer) for an overview
@@ -279,6 +281,8 @@ public interface ICustomerServiceWithRawResponse
     ICreditServiceWithRawResponse Credits { get; }
 
     IBalanceTransactionServiceWithRawResponse BalanceTransactions { get; }
+
+    IPaymentGatewayConnectionServiceWithRawResponse PaymentGatewayConnections { get; }
 
     /// <summary>
     /// Returns a raw HTTP response for <c>post /customers</c>, but is otherwise the

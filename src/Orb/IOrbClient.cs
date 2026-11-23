@@ -61,6 +61,8 @@ public interface IOrbClient : IDisposable
 
     ICreditNoteService CreditNotes { get; }
 
+    IAccountService Account { get; }
+
     ICustomerService Customers { get; }
 
     IEventService Events { get; }
@@ -134,6 +136,8 @@ public interface IOrbClientWithRawResponse : IDisposable
     ICouponServiceWithRawResponse Coupons { get; }
 
     ICreditNoteServiceWithRawResponse CreditNotes { get; }
+
+    IAccountServiceWithRawResponse Account { get; }
 
     ICustomerServiceWithRawResponse Customers { get; }
 
