@@ -496,7 +496,12 @@ public sealed record class LineItem : JsonModel
 
     /// <summary>
     /// The line amount after any adjustments and before overage conversion, credits
-    /// and partial invoicing.
+    /// and partial invoicing. Unlike `subtotal` and `amount`, this is not rounded
+    /// to the currency's precision, so it matches the `adjusted_subtotal` in data
+    /// exports. To find the effect of adjustments, use `adjustments` rather than
+    /// the difference between `subtotal` and `adjusted_subtotal`. Each adjustment
+    /// amount is rounded to the currency's precision, so a sub-cent adjustment can
+    /// show as zero.
     /// </summary>
     public required string AdjustedSubtotal
     {
@@ -691,7 +696,7 @@ public sealed record class LineItem : JsonModel
     }
 
     /// <summary>
-    /// The line amount before any adjustments.
+    /// The line amount before any adjustments, rounded to the invoicing currency's precision.
     /// </summary>
     public required string Subtotal
     {
