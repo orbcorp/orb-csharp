@@ -514,7 +514,10 @@ public sealed record class BillingEntityUpdateParamsTaxRegistration : JsonModel
     }
 
     /// <summary>
-    /// The jurisdiction the registration applies to. If null, it applies to every customer.
+    /// The jurisdiction the registration applies to. If null, it applies to every
+    /// customer. A Canadian provincial registration (`CA PST-BC`, `CA PST-MB`, `CA
+    /// PST-SK`, `CA QST`) only applies to customers in its province, whatever this
+    /// field holds.
     /// </summary>
     public string? AppliesTo
     {
