@@ -40,6 +40,7 @@ public class LedgerCreateEntryParamsTest : TestBase
                     MarkAsPaid = true,
                     Memo = "memo",
                     NetTerms = 0,
+                    PaymentExternalID = "external_payment_id_123",
                     RequireSuccessfulPayment = true,
                 },
                 Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -73,6 +74,7 @@ public class LedgerCreateEntryParamsTest : TestBase
                 MarkAsPaid = true,
                 Memo = "memo",
                 NetTerms = 0,
+                PaymentExternalID = "external_payment_id_123",
                 RequireSuccessfulPayment = true,
             },
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -114,6 +116,7 @@ public class LedgerCreateEntryParamsTest : TestBase
                     MarkAsPaid = true,
                     Memo = "memo",
                     NetTerms = 0,
+                    PaymentExternalID = "external_payment_id_123",
                     RequireSuccessfulPayment = true,
                 },
                 Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -162,6 +165,7 @@ public class LedgerCreateEntryParamsTest : TestBase
                     MarkAsPaid = true,
                     Memo = "memo",
                     NetTerms = 0,
+                    PaymentExternalID = "external_payment_id_123",
                     RequireSuccessfulPayment = true,
                 },
                 Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -205,6 +209,7 @@ public class BodyTest : TestBase
                 MarkAsPaid = true,
                 Memo = "memo",
                 NetTerms = 0,
+                PaymentExternalID = "external_payment_id_123",
                 RequireSuccessfulPayment = true,
             },
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -299,6 +304,7 @@ public class BodyTest : TestBase
                 MarkAsPaid = true,
                 Memo = "memo",
                 NetTerms = 0,
+                PaymentExternalID = "external_payment_id_123",
                 RequireSuccessfulPayment = true,
             },
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -426,6 +432,7 @@ public class IncrementTest : TestBase
                 MarkAsPaid = true,
                 Memo = "memo",
                 NetTerms = 0,
+                PaymentExternalID = "external_payment_id_123",
                 RequireSuccessfulPayment = true,
             },
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -456,6 +463,7 @@ public class IncrementTest : TestBase
             MarkAsPaid = true,
             Memo = "memo",
             NetTerms = 0,
+            PaymentExternalID = "external_payment_id_123",
             RequireSuccessfulPayment = true,
         };
         Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
@@ -513,6 +521,7 @@ public class IncrementTest : TestBase
                 MarkAsPaid = true,
                 Memo = "memo",
                 NetTerms = 0,
+                PaymentExternalID = "external_payment_id_123",
                 RequireSuccessfulPayment = true,
             },
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -556,6 +565,7 @@ public class IncrementTest : TestBase
                 MarkAsPaid = true,
                 Memo = "memo",
                 NetTerms = 0,
+                PaymentExternalID = "external_payment_id_123",
                 RequireSuccessfulPayment = true,
             },
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -593,6 +603,7 @@ public class IncrementTest : TestBase
             MarkAsPaid = true,
             Memo = "memo",
             NetTerms = 0,
+            PaymentExternalID = "external_payment_id_123",
             RequireSuccessfulPayment = true,
         };
         Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
@@ -650,6 +661,7 @@ public class IncrementTest : TestBase
                 MarkAsPaid = true,
                 Memo = "memo",
                 NetTerms = 0,
+                PaymentExternalID = "external_payment_id_123",
                 RequireSuccessfulPayment = true,
             },
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -773,6 +785,7 @@ public class IncrementTest : TestBase
                 MarkAsPaid = true,
                 Memo = "memo",
                 NetTerms = 0,
+                PaymentExternalID = "external_payment_id_123",
                 RequireSuccessfulPayment = true,
             },
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -1016,6 +1029,7 @@ public class InvoiceSettingsTest : TestBase
             MarkAsPaid = true,
             Memo = "memo",
             NetTerms = 0,
+            PaymentExternalID = "external_payment_id_123",
             RequireSuccessfulPayment = true,
         };
 
@@ -1026,6 +1040,7 @@ public class InvoiceSettingsTest : TestBase
         bool expectedMarkAsPaid = true;
         string expectedMemo = "memo";
         long expectedNetTerms = 0;
+        string expectedPaymentExternalID = "external_payment_id_123";
         bool expectedRequireSuccessfulPayment = true;
 
         Assert.Equal(expectedAutoCollection, model.AutoCollection);
@@ -1035,6 +1050,7 @@ public class InvoiceSettingsTest : TestBase
         Assert.Equal(expectedMarkAsPaid, model.MarkAsPaid);
         Assert.Equal(expectedMemo, model.Memo);
         Assert.Equal(expectedNetTerms, model.NetTerms);
+        Assert.Equal(expectedPaymentExternalID, model.PaymentExternalID);
         Assert.Equal(expectedRequireSuccessfulPayment, model.RequireSuccessfulPayment);
     }
 
@@ -1050,6 +1066,7 @@ public class InvoiceSettingsTest : TestBase
             MarkAsPaid = true,
             Memo = "memo",
             NetTerms = 0,
+            PaymentExternalID = "external_payment_id_123",
             RequireSuccessfulPayment = true,
         };
 
@@ -1074,6 +1091,7 @@ public class InvoiceSettingsTest : TestBase
             MarkAsPaid = true,
             Memo = "memo",
             NetTerms = 0,
+            PaymentExternalID = "external_payment_id_123",
             RequireSuccessfulPayment = true,
         };
 
@@ -1091,6 +1109,7 @@ public class InvoiceSettingsTest : TestBase
         bool expectedMarkAsPaid = true;
         string expectedMemo = "memo";
         long expectedNetTerms = 0;
+        string expectedPaymentExternalID = "external_payment_id_123";
         bool expectedRequireSuccessfulPayment = true;
 
         Assert.Equal(expectedAutoCollection, deserialized.AutoCollection);
@@ -1100,6 +1119,7 @@ public class InvoiceSettingsTest : TestBase
         Assert.Equal(expectedMarkAsPaid, deserialized.MarkAsPaid);
         Assert.Equal(expectedMemo, deserialized.Memo);
         Assert.Equal(expectedNetTerms, deserialized.NetTerms);
+        Assert.Equal(expectedPaymentExternalID, deserialized.PaymentExternalID);
         Assert.Equal(expectedRequireSuccessfulPayment, deserialized.RequireSuccessfulPayment);
     }
 
@@ -1115,6 +1135,7 @@ public class InvoiceSettingsTest : TestBase
             MarkAsPaid = true,
             Memo = "memo",
             NetTerms = 0,
+            PaymentExternalID = "external_payment_id_123",
             RequireSuccessfulPayment = true,
         };
 
@@ -1132,6 +1153,7 @@ public class InvoiceSettingsTest : TestBase
             ItemID = "item_id",
             Memo = "memo",
             NetTerms = 0,
+            PaymentExternalID = "external_payment_id_123",
         };
 
         Assert.Null(model.MarkAsPaid);
@@ -1151,6 +1173,7 @@ public class InvoiceSettingsTest : TestBase
             ItemID = "item_id",
             Memo = "memo",
             NetTerms = 0,
+            PaymentExternalID = "external_payment_id_123",
         };
 
         model.Validate();
@@ -1167,6 +1190,7 @@ public class InvoiceSettingsTest : TestBase
             ItemID = "item_id",
             Memo = "memo",
             NetTerms = 0,
+            PaymentExternalID = "external_payment_id_123",
 
             // Null should be interpreted as omitted for these properties
             MarkAsPaid = null,
@@ -1190,6 +1214,7 @@ public class InvoiceSettingsTest : TestBase
             ItemID = "item_id",
             Memo = "memo",
             NetTerms = 0,
+            PaymentExternalID = "external_payment_id_123",
 
             // Null should be interpreted as omitted for these properties
             MarkAsPaid = null,
@@ -1219,6 +1244,8 @@ public class InvoiceSettingsTest : TestBase
         Assert.False(model.RawData.ContainsKey("memo"));
         Assert.Null(model.NetTerms);
         Assert.False(model.RawData.ContainsKey("net_terms"));
+        Assert.Null(model.PaymentExternalID);
+        Assert.False(model.RawData.ContainsKey("payment_external_id"));
     }
 
     [Fact]
@@ -1248,6 +1275,7 @@ public class InvoiceSettingsTest : TestBase
             ItemID = null,
             Memo = null,
             NetTerms = null,
+            PaymentExternalID = null,
         };
 
         Assert.Null(model.CustomDueDate);
@@ -1260,6 +1288,8 @@ public class InvoiceSettingsTest : TestBase
         Assert.True(model.RawData.ContainsKey("memo"));
         Assert.Null(model.NetTerms);
         Assert.True(model.RawData.ContainsKey("net_terms"));
+        Assert.Null(model.PaymentExternalID);
+        Assert.True(model.RawData.ContainsKey("payment_external_id"));
     }
 
     [Fact]
@@ -1276,6 +1306,7 @@ public class InvoiceSettingsTest : TestBase
             ItemID = null,
             Memo = null,
             NetTerms = null,
+            PaymentExternalID = null,
         };
 
         model.Validate();
@@ -1293,6 +1324,7 @@ public class InvoiceSettingsTest : TestBase
             MarkAsPaid = true,
             Memo = "memo",
             NetTerms = 0,
+            PaymentExternalID = "external_payment_id_123",
             RequireSuccessfulPayment = true,
         };
 

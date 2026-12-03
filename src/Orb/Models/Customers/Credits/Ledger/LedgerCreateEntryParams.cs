@@ -1303,6 +1303,20 @@ public sealed record class InvoiceSettings : JsonModel
     }
 
     /// <summary>
+    /// An optional external ID to associate with the payment. Only applicable when
+    /// `mark_as_paid` is true.
+    /// </summary>
+    public string? PaymentExternalID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("payment_external_id");
+        }
+        init { this._rawData.Set("payment_external_id", value); }
+    }
+
+    /// <summary>
     /// If true, the new credit block will require that the corresponding invoice
     /// is paid before it can be drawn down from.
     /// </summary>
@@ -1334,6 +1348,7 @@ public sealed record class InvoiceSettings : JsonModel
         _ = this.MarkAsPaid;
         _ = this.Memo;
         _ = this.NetTerms;
+        _ = this.PaymentExternalID;
         _ = this.RequireSuccessfulPayment;
     }
 
