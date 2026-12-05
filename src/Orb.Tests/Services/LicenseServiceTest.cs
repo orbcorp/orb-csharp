@@ -41,6 +41,29 @@ public class LicenseServiceTest : TestBase
     }
 
     [Fact]
+    public async Task BulkSetState_Works()
+    {
+        var response = await this.client.Licenses.BulkSetState(
+            new()
+            {
+                Operations =
+                [
+                    new()
+                    {
+                        Active = true,
+                        ExternalLicenseID = "x",
+                        LicenseTypeID = "license_type_id",
+                        Date = "2026-01-27",
+                    },
+                ],
+                SubscriptionID = "subscription_id",
+            },
+            TestContext.Current.CancellationToken
+        );
+        response.Validate();
+    }
+
+    [Fact]
     public async Task Deactivate_Works()
     {
         var response = await this.client.Licenses.Deactivate(

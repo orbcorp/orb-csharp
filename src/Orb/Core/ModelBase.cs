@@ -2305,6 +2305,8 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Licenses::LicenseCreateResponseStatus>(),
             new ApiEnumConverter<string, Licenses::LicenseRetrieveResponseStatus>(),
             new ApiEnumConverter<string, Licenses::LicenseListResponseStatus>(),
+            new ApiEnumConverter<string, Licenses::LicenseStatus>(),
+            new ApiEnumConverter<string, Licenses::Result>(),
             new ApiEnumConverter<string, Licenses::LicenseDeactivateResponseStatus>(),
             new ApiEnumConverter<string, Licenses::LicenseRetrieveByExternalIDResponseStatus>(),
             new ApiEnumConverter<string, Licenses::Status>(),

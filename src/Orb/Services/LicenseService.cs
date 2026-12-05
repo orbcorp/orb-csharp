@@ -98,6 +98,18 @@ public sealed class LicenseService : ILicenseService
     }
 
     /// <inheritdoc/>
+    public async Task<LicenseBulkSetStateResponse> BulkSetState(
+        LicenseBulkSetStateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.BulkSetState(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
     public async Task<LicenseDeactivateResponse> Deactivate(
         LicenseDeactivateParams parameters,
         CancellationToken cancellationToken = default
@@ -278,6 +290,34 @@ public sealed class LicenseServiceWithRawResponse : ILicenseServiceWithRawRespon
                     page.Validate();
                 }
                 return new LicenseListPage(this, parameters, page);
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<LicenseBulkSetStateResponse>> BulkSetState(
+        LicenseBulkSetStateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        HttpRequest<LicenseBulkSetStateParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var deserializedResponse = await response
+                    .Deserialize<LicenseBulkSetStateResponse>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    deserializedResponse.Validate();
+                }
+                return deserializedResponse;
             }
         );
     }

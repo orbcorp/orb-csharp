@@ -68,6 +68,24 @@ public interface ILicenseService
     );
 
     /// <summary>
+    /// This endpoint sets many licenses on a subscription active or inactive in one
+    /// request, 100 at most by default.
+    ///
+    /// <para>Each operation names a license and the state it should end up in. A
+    /// license already in that state is left `unchanged`, so a request can be repeated
+    /// safely. The request is all or nothing: if any operation is invalid, nothing is
+    /// written and the error lists every invalid operation.</para>
+    ///
+    /// <para>Setting a license's state replaces what was scheduled for it. Activating
+    /// cancels later licenses scheduled for the same external id, and deactivating
+    /// cancels the ones that would start on or after the deactivation date.</para>
+    /// </summary>
+    Task<LicenseBulkSetStateResponse> BulkSetState(
+        LicenseBulkSetStateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// This endpoint is used to deactivate an existing license.
     ///
     /// <para>If an end date is provided, the license will be deactivated at the
@@ -151,6 +169,15 @@ public interface ILicenseServiceWithRawResponse
     /// </summary>
     Task<HttpResponse<LicenseListPage>> List(
         LicenseListParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /licenses/bulk</c>, but is otherwise the
+    /// same as <see cref="ILicenseService.BulkSetState(LicenseBulkSetStateParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<LicenseBulkSetStateResponse>> BulkSetState(
+        LicenseBulkSetStateParams parameters,
         CancellationToken cancellationToken = default
     );
 
