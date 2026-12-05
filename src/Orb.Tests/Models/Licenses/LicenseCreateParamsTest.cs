@@ -10,14 +10,14 @@ public class LicenseCreateParamsTest : TestBase
     {
         var parameters = new LicenseCreateParams
         {
-            ExternalLicenseID = "external_license_id",
+            ExternalLicenseID = "x",
             LicenseTypeID = "license_type_id",
             SubscriptionID = "subscription_id",
             EndDate = "2026-01-27",
             StartDate = "2026-01-27",
         };
 
-        string expectedExternalLicenseID = "external_license_id";
+        string expectedExternalLicenseID = "x";
         string expectedLicenseTypeID = "license_type_id";
         string expectedSubscriptionID = "subscription_id";
         string expectedEndDate = "2026-01-27";
@@ -35,7 +35,7 @@ public class LicenseCreateParamsTest : TestBase
     {
         var parameters = new LicenseCreateParams
         {
-            ExternalLicenseID = "external_license_id",
+            ExternalLicenseID = "x",
             LicenseTypeID = "license_type_id",
             SubscriptionID = "subscription_id",
         };
@@ -51,7 +51,7 @@ public class LicenseCreateParamsTest : TestBase
     {
         var parameters = new LicenseCreateParams
         {
-            ExternalLicenseID = "external_license_id",
+            ExternalLicenseID = "x",
             LicenseTypeID = "license_type_id",
             SubscriptionID = "subscription_id",
 
@@ -70,7 +70,7 @@ public class LicenseCreateParamsTest : TestBase
     {
         LicenseCreateParams parameters = new()
         {
-            ExternalLicenseID = "external_license_id",
+            ExternalLicenseID = "x",
             LicenseTypeID = "license_type_id",
             SubscriptionID = "subscription_id",
         };
@@ -85,7 +85,7 @@ public class LicenseCreateParamsTest : TestBase
     {
         var parameters = new LicenseCreateParams
         {
-            ExternalLicenseID = "external_license_id",
+            ExternalLicenseID = "x",
             LicenseTypeID = "license_type_id",
             SubscriptionID = "subscription_id",
             EndDate = "2026-01-27",

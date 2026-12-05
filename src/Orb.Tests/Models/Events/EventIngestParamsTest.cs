@@ -17,8 +17,8 @@ public class EventIngestParamsTest : TestBase
             [
                 new()
                 {
-                    EventName = "event_name",
-                    IdempotencyKey = "idempotency_key",
+                    EventName = "x",
+                    IdempotencyKey = "x",
                     Properties = new Dictionary<string, JsonElement>()
                     {
                         { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -35,8 +35,8 @@ public class EventIngestParamsTest : TestBase
         [
             new()
             {
-                EventName = "event_name",
-                IdempotencyKey = "idempotency_key",
+                EventName = "x",
+                IdempotencyKey = "x",
                 Properties = new Dictionary<string, JsonElement>()
                 {
                     { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -65,8 +65,8 @@ public class EventIngestParamsTest : TestBase
             [
                 new()
                 {
-                    EventName = "event_name",
-                    IdempotencyKey = "idempotency_key",
+                    EventName = "x",
+                    IdempotencyKey = "x",
                     Properties = new Dictionary<string, JsonElement>()
                     {
                         { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -91,8 +91,8 @@ public class EventIngestParamsTest : TestBase
             [
                 new()
                 {
-                    EventName = "event_name",
-                    IdempotencyKey = "idempotency_key",
+                    EventName = "x",
+                    IdempotencyKey = "x",
                     Properties = new Dictionary<string, JsonElement>()
                     {
                         { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -119,8 +119,8 @@ public class EventIngestParamsTest : TestBase
             [
                 new()
                 {
-                    EventName = "event_name",
-                    IdempotencyKey = "idempotency_key",
+                    EventName = "x",
+                    IdempotencyKey = "x",
                     Properties = new Dictionary<string, JsonElement>()
                     {
                         { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -152,8 +152,8 @@ public class EventIngestParamsTest : TestBase
             [
                 new()
                 {
-                    EventName = "event_name",
-                    IdempotencyKey = "idempotency_key",
+                    EventName = "x",
+                    IdempotencyKey = "x",
                     Properties = new Dictionary<string, JsonElement>()
                     {
                         { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -179,8 +179,8 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            EventName = "event_name",
-            IdempotencyKey = "idempotency_key",
+            EventName = "x",
+            IdempotencyKey = "x",
             Properties = new Dictionary<string, JsonElement>()
             {
                 { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -190,8 +190,8 @@ public class EventTest : TestBase
             ExternalCustomerID = "external_customer_id",
         };
 
-        string expectedEventName = "event_name";
-        string expectedIdempotencyKey = "idempotency_key";
+        string expectedEventName = "x";
+        string expectedIdempotencyKey = "x";
         Dictionary<string, JsonElement> expectedProperties = new()
         {
             { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -219,8 +219,8 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            EventName = "event_name",
-            IdempotencyKey = "idempotency_key",
+            EventName = "x",
+            IdempotencyKey = "x",
             Properties = new Dictionary<string, JsonElement>()
             {
                 { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -241,8 +241,8 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            EventName = "event_name",
-            IdempotencyKey = "idempotency_key",
+            EventName = "x",
+            IdempotencyKey = "x",
             Properties = new Dictionary<string, JsonElement>()
             {
                 { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -256,8 +256,8 @@ public class EventTest : TestBase
         var deserialized = JsonSerializer.Deserialize<Event>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
-        string expectedEventName = "event_name";
-        string expectedIdempotencyKey = "idempotency_key";
+        string expectedEventName = "x";
+        string expectedIdempotencyKey = "x";
         Dictionary<string, JsonElement> expectedProperties = new()
         {
             { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -285,8 +285,8 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            EventName = "event_name",
-            IdempotencyKey = "idempotency_key",
+            EventName = "x",
+            IdempotencyKey = "x",
             Properties = new Dictionary<string, JsonElement>()
             {
                 { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -304,8 +304,8 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            EventName = "event_name",
-            IdempotencyKey = "idempotency_key",
+            EventName = "x",
+            IdempotencyKey = "x",
             Properties = new Dictionary<string, JsonElement>()
             {
                 { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -324,8 +324,8 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            EventName = "event_name",
-            IdempotencyKey = "idempotency_key",
+            EventName = "x",
+            IdempotencyKey = "x",
             Properties = new Dictionary<string, JsonElement>()
             {
                 { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -341,8 +341,8 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            EventName = "event_name",
-            IdempotencyKey = "idempotency_key",
+            EventName = "x",
+            IdempotencyKey = "x",
             Properties = new Dictionary<string, JsonElement>()
             {
                 { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -364,8 +364,8 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            EventName = "event_name",
-            IdempotencyKey = "idempotency_key",
+            EventName = "x",
+            IdempotencyKey = "x",
             Properties = new Dictionary<string, JsonElement>()
             {
                 { "foo", JsonSerializer.SerializeToElement("bar") },
@@ -384,8 +384,8 @@ public class EventTest : TestBase
     {
         var model = new Event
         {
-            EventName = "event_name",
-            IdempotencyKey = "idempotency_key",
+            EventName = "x",
+            IdempotencyKey = "x",
             Properties = new Dictionary<string, JsonElement>()
             {
                 { "foo", JsonSerializer.SerializeToElement("bar") },

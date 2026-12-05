@@ -47,8 +47,8 @@ public class EventServiceTest : TestBase
                 [
                     new()
                     {
-                        EventName = "event_name",
-                        IdempotencyKey = "idempotency_key",
+                        EventName = "x",
+                        IdempotencyKey = "x",
                         Properties = new Dictionary<string, JsonElement>()
                         {
                             { "foo", JsonSerializer.SerializeToElement("bar") },

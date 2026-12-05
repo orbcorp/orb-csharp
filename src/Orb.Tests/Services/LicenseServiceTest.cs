@@ -10,7 +10,7 @@ public class LicenseServiceTest : TestBase
         var license = await this.client.Licenses.Create(
             new()
             {
-                ExternalLicenseID = "external_license_id",
+                ExternalLicenseID = "x",
                 LicenseTypeID = "license_type_id",
                 SubscriptionID = "subscription_id",
             },
