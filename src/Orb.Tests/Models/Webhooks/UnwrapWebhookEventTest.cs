@@ -748,6 +748,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -873,6 +882,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -980,6 +998,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -1097,6 +1124,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -1202,6 +1238,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -1362,6 +1407,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -1526,6 +1580,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -1689,6 +1752,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -1850,6 +1922,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -1928,6 +2009,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                 }
             ),
             Type = Webhooks::CustomerEditedWebhookEventType.CustomerEdited,
@@ -2105,6 +2195,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -2493,6 +2592,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -2937,6 +3045,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -3334,6 +3451,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -3727,6 +3853,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -4116,6 +4251,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -4499,6 +4643,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -5140,6 +5293,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -5507,6 +5669,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -5874,6 +6045,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                 EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 HostedInvoiceUrl = "hosted_invoice_url",
@@ -5995,6 +6175,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -6368,6 +6557,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -6736,6 +6934,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -7108,6 +7315,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -7479,6 +7695,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -7852,6 +8077,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -8223,6 +8457,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -8594,6 +8837,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -9651,6 +9903,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -10042,6 +10303,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -10482,6 +10752,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -11201,6 +11480,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -11986,6 +12274,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -12690,6 +12987,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -13439,6 +13745,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -14132,6 +14447,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -14835,6 +15159,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -15528,6 +15861,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -16235,6 +16577,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -17216,6 +17567,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -17912,6 +18272,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -18618,6 +18987,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -19327,6 +19705,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -20076,6 +20463,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -20769,6 +21165,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -21462,6 +21867,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -22209,6 +22623,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -23673,6 +24096,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -23804,6 +24236,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -23917,6 +24358,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -24040,6 +24490,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -24151,6 +24610,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -24317,6 +24785,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -24487,6 +24964,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -24656,6 +25142,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -24823,6 +25318,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -24901,6 +25405,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                 }
             ),
             Type = Webhooks::CustomerEditedWebhookEventType.CustomerEdited,
@@ -25108,6 +25621,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -25502,6 +26024,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -25964,6 +26495,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -26367,6 +26907,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -26766,6 +27315,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -27161,6 +27719,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -27550,6 +28117,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -28203,6 +28779,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -28576,6 +29161,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -28949,6 +29543,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                 EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 HostedInvoiceUrl = "hosted_invoice_url",
@@ -29076,6 +29679,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -29455,6 +30067,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -29829,6 +30450,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -30207,6 +30837,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -30584,6 +31223,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -30963,6 +31611,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -31340,6 +31997,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -31717,6 +32383,15 @@ public class UnwrapWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -32852,6 +33527,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -33249,6 +33933,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -33695,6 +34388,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -34420,6 +35122,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -35217,6 +35928,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -35927,6 +36647,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -36682,6 +37411,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -37381,6 +38119,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -38090,6 +38837,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -38789,6 +39545,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -39502,6 +40267,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -40513,6 +41287,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -41215,6 +41998,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -41927,6 +42719,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -42642,6 +43443,15 @@ public class UnwrapWebhookEventTest : TestBase
                             Type = CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        TaxIds =
+                        [
+                            new()
+                            {
+                                Country = Country.Ad,
+                                Type = CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Timezone = "timezone",
                         AccountingSyncConfiguration = new()
                         {
@@ -43397,6 +44207,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -44096,6 +44915,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -44795,6 +45623,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -45548,6 +46385,15 @@ public class UnwrapWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {

@@ -440,6 +440,27 @@ public record class CustomerUpdateParams : ParamsBase
         init { this._rawBodyData.Set("tax_id", value); }
     }
 
+    /// <summary>
+    /// Every tax ID for a customer that holds more than one, for example a federal
+    /// and a provincial registration. Replaces all of the customer's tax IDs when
+    /// sent; can't be sent with `tax_id`.
+    /// </summary>
+    public IReadOnlyList<CustomerTaxID>? TaxIds
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<CustomerTaxID>>("tax_ids");
+        }
+        init
+        {
+            this._rawBodyData.Set<ImmutableArray<CustomerTaxID>?>(
+                "tax_ids",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     public CustomerUpdateParams() { }
 
 #pragma warning disable CS8618

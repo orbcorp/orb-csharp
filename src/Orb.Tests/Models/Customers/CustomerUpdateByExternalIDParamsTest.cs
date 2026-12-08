@@ -91,6 +91,15 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
         };
 
         string expectedID = "external_customer_id";
@@ -171,6 +180,15 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
             Type = CustomerTaxIDType.AdNrt,
             Value = "value",
         };
+        List<CustomerTaxID> expectedTaxIds =
+        [
+            new()
+            {
+                Country = Country.Ad,
+                Type = CustomerTaxIDType.AdNrt,
+                Value = "value",
+            },
+        ];
 
         Assert.Equal(expectedID, parameters.ID);
         Assert.Equal(expectedAccountingSyncConfiguration, parameters.AccountingSyncConfiguration);
@@ -206,6 +224,12 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
         Assert.Equal(expectedShippingAddress, parameters.ShippingAddress);
         Assert.Equal(expectedTaxConfiguration, parameters.TaxConfiguration);
         Assert.Equal(expectedTaxID, parameters.TaxID);
+        Assert.NotNull(parameters.TaxIds);
+        Assert.Equal(expectedTaxIds.Count, parameters.TaxIds.Count);
+        for (int i = 0; i < expectedTaxIds.Count; i++)
+        {
+            Assert.Equal(expectedTaxIds[i], parameters.TaxIds[i]);
+        }
     }
 
     [Fact]
@@ -255,6 +279,8 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("tax_configuration"));
         Assert.Null(parameters.TaxID);
         Assert.False(parameters.RawBodyData.ContainsKey("tax_id"));
+        Assert.Null(parameters.TaxIds);
+        Assert.False(parameters.RawBodyData.ContainsKey("tax_ids"));
     }
 
     [Fact]
@@ -285,6 +311,7 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
             ShippingAddress = null,
             TaxConfiguration = null,
             TaxID = null,
+            TaxIds = null,
         };
 
         Assert.Null(parameters.AccountingSyncConfiguration);
@@ -329,6 +356,8 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("tax_configuration"));
         Assert.Null(parameters.TaxID);
         Assert.True(parameters.RawBodyData.ContainsKey("tax_id"));
+        Assert.Null(parameters.TaxIds);
+        Assert.True(parameters.RawBodyData.ContainsKey("tax_ids"));
     }
 
     [Fact]
@@ -429,6 +458,15 @@ public class CustomerUpdateByExternalIDParamsTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
         };
 
         CustomerUpdateByExternalIDParams copied = new(parameters);

@@ -73,6 +73,15 @@ public class InvoiceIssueSummaryResponseTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            CustomerTaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
             EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             HostedInvoiceUrl = "hosted_invoice_url",
@@ -185,6 +194,15 @@ public class InvoiceIssueSummaryResponseTest : TestBase
             Type = CustomerTaxIDType.AdNrt,
             Value = "value",
         };
+        List<CustomerTaxID> expectedCustomerTaxIds =
+        [
+            new()
+            {
+                Country = Country.Ad,
+                Type = CustomerTaxIDType.AdNrt,
+                Value = "value",
+            },
+        ];
         DateTimeOffset expectedDueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00");
         DateTimeOffset expectedEligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedHostedInvoiceUrl = "hosted_invoice_url";
@@ -262,6 +280,11 @@ public class InvoiceIssueSummaryResponseTest : TestBase
             );
         }
         Assert.Equal(expectedCustomerTaxID, model.CustomerTaxID);
+        Assert.Equal(expectedCustomerTaxIds.Count, model.CustomerTaxIds.Count);
+        for (int i = 0; i < expectedCustomerTaxIds.Count; i++)
+        {
+            Assert.Equal(expectedCustomerTaxIds[i], model.CustomerTaxIds[i]);
+        }
         Assert.Equal(expectedDueDate, model.DueDate);
         Assert.Equal(expectedEligibleToIssueAt, model.EligibleToIssueAt);
         Assert.Equal(expectedHostedInvoiceUrl, model.HostedInvoiceUrl);
@@ -363,6 +386,15 @@ public class InvoiceIssueSummaryResponseTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            CustomerTaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
             EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             HostedInvoiceUrl = "hosted_invoice_url",
@@ -485,6 +517,15 @@ public class InvoiceIssueSummaryResponseTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            CustomerTaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
             EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             HostedInvoiceUrl = "hosted_invoice_url",
@@ -604,6 +645,15 @@ public class InvoiceIssueSummaryResponseTest : TestBase
             Type = CustomerTaxIDType.AdNrt,
             Value = "value",
         };
+        List<CustomerTaxID> expectedCustomerTaxIds =
+        [
+            new()
+            {
+                Country = Country.Ad,
+                Type = CustomerTaxIDType.AdNrt,
+                Value = "value",
+            },
+        ];
         DateTimeOffset expectedDueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00");
         DateTimeOffset expectedEligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedHostedInvoiceUrl = "hosted_invoice_url";
@@ -681,6 +731,11 @@ public class InvoiceIssueSummaryResponseTest : TestBase
             );
         }
         Assert.Equal(expectedCustomerTaxID, deserialized.CustomerTaxID);
+        Assert.Equal(expectedCustomerTaxIds.Count, deserialized.CustomerTaxIds.Count);
+        for (int i = 0; i < expectedCustomerTaxIds.Count; i++)
+        {
+            Assert.Equal(expectedCustomerTaxIds[i], deserialized.CustomerTaxIds[i]);
+        }
         Assert.Equal(expectedDueDate, deserialized.DueDate);
         Assert.Equal(expectedEligibleToIssueAt, deserialized.EligibleToIssueAt);
         Assert.Equal(expectedHostedInvoiceUrl, deserialized.HostedInvoiceUrl);
@@ -782,6 +837,15 @@ public class InvoiceIssueSummaryResponseTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            CustomerTaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
             EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             HostedInvoiceUrl = "hosted_invoice_url",
@@ -898,6 +962,15 @@ public class InvoiceIssueSummaryResponseTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            CustomerTaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
             EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             HostedInvoiceUrl = "hosted_invoice_url",

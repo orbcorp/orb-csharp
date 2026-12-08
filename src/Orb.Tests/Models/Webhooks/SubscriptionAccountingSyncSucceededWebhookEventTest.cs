@@ -136,6 +136,15 @@ public class SubscriptionAccountingSyncSucceededWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -841,6 +850,15 @@ public class SubscriptionAccountingSyncSucceededWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -1553,6 +1571,15 @@ public class SubscriptionAccountingSyncSucceededWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -2270,6 +2297,15 @@ public class SubscriptionAccountingSyncSucceededWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -2983,6 +3019,15 @@ public class SubscriptionAccountingSyncSucceededWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -3695,6 +3740,15 @@ public class SubscriptionAccountingSyncSucceededWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -4405,6 +4459,15 @@ public class SubscriptionAccountingSyncSucceededWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {

@@ -121,6 +121,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                         Type = Models::CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Models::Country.Ad,
+                            Type = Models::CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -855,6 +864,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -1327,6 +1345,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -1756,6 +1783,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                     Type = Models::CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Models::Country.Ad,
+                        Type = Models::CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -2473,6 +2509,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                             Type = Models::CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        CustomerTaxIds =
+                        [
+                            new()
+                            {
+                                Country = Models::Country.Ad,
+                                Type = Models::CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                         Discounts =
                         [
@@ -2928,6 +2973,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                             Type = Models::CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        CustomerTaxIds =
+                        [
+                            new()
+                            {
+                                Country = Models::Country.Ad,
+                                Type = Models::CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                         Discounts =
                         [
@@ -3371,6 +3425,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                         Type = Models::CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Models::Country.Ad,
+                            Type = Models::CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -4105,6 +4168,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -4577,6 +4649,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -5023,6 +5104,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                         Type = Models::CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Models::Country.Ad,
+                            Type = Models::CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -5757,6 +5847,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -6229,6 +6328,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -6665,6 +6773,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                     Type = Models::CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Models::Country.Ad,
+                        Type = Models::CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -7382,6 +7499,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                             Type = Models::CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        CustomerTaxIds =
+                        [
+                            new()
+                            {
+                                Country = Models::Country.Ad,
+                                Type = Models::CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                         Discounts =
                         [
@@ -7837,6 +7963,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                             Type = Models::CustomerTaxIDType.AdNrt,
                             Value = "value",
                         },
+                        CustomerTaxIds =
+                        [
+                            new()
+                            {
+                                Country = Models::Country.Ad,
+                                Type = Models::CustomerTaxIDType.AdNrt,
+                                Value = "value",
+                            },
+                        ],
                         Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                         Discounts =
                         [
@@ -8280,6 +8415,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                         Type = Models::CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Models::Country.Ad,
+                            Type = Models::CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -9014,6 +9158,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -9486,6 +9639,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -9926,6 +10088,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                         Type = Models::CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Models::Country.Ad,
+                            Type = Models::CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -10660,6 +10831,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -11132,6 +11312,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -11577,6 +11766,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                         Type = Models::CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Models::Country.Ad,
+                            Type = Models::CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -12311,6 +12509,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -12783,6 +12990,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -13217,6 +13433,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                         Type = Models::CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Models::Country.Ad,
+                            Type = Models::CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -13951,6 +14176,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -14423,6 +14657,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -14875,6 +15118,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                         Type = Models::CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Models::Country.Ad,
+                            Type = Models::CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -15609,6 +15861,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -16081,6 +16342,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -16522,6 +16792,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                         Type = Models::CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Models::Country.Ad,
+                            Type = Models::CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Timezone = "timezone",
                     AccountingSyncConfiguration = new()
                     {
@@ -17256,6 +17535,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [
@@ -17728,6 +18016,15 @@ public class SubscriptionChangeApplyResponseTest : TestBase
                                 Type = Models::CustomerTaxIDType.AdNrt,
                                 Value = "value",
                             },
+                            CustomerTaxIds =
+                            [
+                                new()
+                                {
+                                    Country = Models::Country.Ad,
+                                    Type = Models::CustomerTaxIDType.AdNrt,
+                                    Value = "value",
+                                },
+                            ],
                             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                             Discounts =
                             [

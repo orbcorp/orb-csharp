@@ -272,6 +272,28 @@ public sealed record class InvoiceIssueSummaryResponse : JsonModel
     }
 
     /// <summary>
+    /// Every customer tax ID on the invoice. `customer_tax_id` is the first of these
+    /// by code.
+    /// </summary>
+    public required IReadOnlyList<CustomerTaxID> CustomerTaxIds
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<CustomerTaxID>>(
+                "customer_tax_ids"
+            );
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<CustomerTaxID>>(
+                "customer_tax_ids",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
     /// When the invoice payment is due. The due date is null if the invoice is not
     /// yet finalized.
     /// </summary>
@@ -665,6 +687,10 @@ public sealed record class InvoiceIssueSummaryResponse : JsonModel
             item.Validate();
         }
         this.CustomerTaxID?.Validate();
+        foreach (var item in this.CustomerTaxIds)
+        {
+            item.Validate();
+        }
         _ = this.DueDate;
         _ = this.EligibleToIssueAt;
         _ = this.HostedInvoiceUrl;

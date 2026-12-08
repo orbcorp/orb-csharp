@@ -1,5 +1,6 @@
 using System.Collections.Frozen;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -547,6 +548,22 @@ public sealed record class CustomerEditedWebhookEventPropertiesPreviousAttribute
         init { this._rawData.Set("tax_id", value); }
     }
 
+    public IReadOnlyList<CustomerTaxID>? TaxIds
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<CustomerTaxID>>("tax_ids");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<CustomerTaxID>?>(
+                "tax_ids",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -563,6 +580,10 @@ public sealed record class CustomerEditedWebhookEventPropertiesPreviousAttribute
         _ = this.PaymentProviderID;
         this.ShippingAddress?.Validate();
         this.TaxID?.Validate();
+        foreach (var item in this.TaxIds ?? [])
+        {
+            item.Validate();
+        }
     }
 
     public CustomerEditedWebhookEventPropertiesPreviousAttributes() { }

@@ -103,6 +103,15 @@ public class IncrementLedgerEntryTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -496,6 +505,15 @@ public class IncrementLedgerEntryTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -912,6 +930,15 @@ public class IncrementLedgerEntryTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -1313,6 +1340,15 @@ public class IncrementLedgerEntryTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -1713,6 +1749,15 @@ public class IncrementLedgerEntryTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -2129,6 +2174,15 @@ public class IncrementLedgerEntryTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [
@@ -2678,6 +2732,15 @@ public class IncrementLedgerEntryTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                     Discounts =
                     [

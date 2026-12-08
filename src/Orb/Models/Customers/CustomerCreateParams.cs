@@ -422,6 +422,27 @@ public record class CustomerCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// Every tax ID for a customer that holds more than one, for example a federal
+    /// and a provincial registration. Replaces all of the customer's tax IDs when
+    /// sent; can't be sent with `tax_id`.
+    /// </summary>
+    public IReadOnlyList<CustomerTaxID>? TaxIds
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<CustomerTaxID>>("tax_ids");
+        }
+        init
+        {
+            this._rawBodyData.Set<ImmutableArray<CustomerTaxID>?>(
+                "tax_ids",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
     /// A timezone identifier from the IANA timezone database, such as `"America/Los_Angeles"`.
     /// This defaults to your account's timezone if not set. This cannot be changed
     /// after customer creation.

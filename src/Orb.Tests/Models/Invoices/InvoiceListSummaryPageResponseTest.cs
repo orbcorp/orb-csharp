@@ -77,6 +77,15 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     HostedInvoiceUrl = "hosted_invoice_url",
@@ -193,6 +202,15 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                 EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 HostedInvoiceUrl = "hosted_invoice_url",
@@ -325,6 +343,15 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     HostedInvoiceUrl = "hosted_invoice_url",
@@ -456,6 +483,15 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     HostedInvoiceUrl = "hosted_invoice_url",
@@ -579,6 +615,15 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                 EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 HostedInvoiceUrl = "hosted_invoice_url",
@@ -711,6 +756,15 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     HostedInvoiceUrl = "hosted_invoice_url",
@@ -836,6 +890,15 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    CustomerTaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                     DueDate = DateTimeOffset.Parse("2022-05-30T07:00:00+00:00"),
                     EligibleToIssueAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     HostedInvoiceUrl = "hosted_invoice_url",

@@ -409,6 +409,28 @@ public sealed record class CreatedInvoice : JsonModel
     }
 
     /// <summary>
+    /// Every customer tax ID on the invoice. `customer_tax_id` is the first of these
+    /// by code.
+    /// </summary>
+    public required IReadOnlyList<CustomerTaxID> CustomerTaxIds
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<CustomerTaxID>>(
+                "customer_tax_ids"
+            );
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<CustomerTaxID>>(
+                "customer_tax_ids",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
     /// This field is deprecated in favor of `discounts`. If a `discounts` list is
     /// provided, the first discount in the list will be returned. If the list is
     /// empty, `None` will be returned.
@@ -933,6 +955,10 @@ public sealed record class CreatedInvoice : JsonModel
             item.Validate();
         }
         this.CustomerTaxID?.Validate();
+        foreach (var item in this.CustomerTaxIds)
+        {
+            item.Validate();
+        }
         _ = this.Discount;
         foreach (var item in this.Discounts)
         {

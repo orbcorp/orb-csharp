@@ -65,6 +65,15 @@ public class CustomerCreditBalanceDepletedWebhookEventTest : TestBase
                     Type = Models::CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Models::Country.Ad,
+                        Type = Models::CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -212,6 +221,15 @@ public class CustomerCreditBalanceDepletedWebhookEventTest : TestBase
                 Type = Models::CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Models::Country.Ad,
+                    Type = Models::CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
             AccountingSyncConfiguration = new()
             {
@@ -372,6 +390,15 @@ public class CustomerCreditBalanceDepletedWebhookEventTest : TestBase
                     Type = Models::CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Models::Country.Ad,
+                        Type = Models::CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -533,6 +560,15 @@ public class CustomerCreditBalanceDepletedWebhookEventTest : TestBase
                     Type = Models::CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Models::Country.Ad,
+                        Type = Models::CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -687,6 +723,15 @@ public class CustomerCreditBalanceDepletedWebhookEventTest : TestBase
                 Type = Models::CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Models::Country.Ad,
+                    Type = Models::CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
             AccountingSyncConfiguration = new()
             {
@@ -847,6 +892,15 @@ public class CustomerCreditBalanceDepletedWebhookEventTest : TestBase
                     Type = Models::CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Models::Country.Ad,
+                        Type = Models::CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -1002,6 +1056,15 @@ public class CustomerCreditBalanceDepletedWebhookEventTest : TestBase
                     Type = Models::CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Models::Country.Ad,
+                        Type = Models::CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {

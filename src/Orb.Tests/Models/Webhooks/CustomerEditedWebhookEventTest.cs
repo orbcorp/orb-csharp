@@ -65,6 +65,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -143,6 +152,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                 }
             ),
             Type = CustomerEditedWebhookEventType.CustomerEdited,
@@ -197,6 +215,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
             AccountingSyncConfiguration = new()
             {
@@ -276,6 +303,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
             }
         );
         ApiEnum<string, CustomerEditedWebhookEventType> expectedType =
@@ -343,6 +379,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -421,6 +466,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                 }
             ),
             Type = CustomerEditedWebhookEventType.CustomerEdited,
@@ -489,6 +543,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -567,6 +630,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                 }
             ),
             Type = CustomerEditedWebhookEventType.CustomerEdited,
@@ -628,6 +700,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
             AccountingSyncConfiguration = new()
             {
@@ -707,6 +788,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
             }
         );
         ApiEnum<string, CustomerEditedWebhookEventType> expectedType =
@@ -774,6 +864,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -852,6 +951,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                 }
             ),
             Type = CustomerEditedWebhookEventType.CustomerEdited,
@@ -914,6 +1022,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Timezone = "timezone",
                 AccountingSyncConfiguration = new()
                 {
@@ -992,6 +1109,15 @@ public class CustomerEditedWebhookEventTest : TestBase
                         Type = CustomerTaxIDType.AdNrt,
                         Value = "value",
                     },
+                    TaxIds =
+                    [
+                        new()
+                        {
+                            Country = Country.Ad,
+                            Type = CustomerTaxIDType.AdNrt,
+                            Value = "value",
+                        },
+                    ],
                 }
             ),
             Type = CustomerEditedWebhookEventType.CustomerEdited,
@@ -1100,6 +1226,15 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
             },
         };
 
@@ -1139,6 +1274,15 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
         };
 
         Assert.Equal(expectedPreviousAttributes, model.PreviousAttributes);
@@ -1185,6 +1329,15 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
             },
         };
 
@@ -1238,6 +1391,15 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
             },
         };
 
@@ -1284,6 +1446,15 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
         };
 
         Assert.Equal(expectedPreviousAttributes, deserialized.PreviousAttributes);
@@ -1330,6 +1501,15 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
             },
         };
 
@@ -1377,6 +1557,15 @@ public class CustomerEditedWebhookEventPropertiesTest : TestBase
                     Type = CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                TaxIds =
+                [
+                    new()
+                    {
+                        Country = Country.Ad,
+                        Type = CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
             },
         };
 
@@ -1427,6 +1616,15 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
         };
 
         bool expectedAutoCollection = true;
@@ -1463,6 +1661,15 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
             Type = CustomerTaxIDType.AdNrt,
             Value = "value",
         };
+        List<CustomerTaxID> expectedTaxIds =
+        [
+            new()
+            {
+                Country = Country.Ad,
+                Type = CustomerTaxIDType.AdNrt,
+                Value = "value",
+            },
+        ];
 
         Assert.Equal(expectedAutoCollection, model.AutoCollection);
         Assert.Equal(expectedBillingAddress, model.BillingAddress);
@@ -1484,6 +1691,12 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
         Assert.Equal(expectedPaymentProviderID, model.PaymentProviderID);
         Assert.Equal(expectedShippingAddress, model.ShippingAddress);
         Assert.Equal(expectedTaxID, model.TaxID);
+        Assert.NotNull(model.TaxIds);
+        Assert.Equal(expectedTaxIds.Count, model.TaxIds.Count);
+        for (int i = 0; i < expectedTaxIds.Count; i++)
+        {
+            Assert.Equal(expectedTaxIds[i], model.TaxIds[i]);
+        }
     }
 
     [Fact]
@@ -1525,6 +1738,15 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -1576,6 +1798,15 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -1620,6 +1851,15 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
             Type = CustomerTaxIDType.AdNrt,
             Value = "value",
         };
+        List<CustomerTaxID> expectedTaxIds =
+        [
+            new()
+            {
+                Country = Country.Ad,
+                Type = CustomerTaxIDType.AdNrt,
+                Value = "value",
+            },
+        ];
 
         Assert.Equal(expectedAutoCollection, deserialized.AutoCollection);
         Assert.Equal(expectedBillingAddress, deserialized.BillingAddress);
@@ -1641,6 +1881,12 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
         Assert.Equal(expectedPaymentProviderID, deserialized.PaymentProviderID);
         Assert.Equal(expectedShippingAddress, deserialized.ShippingAddress);
         Assert.Equal(expectedTaxID, deserialized.TaxID);
+        Assert.NotNull(deserialized.TaxIds);
+        Assert.Equal(expectedTaxIds.Count, deserialized.TaxIds.Count);
+        for (int i = 0; i < expectedTaxIds.Count; i++)
+        {
+            Assert.Equal(expectedTaxIds[i], deserialized.TaxIds[i]);
+        }
     }
 
     [Fact]
@@ -1682,6 +1928,15 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
         };
 
         model.Validate();
@@ -1718,6 +1973,8 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
         Assert.False(model.RawData.ContainsKey("shipping_address"));
         Assert.Null(model.TaxID);
         Assert.False(model.RawData.ContainsKey("tax_id"));
+        Assert.Null(model.TaxIds);
+        Assert.False(model.RawData.ContainsKey("tax_ids"));
     }
 
     [Fact]
@@ -1746,6 +2003,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
             PaymentProviderID = null,
             ShippingAddress = null,
             TaxID = null,
+            TaxIds = null,
         };
 
         Assert.Null(model.AutoCollection);
@@ -1774,6 +2032,8 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
         Assert.True(model.RawData.ContainsKey("shipping_address"));
         Assert.Null(model.TaxID);
         Assert.True(model.RawData.ContainsKey("tax_id"));
+        Assert.Null(model.TaxIds);
+        Assert.True(model.RawData.ContainsKey("tax_ids"));
     }
 
     [Fact]
@@ -1794,6 +2054,7 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
             PaymentProviderID = null,
             ShippingAddress = null,
             TaxID = null,
+            TaxIds = null,
         };
 
         model.Validate();
@@ -1838,6 +2099,15 @@ public class CustomerEditedWebhookEventPropertiesPreviousAttributesTest : TestBa
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
         };
 
         CustomerEditedWebhookEventPropertiesPreviousAttributes copied = new(model);

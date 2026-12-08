@@ -71,6 +71,15 @@ public class InvoiceTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            CustomerTaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
             Discounts =
             [
@@ -427,6 +436,15 @@ public class InvoiceTest : TestBase
             Type = CustomerTaxIDType.AdNrt,
             Value = "value",
         };
+        List<CustomerTaxID> expectedCustomerTaxIds =
+        [
+            new()
+            {
+                Country = Country.Ad,
+                Type = CustomerTaxIDType.AdNrt,
+                Value = "value",
+            },
+        ];
         JsonElement expectedDiscount = JsonSerializer.Deserialize<JsonElement>("{}");
         List<InvoiceLevelDiscount> expectedDiscounts =
         [
@@ -747,6 +765,11 @@ public class InvoiceTest : TestBase
             );
         }
         Assert.Equal(expectedCustomerTaxID, model.CustomerTaxID);
+        Assert.Equal(expectedCustomerTaxIds.Count, model.CustomerTaxIds.Count);
+        for (int i = 0; i < expectedCustomerTaxIds.Count; i++)
+        {
+            Assert.Equal(expectedCustomerTaxIds[i], model.CustomerTaxIds[i]);
+        }
         Assert.True(JsonElement.DeepEquals(expectedDiscount, model.Discount));
         Assert.Equal(expectedDiscounts.Count, model.Discounts.Count);
         for (int i = 0; i < expectedDiscounts.Count; i++)
@@ -864,6 +887,15 @@ public class InvoiceTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            CustomerTaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
             Discounts =
             [
@@ -1227,6 +1259,15 @@ public class InvoiceTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            CustomerTaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
             Discounts =
             [
@@ -1590,6 +1631,15 @@ public class InvoiceTest : TestBase
             Type = CustomerTaxIDType.AdNrt,
             Value = "value",
         };
+        List<CustomerTaxID> expectedCustomerTaxIds =
+        [
+            new()
+            {
+                Country = Country.Ad,
+                Type = CustomerTaxIDType.AdNrt,
+                Value = "value",
+            },
+        ];
         JsonElement expectedDiscount = JsonSerializer.Deserialize<JsonElement>("{}");
         List<InvoiceLevelDiscount> expectedDiscounts =
         [
@@ -1910,6 +1960,11 @@ public class InvoiceTest : TestBase
             );
         }
         Assert.Equal(expectedCustomerTaxID, deserialized.CustomerTaxID);
+        Assert.Equal(expectedCustomerTaxIds.Count, deserialized.CustomerTaxIds.Count);
+        for (int i = 0; i < expectedCustomerTaxIds.Count; i++)
+        {
+            Assert.Equal(expectedCustomerTaxIds[i], deserialized.CustomerTaxIds[i]);
+        }
         Assert.True(JsonElement.DeepEquals(expectedDiscount, deserialized.Discount));
         Assert.Equal(expectedDiscounts.Count, deserialized.Discounts.Count);
         for (int i = 0; i < expectedDiscounts.Count; i++)
@@ -2027,6 +2082,15 @@ public class InvoiceTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            CustomerTaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
             Discounts =
             [
@@ -2387,6 +2451,15 @@ public class InvoiceTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            CustomerTaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
             Discounts =
             [

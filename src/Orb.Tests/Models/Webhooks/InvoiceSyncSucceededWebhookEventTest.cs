@@ -76,6 +76,15 @@ public class InvoiceSyncSucceededWebhookEventTest : TestBase
                     Type = Models::CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Models::Country.Ad,
+                        Type = Models::CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -442,6 +451,15 @@ public class InvoiceSyncSucceededWebhookEventTest : TestBase
                 Type = Models::CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            CustomerTaxIds =
+            [
+                new()
+                {
+                    Country = Models::Country.Ad,
+                    Type = Models::CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
             Discounts =
             [
@@ -821,6 +839,15 @@ public class InvoiceSyncSucceededWebhookEventTest : TestBase
                     Type = Models::CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Models::Country.Ad,
+                        Type = Models::CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -1201,6 +1228,15 @@ public class InvoiceSyncSucceededWebhookEventTest : TestBase
                     Type = Models::CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Models::Country.Ad,
+                        Type = Models::CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -1574,6 +1610,15 @@ public class InvoiceSyncSucceededWebhookEventTest : TestBase
                 Type = Models::CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            CustomerTaxIds =
+            [
+                new()
+                {
+                    Country = Models::Country.Ad,
+                    Type = Models::CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
             Discounts =
             [
@@ -1953,6 +1998,15 @@ public class InvoiceSyncSucceededWebhookEventTest : TestBase
                     Type = Models::CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Models::Country.Ad,
+                        Type = Models::CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [
@@ -2327,6 +2381,15 @@ public class InvoiceSyncSucceededWebhookEventTest : TestBase
                     Type = Models::CustomerTaxIDType.AdNrt,
                     Value = "value",
                 },
+                CustomerTaxIds =
+                [
+                    new()
+                    {
+                        Country = Models::Country.Ad,
+                        Type = Models::CustomerTaxIDType.AdNrt,
+                        Value = "value",
+                    },
+                ],
                 Discount = JsonSerializer.Deserialize<JsonElement>("{}"),
                 Discounts =
                 [

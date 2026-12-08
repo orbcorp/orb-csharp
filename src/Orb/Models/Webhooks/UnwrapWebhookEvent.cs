@@ -4864,7 +4864,10 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
 
         try
         {
-            var deserialized = JsonSerializer.Deserialize<PlanEditedWebhookEvent>(element, options);
+            var deserialized = JsonSerializer.Deserialize<CustomerCreditBalanceDroppedWebhookEvent>(
+                element,
+                options
+            );
             if (deserialized != null)
             {
                 deserialized.Validate();
@@ -4878,10 +4881,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
 
         try
         {
-            var deserialized = JsonSerializer.Deserialize<CustomerCreditBalanceDroppedWebhookEvent>(
-                element,
-                options
-            );
+            var deserialized = JsonSerializer.Deserialize<PlanEditedWebhookEvent>(element, options);
             if (deserialized != null)
             {
                 deserialized.Validate();
@@ -5038,6 +5038,23 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
 
         try
         {
+            var deserialized = JsonSerializer.Deserialize<CustomerEditedWebhookEvent>(
+                element,
+                options
+            );
+            if (deserialized != null)
+            {
+                deserialized.Validate();
+                return new(deserialized, element);
+            }
+        }
+        catch (System::Exception e) when (e is JsonException || e is OrbInvalidDataException)
+        {
+            // ignore
+        }
+
+        try
+        {
             var deserialized =
                 JsonSerializer.Deserialize<SubscriptionGroupedCostExceededWebhookEvent>(
                     element,
@@ -5056,7 +5073,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
 
         try
         {
-            var deserialized = JsonSerializer.Deserialize<CustomerEditedWebhookEvent>(
+            var deserialized = JsonSerializer.Deserialize<CustomerCreatedWebhookEvent>(
                 element,
                 options
             );
@@ -5078,23 +5095,6 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                     element,
                     options
                 );
-            if (deserialized != null)
-            {
-                deserialized.Validate();
-                return new(deserialized, element);
-            }
-        }
-        catch (System::Exception e) when (e is JsonException || e is OrbInvalidDataException)
-        {
-            // ignore
-        }
-
-        try
-        {
-            var deserialized = JsonSerializer.Deserialize<CustomerCreatedWebhookEvent>(
-                element,
-                options
-            );
             if (deserialized != null)
             {
                 deserialized.Validate();

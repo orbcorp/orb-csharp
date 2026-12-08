@@ -60,6 +60,15 @@ public class CustomerTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
             AccountingSyncConfiguration = new()
             {
@@ -147,6 +156,15 @@ public class CustomerTest : TestBase
             Type = CustomerTaxIDType.AdNrt,
             Value = "value",
         };
+        List<CustomerTaxID> expectedTaxIds =
+        [
+            new()
+            {
+                Country = Country.Ad,
+                Type = CustomerTaxIDType.AdNrt,
+                Value = "value",
+            },
+        ];
         string expectedTimezone = "timezone";
         AccountingSyncConfiguration expectedAccountingSyncConfiguration = new()
         {
@@ -216,6 +234,11 @@ public class CustomerTest : TestBase
         Assert.Equal(expectedPortalUrl, model.PortalUrl);
         Assert.Equal(expectedShippingAddress, model.ShippingAddress);
         Assert.Equal(expectedTaxID, model.TaxID);
+        Assert.Equal(expectedTaxIds.Count, model.TaxIds.Count);
+        for (int i = 0; i < expectedTaxIds.Count; i++)
+        {
+            Assert.Equal(expectedTaxIds[i], model.TaxIds[i]);
+        }
         Assert.Equal(expectedTimezone, model.Timezone);
         Assert.Equal(expectedAccountingSyncConfiguration, model.AccountingSyncConfiguration);
         Assert.Equal(expectedAutomaticTaxEnabled, model.AutomaticTaxEnabled);
@@ -275,6 +298,15 @@ public class CustomerTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
             AccountingSyncConfiguration = new()
             {
@@ -372,6 +404,15 @@ public class CustomerTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
             AccountingSyncConfiguration = new()
             {
@@ -466,6 +507,15 @@ public class CustomerTest : TestBase
             Type = CustomerTaxIDType.AdNrt,
             Value = "value",
         };
+        List<CustomerTaxID> expectedTaxIds =
+        [
+            new()
+            {
+                Country = Country.Ad,
+                Type = CustomerTaxIDType.AdNrt,
+                Value = "value",
+            },
+        ];
         string expectedTimezone = "timezone";
         AccountingSyncConfiguration expectedAccountingSyncConfiguration = new()
         {
@@ -535,6 +585,11 @@ public class CustomerTest : TestBase
         Assert.Equal(expectedPortalUrl, deserialized.PortalUrl);
         Assert.Equal(expectedShippingAddress, deserialized.ShippingAddress);
         Assert.Equal(expectedTaxID, deserialized.TaxID);
+        Assert.Equal(expectedTaxIds.Count, deserialized.TaxIds.Count);
+        for (int i = 0; i < expectedTaxIds.Count; i++)
+        {
+            Assert.Equal(expectedTaxIds[i], deserialized.TaxIds[i]);
+        }
         Assert.Equal(expectedTimezone, deserialized.Timezone);
         Assert.Equal(expectedAccountingSyncConfiguration, deserialized.AccountingSyncConfiguration);
         Assert.Equal(expectedAutomaticTaxEnabled, deserialized.AutomaticTaxEnabled);
@@ -594,6 +649,15 @@ public class CustomerTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
             AccountingSyncConfiguration = new()
             {
@@ -688,6 +752,15 @@ public class CustomerTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
         };
 
@@ -755,6 +828,15 @@ public class CustomerTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
         };
 
@@ -811,6 +893,15 @@ public class CustomerTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
 
             AccountingSyncConfiguration = null,
@@ -885,6 +976,15 @@ public class CustomerTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
 
             AccountingSyncConfiguration = null,
@@ -948,6 +1048,15 @@ public class CustomerTest : TestBase
                 Type = CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Country.Ad,
+                    Type = CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
             AccountingSyncConfiguration = new()
             {

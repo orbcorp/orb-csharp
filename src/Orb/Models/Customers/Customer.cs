@@ -397,6 +397,25 @@ public sealed record class Customer : JsonModel
     }
 
     /// <summary>
+    /// Every tax ID the customer holds. `tax_id` is the first of these by code.
+    /// </summary>
+    public required IReadOnlyList<CustomerTaxID> TaxIds
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<CustomerTaxID>>("tax_ids");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<CustomerTaxID>>(
+                "tax_ids",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
     /// A timezone identifier from the IANA timezone database, such as "America/Los_Angeles".
     /// This "defaults to your account's timezone if not set. This cannot be changed
     /// after customer creation.
@@ -518,6 +537,10 @@ public sealed record class Customer : JsonModel
         _ = this.PortalUrl;
         this.ShippingAddress?.Validate();
         this.TaxID?.Validate();
+        foreach (var item in this.TaxIds)
+        {
+            item.Validate();
+        }
         _ = this.Timezone;
         this.AccountingSyncConfiguration?.Validate();
         _ = this.AutomaticTaxEnabled;

@@ -88,6 +88,15 @@ public class CustomerCreateParamsTest : TestBase
                 Type = Models::CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Models::Country.Ad,
+                    Type = Models::CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
         };
 
@@ -165,6 +174,15 @@ public class CustomerCreateParamsTest : TestBase
             Type = Models::CustomerTaxIDType.AdNrt,
             Value = "value",
         };
+        List<Models::CustomerTaxID> expectedTaxIds =
+        [
+            new()
+            {
+                Country = Models::Country.Ad,
+                Type = Models::CustomerTaxIDType.AdNrt,
+                Value = "value",
+            },
+        ];
         string expectedTimezone = "timezone";
 
         Assert.Equal(expectedEmail, parameters.Email);
@@ -199,6 +217,12 @@ public class CustomerCreateParamsTest : TestBase
         Assert.Equal(expectedShippingAddress, parameters.ShippingAddress);
         Assert.Equal(expectedTaxConfiguration, parameters.TaxConfiguration);
         Assert.Equal(expectedTaxID, parameters.TaxID);
+        Assert.NotNull(parameters.TaxIds);
+        Assert.Equal(expectedTaxIds.Count, parameters.TaxIds.Count);
+        for (int i = 0; i < expectedTaxIds.Count; i++)
+        {
+            Assert.Equal(expectedTaxIds[i], parameters.TaxIds[i]);
+        }
         Assert.Equal(expectedTimezone, parameters.Timezone);
     }
 
@@ -243,6 +267,8 @@ public class CustomerCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("tax_configuration"));
         Assert.Null(parameters.TaxID);
         Assert.False(parameters.RawBodyData.ContainsKey("tax_id"));
+        Assert.Null(parameters.TaxIds);
+        Assert.False(parameters.RawBodyData.ContainsKey("tax_ids"));
         Assert.Null(parameters.Timezone);
         Assert.False(parameters.RawBodyData.ContainsKey("timezone"));
     }
@@ -273,6 +299,7 @@ public class CustomerCreateParamsTest : TestBase
             ShippingAddress = null,
             TaxConfiguration = null,
             TaxID = null,
+            TaxIds = null,
             Timezone = null,
         };
 
@@ -312,6 +339,8 @@ public class CustomerCreateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("tax_configuration"));
         Assert.Null(parameters.TaxID);
         Assert.True(parameters.RawBodyData.ContainsKey("tax_id"));
+        Assert.Null(parameters.TaxIds);
+        Assert.True(parameters.RawBodyData.ContainsKey("tax_ids"));
         Assert.Null(parameters.Timezone);
         Assert.True(parameters.RawBodyData.ContainsKey("timezone"));
     }
@@ -404,6 +433,15 @@ public class CustomerCreateParamsTest : TestBase
                 Type = Models::CustomerTaxIDType.AdNrt,
                 Value = "value",
             },
+            TaxIds =
+            [
+                new()
+                {
+                    Country = Models::Country.Ad,
+                    Type = Models::CustomerTaxIDType.AdNrt,
+                    Value = "value",
+                },
+            ],
             Timezone = "timezone",
         };
 
