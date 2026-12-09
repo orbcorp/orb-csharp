@@ -1707,6 +1707,7 @@ public class SubscriptionSchedulePlanChangeParamsAddAdjustmentAdjustmentTest : T
                 ],
                 IsInvoiceLevel = true,
                 PriceType = NewMinimumPriceType.Usage,
+                Prorated = true,
             };
         value.Validate();
     }
@@ -1908,6 +1909,7 @@ public class SubscriptionSchedulePlanChangeParamsAddAdjustmentAdjustmentTest : T
                 ],
                 IsInvoiceLevel = true,
                 PriceType = NewMinimumPriceType.Usage,
+                Prorated = true,
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
@@ -22524,6 +22526,7 @@ public class SubscriptionSchedulePlanChangeParamsReplaceAdjustmentAdjustmentTest
                 ],
                 IsInvoiceLevel = true,
                 PriceType = NewMinimumPriceType.Usage,
+                Prorated = true,
             };
         value.Validate();
     }
@@ -22725,6 +22728,7 @@ public class SubscriptionSchedulePlanChangeParamsReplaceAdjustmentAdjustmentTest
                 ],
                 IsInvoiceLevel = true,
                 PriceType = NewMinimumPriceType.Usage,
+                Prorated = true,
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =

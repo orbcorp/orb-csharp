@@ -18137,6 +18137,7 @@ public class SubscriptionPriceIntervalsParamsAddAdjustmentAdjustmentTest : TestB
                 ],
                 IsInvoiceLevel = true,
                 PriceType = NewMinimumPriceType.Usage,
+                Prorated = true,
             };
         value.Validate();
     }
@@ -18338,6 +18339,7 @@ public class SubscriptionPriceIntervalsParamsAddAdjustmentAdjustmentTest : TestB
                 ],
                 IsInvoiceLevel = true,
                 PriceType = NewMinimumPriceType.Usage,
+                Prorated = true,
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =

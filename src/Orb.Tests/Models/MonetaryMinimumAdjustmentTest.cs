@@ -31,6 +31,7 @@ public class MonetaryMinimumAdjustmentTest : TestBase
             MinimumAmount = "minimum_amount",
             Reason = "reason",
             ReplacesAdjustmentID = "replaces_adjustment_id",
+            Prorated = true,
         };
 
         string expectedID = "id";
@@ -52,6 +53,7 @@ public class MonetaryMinimumAdjustmentTest : TestBase
         string expectedMinimumAmount = "minimum_amount";
         string expectedReason = "reason";
         string expectedReplacesAdjustmentID = "replaces_adjustment_id";
+        bool expectedProrated = true;
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedAdjustmentType, model.AdjustmentType);
@@ -71,6 +73,7 @@ public class MonetaryMinimumAdjustmentTest : TestBase
         Assert.Equal(expectedMinimumAmount, model.MinimumAmount);
         Assert.Equal(expectedReason, model.Reason);
         Assert.Equal(expectedReplacesAdjustmentID, model.ReplacesAdjustmentID);
+        Assert.Equal(expectedProrated, model.Prorated);
     }
 
     [Fact]
@@ -96,6 +99,7 @@ public class MonetaryMinimumAdjustmentTest : TestBase
             MinimumAmount = "minimum_amount",
             Reason = "reason",
             ReplacesAdjustmentID = "replaces_adjustment_id",
+            Prorated = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -130,6 +134,7 @@ public class MonetaryMinimumAdjustmentTest : TestBase
             MinimumAmount = "minimum_amount",
             Reason = "reason",
             ReplacesAdjustmentID = "replaces_adjustment_id",
+            Prorated = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -158,6 +163,7 @@ public class MonetaryMinimumAdjustmentTest : TestBase
         string expectedMinimumAmount = "minimum_amount";
         string expectedReason = "reason";
         string expectedReplacesAdjustmentID = "replaces_adjustment_id";
+        bool expectedProrated = true;
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedAdjustmentType, deserialized.AdjustmentType);
@@ -177,6 +183,7 @@ public class MonetaryMinimumAdjustmentTest : TestBase
         Assert.Equal(expectedMinimumAmount, deserialized.MinimumAmount);
         Assert.Equal(expectedReason, deserialized.Reason);
         Assert.Equal(expectedReplacesAdjustmentID, deserialized.ReplacesAdjustmentID);
+        Assert.Equal(expectedProrated, deserialized.Prorated);
     }
 
     [Fact]
@@ -202,6 +209,127 @@ public class MonetaryMinimumAdjustmentTest : TestBase
             MinimumAmount = "minimum_amount",
             Reason = "reason",
             ReplacesAdjustmentID = "replaces_adjustment_id",
+            Prorated = true,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new MonetaryMinimumAdjustment
+        {
+            ID = "id",
+            AdjustmentType = MonetaryMinimumAdjustmentAdjustmentType.Minimum,
+            Amount = "amount",
+            AppliesToPriceIds = ["string"],
+            Filters =
+            [
+                new()
+                {
+                    Field = MonetaryMinimumAdjustmentFilterField.PriceID,
+                    Operator = MonetaryMinimumAdjustmentFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            IsInvoiceLevel = true,
+            ItemID = "item_id",
+            MinimumAmount = "minimum_amount",
+            Reason = "reason",
+            ReplacesAdjustmentID = "replaces_adjustment_id",
+        };
+
+        Assert.Null(model.Prorated);
+        Assert.False(model.RawData.ContainsKey("prorated"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new MonetaryMinimumAdjustment
+        {
+            ID = "id",
+            AdjustmentType = MonetaryMinimumAdjustmentAdjustmentType.Minimum,
+            Amount = "amount",
+            AppliesToPriceIds = ["string"],
+            Filters =
+            [
+                new()
+                {
+                    Field = MonetaryMinimumAdjustmentFilterField.PriceID,
+                    Operator = MonetaryMinimumAdjustmentFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            IsInvoiceLevel = true,
+            ItemID = "item_id",
+            MinimumAmount = "minimum_amount",
+            Reason = "reason",
+            ReplacesAdjustmentID = "replaces_adjustment_id",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new MonetaryMinimumAdjustment
+        {
+            ID = "id",
+            AdjustmentType = MonetaryMinimumAdjustmentAdjustmentType.Minimum,
+            Amount = "amount",
+            AppliesToPriceIds = ["string"],
+            Filters =
+            [
+                new()
+                {
+                    Field = MonetaryMinimumAdjustmentFilterField.PriceID,
+                    Operator = MonetaryMinimumAdjustmentFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            IsInvoiceLevel = true,
+            ItemID = "item_id",
+            MinimumAmount = "minimum_amount",
+            Reason = "reason",
+            ReplacesAdjustmentID = "replaces_adjustment_id",
+
+            // Null should be interpreted as omitted for these properties
+            Prorated = null,
+        };
+
+        Assert.Null(model.Prorated);
+        Assert.False(model.RawData.ContainsKey("prorated"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new MonetaryMinimumAdjustment
+        {
+            ID = "id",
+            AdjustmentType = MonetaryMinimumAdjustmentAdjustmentType.Minimum,
+            Amount = "amount",
+            AppliesToPriceIds = ["string"],
+            Filters =
+            [
+                new()
+                {
+                    Field = MonetaryMinimumAdjustmentFilterField.PriceID,
+                    Operator = MonetaryMinimumAdjustmentFilterOperator.Includes,
+                    Values = ["string"],
+                },
+            ],
+            IsInvoiceLevel = true,
+            ItemID = "item_id",
+            MinimumAmount = "minimum_amount",
+            Reason = "reason",
+            ReplacesAdjustmentID = "replaces_adjustment_id",
+
+            // Null should be interpreted as omitted for these properties
+            Prorated = null,
         };
 
         model.Validate();
@@ -230,6 +358,7 @@ public class MonetaryMinimumAdjustmentTest : TestBase
             MinimumAmount = "minimum_amount",
             Reason = "reason",
             ReplacesAdjustmentID = "replaces_adjustment_id",
+            Prorated = true,
         };
 
         MonetaryMinimumAdjustment copied = new(model);

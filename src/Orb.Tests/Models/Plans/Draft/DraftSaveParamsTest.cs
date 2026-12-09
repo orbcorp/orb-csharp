@@ -1560,6 +1560,7 @@ public class AdjustmentTest : TestBase
             ],
             IsInvoiceLevel = true,
             PriceType = Models::NewMinimumPriceType.Usage,
+            Prorated = true,
         };
         value.Validate();
     }
@@ -1748,6 +1749,7 @@ public class AdjustmentTest : TestBase
             ],
             IsInvoiceLevel = true,
             PriceType = Models::NewMinimumPriceType.Usage,
+            Prorated = true,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Adjustment>(
@@ -21806,6 +21808,7 @@ public class ReplaceAdjustmentAdjustmentTest : TestBase
             ],
             IsInvoiceLevel = true,
             PriceType = Models::NewMinimumPriceType.Usage,
+            Prorated = true,
         };
         value.Validate();
     }
@@ -21997,6 +22000,7 @@ public class ReplaceAdjustmentAdjustmentTest : TestBase
             ],
             IsInvoiceLevel = true,
             PriceType = Models::NewMinimumPriceType.Usage,
+            Prorated = true,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ReplaceAdjustmentAdjustment>(

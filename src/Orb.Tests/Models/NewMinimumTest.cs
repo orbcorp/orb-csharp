@@ -31,6 +31,7 @@ public class NewMinimumTest : TestBase
             ],
             IsInvoiceLevel = true,
             PriceType = NewMinimumPriceType.Usage,
+            Prorated = true,
         };
 
         ApiEnum<string, NewMinimumAdjustmentType> expectedAdjustmentType =
@@ -52,6 +53,7 @@ public class NewMinimumTest : TestBase
         ];
         bool expectedIsInvoiceLevel = true;
         ApiEnum<string, NewMinimumPriceType> expectedPriceType = NewMinimumPriceType.Usage;
+        bool expectedProrated = true;
 
         Assert.Equal(expectedAdjustmentType, model.AdjustmentType);
         Assert.Equal(expectedItemID, model.ItemID);
@@ -78,6 +80,7 @@ public class NewMinimumTest : TestBase
         }
         Assert.Equal(expectedIsInvoiceLevel, model.IsInvoiceLevel);
         Assert.Equal(expectedPriceType, model.PriceType);
+        Assert.Equal(expectedProrated, model.Prorated);
     }
 
     [Fact]
@@ -103,6 +106,7 @@ public class NewMinimumTest : TestBase
             ],
             IsInvoiceLevel = true,
             PriceType = NewMinimumPriceType.Usage,
+            Prorated = true,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -137,6 +141,7 @@ public class NewMinimumTest : TestBase
             ],
             IsInvoiceLevel = true,
             PriceType = NewMinimumPriceType.Usage,
+            Prorated = true,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -165,6 +170,7 @@ public class NewMinimumTest : TestBase
         ];
         bool expectedIsInvoiceLevel = true;
         ApiEnum<string, NewMinimumPriceType> expectedPriceType = NewMinimumPriceType.Usage;
+        bool expectedProrated = true;
 
         Assert.Equal(expectedAdjustmentType, deserialized.AdjustmentType);
         Assert.Equal(expectedItemID, deserialized.ItemID);
@@ -191,6 +197,7 @@ public class NewMinimumTest : TestBase
         }
         Assert.Equal(expectedIsInvoiceLevel, deserialized.IsInvoiceLevel);
         Assert.Equal(expectedPriceType, deserialized.PriceType);
+        Assert.Equal(expectedProrated, deserialized.Prorated);
     }
 
     [Fact]
@@ -216,6 +223,7 @@ public class NewMinimumTest : TestBase
             ],
             IsInvoiceLevel = true,
             PriceType = NewMinimumPriceType.Usage,
+            Prorated = true,
         };
 
         model.Validate();
@@ -247,6 +255,8 @@ public class NewMinimumTest : TestBase
 
         Assert.Null(model.IsInvoiceLevel);
         Assert.False(model.RawData.ContainsKey("is_invoice_level"));
+        Assert.Null(model.Prorated);
+        Assert.False(model.RawData.ContainsKey("prorated"));
     }
 
     [Fact]
@@ -301,10 +311,13 @@ public class NewMinimumTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             IsInvoiceLevel = null,
+            Prorated = null,
         };
 
         Assert.Null(model.IsInvoiceLevel);
         Assert.False(model.RawData.ContainsKey("is_invoice_level"));
+        Assert.Null(model.Prorated);
+        Assert.False(model.RawData.ContainsKey("prorated"));
     }
 
     [Fact]
@@ -332,6 +345,7 @@ public class NewMinimumTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             IsInvoiceLevel = null,
+            Prorated = null,
         };
 
         model.Validate();
@@ -346,6 +360,7 @@ public class NewMinimumTest : TestBase
             ItemID = "item_id",
             MinimumAmount = "minimum_amount",
             IsInvoiceLevel = true,
+            Prorated = true,
         };
 
         Assert.Null(model.AppliesToAll);
@@ -371,6 +386,7 @@ public class NewMinimumTest : TestBase
             ItemID = "item_id",
             MinimumAmount = "minimum_amount",
             IsInvoiceLevel = true,
+            Prorated = true,
         };
 
         model.Validate();
@@ -385,6 +401,7 @@ public class NewMinimumTest : TestBase
             ItemID = "item_id",
             MinimumAmount = "minimum_amount",
             IsInvoiceLevel = true,
+            Prorated = true,
 
             AppliesToAll = null,
             AppliesToItemIds = null,
@@ -417,6 +434,7 @@ public class NewMinimumTest : TestBase
             ItemID = "item_id",
             MinimumAmount = "minimum_amount",
             IsInvoiceLevel = true,
+            Prorated = true,
 
             AppliesToAll = null,
             AppliesToItemIds = null,
@@ -452,6 +470,7 @@ public class NewMinimumTest : TestBase
             ],
             IsInvoiceLevel = true,
             PriceType = NewMinimumPriceType.Usage,
+            Prorated = true,
         };
 
         NewMinimum copied = new(model);

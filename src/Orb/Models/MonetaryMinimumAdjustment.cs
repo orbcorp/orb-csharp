@@ -159,6 +159,28 @@ public sealed record class MonetaryMinimumAdjustment : JsonModel
         init { this._rawData.Set("replaces_adjustment_id", value); }
     }
 
+    /// <summary>
+    /// If true, the minimum amount is prorated for partial billing periods. If false,
+    /// the full minimum amount is enforced in every billing period it applies to.
+    /// </summary>
+    public bool? Prorated
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("prorated");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("prorated", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -175,6 +197,7 @@ public sealed record class MonetaryMinimumAdjustment : JsonModel
         _ = this.MinimumAmount;
         _ = this.Reason;
         _ = this.ReplacesAdjustmentID;
+        _ = this.Prorated;
     }
 
     [System::Obsolete("Required properties are deprecated: applies_to_price_ids")]

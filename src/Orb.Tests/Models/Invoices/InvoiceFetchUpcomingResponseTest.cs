@@ -4891,6 +4891,7 @@ public class AdjustmentTest : TestBase
             MinimumAmount = "minimum_amount",
             Reason = "reason",
             ReplacesAdjustmentID = "replaces_adjustment_id",
+            Prorated = true,
         };
         value.Validate();
     }
@@ -5079,6 +5080,7 @@ public class AdjustmentTest : TestBase
             MinimumAmount = "minimum_amount",
             Reason = "reason",
             ReplacesAdjustmentID = "replaces_adjustment_id",
+            Prorated = true,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Invoices::Adjustment>(
