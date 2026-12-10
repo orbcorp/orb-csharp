@@ -16,6 +16,13 @@ public class CreditBlockExpiryLedgerEntryTest : TestBase
         var model = new CreditBlockExpiryLedgerEntry
         {
             ID = "id",
+            Actor = new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -45,6 +52,14 @@ public class CreditBlockExpiryLedgerEntryTest : TestBase
         };
 
         string expectedID = "id";
+        CreditBlockExpiryLedgerEntryActor expectedActor =
+            new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+            };
         double expectedAmount = 0;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         AffectedBlock expectedCreditBlock = new()
@@ -79,6 +94,7 @@ public class CreditBlockExpiryLedgerEntryTest : TestBase
         double expectedStartingBalance = 0;
 
         Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedActor, model.Actor);
         Assert.Equal(expectedAmount, model.Amount);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCreditBlock, model.CreditBlock);
@@ -105,6 +121,13 @@ public class CreditBlockExpiryLedgerEntryTest : TestBase
         var model = new CreditBlockExpiryLedgerEntry
         {
             ID = "id",
+            Actor = new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -148,6 +171,13 @@ public class CreditBlockExpiryLedgerEntryTest : TestBase
         var model = new CreditBlockExpiryLedgerEntry
         {
             ID = "id",
+            Actor = new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -184,6 +214,14 @@ public class CreditBlockExpiryLedgerEntryTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
+        CreditBlockExpiryLedgerEntryActor expectedActor =
+            new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+            };
         double expectedAmount = 0;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         AffectedBlock expectedCreditBlock = new()
@@ -218,6 +256,7 @@ public class CreditBlockExpiryLedgerEntryTest : TestBase
         double expectedStartingBalance = 0;
 
         Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedActor, deserialized.Actor);
         Assert.Equal(expectedAmount, deserialized.Amount);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCreditBlock, deserialized.CreditBlock);
@@ -244,6 +283,13 @@ public class CreditBlockExpiryLedgerEntryTest : TestBase
         var model = new CreditBlockExpiryLedgerEntry
         {
             ID = "id",
+            Actor = new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -281,6 +327,13 @@ public class CreditBlockExpiryLedgerEntryTest : TestBase
         var model = new CreditBlockExpiryLedgerEntry
         {
             ID = "id",
+            Actor = new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -312,6 +365,394 @@ public class CreditBlockExpiryLedgerEntryTest : TestBase
         CreditBlockExpiryLedgerEntry copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class CreditBlockExpiryLedgerEntryActorTest : TestBase
+{
+    [Fact]
+    public void LedgerEntryUserValidationWorks()
+    {
+        CreditBlockExpiryLedgerEntryActor value =
+            new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+            };
+        value.Validate();
+    }
+
+    [Fact]
+    public void LedgerEntryApiKeyValidationWorks()
+    {
+        CreditBlockExpiryLedgerEntryActor value =
+            new CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActor()
+            {
+                ID = "id",
+                Name = "name",
+                Type = CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+            };
+        value.Validate();
+    }
+
+    [Fact]
+    public void LedgerEntryUserSerializationRoundtripWorks()
+    {
+        CreditBlockExpiryLedgerEntryActor value =
+            new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CreditBlockExpiryLedgerEntryActor>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void LedgerEntryApiKeySerializationRoundtripWorks()
+    {
+        CreditBlockExpiryLedgerEntryActor value =
+            new CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActor()
+            {
+                ID = "id",
+                Name = "name",
+                Type = CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CreditBlockExpiryLedgerEntryActor>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        string expectedID = "id";
+        string expectedEmail = "email";
+        string expectedName = "name";
+        ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType> expectedType =
+            CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User;
+
+        Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedEmail, model.Email);
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedType, model.Type);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        string expectedID = "id";
+        string expectedEmail = "email";
+        string expectedName = "name";
+        ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType> expectedType =
+            CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User;
+
+        Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedEmail, deserialized.Email);
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedType, deserialized.Type);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorTypeTest : TestBase
+{
+    [Theory]
+    [InlineData(CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User)]
+    public void Validation_Works(CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User)]
+    public void SerializationRoundtrip_Works(
+        CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        string expectedID = "id";
+        string expectedName = "name";
+        ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType> expectedType =
+            CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey;
+
+        Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedType, model.Type);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActor>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActor>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        string expectedID = "id";
+        string expectedName = "name";
+        ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType> expectedType =
+            CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey;
+
+        Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedType, deserialized.Type);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActor copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorTypeTest : TestBase
+{
+    [Theory]
+    [InlineData(CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey)]
+    public void Validation_Works(
+        CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType> value =
+            rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey)]
+    public void SerializationRoundtrip_Works(
+        CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType> value =
+            rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

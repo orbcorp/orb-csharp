@@ -16,6 +16,13 @@ public class IncrementLedgerEntryTest : TestBase
         var model = new IncrementLedgerEntry
         {
             ID = "id",
+            Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -412,6 +419,14 @@ public class IncrementLedgerEntryTest : TestBase
         };
 
         string expectedID = "id";
+        IncrementLedgerEntryActor expectedActor =
+            new IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            };
         double expectedAmount = 0;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         AffectedBlock expectedCreditBlock = new()
@@ -811,6 +826,7 @@ public class IncrementLedgerEntryTest : TestBase
         ];
 
         Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedActor, model.Actor);
         Assert.Equal(expectedAmount, model.Amount);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCreditBlock, model.CreditBlock);
@@ -843,6 +859,13 @@ public class IncrementLedgerEntryTest : TestBase
         var model = new IncrementLedgerEntry
         {
             ID = "id",
+            Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -1253,6 +1276,13 @@ public class IncrementLedgerEntryTest : TestBase
         var model = new IncrementLedgerEntry
         {
             ID = "id",
+            Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -1656,6 +1686,14 @@ public class IncrementLedgerEntryTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
+        IncrementLedgerEntryActor expectedActor =
+            new IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            };
         double expectedAmount = 0;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         AffectedBlock expectedCreditBlock = new()
@@ -2055,6 +2093,7 @@ public class IncrementLedgerEntryTest : TestBase
         ];
 
         Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedActor, deserialized.Actor);
         Assert.Equal(expectedAmount, deserialized.Amount);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCreditBlock, deserialized.CreditBlock);
@@ -2087,6 +2126,13 @@ public class IncrementLedgerEntryTest : TestBase
         var model = new IncrementLedgerEntry
         {
             ID = "id",
+            Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -2491,6 +2537,13 @@ public class IncrementLedgerEntryTest : TestBase
         var model = new IncrementLedgerEntry
         {
             ID = "id",
+            Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -2529,6 +2582,13 @@ public class IncrementLedgerEntryTest : TestBase
         var model = new IncrementLedgerEntry
         {
             ID = "id",
+            Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -2566,6 +2626,13 @@ public class IncrementLedgerEntryTest : TestBase
         var model = new IncrementLedgerEntry
         {
             ID = "id",
+            Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -2606,6 +2673,13 @@ public class IncrementLedgerEntryTest : TestBase
         var model = new IncrementLedgerEntry
         {
             ID = "id",
+            Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -2645,6 +2719,13 @@ public class IncrementLedgerEntryTest : TestBase
         var model = new IncrementLedgerEntry
         {
             ID = "id",
+            Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -3043,6 +3124,386 @@ public class IncrementLedgerEntryTest : TestBase
         IncrementLedgerEntry copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class IncrementLedgerEntryActorTest : TestBase
+{
+    [Fact]
+    public void LedgerEntryUserValidationWorks()
+    {
+        IncrementLedgerEntryActor value = new IncrementLedgerEntryActorLedgerEntryUserActor()
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void LedgerEntryApiKeyValidationWorks()
+    {
+        IncrementLedgerEntryActor value = new IncrementLedgerEntryActorLedgerEntryApiKeyActor()
+        {
+            ID = "id",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void LedgerEntryUserSerializationRoundtripWorks()
+    {
+        IncrementLedgerEntryActor value = new IncrementLedgerEntryActorLedgerEntryUserActor()
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<IncrementLedgerEntryActor>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void LedgerEntryApiKeySerializationRoundtripWorks()
+    {
+        IncrementLedgerEntryActor value = new IncrementLedgerEntryActorLedgerEntryApiKeyActor()
+        {
+            ID = "id",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<IncrementLedgerEntryActor>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class IncrementLedgerEntryActorLedgerEntryUserActorTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new IncrementLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        string expectedID = "id";
+        string expectedEmail = "email";
+        string expectedName = "name";
+        ApiEnum<string, IncrementLedgerEntryActorLedgerEntryUserActorType> expectedType =
+            IncrementLedgerEntryActorLedgerEntryUserActorType.User;
+
+        Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedEmail, model.Email);
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedType, model.Type);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new IncrementLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<IncrementLedgerEntryActorLedgerEntryUserActor>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new IncrementLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<IncrementLedgerEntryActorLedgerEntryUserActor>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        string expectedID = "id";
+        string expectedEmail = "email";
+        string expectedName = "name";
+        ApiEnum<string, IncrementLedgerEntryActorLedgerEntryUserActorType> expectedType =
+            IncrementLedgerEntryActorLedgerEntryUserActorType.User;
+
+        Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedEmail, deserialized.Email);
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedType, deserialized.Type);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new IncrementLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new IncrementLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        IncrementLedgerEntryActorLedgerEntryUserActor copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class IncrementLedgerEntryActorLedgerEntryUserActorTypeTest : TestBase
+{
+    [Theory]
+    [InlineData(IncrementLedgerEntryActorLedgerEntryUserActorType.User)]
+    public void Validation_Works(IncrementLedgerEntryActorLedgerEntryUserActorType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, IncrementLedgerEntryActorLedgerEntryUserActorType> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, IncrementLedgerEntryActorLedgerEntryUserActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(IncrementLedgerEntryActorLedgerEntryUserActorType.User)]
+    public void SerializationRoundtrip_Works(
+        IncrementLedgerEntryActorLedgerEntryUserActorType rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, IncrementLedgerEntryActorLedgerEntryUserActorType> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, IncrementLedgerEntryActorLedgerEntryUserActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, IncrementLedgerEntryActorLedgerEntryUserActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, IncrementLedgerEntryActorLedgerEntryUserActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class IncrementLedgerEntryActorLedgerEntryApiKeyActorTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new IncrementLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        string expectedID = "id";
+        string expectedName = "name";
+        ApiEnum<string, IncrementLedgerEntryActorLedgerEntryApiKeyActorType> expectedType =
+            IncrementLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey;
+
+        Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedType, model.Type);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new IncrementLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<IncrementLedgerEntryActorLedgerEntryApiKeyActor>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new IncrementLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<IncrementLedgerEntryActorLedgerEntryApiKeyActor>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        string expectedID = "id";
+        string expectedName = "name";
+        ApiEnum<string, IncrementLedgerEntryActorLedgerEntryApiKeyActorType> expectedType =
+            IncrementLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey;
+
+        Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedType, deserialized.Type);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new IncrementLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new IncrementLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = IncrementLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        IncrementLedgerEntryActorLedgerEntryApiKeyActor copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class IncrementLedgerEntryActorLedgerEntryApiKeyActorTypeTest : TestBase
+{
+    [Theory]
+    [InlineData(IncrementLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey)]
+    public void Validation_Works(IncrementLedgerEntryActorLedgerEntryApiKeyActorType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, IncrementLedgerEntryActorLedgerEntryApiKeyActorType> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, IncrementLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(IncrementLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey)]
+    public void SerializationRoundtrip_Works(
+        IncrementLedgerEntryActorLedgerEntryApiKeyActorType rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, IncrementLedgerEntryActorLedgerEntryApiKeyActorType> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, IncrementLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, IncrementLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, IncrementLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

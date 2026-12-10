@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Orb.Core;
 using Orb.Models;
-using Orb.Models.Customers.Credits.Ledger;
+using Ledger = Orb.Models.Customers.Credits.Ledger;
 
 namespace Orb.Tests.Models.Customers.Credits.Ledger;
 
@@ -12,9 +12,16 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
     [Fact]
     public void IncrementLedgerEntryValidationWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new IncrementLedgerEntry()
+        Ledger::LedgerCreateEntryByExternalIDResponse value = new Ledger::IncrementLedgerEntry()
         {
             ID = "id",
+            Actor = new Ledger::IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = Ledger::IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -25,8 +32,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
                 [
                     new()
                     {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
+                        Field = Ledger::AffectedBlockFilterField.PriceID,
+                        Operator = Ledger::AffectedBlockFilterOperator.Includes,
                         Values = ["string"],
                     },
                 ],
@@ -36,8 +43,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
             Description = "description",
             EndingBalance = 0,
-            EntryStatus = IncrementLedgerEntryEntryStatus.Committed,
-            EntryType = IncrementLedgerEntryEntryType.Increment,
+            EntryStatus = Ledger::IncrementLedgerEntryEntryStatus.Committed,
+            EntryType = Ledger::IncrementLedgerEntryEntryType.Increment,
             LedgerSequenceNumber = 0,
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             StartingBalance = 0,
@@ -415,9 +422,16 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
     [Fact]
     public void DecrementLedgerEntryValidationWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new DecrementLedgerEntry()
+        Ledger::LedgerCreateEntryByExternalIDResponse value = new Ledger::DecrementLedgerEntry()
         {
             ID = "id",
+            Actor = new Ledger::DecrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = Ledger::DecrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -428,8 +442,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
                 [
                     new()
                     {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
+                        Field = Ledger::AffectedBlockFilterField.PriceID,
+                        Operator = Ledger::AffectedBlockFilterOperator.Includes,
                         Values = ["string"],
                     },
                 ],
@@ -439,8 +453,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
             Description = "description",
             EndingBalance = 0,
-            EntryStatus = DecrementLedgerEntryEntryStatus.Committed,
-            EntryType = DecrementLedgerEntryEntryType.Decrement,
+            EntryStatus = Ledger::DecrementLedgerEntryEntryStatus.Committed,
+            EntryType = Ledger::DecrementLedgerEntryEntryType.Decrement,
             LedgerSequenceNumber = 0,
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             StartingBalance = 0,
@@ -454,82 +468,105 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
     [Fact]
     public void ExpirationChangeLedgerEntryValidationWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new ExpirationChangeLedgerEntry()
-        {
-            ID = "id",
-            Amount = 0,
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CreditBlock = new()
+        Ledger::LedgerCreateEntryByExternalIDResponse value =
+            new Ledger::ExpirationChangeLedgerEntry()
             {
                 ID = "id",
-                ExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Filters =
-                [
-                    new()
-                    {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
-                        Values = ["string"],
-                    },
-                ],
-                PerUnitCostBasis = "per_unit_cost_basis",
-            },
-            Currency = "currency",
-            Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
-            Description = "description",
-            EndingBalance = 0,
-            EntryStatus = ExpirationChangeLedgerEntryEntryStatus.Committed,
-            EntryType = ExpirationChangeLedgerEntryEntryType.ExpirationChange,
-            LedgerSequenceNumber = 0,
-            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
-            NewBlockExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            StartingBalance = 0,
-        };
+                Actor = new Ledger::ExpirationChangeLedgerEntryActorLedgerEntryUserActor()
+                {
+                    ID = "id",
+                    Email = "email",
+                    Name = "name",
+                    Type = Ledger::ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+                },
+                Amount = 0,
+                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreditBlock = new()
+                {
+                    ID = "id",
+                    ExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Filters =
+                    [
+                        new()
+                        {
+                            Field = Ledger::AffectedBlockFilterField.PriceID,
+                            Operator = Ledger::AffectedBlockFilterOperator.Includes,
+                            Values = ["string"],
+                        },
+                    ],
+                    PerUnitCostBasis = "per_unit_cost_basis",
+                },
+                Currency = "currency",
+                Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
+                Description = "description",
+                EndingBalance = 0,
+                EntryStatus = Ledger::ExpirationChangeLedgerEntryEntryStatus.Committed,
+                EntryType = Ledger::ExpirationChangeLedgerEntryEntryType.ExpirationChange,
+                LedgerSequenceNumber = 0,
+                Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+                NewBlockExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                StartingBalance = 0,
+            };
         value.Validate();
     }
 
     [Fact]
     public void CreditBlockExpiryLedgerEntryValidationWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new CreditBlockExpiryLedgerEntry()
-        {
-            ID = "id",
-            Amount = 0,
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CreditBlock = new()
+        Ledger::LedgerCreateEntryByExternalIDResponse value =
+            new Ledger::CreditBlockExpiryLedgerEntry()
             {
                 ID = "id",
-                ExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Filters =
-                [
-                    new()
-                    {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
-                        Values = ["string"],
-                    },
-                ],
-                PerUnitCostBasis = "per_unit_cost_basis",
-            },
-            Currency = "currency",
-            Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
-            Description = "description",
-            EndingBalance = 0,
-            EntryStatus = CreditBlockExpiryLedgerEntryEntryStatus.Committed,
-            EntryType = CreditBlockExpiryLedgerEntryEntryType.CreditBlockExpiry,
-            LedgerSequenceNumber = 0,
-            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
-            StartingBalance = 0,
-        };
+                Actor = new Ledger::CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor()
+                {
+                    ID = "id",
+                    Email = "email",
+                    Name = "name",
+                    Type = Ledger::CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+                },
+                Amount = 0,
+                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreditBlock = new()
+                {
+                    ID = "id",
+                    ExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Filters =
+                    [
+                        new()
+                        {
+                            Field = Ledger::AffectedBlockFilterField.PriceID,
+                            Operator = Ledger::AffectedBlockFilterOperator.Includes,
+                            Values = ["string"],
+                        },
+                    ],
+                    PerUnitCostBasis = "per_unit_cost_basis",
+                },
+                Currency = "currency",
+                Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
+                Description = "description",
+                EndingBalance = 0,
+                EntryStatus = Ledger::CreditBlockExpiryLedgerEntryEntryStatus.Committed,
+                EntryType = Ledger::CreditBlockExpiryLedgerEntryEntryType.CreditBlockExpiry,
+                LedgerSequenceNumber = 0,
+                Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+                StartingBalance = 0,
+            };
         value.Validate();
     }
 
     [Fact]
     public void VoidLedgerEntryValidationWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new VoidLedgerEntry()
+        Ledger::LedgerCreateEntryByExternalIDResponse value = new Ledger::VoidLedgerEntry()
         {
             ID = "id",
+            Actor = new Ledger::VoidLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = Ledger::VoidLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -540,8 +577,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
                 [
                     new()
                     {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
+                        Field = Ledger::AffectedBlockFilterField.PriceID,
+                        Operator = Ledger::AffectedBlockFilterOperator.Includes,
                         Values = ["string"],
                     },
                 ],
@@ -551,8 +588,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
             Description = "description",
             EndingBalance = 0,
-            EntryStatus = VoidLedgerEntryEntryStatus.Committed,
-            EntryType = VoidLedgerEntryEntryType.Void,
+            EntryStatus = Ledger::VoidLedgerEntryEntryStatus.Committed,
+            EntryType = Ledger::VoidLedgerEntryEntryType.Void,
             LedgerSequenceNumber = 0,
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             StartingBalance = 0,
@@ -565,9 +602,16 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
     [Fact]
     public void VoidInitiatedLedgerEntryValidationWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new VoidInitiatedLedgerEntry()
+        Ledger::LedgerCreateEntryByExternalIDResponse value = new Ledger::VoidInitiatedLedgerEntry()
         {
             ID = "id",
+            Actor = new Ledger::VoidInitiatedLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = Ledger::VoidInitiatedLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -578,8 +622,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
                 [
                     new()
                     {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
+                        Field = Ledger::AffectedBlockFilterField.PriceID,
+                        Operator = Ledger::AffectedBlockFilterOperator.Includes,
                         Values = ["string"],
                     },
                 ],
@@ -589,8 +633,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
             Description = "description",
             EndingBalance = 0,
-            EntryStatus = VoidInitiatedLedgerEntryEntryStatus.Committed,
-            EntryType = VoidInitiatedLedgerEntryEntryType.VoidInitiated,
+            EntryStatus = Ledger::VoidInitiatedLedgerEntryEntryStatus.Committed,
+            EntryType = Ledger::VoidInitiatedLedgerEntryEntryType.VoidInitiated,
             LedgerSequenceNumber = 0,
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             NewBlockExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -604,9 +648,16 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
     [Fact]
     public void AmendmentLedgerEntryValidationWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new AmendmentLedgerEntry()
+        Ledger::LedgerCreateEntryByExternalIDResponse value = new Ledger::AmendmentLedgerEntry()
         {
             ID = "id",
+            Actor = new Ledger::LedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = Ledger::Type.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -617,8 +668,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
                 [
                     new()
                     {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
+                        Field = Ledger::AffectedBlockFilterField.PriceID,
+                        Operator = Ledger::AffectedBlockFilterOperator.Includes,
                         Values = ["string"],
                     },
                 ],
@@ -628,8 +679,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
             Description = "description",
             EndingBalance = 0,
-            EntryStatus = AmendmentLedgerEntryEntryStatus.Committed,
-            EntryType = AmendmentLedgerEntryEntryType.Amendment,
+            EntryStatus = Ledger::AmendmentLedgerEntryEntryStatus.Committed,
+            EntryType = Ledger::AmendmentLedgerEntryEntryType.Amendment,
             LedgerSequenceNumber = 0,
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             StartingBalance = 0,
@@ -640,9 +691,16 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
     [Fact]
     public void IncrementLedgerEntrySerializationRoundtripWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new IncrementLedgerEntry()
+        Ledger::LedgerCreateEntryByExternalIDResponse value = new Ledger::IncrementLedgerEntry()
         {
             ID = "id",
+            Actor = new Ledger::IncrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = Ledger::IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -653,8 +711,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
                 [
                     new()
                     {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
+                        Field = Ledger::AffectedBlockFilterField.PriceID,
+                        Operator = Ledger::AffectedBlockFilterOperator.Includes,
                         Values = ["string"],
                     },
                 ],
@@ -664,8 +722,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
             Description = "description",
             EndingBalance = 0,
-            EntryStatus = IncrementLedgerEntryEntryStatus.Committed,
-            EntryType = IncrementLedgerEntryEntryType.Increment,
+            EntryStatus = Ledger::IncrementLedgerEntryEntryStatus.Committed,
+            EntryType = Ledger::IncrementLedgerEntryEntryType.Increment,
             LedgerSequenceNumber = 0,
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             StartingBalance = 0,
@@ -1038,10 +1096,11 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             ],
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LedgerCreateEntryByExternalIDResponse>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<Ledger::LedgerCreateEntryByExternalIDResponse>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -1049,9 +1108,16 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
     [Fact]
     public void DecrementLedgerEntrySerializationRoundtripWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new DecrementLedgerEntry()
+        Ledger::LedgerCreateEntryByExternalIDResponse value = new Ledger::DecrementLedgerEntry()
         {
             ID = "id",
+            Actor = new Ledger::DecrementLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = Ledger::DecrementLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -1062,8 +1128,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
                 [
                     new()
                     {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
+                        Field = Ledger::AffectedBlockFilterField.PriceID,
+                        Operator = Ledger::AffectedBlockFilterOperator.Includes,
                         Values = ["string"],
                     },
                 ],
@@ -1073,8 +1139,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
             Description = "description",
             EndingBalance = 0,
-            EntryStatus = DecrementLedgerEntryEntryStatus.Committed,
-            EntryType = DecrementLedgerEntryEntryType.Decrement,
+            EntryStatus = Ledger::DecrementLedgerEntryEntryStatus.Committed,
+            EntryType = Ledger::DecrementLedgerEntryEntryType.Decrement,
             LedgerSequenceNumber = 0,
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             StartingBalance = 0,
@@ -1083,10 +1149,11 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             PriceID = "price_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LedgerCreateEntryByExternalIDResponse>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<Ledger::LedgerCreateEntryByExternalIDResponse>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -1094,42 +1161,51 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
     [Fact]
     public void ExpirationChangeLedgerEntrySerializationRoundtripWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new ExpirationChangeLedgerEntry()
-        {
-            ID = "id",
-            Amount = 0,
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CreditBlock = new()
+        Ledger::LedgerCreateEntryByExternalIDResponse value =
+            new Ledger::ExpirationChangeLedgerEntry()
             {
                 ID = "id",
-                ExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Filters =
-                [
-                    new()
-                    {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
-                        Values = ["string"],
-                    },
-                ],
-                PerUnitCostBasis = "per_unit_cost_basis",
-            },
-            Currency = "currency",
-            Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
-            Description = "description",
-            EndingBalance = 0,
-            EntryStatus = ExpirationChangeLedgerEntryEntryStatus.Committed,
-            EntryType = ExpirationChangeLedgerEntryEntryType.ExpirationChange,
-            LedgerSequenceNumber = 0,
-            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
-            NewBlockExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            StartingBalance = 0,
-        };
+                Actor = new Ledger::ExpirationChangeLedgerEntryActorLedgerEntryUserActor()
+                {
+                    ID = "id",
+                    Email = "email",
+                    Name = "name",
+                    Type = Ledger::ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+                },
+                Amount = 0,
+                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreditBlock = new()
+                {
+                    ID = "id",
+                    ExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Filters =
+                    [
+                        new()
+                        {
+                            Field = Ledger::AffectedBlockFilterField.PriceID,
+                            Operator = Ledger::AffectedBlockFilterOperator.Includes,
+                            Values = ["string"],
+                        },
+                    ],
+                    PerUnitCostBasis = "per_unit_cost_basis",
+                },
+                Currency = "currency",
+                Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
+                Description = "description",
+                EndingBalance = 0,
+                EntryStatus = Ledger::ExpirationChangeLedgerEntryEntryStatus.Committed,
+                EntryType = Ledger::ExpirationChangeLedgerEntryEntryType.ExpirationChange,
+                LedgerSequenceNumber = 0,
+                Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+                NewBlockExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                StartingBalance = 0,
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LedgerCreateEntryByExternalIDResponse>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<Ledger::LedgerCreateEntryByExternalIDResponse>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -1137,41 +1213,50 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
     [Fact]
     public void CreditBlockExpiryLedgerEntrySerializationRoundtripWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new CreditBlockExpiryLedgerEntry()
-        {
-            ID = "id",
-            Amount = 0,
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            CreditBlock = new()
+        Ledger::LedgerCreateEntryByExternalIDResponse value =
+            new Ledger::CreditBlockExpiryLedgerEntry()
             {
                 ID = "id",
-                ExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Filters =
-                [
-                    new()
-                    {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
-                        Values = ["string"],
-                    },
-                ],
-                PerUnitCostBasis = "per_unit_cost_basis",
-            },
-            Currency = "currency",
-            Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
-            Description = "description",
-            EndingBalance = 0,
-            EntryStatus = CreditBlockExpiryLedgerEntryEntryStatus.Committed,
-            EntryType = CreditBlockExpiryLedgerEntryEntryType.CreditBlockExpiry,
-            LedgerSequenceNumber = 0,
-            Metadata = new Dictionary<string, string>() { { "foo", "string" } },
-            StartingBalance = 0,
-        };
+                Actor = new Ledger::CreditBlockExpiryLedgerEntryActorLedgerEntryUserActor()
+                {
+                    ID = "id",
+                    Email = "email",
+                    Name = "name",
+                    Type = Ledger::CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType.User,
+                },
+                Amount = 0,
+                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreditBlock = new()
+                {
+                    ID = "id",
+                    ExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Filters =
+                    [
+                        new()
+                        {
+                            Field = Ledger::AffectedBlockFilterField.PriceID,
+                            Operator = Ledger::AffectedBlockFilterOperator.Includes,
+                            Values = ["string"],
+                        },
+                    ],
+                    PerUnitCostBasis = "per_unit_cost_basis",
+                },
+                Currency = "currency",
+                Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
+                Description = "description",
+                EndingBalance = 0,
+                EntryStatus = Ledger::CreditBlockExpiryLedgerEntryEntryStatus.Committed,
+                EntryType = Ledger::CreditBlockExpiryLedgerEntryEntryType.CreditBlockExpiry,
+                LedgerSequenceNumber = 0,
+                Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+                StartingBalance = 0,
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LedgerCreateEntryByExternalIDResponse>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<Ledger::LedgerCreateEntryByExternalIDResponse>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -1179,9 +1264,16 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
     [Fact]
     public void VoidLedgerEntrySerializationRoundtripWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new VoidLedgerEntry()
+        Ledger::LedgerCreateEntryByExternalIDResponse value = new Ledger::VoidLedgerEntry()
         {
             ID = "id",
+            Actor = new Ledger::VoidLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = Ledger::VoidLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -1192,8 +1284,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
                 [
                     new()
                     {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
+                        Field = Ledger::AffectedBlockFilterField.PriceID,
+                        Operator = Ledger::AffectedBlockFilterOperator.Includes,
                         Values = ["string"],
                     },
                 ],
@@ -1203,8 +1295,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
             Description = "description",
             EndingBalance = 0,
-            EntryStatus = VoidLedgerEntryEntryStatus.Committed,
-            EntryType = VoidLedgerEntryEntryType.Void,
+            EntryStatus = Ledger::VoidLedgerEntryEntryStatus.Committed,
+            EntryType = Ledger::VoidLedgerEntryEntryType.Void,
             LedgerSequenceNumber = 0,
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             StartingBalance = 0,
@@ -1212,10 +1304,11 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             VoidReason = "void_reason",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LedgerCreateEntryByExternalIDResponse>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<Ledger::LedgerCreateEntryByExternalIDResponse>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -1223,9 +1316,16 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
     [Fact]
     public void VoidInitiatedLedgerEntrySerializationRoundtripWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new VoidInitiatedLedgerEntry()
+        Ledger::LedgerCreateEntryByExternalIDResponse value = new Ledger::VoidInitiatedLedgerEntry()
         {
             ID = "id",
+            Actor = new Ledger::VoidInitiatedLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = Ledger::VoidInitiatedLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -1236,8 +1336,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
                 [
                     new()
                     {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
+                        Field = Ledger::AffectedBlockFilterField.PriceID,
+                        Operator = Ledger::AffectedBlockFilterOperator.Includes,
                         Values = ["string"],
                     },
                 ],
@@ -1247,8 +1347,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
             Description = "description",
             EndingBalance = 0,
-            EntryStatus = VoidInitiatedLedgerEntryEntryStatus.Committed,
-            EntryType = VoidInitiatedLedgerEntryEntryType.VoidInitiated,
+            EntryStatus = Ledger::VoidInitiatedLedgerEntryEntryStatus.Committed,
+            EntryType = Ledger::VoidInitiatedLedgerEntryEntryType.VoidInitiated,
             LedgerSequenceNumber = 0,
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             NewBlockExpiryDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1257,10 +1357,11 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             VoidReason = "void_reason",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LedgerCreateEntryByExternalIDResponse>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<Ledger::LedgerCreateEntryByExternalIDResponse>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }
@@ -1268,9 +1369,16 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
     [Fact]
     public void AmendmentLedgerEntrySerializationRoundtripWorks()
     {
-        LedgerCreateEntryByExternalIDResponse value = new AmendmentLedgerEntry()
+        Ledger::LedgerCreateEntryByExternalIDResponse value = new Ledger::AmendmentLedgerEntry()
         {
             ID = "id",
+            Actor = new Ledger::LedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = Ledger::Type.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -1281,8 +1389,8 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
                 [
                     new()
                     {
-                        Field = AffectedBlockFilterField.PriceID,
-                        Operator = AffectedBlockFilterOperator.Includes,
+                        Field = Ledger::AffectedBlockFilterField.PriceID,
+                        Operator = Ledger::AffectedBlockFilterOperator.Includes,
                         Values = ["string"],
                     },
                 ],
@@ -1292,17 +1400,18 @@ public class LedgerCreateEntryByExternalIDResponseTest : TestBase
             Customer = new() { ID = "id", ExternalCustomerID = "external_customer_id" },
             Description = "description",
             EndingBalance = 0,
-            EntryStatus = AmendmentLedgerEntryEntryStatus.Committed,
-            EntryType = AmendmentLedgerEntryEntryType.Amendment,
+            EntryStatus = Ledger::AmendmentLedgerEntryEntryStatus.Committed,
+            EntryType = Ledger::AmendmentLedgerEntryEntryType.Amendment,
             LedgerSequenceNumber = 0,
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             StartingBalance = 0,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LedgerCreateEntryByExternalIDResponse>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<Ledger::LedgerCreateEntryByExternalIDResponse>(
+                element,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(value, deserialized);
     }

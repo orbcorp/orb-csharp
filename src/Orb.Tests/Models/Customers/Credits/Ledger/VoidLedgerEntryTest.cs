@@ -16,6 +16,13 @@ public class VoidLedgerEntryTest : TestBase
         var model = new VoidLedgerEntry
         {
             ID = "id",
+            Actor = new VoidLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -47,6 +54,13 @@ public class VoidLedgerEntryTest : TestBase
         };
 
         string expectedID = "id";
+        VoidLedgerEntryActor expectedActor = new VoidLedgerEntryActorLedgerEntryUserActor()
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+        };
         double expectedAmount = 0;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         AffectedBlock expectedCreditBlock = new()
@@ -82,6 +96,7 @@ public class VoidLedgerEntryTest : TestBase
         string expectedVoidReason = "void_reason";
 
         Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedActor, model.Actor);
         Assert.Equal(expectedAmount, model.Amount);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCreditBlock, model.CreditBlock);
@@ -110,6 +125,13 @@ public class VoidLedgerEntryTest : TestBase
         var model = new VoidLedgerEntry
         {
             ID = "id",
+            Actor = new VoidLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -155,6 +177,13 @@ public class VoidLedgerEntryTest : TestBase
         var model = new VoidLedgerEntry
         {
             ID = "id",
+            Actor = new VoidLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -193,6 +222,13 @@ public class VoidLedgerEntryTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
+        VoidLedgerEntryActor expectedActor = new VoidLedgerEntryActorLedgerEntryUserActor()
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+        };
         double expectedAmount = 0;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         AffectedBlock expectedCreditBlock = new()
@@ -228,6 +264,7 @@ public class VoidLedgerEntryTest : TestBase
         string expectedVoidReason = "void_reason";
 
         Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedActor, deserialized.Actor);
         Assert.Equal(expectedAmount, deserialized.Amount);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCreditBlock, deserialized.CreditBlock);
@@ -256,6 +293,13 @@ public class VoidLedgerEntryTest : TestBase
         var model = new VoidLedgerEntry
         {
             ID = "id",
+            Actor = new VoidLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -295,6 +339,13 @@ public class VoidLedgerEntryTest : TestBase
         var model = new VoidLedgerEntry
         {
             ID = "id",
+            Actor = new VoidLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -328,6 +379,380 @@ public class VoidLedgerEntryTest : TestBase
         VoidLedgerEntry copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class VoidLedgerEntryActorTest : TestBase
+{
+    [Fact]
+    public void LedgerEntryUserValidationWorks()
+    {
+        VoidLedgerEntryActor value = new VoidLedgerEntryActorLedgerEntryUserActor()
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void LedgerEntryApiKeyValidationWorks()
+    {
+        VoidLedgerEntryActor value = new VoidLedgerEntryActorLedgerEntryApiKeyActor()
+        {
+            ID = "id",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void LedgerEntryUserSerializationRoundtripWorks()
+    {
+        VoidLedgerEntryActor value = new VoidLedgerEntryActorLedgerEntryUserActor()
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoidLedgerEntryActor>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void LedgerEntryApiKeySerializationRoundtripWorks()
+    {
+        VoidLedgerEntryActor value = new VoidLedgerEntryActorLedgerEntryApiKeyActor()
+        {
+            ID = "id",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoidLedgerEntryActor>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class VoidLedgerEntryActorLedgerEntryUserActorTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new VoidLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        string expectedID = "id";
+        string expectedEmail = "email";
+        string expectedName = "name";
+        ApiEnum<string, VoidLedgerEntryActorLedgerEntryUserActorType> expectedType =
+            VoidLedgerEntryActorLedgerEntryUserActorType.User;
+
+        Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedEmail, model.Email);
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedType, model.Type);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new VoidLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoidLedgerEntryActorLedgerEntryUserActor>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new VoidLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoidLedgerEntryActorLedgerEntryUserActor>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedID = "id";
+        string expectedEmail = "email";
+        string expectedName = "name";
+        ApiEnum<string, VoidLedgerEntryActorLedgerEntryUserActorType> expectedType =
+            VoidLedgerEntryActorLedgerEntryUserActorType.User;
+
+        Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedEmail, deserialized.Email);
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedType, deserialized.Type);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new VoidLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new VoidLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        VoidLedgerEntryActorLedgerEntryUserActor copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class VoidLedgerEntryActorLedgerEntryUserActorTypeTest : TestBase
+{
+    [Theory]
+    [InlineData(VoidLedgerEntryActorLedgerEntryUserActorType.User)]
+    public void Validation_Works(VoidLedgerEntryActorLedgerEntryUserActorType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, VoidLedgerEntryActorLedgerEntryUserActorType> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, VoidLedgerEntryActorLedgerEntryUserActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(VoidLedgerEntryActorLedgerEntryUserActorType.User)]
+    public void SerializationRoundtrip_Works(VoidLedgerEntryActorLedgerEntryUserActorType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, VoidLedgerEntryActorLedgerEntryUserActorType> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, VoidLedgerEntryActorLedgerEntryUserActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, VoidLedgerEntryActorLedgerEntryUserActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, VoidLedgerEntryActorLedgerEntryUserActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class VoidLedgerEntryActorLedgerEntryApiKeyActorTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new VoidLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        string expectedID = "id";
+        string expectedName = "name";
+        ApiEnum<string, VoidLedgerEntryActorLedgerEntryApiKeyActorType> expectedType =
+            VoidLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey;
+
+        Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedType, model.Type);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new VoidLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoidLedgerEntryActorLedgerEntryApiKeyActor>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new VoidLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<VoidLedgerEntryActorLedgerEntryApiKeyActor>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedID = "id";
+        string expectedName = "name";
+        ApiEnum<string, VoidLedgerEntryActorLedgerEntryApiKeyActorType> expectedType =
+            VoidLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey;
+
+        Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedType, deserialized.Type);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new VoidLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new VoidLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = VoidLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        VoidLedgerEntryActorLedgerEntryApiKeyActor copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class VoidLedgerEntryActorLedgerEntryApiKeyActorTypeTest : TestBase
+{
+    [Theory]
+    [InlineData(VoidLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey)]
+    public void Validation_Works(VoidLedgerEntryActorLedgerEntryApiKeyActorType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, VoidLedgerEntryActorLedgerEntryApiKeyActorType> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, VoidLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(VoidLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey)]
+    public void SerializationRoundtrip_Works(
+        VoidLedgerEntryActorLedgerEntryApiKeyActorType rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, VoidLedgerEntryActorLedgerEntryApiKeyActorType> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, VoidLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, VoidLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, VoidLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

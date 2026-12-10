@@ -16,6 +16,13 @@ public class ExpirationChangeLedgerEntryTest : TestBase
         var model = new ExpirationChangeLedgerEntry
         {
             ID = "id",
+            Actor = new ExpirationChangeLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -46,6 +53,14 @@ public class ExpirationChangeLedgerEntryTest : TestBase
         };
 
         string expectedID = "id";
+        ExpirationChangeLedgerEntryActor expectedActor =
+            new ExpirationChangeLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+            };
         double expectedAmount = 0;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         AffectedBlock expectedCreditBlock = new()
@@ -83,6 +98,7 @@ public class ExpirationChangeLedgerEntryTest : TestBase
         double expectedStartingBalance = 0;
 
         Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedActor, model.Actor);
         Assert.Equal(expectedAmount, model.Amount);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCreditBlock, model.CreditBlock);
@@ -110,6 +126,13 @@ public class ExpirationChangeLedgerEntryTest : TestBase
         var model = new ExpirationChangeLedgerEntry
         {
             ID = "id",
+            Actor = new ExpirationChangeLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -154,6 +177,13 @@ public class ExpirationChangeLedgerEntryTest : TestBase
         var model = new ExpirationChangeLedgerEntry
         {
             ID = "id",
+            Actor = new ExpirationChangeLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -191,6 +221,14 @@ public class ExpirationChangeLedgerEntryTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
+        ExpirationChangeLedgerEntryActor expectedActor =
+            new ExpirationChangeLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+            };
         double expectedAmount = 0;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         AffectedBlock expectedCreditBlock = new()
@@ -228,6 +266,7 @@ public class ExpirationChangeLedgerEntryTest : TestBase
         double expectedStartingBalance = 0;
 
         Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedActor, deserialized.Actor);
         Assert.Equal(expectedAmount, deserialized.Amount);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCreditBlock, deserialized.CreditBlock);
@@ -255,6 +294,13 @@ public class ExpirationChangeLedgerEntryTest : TestBase
         var model = new ExpirationChangeLedgerEntry
         {
             ID = "id",
+            Actor = new ExpirationChangeLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -293,6 +339,13 @@ public class ExpirationChangeLedgerEntryTest : TestBase
         var model = new ExpirationChangeLedgerEntry
         {
             ID = "id",
+            Actor = new ExpirationChangeLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+            },
             Amount = 0,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreditBlock = new()
@@ -325,6 +378,394 @@ public class ExpirationChangeLedgerEntryTest : TestBase
         ExpirationChangeLedgerEntry copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class ExpirationChangeLedgerEntryActorTest : TestBase
+{
+    [Fact]
+    public void LedgerEntryUserValidationWorks()
+    {
+        ExpirationChangeLedgerEntryActor value =
+            new ExpirationChangeLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+            };
+        value.Validate();
+    }
+
+    [Fact]
+    public void LedgerEntryApiKeyValidationWorks()
+    {
+        ExpirationChangeLedgerEntryActor value =
+            new ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActor()
+            {
+                ID = "id",
+                Name = "name",
+                Type = ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+            };
+        value.Validate();
+    }
+
+    [Fact]
+    public void LedgerEntryUserSerializationRoundtripWorks()
+    {
+        ExpirationChangeLedgerEntryActor value =
+            new ExpirationChangeLedgerEntryActorLedgerEntryUserActor()
+            {
+                ID = "id",
+                Email = "email",
+                Name = "name",
+                Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ExpirationChangeLedgerEntryActor>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void LedgerEntryApiKeySerializationRoundtripWorks()
+    {
+        ExpirationChangeLedgerEntryActor value =
+            new ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActor()
+            {
+                ID = "id",
+                Name = "name",
+                Type = ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ExpirationChangeLedgerEntryActor>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ExpirationChangeLedgerEntryActorLedgerEntryUserActorTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new ExpirationChangeLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        string expectedID = "id";
+        string expectedEmail = "email";
+        string expectedName = "name";
+        ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryUserActorType> expectedType =
+            ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User;
+
+        Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedEmail, model.Email);
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedType, model.Type);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new ExpirationChangeLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<ExpirationChangeLedgerEntryActorLedgerEntryUserActor>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new ExpirationChangeLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<ExpirationChangeLedgerEntryActorLedgerEntryUserActor>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        string expectedID = "id";
+        string expectedEmail = "email";
+        string expectedName = "name";
+        ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryUserActorType> expectedType =
+            ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User;
+
+        Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedEmail, deserialized.Email);
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedType, deserialized.Type);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new ExpirationChangeLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new ExpirationChangeLedgerEntryActorLedgerEntryUserActor
+        {
+            ID = "id",
+            Email = "email",
+            Name = "name",
+            Type = ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User,
+        };
+
+        ExpirationChangeLedgerEntryActorLedgerEntryUserActor copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class ExpirationChangeLedgerEntryActorLedgerEntryUserActorTypeTest : TestBase
+{
+    [Theory]
+    [InlineData(ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User)]
+    public void Validation_Works(ExpirationChangeLedgerEntryActorLedgerEntryUserActorType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryUserActorType> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryUserActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(ExpirationChangeLedgerEntryActorLedgerEntryUserActorType.User)]
+    public void SerializationRoundtrip_Works(
+        ExpirationChangeLedgerEntryActorLedgerEntryUserActorType rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryUserActorType> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryUserActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryUserActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryUserActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        string expectedID = "id";
+        string expectedName = "name";
+        ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType> expectedType =
+            ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey;
+
+        Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedType, model.Type);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActor>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActor>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        string expectedID = "id";
+        string expectedName = "name";
+        ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType> expectedType =
+            ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey;
+
+        Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedType, deserialized.Type);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActor
+        {
+            ID = "id",
+            Name = "name",
+            Type = ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey,
+        };
+
+        ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActor copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorTypeTest : TestBase
+{
+    [Theory]
+    [InlineData(ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey)]
+    public void Validation_Works(
+        ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType> value =
+            rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType.ApiKey)]
+    public void SerializationRoundtrip_Works(
+        ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType> value =
+            rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<string, ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType>
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
     }
 }
 

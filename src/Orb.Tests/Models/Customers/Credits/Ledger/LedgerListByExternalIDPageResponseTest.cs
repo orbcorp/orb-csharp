@@ -19,6 +19,13 @@ public class LedgerListByExternalIDPageResponseTest : TestBase
                 new IncrementLedgerEntry()
                 {
                     ID = "id",
+                    Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+                    {
+                        ID = "id",
+                        Email = "email",
+                        Name = "name",
+                        Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+                    },
                     Amount = 0,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditBlock = new()
@@ -440,6 +447,13 @@ public class LedgerListByExternalIDPageResponseTest : TestBase
             new IncrementLedgerEntry()
             {
                 ID = "id",
+                Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+                {
+                    ID = "id",
+                    Email = "email",
+                    Name = "name",
+                    Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+                },
                 Amount = 0,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditBlock = new()
@@ -869,6 +883,13 @@ public class LedgerListByExternalIDPageResponseTest : TestBase
                 new IncrementLedgerEntry()
                 {
                     ID = "id",
+                    Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+                    {
+                        ID = "id",
+                        Email = "email",
+                        Name = "name",
+                        Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+                    },
                     Amount = 0,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditBlock = new()
@@ -1304,6 +1325,13 @@ public class LedgerListByExternalIDPageResponseTest : TestBase
                 new IncrementLedgerEntry()
                 {
                     ID = "id",
+                    Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+                    {
+                        ID = "id",
+                        Email = "email",
+                        Name = "name",
+                        Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+                    },
                     Amount = 0,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditBlock = new()
@@ -1732,6 +1760,13 @@ public class LedgerListByExternalIDPageResponseTest : TestBase
             new IncrementLedgerEntry()
             {
                 ID = "id",
+                Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+                {
+                    ID = "id",
+                    Email = "email",
+                    Name = "name",
+                    Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+                },
                 Amount = 0,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreditBlock = new()
@@ -2161,6 +2196,13 @@ public class LedgerListByExternalIDPageResponseTest : TestBase
                 new IncrementLedgerEntry()
                 {
                     ID = "id",
+                    Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+                    {
+                        ID = "id",
+                        Email = "email",
+                        Name = "name",
+                        Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+                    },
                     Amount = 0,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditBlock = new()
@@ -2590,6 +2632,13 @@ public class LedgerListByExternalIDPageResponseTest : TestBase
                 new IncrementLedgerEntry()
                 {
                     ID = "id",
+                    Actor = new IncrementLedgerEntryActorLedgerEntryUserActor()
+                    {
+                        ID = "id",
+                        Email = "email",
+                        Name = "name",
+                        Type = IncrementLedgerEntryActorLedgerEntryUserActorType.User,
+                    },
                     Amount = 0,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreditBlock = new()

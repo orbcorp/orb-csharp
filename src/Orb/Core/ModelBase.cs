@@ -1228,18 +1228,62 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<string, Ledger::AffectedBlockFilterField>(),
             new ApiEnumConverter<string, Ledger::AffectedBlockFilterOperator>(),
+            new ApiEnumConverter<string, Ledger::Type>(),
+            new ApiEnumConverter<string, Ledger::LedgerEntryApiKeyActorType>(),
             new ApiEnumConverter<string, Ledger::AmendmentLedgerEntryEntryStatus>(),
             new ApiEnumConverter<string, Ledger::AmendmentLedgerEntryEntryType>(),
+            new ApiEnumConverter<
+                string,
+                Ledger::CreditBlockExpiryLedgerEntryActorLedgerEntryUserActorType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Ledger::CreditBlockExpiryLedgerEntryActorLedgerEntryApiKeyActorType
+            >(),
             new ApiEnumConverter<string, Ledger::CreditBlockExpiryLedgerEntryEntryStatus>(),
             new ApiEnumConverter<string, Ledger::CreditBlockExpiryLedgerEntryEntryType>(),
+            new ApiEnumConverter<
+                string,
+                Ledger::DecrementLedgerEntryActorLedgerEntryUserActorType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Ledger::DecrementLedgerEntryActorLedgerEntryApiKeyActorType
+            >(),
             new ApiEnumConverter<string, Ledger::DecrementLedgerEntryEntryStatus>(),
             new ApiEnumConverter<string, Ledger::DecrementLedgerEntryEntryType>(),
+            new ApiEnumConverter<
+                string,
+                Ledger::ExpirationChangeLedgerEntryActorLedgerEntryUserActorType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Ledger::ExpirationChangeLedgerEntryActorLedgerEntryApiKeyActorType
+            >(),
             new ApiEnumConverter<string, Ledger::ExpirationChangeLedgerEntryEntryStatus>(),
             new ApiEnumConverter<string, Ledger::ExpirationChangeLedgerEntryEntryType>(),
+            new ApiEnumConverter<
+                string,
+                Ledger::IncrementLedgerEntryActorLedgerEntryUserActorType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Ledger::IncrementLedgerEntryActorLedgerEntryApiKeyActorType
+            >(),
             new ApiEnumConverter<string, Ledger::IncrementLedgerEntryEntryStatus>(),
             new ApiEnumConverter<string, Ledger::IncrementLedgerEntryEntryType>(),
+            new ApiEnumConverter<
+                string,
+                Ledger::VoidInitiatedLedgerEntryActorLedgerEntryUserActorType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Ledger::VoidInitiatedLedgerEntryActorLedgerEntryApiKeyActorType
+            >(),
             new ApiEnumConverter<string, Ledger::VoidInitiatedLedgerEntryEntryStatus>(),
             new ApiEnumConverter<string, Ledger::VoidInitiatedLedgerEntryEntryType>(),
+            new ApiEnumConverter<string, Ledger::VoidLedgerEntryActorLedgerEntryUserActorType>(),
+            new ApiEnumConverter<string, Ledger::VoidLedgerEntryActorLedgerEntryApiKeyActorType>(),
             new ApiEnumConverter<string, Ledger::VoidLedgerEntryEntryStatus>(),
             new ApiEnumConverter<string, Ledger::VoidLedgerEntryEntryType>(),
             new ApiEnumConverter<string, Ledger::EntryStatus>(),
