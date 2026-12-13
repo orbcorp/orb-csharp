@@ -13,6 +13,9 @@ namespace Orb.Models.Webhooks;
 /// <summary>
 /// A lightweight variant of invoice.issued for accounts configured to receive a summarized
 /// invoice payload.
+///
+/// <para>By default, Orb doesn't send this event for an invoice with no line items,
+/// such as an invoice whose only usage prices had no usage in the period.</para>
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<

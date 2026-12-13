@@ -56,7 +56,10 @@ public sealed record class WebhookEndpoint : JsonModel
     }
 
     /// <summary>
-    /// The webhook event types sent to this endpoint. If null, all event types are sent.
+    /// The webhook event types sent to this endpoint. An endpoint created without
+    /// a list is subscribed to every event type available to the account when it's
+    /// created. Event types Orb adds later aren't sent to it until you add them
+    /// with the update endpoint.
     /// </summary>
     public required IReadOnlyList<string>? EnabledEventTypes
     {

@@ -32,6 +32,10 @@ public interface IWebhookEndpointService
     /// This endpoint creates a webhook endpoint and returns the secret used to sign its
     /// webhook events. The secret isn't returned by any other endpoint. An account can
     /// have at most 20 webhook endpoints by default.
+    ///
+    /// <para>If `enabled_event_types` is omitted or null, the endpoint is subscribed to
+    /// every event type available to the account when it's created. Event types Orb
+    /// adds later aren't sent to it until you add them with the update endpoint.</para>
     /// </summary>
     Task<WebhookEndpointWithSecret> Create(
         WebhookEndpointCreateParams parameters,

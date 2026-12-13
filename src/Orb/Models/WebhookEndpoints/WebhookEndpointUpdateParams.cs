@@ -30,8 +30,8 @@ public record class WebhookEndpointUpdateParams : ParamsBase
     public string? WebhookEndpointID { get; init; }
 
     /// <summary>
-    /// The webhook event types to send to this endpoint. Null sends all event types;
-    /// omit to leave them unchanged.
+    /// The webhook event types to send to this endpoint. Null sends every event type
+    /// currently available to the account; omit to leave them unchanged.
     /// </summary>
     public IReadOnlyList<string>? EnabledEventTypes
     {

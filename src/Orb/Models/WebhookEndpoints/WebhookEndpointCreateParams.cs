@@ -17,6 +17,10 @@ namespace Orb.Models.WebhookEndpoints;
 /// webhook events. The secret isn't returned by any other endpoint. An account can
 /// have at most 20 webhook endpoints by default.
 ///
+/// <para>If `enabled_event_types` is omitted or null, the endpoint is subscribed
+/// to every event type available to the account when it's created. Event types Orb
+/// adds later aren't sent to it until you add them with the update endpoint.</para>
+///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
 /// cause existing derived classes to break.</para>
@@ -43,8 +47,8 @@ public record class WebhookEndpointCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// The webhook event types to send to this endpoint. If omitted or null, all
-    /// event types are sent.
+    /// The webhook event types to send to this endpoint. If omitted or null, every
+    /// event type currently available to the account is sent.
     /// </summary>
     public IReadOnlyList<string>? EnabledEventTypes
     {
