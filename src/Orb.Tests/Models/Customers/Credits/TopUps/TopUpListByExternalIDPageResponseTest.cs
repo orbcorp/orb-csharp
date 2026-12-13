@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Orb.Core;
@@ -18,7 +19,9 @@ public class TopUpListByExternalIDPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    Active = true,
                     Amount = "amount",
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     InvoiceSettings = new()
                     {
@@ -41,7 +44,9 @@ public class TopUpListByExternalIDPageResponseTest : TestBase
             new()
             {
                 ID = "id",
+                Active = true,
                 Amount = "amount",
+                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "currency",
                 InvoiceSettings = new()
                 {
@@ -80,7 +85,9 @@ public class TopUpListByExternalIDPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    Active = true,
                     Amount = "amount",
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     InvoiceSettings = new()
                     {
@@ -117,7 +124,9 @@ public class TopUpListByExternalIDPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    Active = true,
                     Amount = "amount",
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     InvoiceSettings = new()
                     {
@@ -147,7 +156,9 @@ public class TopUpListByExternalIDPageResponseTest : TestBase
             new()
             {
                 ID = "id",
+                Active = true,
                 Amount = "amount",
+                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "currency",
                 InvoiceSettings = new()
                 {
@@ -186,7 +197,9 @@ public class TopUpListByExternalIDPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    Active = true,
                     Amount = "amount",
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     InvoiceSettings = new()
                     {
@@ -217,7 +230,9 @@ public class TopUpListByExternalIDPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    Active = true,
                     Amount = "amount",
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     InvoiceSettings = new()
                     {

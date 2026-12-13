@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json;
 using Orb.Core;
 using Orb.Exceptions;
@@ -13,7 +14,9 @@ public class TopUpListResponseTest : TestBase
         var model = new TopUpListResponse
         {
             ID = "id",
+            Active = true,
             Amount = "amount",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             InvoiceSettings = new()
             {
@@ -29,7 +32,9 @@ public class TopUpListResponseTest : TestBase
         };
 
         string expectedID = "id";
+        bool expectedActive = true;
         string expectedAmount = "amount";
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCurrency = "currency";
         TopUpInvoiceSettings expectedInvoiceSettings = new()
         {
@@ -45,7 +50,9 @@ public class TopUpListResponseTest : TestBase
             TopUpListResponseExpiresAfterUnit.Day;
 
         Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedActive, model.Active);
         Assert.Equal(expectedAmount, model.Amount);
+        Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCurrency, model.Currency);
         Assert.Equal(expectedInvoiceSettings, model.InvoiceSettings);
         Assert.Equal(expectedPerUnitCostBasis, model.PerUnitCostBasis);
@@ -60,7 +67,9 @@ public class TopUpListResponseTest : TestBase
         var model = new TopUpListResponse
         {
             ID = "id",
+            Active = true,
             Amount = "amount",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             InvoiceSettings = new()
             {
@@ -90,7 +99,9 @@ public class TopUpListResponseTest : TestBase
         var model = new TopUpListResponse
         {
             ID = "id",
+            Active = true,
             Amount = "amount",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             InvoiceSettings = new()
             {
@@ -113,7 +124,9 @@ public class TopUpListResponseTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
+        bool expectedActive = true;
         string expectedAmount = "amount";
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCurrency = "currency";
         TopUpInvoiceSettings expectedInvoiceSettings = new()
         {
@@ -129,7 +142,9 @@ public class TopUpListResponseTest : TestBase
             TopUpListResponseExpiresAfterUnit.Day;
 
         Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedActive, deserialized.Active);
         Assert.Equal(expectedAmount, deserialized.Amount);
+        Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.Equal(expectedInvoiceSettings, deserialized.InvoiceSettings);
         Assert.Equal(expectedPerUnitCostBasis, deserialized.PerUnitCostBasis);
@@ -144,7 +159,9 @@ public class TopUpListResponseTest : TestBase
         var model = new TopUpListResponse
         {
             ID = "id",
+            Active = true,
             Amount = "amount",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             InvoiceSettings = new()
             {
@@ -168,7 +185,9 @@ public class TopUpListResponseTest : TestBase
         var model = new TopUpListResponse
         {
             ID = "id",
+            Active = true,
             Amount = "amount",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             InvoiceSettings = new()
             {
@@ -193,7 +212,9 @@ public class TopUpListResponseTest : TestBase
         var model = new TopUpListResponse
         {
             ID = "id",
+            Active = true,
             Amount = "amount",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             InvoiceSettings = new()
             {
@@ -215,7 +236,9 @@ public class TopUpListResponseTest : TestBase
         var model = new TopUpListResponse
         {
             ID = "id",
+            Active = true,
             Amount = "amount",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             InvoiceSettings = new()
             {
@@ -243,7 +266,9 @@ public class TopUpListResponseTest : TestBase
         var model = new TopUpListResponse
         {
             ID = "id",
+            Active = true,
             Amount = "amount",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             InvoiceSettings = new()
             {
@@ -268,7 +293,9 @@ public class TopUpListResponseTest : TestBase
         var model = new TopUpListResponse
         {
             ID = "id",
+            Active = true,
             Amount = "amount",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "currency",
             InvoiceSettings = new()
             {

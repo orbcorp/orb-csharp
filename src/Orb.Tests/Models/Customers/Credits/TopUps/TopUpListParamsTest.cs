@@ -12,15 +12,18 @@ public class TopUpListParamsTest : TestBase
         {
             CustomerID = "customer_id",
             Cursor = "cursor",
+            IncludeInactive = true,
             Limit = 1,
         };
 
         string expectedCustomerID = "customer_id";
         string expectedCursor = "cursor";
+        bool expectedIncludeInactive = true;
         long expectedLimit = 1;
 
         Assert.Equal(expectedCustomerID, parameters.CustomerID);
         Assert.Equal(expectedCursor, parameters.Cursor);
+        Assert.Equal(expectedIncludeInactive, parameters.IncludeInactive);
         Assert.Equal(expectedLimit, parameters.Limit);
     }
 
@@ -29,6 +32,8 @@ public class TopUpListParamsTest : TestBase
     {
         var parameters = new TopUpListParams { CustomerID = "customer_id", Cursor = "cursor" };
 
+        Assert.Null(parameters.IncludeInactive);
+        Assert.False(parameters.RawQueryData.ContainsKey("include_inactive"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
     }
@@ -42,9 +47,12 @@ public class TopUpListParamsTest : TestBase
             Cursor = "cursor",
 
             // Null should be interpreted as omitted for these properties
+            IncludeInactive = null,
             Limit = null,
         };
 
+        Assert.Null(parameters.IncludeInactive);
+        Assert.False(parameters.RawQueryData.ContainsKey("include_inactive"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
     }
@@ -52,7 +60,12 @@ public class TopUpListParamsTest : TestBase
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
-        var parameters = new TopUpListParams { CustomerID = "customer_id", Limit = 1 };
+        var parameters = new TopUpListParams
+        {
+            CustomerID = "customer_id",
+            IncludeInactive = true,
+            Limit = 1,
+        };
 
         Assert.Null(parameters.Cursor);
         Assert.False(parameters.RawQueryData.ContainsKey("cursor"));
@@ -64,6 +77,7 @@ public class TopUpListParamsTest : TestBase
         var parameters = new TopUpListParams
         {
             CustomerID = "customer_id",
+            IncludeInactive = true,
             Limit = 1,
 
             Cursor = null,
@@ -80,6 +94,7 @@ public class TopUpListParamsTest : TestBase
         {
             CustomerID = "customer_id",
             Cursor = "cursor",
+            IncludeInactive = true,
             Limit = 1,
         };
 
@@ -88,7 +103,7 @@ public class TopUpListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.withorb.com/v1/customers/customer_id/credits/top_ups?cursor=cursor&limit=1"
+                    "https://api.withorb.com/v1/customers/customer_id/credits/top_ups?cursor=cursor&include_inactive=true&limit=1"
                 ),
                 url
             )
@@ -102,6 +117,7 @@ public class TopUpListParamsTest : TestBase
         {
             CustomerID = "customer_id",
             Cursor = "cursor",
+            IncludeInactive = true,
             Limit = 1,
         };
 

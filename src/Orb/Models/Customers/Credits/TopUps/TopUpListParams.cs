@@ -9,9 +9,12 @@ using Orb.Core;
 namespace Orb.Models.Customers.Credits.TopUps;
 
 /// <summary>
-/// This endpoint returns a list of a customer's active top-ups; a top-up that has
-/// been deactivated is not included. While a top-up is active, the customer's balance
-/// is increased by the top-up amount whenever it falls to the top-up's threshold.
+/// This endpoint returns a list of a customer's active top-ups. While a top-up is
+/// active, the customer's balance is increased by the top-up amount whenever it
+/// falls to the top-up's threshold.
+///
+/// <para>Top-ups that were deactivated or replaced by a newer top-up are only included
+/// when `include_inactive` is true. Results are ordered by creation time, newest first.</para>
 ///
 /// <para>The response also includes pagination_metadata, which lets the caller retrieve
 /// the next page of results if they exist.</para>
@@ -36,6 +39,27 @@ public record class TopUpListParams : ParamsBase
             return this._rawQueryData.GetNullableClass<string>("cursor");
         }
         init { this._rawQueryData.Set("cursor", value); }
+    }
+
+    /// <summary>
+    /// If true, also return top-ups that were deactivated or replaced by a newer top-up.
+    /// </summary>
+    public bool? IncludeInactive
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableStruct<bool>("include_inactive");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawQueryData.Set("include_inactive", value);
+        }
     }
 
     /// <summary>

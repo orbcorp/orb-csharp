@@ -25,6 +25,20 @@ public sealed record class TopUpListByExternalIDResponse : JsonModel
     }
 
     /// <summary>
+    /// Whether the top-up is active. A top-up stops being active when it is deactivated
+    /// or replaced by a new top-up in the same currency.
+    /// </summary>
+    public required bool Active
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("active");
+        }
+        init { this._rawData.Set("active", value); }
+    }
+
+    /// <summary>
     /// The amount to increment when the threshold is reached.
     /// </summary>
     public required string Amount
@@ -35,6 +49,19 @@ public sealed record class TopUpListByExternalIDResponse : JsonModel
             return this._rawData.GetNotNullClass<string>("amount");
         }
         init { this._rawData.Set("amount", value); }
+    }
+
+    /// <summary>
+    /// The creation time of the top-up in Orb.
+    /// </summary>
+    public required System::DateTimeOffset CreatedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<System::DateTimeOffset>("created_at");
+        }
+        init { this._rawData.Set("created_at", value); }
     }
 
     /// <summary>
@@ -124,7 +151,9 @@ public sealed record class TopUpListByExternalIDResponse : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.Active;
         _ = this.Amount;
+        _ = this.CreatedAt;
         _ = this.Currency;
         this.InvoiceSettings.Validate();
         _ = this.PerUnitCostBasis;
