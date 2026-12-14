@@ -306,6 +306,36 @@ public sealed class InvoiceService : IInvoiceService
     }
 
     /// <inheritdoc/>
+    public async Task<Invoice> ResetHostedInvoiceUrl(
+        InvoiceResetHostedInvoiceUrlParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.ResetHostedInvoiceUrl(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<Invoice> ResetHostedInvoiceUrl(
+        string invoiceID,
+        InvoiceResetHostedInvoiceUrlParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.ResetHostedInvoiceUrl(
+            parameters with
+            {
+                InvoiceID = invoiceID,
+            },
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
     public async Task<Invoice> Void(
         InvoiceVoidParams parameters,
         CancellationToken cancellationToken = default
@@ -837,6 +867,55 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
         parameters ??= new();
 
         return this.RegenerateReceiptPdf(
+            parameters with
+            {
+                InvoiceID = invoiceID,
+            },
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<Invoice>> ResetHostedInvoiceUrl(
+        InvoiceResetHostedInvoiceUrlParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.InvoiceID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.InvoiceID' cannot be null");
+        }
+
+        HttpRequest<InvoiceResetHostedInvoiceUrlParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    invoice.Validate();
+                }
+                return invoice;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<Invoice>> ResetHostedInvoiceUrl(
+        string invoiceID,
+        InvoiceResetHostedInvoiceUrlParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.ResetHostedInvoiceUrl(
             parameters with
             {
                 InvoiceID = invoiceID,

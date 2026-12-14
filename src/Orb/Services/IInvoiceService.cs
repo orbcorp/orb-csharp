@@ -309,6 +309,22 @@ public interface IInvoiceService
     );
 
     /// <summary>
+    /// Resets the invoice's `hosted_invoice_url`. The existing URL stops working
+    /// immediately and the returned invoice has a new `hosted_invoice_url`.
+    /// </summary>
+    Task<Invoice> ResetHostedInvoiceUrl(
+        InvoiceResetHostedInvoiceUrlParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="ResetHostedInvoiceUrl(InvoiceResetHostedInvoiceUrlParams, CancellationToken)"/>
+    Task<Invoice> ResetHostedInvoiceUrl(
+        string invoiceID,
+        InvoiceResetHostedInvoiceUrlParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// This endpoint allows an invoice's status to be set to the `void` status. This
     /// can only be done to invoices that are in the `issued` status.
     ///
@@ -521,6 +537,22 @@ public interface IInvoiceServiceWithRawResponse
     Task<HttpResponse<Invoice>> RegenerateReceiptPdf(
         string invoiceID,
         InvoiceRegenerateReceiptPdfParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /invoices/{invoice_id}/reset_hosted_invoice_url</c>, but is otherwise the
+    /// same as <see cref="IInvoiceService.ResetHostedInvoiceUrl(InvoiceResetHostedInvoiceUrlParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<Invoice>> ResetHostedInvoiceUrl(
+        InvoiceResetHostedInvoiceUrlParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="ResetHostedInvoiceUrl(InvoiceResetHostedInvoiceUrlParams, CancellationToken)"/>
+    Task<HttpResponse<Invoice>> ResetHostedInvoiceUrl(
+        string invoiceID,
+        InvoiceResetHostedInvoiceUrlParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 

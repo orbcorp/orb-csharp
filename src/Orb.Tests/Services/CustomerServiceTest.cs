@@ -87,6 +87,28 @@ public class CustomerServiceTest : TestBase
     }
 
     [Fact]
+    public async Task ResetPortalUrl_Works()
+    {
+        var customer = await this.client.Customers.ResetPortalUrl(
+            "customer_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        customer.Validate();
+    }
+
+    [Fact]
+    public async Task ResetPortalUrlByExternalID_Works()
+    {
+        var customer = await this.client.Customers.ResetPortalUrlByExternalID(
+            "external_customer_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        customer.Validate();
+    }
+
+    [Fact]
     public async Task SyncPaymentMethodsFromGateway_Works()
     {
         await this.client.Customers.SyncPaymentMethodsFromGateway(

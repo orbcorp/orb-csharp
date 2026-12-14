@@ -164,6 +164,17 @@ public class InvoiceServiceTest : TestBase
     }
 
     [Fact]
+    public async Task ResetHostedInvoiceUrl_Works()
+    {
+        var invoice = await this.client.Invoices.ResetHostedInvoiceUrl(
+            "invoice_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        invoice.Validate();
+    }
+
+    [Fact]
     public async Task Void_Works()
     {
         var invoice = await this.client.Invoices.Void(

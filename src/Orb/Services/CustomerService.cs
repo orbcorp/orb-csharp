@@ -248,6 +248,60 @@ public sealed class CustomerService : ICustomerService
     }
 
     /// <inheritdoc/>
+    public async Task<Customer> ResetPortalUrl(
+        CustomerResetPortalUrlParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.ResetPortalUrl(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<Customer> ResetPortalUrl(
+        string customerID,
+        CustomerResetPortalUrlParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.ResetPortalUrl(parameters with { CustomerID = customerID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<Customer> ResetPortalUrlByExternalID(
+        CustomerResetPortalUrlByExternalIDParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.ResetPortalUrlByExternalID(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<Customer> ResetPortalUrlByExternalID(
+        string externalCustomerID,
+        CustomerResetPortalUrlByExternalIDParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.ResetPortalUrlByExternalID(
+            parameters with
+            {
+                ExternalCustomerID = externalCustomerID,
+            },
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
     public Task SyncPaymentMethodsFromGateway(
         CustomerSyncPaymentMethodsFromGatewayParams parameters,
         CancellationToken cancellationToken = default
@@ -698,6 +752,98 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
         parameters ??= new();
 
         return this.FetchByExternalID(
+            parameters with
+            {
+                ExternalCustomerID = externalCustomerID,
+            },
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<Customer>> ResetPortalUrl(
+        CustomerResetPortalUrlParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.CustomerID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.CustomerID' cannot be null");
+        }
+
+        HttpRequest<CustomerResetPortalUrlParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var customer = await response.Deserialize<Customer>(token).ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    customer.Validate();
+                }
+                return customer;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<Customer>> ResetPortalUrl(
+        string customerID,
+        CustomerResetPortalUrlParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.ResetPortalUrl(parameters with { CustomerID = customerID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<Customer>> ResetPortalUrlByExternalID(
+        CustomerResetPortalUrlByExternalIDParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.ExternalCustomerID == null)
+        {
+            throw new OrbInvalidDataException("'parameters.ExternalCustomerID' cannot be null");
+        }
+
+        HttpRequest<CustomerResetPortalUrlByExternalIDParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var customer = await response.Deserialize<Customer>(token).ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    customer.Validate();
+                }
+                return customer;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<Customer>> ResetPortalUrlByExternalID(
+        string externalCustomerID,
+        CustomerResetPortalUrlByExternalIDParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.ResetPortalUrlByExternalID(
             parameters with
             {
                 ExternalCustomerID = externalCustomerID,

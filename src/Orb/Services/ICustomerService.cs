@@ -203,6 +203,42 @@ public interface ICustomerService
     );
 
     /// <summary>
+    /// Resets the customer's permanent portal URL. The existing `portal_url` stops
+    /// working immediately and the returned customer has a new `portal_url`.
+    /// Short-lived URLs created with [Create portal
+    /// session](create-customer-portal-session) are not affected.
+    /// </summary>
+    Task<Customer> ResetPortalUrl(
+        CustomerResetPortalUrlParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="ResetPortalUrl(CustomerResetPortalUrlParams, CancellationToken)"/>
+    Task<Customer> ResetPortalUrl(
+        string customerID,
+        CustomerResetPortalUrlParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Resets the customer's permanent portal URL. The existing `portal_url` stops
+    /// working immediately and the returned customer has a new `portal_url`.
+    /// Short-lived URLs created with [Create portal
+    /// session](create-customer-portal-session) are not affected.
+    /// </summary>
+    Task<Customer> ResetPortalUrlByExternalID(
+        CustomerResetPortalUrlByExternalIDParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="ResetPortalUrlByExternalID(CustomerResetPortalUrlByExternalIDParams, CancellationToken)"/>
+    Task<Customer> ResetPortalUrlByExternalID(
+        string externalCustomerID,
+        CustomerResetPortalUrlByExternalIDParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Sync Orb's payment methods for the customer with their gateway.
     ///
     /// <para>This method can be called before taking an action that may cause the
@@ -399,6 +435,38 @@ public interface ICustomerServiceWithRawResponse
     Task<HttpResponse<Customer>> FetchByExternalID(
         string externalCustomerID,
         CustomerFetchByExternalIDParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /customers/{customer_id}/reset_portal_url</c>, but is otherwise the
+    /// same as <see cref="ICustomerService.ResetPortalUrl(CustomerResetPortalUrlParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<Customer>> ResetPortalUrl(
+        CustomerResetPortalUrlParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="ResetPortalUrl(CustomerResetPortalUrlParams, CancellationToken)"/>
+    Task<HttpResponse<Customer>> ResetPortalUrl(
+        string customerID,
+        CustomerResetPortalUrlParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /customers/external_customer_id/{external_customer_id}/reset_portal_url</c>, but is otherwise the
+    /// same as <see cref="ICustomerService.ResetPortalUrlByExternalID(CustomerResetPortalUrlByExternalIDParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<Customer>> ResetPortalUrlByExternalID(
+        CustomerResetPortalUrlByExternalIDParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="ResetPortalUrlByExternalID(CustomerResetPortalUrlByExternalIDParams, CancellationToken)"/>
+    Task<HttpResponse<Customer>> ResetPortalUrlByExternalID(
+        string externalCustomerID,
+        CustomerResetPortalUrlByExternalIDParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
