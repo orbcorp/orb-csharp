@@ -51,6 +51,21 @@ public class CustomerUpdateParamsTest : TestBase
                 ChildCustomerIds = ["string"],
                 ParentCustomerID = "parent_customer_id",
             },
+            InvoicingProviderConfiguration = new()
+            {
+                InvoicingProviders =
+                [
+                    new()
+                    {
+                        ProviderType =
+                            CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                        CustomFields = [new() { Name = "x", Value = "x" }],
+                        Footer = "x",
+                        PaymentMethodTypes = ["string"],
+                        RenderingTemplate = "x",
+                    },
+                ],
+            },
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
             Name = "name",
             PaymentConfiguration = new()
@@ -138,6 +153,22 @@ public class CustomerUpdateParamsTest : TestBase
             ChildCustomerIds = ["string"],
             ParentCustomerID = "parent_customer_id",
         };
+        CustomerUpdateParamsInvoicingProviderConfiguration expectedInvoicingProviderConfiguration =
+            new()
+            {
+                InvoicingProviders =
+                [
+                    new()
+                    {
+                        ProviderType =
+                            CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                        CustomFields = [new() { Name = "x", Value = "x" }],
+                        Footer = "x",
+                        PaymentMethodTypes = ["string"],
+                        RenderingTemplate = "x",
+                    },
+                ],
+            };
         Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
         string expectedName = "name";
         CustomerUpdateParamsPaymentConfiguration expectedPaymentConfiguration = new()
@@ -208,6 +239,10 @@ public class CustomerUpdateParamsTest : TestBase
         Assert.Equal(expectedEmailDelivery, parameters.EmailDelivery);
         Assert.Equal(expectedExternalCustomerID, parameters.ExternalCustomerID);
         Assert.Equal(expectedHierarchy, parameters.Hierarchy);
+        Assert.Equal(
+            expectedInvoicingProviderConfiguration,
+            parameters.InvoicingProviderConfiguration
+        );
         Assert.NotNull(parameters.Metadata);
         Assert.Equal(expectedMetadata.Count, parameters.Metadata.Count);
         foreach (var item in expectedMetadata)
@@ -261,6 +296,8 @@ public class CustomerUpdateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("external_customer_id"));
         Assert.Null(parameters.Hierarchy);
         Assert.False(parameters.RawBodyData.ContainsKey("hierarchy"));
+        Assert.Null(parameters.InvoicingProviderConfiguration);
+        Assert.False(parameters.RawBodyData.ContainsKey("invoicing_provider_configuration"));
         Assert.Null(parameters.Metadata);
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
         Assert.Null(parameters.Name);
@@ -302,6 +339,7 @@ public class CustomerUpdateParamsTest : TestBase
             EmailDelivery = null,
             ExternalCustomerID = null,
             Hierarchy = null,
+            InvoicingProviderConfiguration = null,
             Metadata = null,
             Name = null,
             PaymentConfiguration = null,
@@ -338,6 +376,8 @@ public class CustomerUpdateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("external_customer_id"));
         Assert.Null(parameters.Hierarchy);
         Assert.True(parameters.RawBodyData.ContainsKey("hierarchy"));
+        Assert.Null(parameters.InvoicingProviderConfiguration);
+        Assert.True(parameters.RawBodyData.ContainsKey("invoicing_provider_configuration"));
         Assert.Null(parameters.Metadata);
         Assert.True(parameters.RawBodyData.ContainsKey("metadata"));
         Assert.Null(parameters.Name);
@@ -413,6 +453,21 @@ public class CustomerUpdateParamsTest : TestBase
                 ChildCustomerIds = ["string"],
                 ParentCustomerID = "parent_customer_id",
             },
+            InvoicingProviderConfiguration = new()
+            {
+                InvoicingProviders =
+                [
+                    new()
+                    {
+                        ProviderType =
+                            CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                        CustomFields = [new() { Name = "x", Value = "x" }],
+                        Footer = "x",
+                        PaymentMethodTypes = ["string"],
+                        RenderingTemplate = "x",
+                    },
+                ],
+            },
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
             Name = "name",
             PaymentConfiguration = new()
@@ -467,6 +522,615 @@ public class CustomerUpdateParamsTest : TestBase
         CustomerUpdateParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
+    }
+}
+
+public class CustomerUpdateParamsInvoicingProviderConfigurationTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfiguration
+        {
+            InvoicingProviders =
+            [
+                new()
+                {
+                    ProviderType =
+                        CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                    CustomFields = [new() { Name = "x", Value = "x" }],
+                    Footer = "x",
+                    PaymentMethodTypes = ["string"],
+                    RenderingTemplate = "x",
+                },
+            ],
+        };
+
+        List<CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider> expectedInvoicingProviders =
+        [
+            new()
+            {
+                ProviderType =
+                    CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                CustomFields = [new() { Name = "x", Value = "x" }],
+                Footer = "x",
+                PaymentMethodTypes = ["string"],
+                RenderingTemplate = "x",
+            },
+        ];
+
+        Assert.NotNull(model.InvoicingProviders);
+        Assert.Equal(expectedInvoicingProviders.Count, model.InvoicingProviders.Count);
+        for (int i = 0; i < expectedInvoicingProviders.Count; i++)
+        {
+            Assert.Equal(expectedInvoicingProviders[i], model.InvoicingProviders[i]);
+        }
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfiguration
+        {
+            InvoicingProviders =
+            [
+                new()
+                {
+                    ProviderType =
+                        CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                    CustomFields = [new() { Name = "x", Value = "x" }],
+                    Footer = "x",
+                    PaymentMethodTypes = ["string"],
+                    RenderingTemplate = "x",
+                },
+            ],
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<CustomerUpdateParamsInvoicingProviderConfiguration>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfiguration
+        {
+            InvoicingProviders =
+            [
+                new()
+                {
+                    ProviderType =
+                        CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                    CustomFields = [new() { Name = "x", Value = "x" }],
+                    Footer = "x",
+                    PaymentMethodTypes = ["string"],
+                    RenderingTemplate = "x",
+                },
+            ],
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<CustomerUpdateParamsInvoicingProviderConfiguration>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        List<CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider> expectedInvoicingProviders =
+        [
+            new()
+            {
+                ProviderType =
+                    CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                CustomFields = [new() { Name = "x", Value = "x" }],
+                Footer = "x",
+                PaymentMethodTypes = ["string"],
+                RenderingTemplate = "x",
+            },
+        ];
+
+        Assert.NotNull(deserialized.InvoicingProviders);
+        Assert.Equal(expectedInvoicingProviders.Count, deserialized.InvoicingProviders.Count);
+        for (int i = 0; i < expectedInvoicingProviders.Count; i++)
+        {
+            Assert.Equal(expectedInvoicingProviders[i], deserialized.InvoicingProviders[i]);
+        }
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfiguration
+        {
+            InvoicingProviders =
+            [
+                new()
+                {
+                    ProviderType =
+                        CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                    CustomFields = [new() { Name = "x", Value = "x" }],
+                    Footer = "x",
+                    PaymentMethodTypes = ["string"],
+                    RenderingTemplate = "x",
+                },
+            ],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfiguration { };
+
+        Assert.Null(model.InvoicingProviders);
+        Assert.False(model.RawData.ContainsKey("invoicing_providers"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfiguration { };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfiguration
+        {
+            // Null should be interpreted as omitted for these properties
+            InvoicingProviders = null,
+        };
+
+        Assert.Null(model.InvoicingProviders);
+        Assert.False(model.RawData.ContainsKey("invoicing_providers"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfiguration
+        {
+            // Null should be interpreted as omitted for these properties
+            InvoicingProviders = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfiguration
+        {
+            InvoicingProviders =
+            [
+                new()
+                {
+                    ProviderType =
+                        CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                    CustomFields = [new() { Name = "x", Value = "x" }],
+                    Footer = "x",
+                    PaymentMethodTypes = ["string"],
+                    RenderingTemplate = "x",
+                },
+            ],
+        };
+
+        CustomerUpdateParamsInvoicingProviderConfiguration copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider
+        {
+            ProviderType =
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+            CustomFields = [new() { Name = "x", Value = "x" }],
+            Footer = "x",
+            PaymentMethodTypes = ["string"],
+            RenderingTemplate = "x",
+        };
+
+        ApiEnum<
+            string,
+            CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType
+        > expectedProviderType =
+            CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe;
+        List<CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderCustomField> expectedCustomFields =
+        [
+            new() { Name = "x", Value = "x" },
+        ];
+        string expectedFooter = "x";
+        List<string> expectedPaymentMethodTypes = ["string"];
+        string expectedRenderingTemplate = "x";
+
+        Assert.Equal(expectedProviderType, model.ProviderType);
+        Assert.NotNull(model.CustomFields);
+        Assert.Equal(expectedCustomFields.Count, model.CustomFields.Count);
+        for (int i = 0; i < expectedCustomFields.Count; i++)
+        {
+            Assert.Equal(expectedCustomFields[i], model.CustomFields[i]);
+        }
+        Assert.Equal(expectedFooter, model.Footer);
+        Assert.NotNull(model.PaymentMethodTypes);
+        Assert.Equal(expectedPaymentMethodTypes.Count, model.PaymentMethodTypes.Count);
+        for (int i = 0; i < expectedPaymentMethodTypes.Count; i++)
+        {
+            Assert.Equal(expectedPaymentMethodTypes[i], model.PaymentMethodTypes[i]);
+        }
+        Assert.Equal(expectedRenderingTemplate, model.RenderingTemplate);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider
+        {
+            ProviderType =
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+            CustomFields = [new() { Name = "x", Value = "x" }],
+            Footer = "x",
+            PaymentMethodTypes = ["string"],
+            RenderingTemplate = "x",
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider
+        {
+            ProviderType =
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+            CustomFields = [new() { Name = "x", Value = "x" }],
+            Footer = "x",
+            PaymentMethodTypes = ["string"],
+            RenderingTemplate = "x",
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        ApiEnum<
+            string,
+            CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType
+        > expectedProviderType =
+            CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe;
+        List<CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderCustomField> expectedCustomFields =
+        [
+            new() { Name = "x", Value = "x" },
+        ];
+        string expectedFooter = "x";
+        List<string> expectedPaymentMethodTypes = ["string"];
+        string expectedRenderingTemplate = "x";
+
+        Assert.Equal(expectedProviderType, deserialized.ProviderType);
+        Assert.NotNull(deserialized.CustomFields);
+        Assert.Equal(expectedCustomFields.Count, deserialized.CustomFields.Count);
+        for (int i = 0; i < expectedCustomFields.Count; i++)
+        {
+            Assert.Equal(expectedCustomFields[i], deserialized.CustomFields[i]);
+        }
+        Assert.Equal(expectedFooter, deserialized.Footer);
+        Assert.NotNull(deserialized.PaymentMethodTypes);
+        Assert.Equal(expectedPaymentMethodTypes.Count, deserialized.PaymentMethodTypes.Count);
+        for (int i = 0; i < expectedPaymentMethodTypes.Count; i++)
+        {
+            Assert.Equal(expectedPaymentMethodTypes[i], deserialized.PaymentMethodTypes[i]);
+        }
+        Assert.Equal(expectedRenderingTemplate, deserialized.RenderingTemplate);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider
+        {
+            ProviderType =
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+            CustomFields = [new() { Name = "x", Value = "x" }],
+            Footer = "x",
+            PaymentMethodTypes = ["string"],
+            RenderingTemplate = "x",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider
+        {
+            ProviderType =
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+        };
+
+        Assert.Null(model.CustomFields);
+        Assert.False(model.RawData.ContainsKey("custom_fields"));
+        Assert.Null(model.Footer);
+        Assert.False(model.RawData.ContainsKey("footer"));
+        Assert.Null(model.PaymentMethodTypes);
+        Assert.False(model.RawData.ContainsKey("payment_method_types"));
+        Assert.Null(model.RenderingTemplate);
+        Assert.False(model.RawData.ContainsKey("rendering_template"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider
+        {
+            ProviderType =
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider
+        {
+            ProviderType =
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+
+            CustomFields = null,
+            Footer = null,
+            PaymentMethodTypes = null,
+            RenderingTemplate = null,
+        };
+
+        Assert.Null(model.CustomFields);
+        Assert.True(model.RawData.ContainsKey("custom_fields"));
+        Assert.Null(model.Footer);
+        Assert.True(model.RawData.ContainsKey("footer"));
+        Assert.Null(model.PaymentMethodTypes);
+        Assert.True(model.RawData.ContainsKey("payment_method_types"));
+        Assert.Null(model.RenderingTemplate);
+        Assert.True(model.RawData.ContainsKey("rendering_template"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider
+        {
+            ProviderType =
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+
+            CustomFields = null,
+            Footer = null,
+            PaymentMethodTypes = null,
+            RenderingTemplate = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider
+        {
+            ProviderType =
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+            CustomFields = [new() { Name = "x", Value = "x" }],
+            Footer = "x",
+            PaymentMethodTypes = ["string"],
+            RenderingTemplate = "x",
+        };
+
+        CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProvider copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderTypeTest
+    : TestBase
+{
+    [Theory]
+    [InlineData(
+        CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe
+    )]
+    public void Validation_Works(
+        CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<
+            string,
+            CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType
+        > value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<
+                string,
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType
+            >
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(
+        CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe
+    )]
+    public void SerializationRoundtrip_Works(
+        CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType rawValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<
+            string,
+            CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType
+        > value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<
+                string,
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType
+            >
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<
+            ApiEnum<
+                string,
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType
+            >
+        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<
+            ApiEnum<
+                string,
+                CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType
+            >
+        >(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderCustomFieldTest
+    : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model =
+            new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderCustomField
+            {
+                Name = "x",
+                Value = "x",
+            };
+
+        string expectedName = "x";
+        string expectedValue = "x";
+
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedValue, model.Value);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model =
+            new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderCustomField
+            {
+                Name = "x",
+                Value = "x",
+            };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderCustomField>(
+                json,
+                ModelBase.SerializerOptions
+            );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model =
+            new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderCustomField
+            {
+                Name = "x",
+                Value = "x",
+            };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized =
+            JsonSerializer.Deserialize<CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderCustomField>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        Assert.NotNull(deserialized);
+
+        string expectedName = "x";
+        string expectedValue = "x";
+
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedValue, deserialized.Value);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model =
+            new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderCustomField
+            {
+                Name = "x",
+                Value = "x",
+            };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model =
+            new CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderCustomField
+            {
+                Name = "x",
+                Value = "x",
+            };
+
+        CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderCustomField copied = new(
+            model
+        );
+
+        Assert.Equal(model, copied);
     }
 }
 

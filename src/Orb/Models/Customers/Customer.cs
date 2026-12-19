@@ -487,6 +487,26 @@ public sealed record class Customer : JsonModel
     }
 
     /// <summary>
+    /// Settings Orb passes to a third-party invoicing provider (currently Stripe
+    /// Invoicing) when it creates this customer's invoices there. Only used when
+    /// the customer's `payment_provider` is `stripe_invoice`; it has no effect on
+    /// invoices issued through Orb Invoicing. Applies to invoices synced after it's
+    /// set. To limit the payment methods Orb uses when it collects payment itself,
+    /// use `payment_configuration`.
+    /// </summary>
+    public CustomerInvoicingProviderConfiguration? InvoicingProviderConfiguration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<CustomerInvoicingProviderConfiguration>(
+                "invoicing_provider_configuration"
+            );
+        }
+        init { this._rawData.Set("invoicing_provider_configuration", value); }
+    }
+
+    /// <summary>
     /// Payment configuration for the customer, applicable when using Orb Invoicing
     /// with a supported payment provider such as Stripe.
     /// </summary>
@@ -546,6 +566,7 @@ public sealed record class Customer : JsonModel
         _ = this.AutomaticTaxEnabled;
         _ = this.BillingEntityID;
         this.DefaultPaymentMethod?.Validate();
+        this.InvoicingProviderConfiguration?.Validate();
         this.PaymentConfiguration?.Validate();
         this.ReportingConfiguration?.Validate();
     }
@@ -1125,6 +1146,404 @@ sealed class PaymentMethodTypeConverter : JsonConverter<PaymentMethodType>
             options
         );
     }
+}
+
+/// <summary>
+/// Settings Orb passes to a third-party invoicing provider (currently Stripe Invoicing)
+/// when it creates this customer's invoices there. Only used when the customer's
+/// `payment_provider` is `stripe_invoice`; it has no effect on invoices issued through
+/// Orb Invoicing. Applies to invoices synced after it's set. To limit the payment
+/// methods Orb uses when it collects payment itself, use `payment_configuration`.
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<
+        CustomerInvoicingProviderConfiguration,
+        CustomerInvoicingProviderConfigurationFromRaw
+    >)
+)]
+public sealed record class CustomerInvoicingProviderConfiguration : JsonModel
+{
+    /// <summary>
+    /// Settings for each third-party invoicing provider. Each provider can appear
+    /// at most once.
+    /// </summary>
+    public IReadOnlyList<CustomerInvoicingProviderConfigurationInvoicingProvider>? InvoicingProviders
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<
+                ImmutableArray<CustomerInvoicingProviderConfigurationInvoicingProvider>
+            >("invoicing_providers");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<CustomerInvoicingProviderConfigurationInvoicingProvider>?>(
+                "invoicing_providers",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        foreach (var item in this.InvoicingProviders ?? [])
+        {
+            item.Validate();
+        }
+    }
+
+    public CustomerInvoicingProviderConfiguration() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public CustomerInvoicingProviderConfiguration(
+        CustomerInvoicingProviderConfiguration customerInvoicingProviderConfiguration
+    )
+        : base(customerInvoicingProviderConfiguration) { }
+#pragma warning restore CS8618
+
+    public CustomerInvoicingProviderConfiguration(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    CustomerInvoicingProviderConfiguration(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="CustomerInvoicingProviderConfigurationFromRaw.FromRawUnchecked"/>
+    public static CustomerInvoicingProviderConfiguration FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class CustomerInvoicingProviderConfigurationFromRaw
+    : IFromRawJson<CustomerInvoicingProviderConfiguration>
+{
+    /// <inheritdoc/>
+    public CustomerInvoicingProviderConfiguration FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => CustomerInvoicingProviderConfiguration.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// Settings for one third-party invoicing provider. A setting left null isn't sent,
+/// so the provider's own default applies.
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<
+        CustomerInvoicingProviderConfigurationInvoicingProvider,
+        CustomerInvoicingProviderConfigurationInvoicingProviderFromRaw
+    >)
+)]
+public sealed record class CustomerInvoicingProviderConfigurationInvoicingProvider : JsonModel
+{
+    /// <summary>
+    /// The third-party invoicing provider these settings are for. `stripe` is Stripe Invoicing.
+    /// </summary>
+    public required ApiEnum<
+        string,
+        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType
+    > ProviderType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, CustomerInvoicingProviderConfigurationInvoicingProviderProviderType>
+            >("provider_type");
+        }
+        init { this._rawData.Set("provider_type", value); }
+    }
+
+    /// <summary>
+    /// Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+    /// the Stripe customer's default custom fields; an empty list sends none.
+    /// </summary>
+    public IReadOnlyList<CustomerInvoicingProviderConfigurationInvoicingProviderCustomField>? CustomFields
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<
+                ImmutableArray<CustomerInvoicingProviderConfigurationInvoicingProviderCustomField>
+            >("custom_fields");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<CustomerInvoicingProviderConfigurationInvoicingProviderCustomField>?>(
+                "custom_fields",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Footer text shown on the Stripe invoice.
+    /// </summary>
+    public string? Footer
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("footer");
+        }
+        init { this._rawData.Set("footer", value); }
+    }
+
+    /// <summary>
+    /// Stripe payment method types offered on the invoice, sent as `payment_settings.payment_method_types`.
+    /// Not sent when Stripe charges the invoice automatically.
+    /// </summary>
+    public IReadOnlyList<string>? PaymentMethodTypes
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("payment_method_types");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>?>(
+                "payment_method_types",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// ID of the Stripe invoice rendering template to use, sent as `rendering.template`.
+    /// </summary>
+    public string? RenderingTemplate
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("rendering_template");
+        }
+        init { this._rawData.Set("rendering_template", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        this.ProviderType.Validate();
+        foreach (var item in this.CustomFields ?? [])
+        {
+            item.Validate();
+        }
+        _ = this.Footer;
+        _ = this.PaymentMethodTypes;
+        _ = this.RenderingTemplate;
+    }
+
+    public CustomerInvoicingProviderConfigurationInvoicingProvider() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public CustomerInvoicingProviderConfigurationInvoicingProvider(
+        CustomerInvoicingProviderConfigurationInvoicingProvider customerInvoicingProviderConfigurationInvoicingProvider
+    )
+        : base(customerInvoicingProviderConfigurationInvoicingProvider) { }
+#pragma warning restore CS8618
+
+    public CustomerInvoicingProviderConfigurationInvoicingProvider(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    CustomerInvoicingProviderConfigurationInvoicingProvider(
+        FrozenDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="CustomerInvoicingProviderConfigurationInvoicingProviderFromRaw.FromRawUnchecked"/>
+    public static CustomerInvoicingProviderConfigurationInvoicingProvider FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+
+    [SetsRequiredMembers]
+    public CustomerInvoicingProviderConfigurationInvoicingProvider(
+        ApiEnum<
+            string,
+            CustomerInvoicingProviderConfigurationInvoicingProviderProviderType
+        > providerType
+    )
+        : this()
+    {
+        this.ProviderType = providerType;
+    }
+}
+
+class CustomerInvoicingProviderConfigurationInvoicingProviderFromRaw
+    : IFromRawJson<CustomerInvoicingProviderConfigurationInvoicingProvider>
+{
+    /// <inheritdoc/>
+    public CustomerInvoicingProviderConfigurationInvoicingProvider FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => CustomerInvoicingProviderConfigurationInvoicingProvider.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The third-party invoicing provider these settings are for. `stripe` is Stripe Invoicing.
+/// </summary>
+[JsonConverter(
+    typeof(CustomerInvoicingProviderConfigurationInvoicingProviderProviderTypeConverter)
+)]
+public enum CustomerInvoicingProviderConfigurationInvoicingProviderProviderType
+{
+    Stripe,
+}
+
+sealed class CustomerInvoicingProviderConfigurationInvoicingProviderProviderTypeConverter
+    : JsonConverter<CustomerInvoicingProviderConfigurationInvoicingProviderProviderType>
+{
+    public override CustomerInvoicingProviderConfigurationInvoicingProviderProviderType Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "stripe" => CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+            _ => (CustomerInvoicingProviderConfigurationInvoicingProviderProviderType)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe =>
+                    "stripe",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+[JsonConverter(
+    typeof(JsonModelConverter<
+        CustomerInvoicingProviderConfigurationInvoicingProviderCustomField,
+        CustomerInvoicingProviderConfigurationInvoicingProviderCustomFieldFromRaw
+    >)
+)]
+public sealed record class CustomerInvoicingProviderConfigurationInvoicingProviderCustomField
+    : JsonModel
+{
+    /// <summary>
+    /// The custom field's label, up to 40 characters.
+    /// </summary>
+    public required string Name
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("name");
+        }
+        init { this._rawData.Set("name", value); }
+    }
+
+    /// <summary>
+    /// The custom field's value, up to 140 characters.
+    /// </summary>
+    public required string Value
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("value");
+        }
+        init { this._rawData.Set("value", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.Name;
+        _ = this.Value;
+    }
+
+    public CustomerInvoicingProviderConfigurationInvoicingProviderCustomField() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public CustomerInvoicingProviderConfigurationInvoicingProviderCustomField(
+        CustomerInvoicingProviderConfigurationInvoicingProviderCustomField customerInvoicingProviderConfigurationInvoicingProviderCustomField
+    )
+        : base(customerInvoicingProviderConfigurationInvoicingProviderCustomField) { }
+#pragma warning restore CS8618
+
+    public CustomerInvoicingProviderConfigurationInvoicingProviderCustomField(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    CustomerInvoicingProviderConfigurationInvoicingProviderCustomField(
+        FrozenDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="CustomerInvoicingProviderConfigurationInvoicingProviderCustomFieldFromRaw.FromRawUnchecked"/>
+    public static CustomerInvoicingProviderConfigurationInvoicingProviderCustomField FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class CustomerInvoicingProviderConfigurationInvoicingProviderCustomFieldFromRaw
+    : IFromRawJson<CustomerInvoicingProviderConfigurationInvoicingProviderCustomField>
+{
+    /// <inheritdoc/>
+    public CustomerInvoicingProviderConfigurationInvoicingProviderCustomField FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) =>
+        CustomerInvoicingProviderConfigurationInvoicingProviderCustomField.FromRawUnchecked(
+            rawData
+        );
 }
 
 /// <summary>

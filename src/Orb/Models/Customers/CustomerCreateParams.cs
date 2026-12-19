@@ -202,6 +202,26 @@ public record class CustomerCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// Settings Orb passes to a third-party invoicing provider (currently Stripe
+    /// Invoicing) when it creates this customer's invoices there. Only used when
+    /// the customer's `payment_provider` is `stripe_invoice`; it has no effect on
+    /// invoices issued through Orb Invoicing. Applies to invoices synced after it's
+    /// set. To limit the payment methods Orb uses when it collects payment itself,
+    /// use `payment_configuration`.
+    /// </summary>
+    public InvoicingProviderConfiguration? InvoicingProviderConfiguration
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<InvoicingProviderConfiguration>(
+                "invoicing_provider_configuration"
+            );
+        }
+        init { this._rawBodyData.Set("invoicing_provider_configuration", value); }
+    }
+
+    /// <summary>
     /// User-specified key/value pairs for the resource. Individual keys can be removed
     /// by setting the value to `null`, and the entire metadata mapping can be cleared
     /// by setting `metadata` to `null`.
@@ -568,6 +588,355 @@ public record class CustomerCreateParams : ParamsBase
 }
 
 /// <summary>
+/// Settings Orb passes to a third-party invoicing provider (currently Stripe Invoicing)
+/// when it creates this customer's invoices there. Only used when the customer's
+/// `payment_provider` is `stripe_invoice`; it has no effect on invoices issued through
+/// Orb Invoicing. Applies to invoices synced after it's set. To limit the payment
+/// methods Orb uses when it collects payment itself, use `payment_configuration`.
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<
+        InvoicingProviderConfiguration,
+        InvoicingProviderConfigurationFromRaw
+    >)
+)]
+public sealed record class InvoicingProviderConfiguration : JsonModel
+{
+    /// <summary>
+    /// Settings for each third-party invoicing provider. Each provider can appear
+    /// at most once.
+    /// </summary>
+    public IReadOnlyList<InvoicingProvider>? InvoicingProviders
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<InvoicingProvider>>(
+                "invoicing_providers"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<InvoicingProvider>?>(
+                "invoicing_providers",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        foreach (var item in this.InvoicingProviders ?? [])
+        {
+            item.Validate();
+        }
+    }
+
+    public InvoicingProviderConfiguration() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public InvoicingProviderConfiguration(
+        InvoicingProviderConfiguration invoicingProviderConfiguration
+    )
+        : base(invoicingProviderConfiguration) { }
+#pragma warning restore CS8618
+
+    public InvoicingProviderConfiguration(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    InvoicingProviderConfiguration(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="InvoicingProviderConfigurationFromRaw.FromRawUnchecked"/>
+    public static InvoicingProviderConfiguration FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class InvoicingProviderConfigurationFromRaw : IFromRawJson<InvoicingProviderConfiguration>
+{
+    /// <inheritdoc/>
+    public InvoicingProviderConfiguration FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => InvoicingProviderConfiguration.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// Settings for one third-party invoicing provider. A setting left null isn't sent,
+/// so the provider's own default applies.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<InvoicingProvider, InvoicingProviderFromRaw>))]
+public sealed record class InvoicingProvider : JsonModel
+{
+    /// <summary>
+    /// The third-party invoicing provider these settings are for. `stripe` is Stripe Invoicing.
+    /// </summary>
+    public required ApiEnum<string, ProviderType> ProviderType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, ProviderType>>("provider_type");
+        }
+        init { this._rawData.Set("provider_type", value); }
+    }
+
+    /// <summary>
+    /// Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+    /// the Stripe customer's default custom fields; an empty list sends none.
+    /// </summary>
+    public IReadOnlyList<CustomField>? CustomFields
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<CustomField>>("custom_fields");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<CustomField>?>(
+                "custom_fields",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Footer text shown on the Stripe invoice.
+    /// </summary>
+    public string? Footer
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("footer");
+        }
+        init { this._rawData.Set("footer", value); }
+    }
+
+    /// <summary>
+    /// Stripe payment method types offered on the invoice, sent as `payment_settings.payment_method_types`.
+    /// Not sent when Stripe charges the invoice automatically.
+    /// </summary>
+    public IReadOnlyList<string>? PaymentMethodTypes
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("payment_method_types");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>?>(
+                "payment_method_types",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// ID of the Stripe invoice rendering template to use, sent as `rendering.template`.
+    /// </summary>
+    public string? RenderingTemplate
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("rendering_template");
+        }
+        init { this._rawData.Set("rendering_template", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        this.ProviderType.Validate();
+        foreach (var item in this.CustomFields ?? [])
+        {
+            item.Validate();
+        }
+        _ = this.Footer;
+        _ = this.PaymentMethodTypes;
+        _ = this.RenderingTemplate;
+    }
+
+    public InvoicingProvider() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public InvoicingProvider(InvoicingProvider invoicingProvider)
+        : base(invoicingProvider) { }
+#pragma warning restore CS8618
+
+    public InvoicingProvider(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    InvoicingProvider(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="InvoicingProviderFromRaw.FromRawUnchecked"/>
+    public static InvoicingProvider FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+
+    [SetsRequiredMembers]
+    public InvoicingProvider(ApiEnum<string, ProviderType> providerType)
+        : this()
+    {
+        this.ProviderType = providerType;
+    }
+}
+
+class InvoicingProviderFromRaw : IFromRawJson<InvoicingProvider>
+{
+    /// <inheritdoc/>
+    public InvoicingProvider FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        InvoicingProvider.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The third-party invoicing provider these settings are for. `stripe` is Stripe Invoicing.
+/// </summary>
+[JsonConverter(typeof(ProviderTypeConverter))]
+public enum ProviderType
+{
+    Stripe,
+}
+
+sealed class ProviderTypeConverter : JsonConverter<ProviderType>
+{
+    public override ProviderType Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "stripe" => ProviderType.Stripe,
+            _ => (ProviderType)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        ProviderType value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                ProviderType.Stripe => "stripe",
+                _ => throw new OrbInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+[JsonConverter(typeof(JsonModelConverter<CustomField, CustomFieldFromRaw>))]
+public sealed record class CustomField : JsonModel
+{
+    /// <summary>
+    /// The custom field's label, up to 40 characters.
+    /// </summary>
+    public required string Name
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("name");
+        }
+        init { this._rawData.Set("name", value); }
+    }
+
+    /// <summary>
+    /// The custom field's value, up to 140 characters.
+    /// </summary>
+    public required string Value
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("value");
+        }
+        init { this._rawData.Set("value", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.Name;
+        _ = this.Value;
+    }
+
+    public CustomField() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public CustomField(CustomField customField)
+        : base(customField) { }
+#pragma warning restore CS8618
+
+    public CustomField(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    CustomField(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="CustomFieldFromRaw.FromRawUnchecked"/>
+    public static CustomField FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class CustomFieldFromRaw : IFromRawJson<CustomField>
+{
+    /// <inheritdoc/>
+    public CustomField FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        CustomField.FromRawUnchecked(rawData);
+}
+
+/// <summary>
 /// Payment configuration for the customer, applicable when using Orb Invoicing with
 /// a supported payment provider such as Stripe.
 /// </summary>
@@ -653,12 +1022,14 @@ public sealed record class PaymentProvider : JsonModel
     /// <summary>
     /// The payment provider to configure.
     /// </summary>
-    public required ApiEnum<string, ProviderType> ProviderType
+    public required ApiEnum<string, PaymentProviderProviderType> ProviderType
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, ProviderType>>("provider_type");
+            return this._rawData.GetNotNullClass<ApiEnum<string, PaymentProviderProviderType>>(
+                "provider_type"
+            );
         }
         init { this._rawData.Set("provider_type", value); }
     }
@@ -744,7 +1115,7 @@ public sealed record class PaymentProvider : JsonModel
     }
 
     [SetsRequiredMembers]
-    public PaymentProvider(ApiEnum<string, ProviderType> providerType)
+    public PaymentProvider(ApiEnum<string, PaymentProviderProviderType> providerType)
         : this()
     {
         this.ProviderType = providerType;
@@ -761,15 +1132,15 @@ class PaymentProviderFromRaw : IFromRawJson<PaymentProvider>
 /// <summary>
 /// The payment provider to configure.
 /// </summary>
-[JsonConverter(typeof(ProviderTypeConverter))]
-public enum ProviderType
+[JsonConverter(typeof(PaymentProviderProviderTypeConverter))]
+public enum PaymentProviderProviderType
 {
     Stripe,
 }
 
-sealed class ProviderTypeConverter : JsonConverter<ProviderType>
+sealed class PaymentProviderProviderTypeConverter : JsonConverter<PaymentProviderProviderType>
 {
-    public override ProviderType Read(
+    public override PaymentProviderProviderType Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -777,14 +1148,14 @@ sealed class ProviderTypeConverter : JsonConverter<ProviderType>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "stripe" => ProviderType.Stripe,
-            _ => (ProviderType)(-1),
+            "stripe" => PaymentProviderProviderType.Stripe,
+            _ => (PaymentProviderProviderType)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        ProviderType value,
+        PaymentProviderProviderType value,
         JsonSerializerOptions options
     )
     {
@@ -792,7 +1163,7 @@ sealed class ProviderTypeConverter : JsonConverter<ProviderType>
             writer,
             value switch
             {
-                ProviderType.Stripe => "stripe",
+                PaymentProviderProviderType.Stripe => "stripe",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

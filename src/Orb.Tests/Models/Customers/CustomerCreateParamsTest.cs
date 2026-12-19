@@ -50,6 +50,20 @@ public class CustomerCreateParamsTest : TestBase
                 ChildCustomerIds = ["string"],
                 ParentCustomerID = "parent_customer_id",
             },
+            InvoicingProviderConfiguration = new()
+            {
+                InvoicingProviders =
+                [
+                    new()
+                    {
+                        ProviderType = ProviderType.Stripe,
+                        CustomFields = [new() { Name = "x", Value = "x" }],
+                        Footer = "x",
+                        PaymentMethodTypes = ["string"],
+                        RenderingTemplate = "x",
+                    },
+                ],
+            },
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
             PaymentConfiguration = new()
             {
@@ -57,7 +71,7 @@ public class CustomerCreateParamsTest : TestBase
                 [
                     new()
                     {
-                        ProviderType = ProviderType.Stripe,
+                        ProviderType = PaymentProviderProviderType.Stripe,
                         DefaultSharedPaymentToken = "default_shared_payment_token",
                         ExcludedPaymentMethodTypes = ["string"],
                     },
@@ -135,6 +149,20 @@ public class CustomerCreateParamsTest : TestBase
             ChildCustomerIds = ["string"],
             ParentCustomerID = "parent_customer_id",
         };
+        InvoicingProviderConfiguration expectedInvoicingProviderConfiguration = new()
+        {
+            InvoicingProviders =
+            [
+                new()
+                {
+                    ProviderType = ProviderType.Stripe,
+                    CustomFields = [new() { Name = "x", Value = "x" }],
+                    Footer = "x",
+                    PaymentMethodTypes = ["string"],
+                    RenderingTemplate = "x",
+                },
+            ],
+        };
         Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
         PaymentConfiguration expectedPaymentConfiguration = new()
         {
@@ -142,7 +170,7 @@ public class CustomerCreateParamsTest : TestBase
             [
                 new()
                 {
-                    ProviderType = ProviderType.Stripe,
+                    ProviderType = PaymentProviderProviderType.Stripe,
                     DefaultSharedPaymentToken = "default_shared_payment_token",
                     ExcludedPaymentMethodTypes = ["string"],
                 },
@@ -202,6 +230,10 @@ public class CustomerCreateParamsTest : TestBase
         Assert.Equal(expectedEmailDelivery, parameters.EmailDelivery);
         Assert.Equal(expectedExternalCustomerID, parameters.ExternalCustomerID);
         Assert.Equal(expectedHierarchy, parameters.Hierarchy);
+        Assert.Equal(
+            expectedInvoicingProviderConfiguration,
+            parameters.InvoicingProviderConfiguration
+        );
         Assert.NotNull(parameters.Metadata);
         Assert.Equal(expectedMetadata.Count, parameters.Metadata.Count);
         foreach (var item in expectedMetadata)
@@ -251,6 +283,8 @@ public class CustomerCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("external_customer_id"));
         Assert.Null(parameters.Hierarchy);
         Assert.False(parameters.RawBodyData.ContainsKey("hierarchy"));
+        Assert.Null(parameters.InvoicingProviderConfiguration);
+        Assert.False(parameters.RawBodyData.ContainsKey("invoicing_provider_configuration"));
         Assert.Null(parameters.Metadata);
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
         Assert.Null(parameters.PaymentConfiguration);
@@ -291,6 +325,7 @@ public class CustomerCreateParamsTest : TestBase
             EmailDelivery = null,
             ExternalCustomerID = null,
             Hierarchy = null,
+            InvoicingProviderConfiguration = null,
             Metadata = null,
             PaymentConfiguration = null,
             PaymentProvider = null,
@@ -323,6 +358,8 @@ public class CustomerCreateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("external_customer_id"));
         Assert.Null(parameters.Hierarchy);
         Assert.True(parameters.RawBodyData.ContainsKey("hierarchy"));
+        Assert.Null(parameters.InvoicingProviderConfiguration);
+        Assert.True(parameters.RawBodyData.ContainsKey("invoicing_provider_configuration"));
         Assert.Null(parameters.Metadata);
         Assert.True(parameters.RawBodyData.ContainsKey("metadata"));
         Assert.Null(parameters.PaymentConfiguration);
@@ -395,6 +432,20 @@ public class CustomerCreateParamsTest : TestBase
                 ChildCustomerIds = ["string"],
                 ParentCustomerID = "parent_customer_id",
             },
+            InvoicingProviderConfiguration = new()
+            {
+                InvoicingProviders =
+                [
+                    new()
+                    {
+                        ProviderType = ProviderType.Stripe,
+                        CustomFields = [new() { Name = "x", Value = "x" }],
+                        Footer = "x",
+                        PaymentMethodTypes = ["string"],
+                        RenderingTemplate = "x",
+                    },
+                ],
+            },
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
             PaymentConfiguration = new()
             {
@@ -402,7 +453,7 @@ public class CustomerCreateParamsTest : TestBase
                 [
                     new()
                     {
-                        ProviderType = ProviderType.Stripe,
+                        ProviderType = PaymentProviderProviderType.Stripe,
                         DefaultSharedPaymentToken = "default_shared_payment_token",
                         ExcludedPaymentMethodTypes = ["string"],
                     },
@@ -451,60 +502,66 @@ public class CustomerCreateParamsTest : TestBase
     }
 }
 
-public class PaymentConfigurationTest : TestBase
+public class InvoicingProviderConfigurationTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new PaymentConfiguration
+        var model = new InvoicingProviderConfiguration
         {
-            PaymentProviders =
+            InvoicingProviders =
             [
                 new()
                 {
                     ProviderType = ProviderType.Stripe,
-                    DefaultSharedPaymentToken = "default_shared_payment_token",
-                    ExcludedPaymentMethodTypes = ["string"],
+                    CustomFields = [new() { Name = "x", Value = "x" }],
+                    Footer = "x",
+                    PaymentMethodTypes = ["string"],
+                    RenderingTemplate = "x",
                 },
             ],
         };
 
-        List<PaymentProvider> expectedPaymentProviders =
+        List<InvoicingProvider> expectedInvoicingProviders =
         [
             new()
             {
                 ProviderType = ProviderType.Stripe,
-                DefaultSharedPaymentToken = "default_shared_payment_token",
-                ExcludedPaymentMethodTypes = ["string"],
+                CustomFields = [new() { Name = "x", Value = "x" }],
+                Footer = "x",
+                PaymentMethodTypes = ["string"],
+                RenderingTemplate = "x",
             },
         ];
 
-        Assert.NotNull(model.PaymentProviders);
-        Assert.Equal(expectedPaymentProviders.Count, model.PaymentProviders.Count);
-        for (int i = 0; i < expectedPaymentProviders.Count; i++)
+        Assert.NotNull(model.InvoicingProviders);
+        Assert.Equal(expectedInvoicingProviders.Count, model.InvoicingProviders.Count);
+        for (int i = 0; i < expectedInvoicingProviders.Count; i++)
         {
-            Assert.Equal(expectedPaymentProviders[i], model.PaymentProviders[i]);
+            Assert.Equal(expectedInvoicingProviders[i], model.InvoicingProviders[i]);
         }
     }
 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new PaymentConfiguration
+        var model = new InvoicingProviderConfiguration
         {
-            PaymentProviders =
+            InvoicingProviders =
             [
                 new()
                 {
                     ProviderType = ProviderType.Stripe,
-                    DefaultSharedPaymentToken = "default_shared_payment_token",
-                    ExcludedPaymentMethodTypes = ["string"],
+                    CustomFields = [new() { Name = "x", Value = "x" }],
+                    Footer = "x",
+                    PaymentMethodTypes = ["string"],
+                    RenderingTemplate = "x",
                 },
             ],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<PaymentConfiguration>(
+        var deserialized = JsonSerializer.Deserialize<InvoicingProviderConfiguration>(
             json,
             ModelBase.SerializerOptions
         );
@@ -515,56 +572,62 @@ public class PaymentConfigurationTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new PaymentConfiguration
+        var model = new InvoicingProviderConfiguration
         {
-            PaymentProviders =
+            InvoicingProviders =
             [
                 new()
                 {
                     ProviderType = ProviderType.Stripe,
-                    DefaultSharedPaymentToken = "default_shared_payment_token",
-                    ExcludedPaymentMethodTypes = ["string"],
+                    CustomFields = [new() { Name = "x", Value = "x" }],
+                    Footer = "x",
+                    PaymentMethodTypes = ["string"],
+                    RenderingTemplate = "x",
                 },
             ],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<PaymentConfiguration>(
+        var deserialized = JsonSerializer.Deserialize<InvoicingProviderConfiguration>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        List<PaymentProvider> expectedPaymentProviders =
+        List<InvoicingProvider> expectedInvoicingProviders =
         [
             new()
             {
                 ProviderType = ProviderType.Stripe,
-                DefaultSharedPaymentToken = "default_shared_payment_token",
-                ExcludedPaymentMethodTypes = ["string"],
+                CustomFields = [new() { Name = "x", Value = "x" }],
+                Footer = "x",
+                PaymentMethodTypes = ["string"],
+                RenderingTemplate = "x",
             },
         ];
 
-        Assert.NotNull(deserialized.PaymentProviders);
-        Assert.Equal(expectedPaymentProviders.Count, deserialized.PaymentProviders.Count);
-        for (int i = 0; i < expectedPaymentProviders.Count; i++)
+        Assert.NotNull(deserialized.InvoicingProviders);
+        Assert.Equal(expectedInvoicingProviders.Count, deserialized.InvoicingProviders.Count);
+        for (int i = 0; i < expectedInvoicingProviders.Count; i++)
         {
-            Assert.Equal(expectedPaymentProviders[i], deserialized.PaymentProviders[i]);
+            Assert.Equal(expectedInvoicingProviders[i], deserialized.InvoicingProviders[i]);
         }
     }
 
     [Fact]
     public void Validation_Works()
     {
-        var model = new PaymentConfiguration
+        var model = new InvoicingProviderConfiguration
         {
-            PaymentProviders =
+            InvoicingProviders =
             [
                 new()
                 {
                     ProviderType = ProviderType.Stripe,
-                    DefaultSharedPaymentToken = "default_shared_payment_token",
-                    ExcludedPaymentMethodTypes = ["string"],
+                    CustomFields = [new() { Name = "x", Value = "x" }],
+                    Footer = "x",
+                    PaymentMethodTypes = ["string"],
+                    RenderingTemplate = "x",
                 },
             ],
         };
@@ -575,16 +638,16 @@ public class PaymentConfigurationTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new PaymentConfiguration { };
+        var model = new InvoicingProviderConfiguration { };
 
-        Assert.Null(model.PaymentProviders);
-        Assert.False(model.RawData.ContainsKey("payment_providers"));
+        Assert.Null(model.InvoicingProviders);
+        Assert.False(model.RawData.ContainsKey("invoicing_providers"));
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new PaymentConfiguration { };
+        var model = new InvoicingProviderConfiguration { };
 
         model.Validate();
     }
@@ -592,23 +655,23 @@ public class PaymentConfigurationTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new PaymentConfiguration
+        var model = new InvoicingProviderConfiguration
         {
             // Null should be interpreted as omitted for these properties
-            PaymentProviders = null,
+            InvoicingProviders = null,
         };
 
-        Assert.Null(model.PaymentProviders);
-        Assert.False(model.RawData.ContainsKey("payment_providers"));
+        Assert.Null(model.InvoicingProviders);
+        Assert.False(model.RawData.ContainsKey("invoicing_providers"));
     }
 
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new PaymentConfiguration
+        var model = new InvoicingProviderConfiguration
         {
             // Null should be interpreted as omitted for these properties
-            PaymentProviders = null,
+            InvoicingProviders = null,
         };
 
         model.Validate();
@@ -617,69 +680,78 @@ public class PaymentConfigurationTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new PaymentConfiguration
+        var model = new InvoicingProviderConfiguration
         {
-            PaymentProviders =
+            InvoicingProviders =
             [
                 new()
                 {
                     ProviderType = ProviderType.Stripe,
-                    DefaultSharedPaymentToken = "default_shared_payment_token",
-                    ExcludedPaymentMethodTypes = ["string"],
+                    CustomFields = [new() { Name = "x", Value = "x" }],
+                    Footer = "x",
+                    PaymentMethodTypes = ["string"],
+                    RenderingTemplate = "x",
                 },
             ],
         };
 
-        PaymentConfiguration copied = new(model);
+        InvoicingProviderConfiguration copied = new(model);
 
         Assert.Equal(model, copied);
     }
 }
 
-public class PaymentProviderTest : TestBase
+public class InvoicingProviderTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new PaymentProvider
+        var model = new InvoicingProvider
         {
             ProviderType = ProviderType.Stripe,
-            DefaultSharedPaymentToken = "default_shared_payment_token",
-            ExcludedPaymentMethodTypes = ["string"],
+            CustomFields = [new() { Name = "x", Value = "x" }],
+            Footer = "x",
+            PaymentMethodTypes = ["string"],
+            RenderingTemplate = "x",
         };
 
         ApiEnum<string, ProviderType> expectedProviderType = ProviderType.Stripe;
-        string expectedDefaultSharedPaymentToken = "default_shared_payment_token";
-        List<string> expectedExcludedPaymentMethodTypes = ["string"];
+        List<CustomField> expectedCustomFields = [new() { Name = "x", Value = "x" }];
+        string expectedFooter = "x";
+        List<string> expectedPaymentMethodTypes = ["string"];
+        string expectedRenderingTemplate = "x";
 
         Assert.Equal(expectedProviderType, model.ProviderType);
-        Assert.Equal(expectedDefaultSharedPaymentToken, model.DefaultSharedPaymentToken);
-        Assert.NotNull(model.ExcludedPaymentMethodTypes);
-        Assert.Equal(
-            expectedExcludedPaymentMethodTypes.Count,
-            model.ExcludedPaymentMethodTypes.Count
-        );
-        for (int i = 0; i < expectedExcludedPaymentMethodTypes.Count; i++)
+        Assert.NotNull(model.CustomFields);
+        Assert.Equal(expectedCustomFields.Count, model.CustomFields.Count);
+        for (int i = 0; i < expectedCustomFields.Count; i++)
         {
-            Assert.Equal(
-                expectedExcludedPaymentMethodTypes[i],
-                model.ExcludedPaymentMethodTypes[i]
-            );
+            Assert.Equal(expectedCustomFields[i], model.CustomFields[i]);
         }
+        Assert.Equal(expectedFooter, model.Footer);
+        Assert.NotNull(model.PaymentMethodTypes);
+        Assert.Equal(expectedPaymentMethodTypes.Count, model.PaymentMethodTypes.Count);
+        for (int i = 0; i < expectedPaymentMethodTypes.Count; i++)
+        {
+            Assert.Equal(expectedPaymentMethodTypes[i], model.PaymentMethodTypes[i]);
+        }
+        Assert.Equal(expectedRenderingTemplate, model.RenderingTemplate);
     }
 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new PaymentProvider
+        var model = new InvoicingProvider
         {
             ProviderType = ProviderType.Stripe,
-            DefaultSharedPaymentToken = "default_shared_payment_token",
-            ExcludedPaymentMethodTypes = ["string"],
+            CustomFields = [new() { Name = "x", Value = "x" }],
+            Footer = "x",
+            PaymentMethodTypes = ["string"],
+            RenderingTemplate = "x",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<PaymentProvider>(
+        var deserialized = JsonSerializer.Deserialize<InvoicingProvider>(
             json,
             ModelBase.SerializerOptions
         );
@@ -690,104 +762,55 @@ public class PaymentProviderTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new PaymentProvider
+        var model = new InvoicingProvider
         {
             ProviderType = ProviderType.Stripe,
-            DefaultSharedPaymentToken = "default_shared_payment_token",
-            ExcludedPaymentMethodTypes = ["string"],
+            CustomFields = [new() { Name = "x", Value = "x" }],
+            Footer = "x",
+            PaymentMethodTypes = ["string"],
+            RenderingTemplate = "x",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<PaymentProvider>(
+        var deserialized = JsonSerializer.Deserialize<InvoicingProvider>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
         ApiEnum<string, ProviderType> expectedProviderType = ProviderType.Stripe;
-        string expectedDefaultSharedPaymentToken = "default_shared_payment_token";
-        List<string> expectedExcludedPaymentMethodTypes = ["string"];
+        List<CustomField> expectedCustomFields = [new() { Name = "x", Value = "x" }];
+        string expectedFooter = "x";
+        List<string> expectedPaymentMethodTypes = ["string"];
+        string expectedRenderingTemplate = "x";
 
         Assert.Equal(expectedProviderType, deserialized.ProviderType);
-        Assert.Equal(expectedDefaultSharedPaymentToken, deserialized.DefaultSharedPaymentToken);
-        Assert.NotNull(deserialized.ExcludedPaymentMethodTypes);
-        Assert.Equal(
-            expectedExcludedPaymentMethodTypes.Count,
-            deserialized.ExcludedPaymentMethodTypes.Count
-        );
-        for (int i = 0; i < expectedExcludedPaymentMethodTypes.Count; i++)
+        Assert.NotNull(deserialized.CustomFields);
+        Assert.Equal(expectedCustomFields.Count, deserialized.CustomFields.Count);
+        for (int i = 0; i < expectedCustomFields.Count; i++)
         {
-            Assert.Equal(
-                expectedExcludedPaymentMethodTypes[i],
-                deserialized.ExcludedPaymentMethodTypes[i]
-            );
+            Assert.Equal(expectedCustomFields[i], deserialized.CustomFields[i]);
         }
+        Assert.Equal(expectedFooter, deserialized.Footer);
+        Assert.NotNull(deserialized.PaymentMethodTypes);
+        Assert.Equal(expectedPaymentMethodTypes.Count, deserialized.PaymentMethodTypes.Count);
+        for (int i = 0; i < expectedPaymentMethodTypes.Count; i++)
+        {
+            Assert.Equal(expectedPaymentMethodTypes[i], deserialized.PaymentMethodTypes[i]);
+        }
+        Assert.Equal(expectedRenderingTemplate, deserialized.RenderingTemplate);
     }
 
     [Fact]
     public void Validation_Works()
     {
-        var model = new PaymentProvider
+        var model = new InvoicingProvider
         {
             ProviderType = ProviderType.Stripe,
-            DefaultSharedPaymentToken = "default_shared_payment_token",
-            ExcludedPaymentMethodTypes = ["string"],
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
-    {
-        var model = new PaymentProvider
-        {
-            ProviderType = ProviderType.Stripe,
-            DefaultSharedPaymentToken = "default_shared_payment_token",
-        };
-
-        Assert.Null(model.ExcludedPaymentMethodTypes);
-        Assert.False(model.RawData.ContainsKey("excluded_payment_method_types"));
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetValidation_Works()
-    {
-        var model = new PaymentProvider
-        {
-            ProviderType = ProviderType.Stripe,
-            DefaultSharedPaymentToken = "default_shared_payment_token",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
-    {
-        var model = new PaymentProvider
-        {
-            ProviderType = ProviderType.Stripe,
-            DefaultSharedPaymentToken = "default_shared_payment_token",
-
-            // Null should be interpreted as omitted for these properties
-            ExcludedPaymentMethodTypes = null,
-        };
-
-        Assert.Null(model.ExcludedPaymentMethodTypes);
-        Assert.False(model.RawData.ContainsKey("excluded_payment_method_types"));
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
-    {
-        var model = new PaymentProvider
-        {
-            ProviderType = ProviderType.Stripe,
-            DefaultSharedPaymentToken = "default_shared_payment_token",
-
-            // Null should be interpreted as omitted for these properties
-            ExcludedPaymentMethodTypes = null,
+            CustomFields = [new() { Name = "x", Value = "x" }],
+            Footer = "x",
+            PaymentMethodTypes = ["string"],
+            RenderingTemplate = "x",
         };
 
         model.Validate();
@@ -796,24 +819,22 @@ public class PaymentProviderTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new PaymentProvider
-        {
-            ProviderType = ProviderType.Stripe,
-            ExcludedPaymentMethodTypes = ["string"],
-        };
+        var model = new InvoicingProvider { ProviderType = ProviderType.Stripe };
 
-        Assert.Null(model.DefaultSharedPaymentToken);
-        Assert.False(model.RawData.ContainsKey("default_shared_payment_token"));
+        Assert.Null(model.CustomFields);
+        Assert.False(model.RawData.ContainsKey("custom_fields"));
+        Assert.Null(model.Footer);
+        Assert.False(model.RawData.ContainsKey("footer"));
+        Assert.Null(model.PaymentMethodTypes);
+        Assert.False(model.RawData.ContainsKey("payment_method_types"));
+        Assert.Null(model.RenderingTemplate);
+        Assert.False(model.RawData.ContainsKey("rendering_template"));
     }
 
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new PaymentProvider
-        {
-            ProviderType = ProviderType.Stripe,
-            ExcludedPaymentMethodTypes = ["string"],
-        };
+        var model = new InvoicingProvider { ProviderType = ProviderType.Stripe };
 
         model.Validate();
     }
@@ -821,27 +842,37 @@ public class PaymentProviderTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new PaymentProvider
+        var model = new InvoicingProvider
         {
             ProviderType = ProviderType.Stripe,
-            ExcludedPaymentMethodTypes = ["string"],
 
-            DefaultSharedPaymentToken = null,
+            CustomFields = null,
+            Footer = null,
+            PaymentMethodTypes = null,
+            RenderingTemplate = null,
         };
 
-        Assert.Null(model.DefaultSharedPaymentToken);
-        Assert.True(model.RawData.ContainsKey("default_shared_payment_token"));
+        Assert.Null(model.CustomFields);
+        Assert.True(model.RawData.ContainsKey("custom_fields"));
+        Assert.Null(model.Footer);
+        Assert.True(model.RawData.ContainsKey("footer"));
+        Assert.Null(model.PaymentMethodTypes);
+        Assert.True(model.RawData.ContainsKey("payment_method_types"));
+        Assert.Null(model.RenderingTemplate);
+        Assert.True(model.RawData.ContainsKey("rendering_template"));
     }
 
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new PaymentProvider
+        var model = new InvoicingProvider
         {
             ProviderType = ProviderType.Stripe,
-            ExcludedPaymentMethodTypes = ["string"],
 
-            DefaultSharedPaymentToken = null,
+            CustomFields = null,
+            Footer = null,
+            PaymentMethodTypes = null,
+            RenderingTemplate = null,
         };
 
         model.Validate();
@@ -850,14 +881,16 @@ public class PaymentProviderTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new PaymentProvider
+        var model = new InvoicingProvider
         {
             ProviderType = ProviderType.Stripe,
-            DefaultSharedPaymentToken = "default_shared_payment_token",
-            ExcludedPaymentMethodTypes = ["string"],
+            CustomFields = [new() { Name = "x", Value = "x" }],
+            Footer = "x",
+            PaymentMethodTypes = ["string"],
+            RenderingTemplate = "x",
         };
 
-        PaymentProvider copied = new(model);
+        InvoicingProvider copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -911,6 +944,542 @@ public class ProviderTypeTest : TestBase
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ApiEnum<string, ProviderType>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class CustomFieldTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new CustomField { Name = "x", Value = "x" };
+
+        string expectedName = "x";
+        string expectedValue = "x";
+
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedValue, model.Value);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new CustomField { Name = "x", Value = "x" };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CustomField>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new CustomField { Name = "x", Value = "x" };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CustomField>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedName = "x";
+        string expectedValue = "x";
+
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedValue, deserialized.Value);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new CustomField { Name = "x", Value = "x" };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new CustomField { Name = "x", Value = "x" };
+
+        CustomField copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class PaymentConfigurationTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new PaymentConfiguration
+        {
+            PaymentProviders =
+            [
+                new()
+                {
+                    ProviderType = PaymentProviderProviderType.Stripe,
+                    DefaultSharedPaymentToken = "default_shared_payment_token",
+                    ExcludedPaymentMethodTypes = ["string"],
+                },
+            ],
+        };
+
+        List<PaymentProvider> expectedPaymentProviders =
+        [
+            new()
+            {
+                ProviderType = PaymentProviderProviderType.Stripe,
+                DefaultSharedPaymentToken = "default_shared_payment_token",
+                ExcludedPaymentMethodTypes = ["string"],
+            },
+        ];
+
+        Assert.NotNull(model.PaymentProviders);
+        Assert.Equal(expectedPaymentProviders.Count, model.PaymentProviders.Count);
+        for (int i = 0; i < expectedPaymentProviders.Count; i++)
+        {
+            Assert.Equal(expectedPaymentProviders[i], model.PaymentProviders[i]);
+        }
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new PaymentConfiguration
+        {
+            PaymentProviders =
+            [
+                new()
+                {
+                    ProviderType = PaymentProviderProviderType.Stripe,
+                    DefaultSharedPaymentToken = "default_shared_payment_token",
+                    ExcludedPaymentMethodTypes = ["string"],
+                },
+            ],
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<PaymentConfiguration>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new PaymentConfiguration
+        {
+            PaymentProviders =
+            [
+                new()
+                {
+                    ProviderType = PaymentProviderProviderType.Stripe,
+                    DefaultSharedPaymentToken = "default_shared_payment_token",
+                    ExcludedPaymentMethodTypes = ["string"],
+                },
+            ],
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<PaymentConfiguration>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        List<PaymentProvider> expectedPaymentProviders =
+        [
+            new()
+            {
+                ProviderType = PaymentProviderProviderType.Stripe,
+                DefaultSharedPaymentToken = "default_shared_payment_token",
+                ExcludedPaymentMethodTypes = ["string"],
+            },
+        ];
+
+        Assert.NotNull(deserialized.PaymentProviders);
+        Assert.Equal(expectedPaymentProviders.Count, deserialized.PaymentProviders.Count);
+        for (int i = 0; i < expectedPaymentProviders.Count; i++)
+        {
+            Assert.Equal(expectedPaymentProviders[i], deserialized.PaymentProviders[i]);
+        }
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new PaymentConfiguration
+        {
+            PaymentProviders =
+            [
+                new()
+                {
+                    ProviderType = PaymentProviderProviderType.Stripe,
+                    DefaultSharedPaymentToken = "default_shared_payment_token",
+                    ExcludedPaymentMethodTypes = ["string"],
+                },
+            ],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new PaymentConfiguration { };
+
+        Assert.Null(model.PaymentProviders);
+        Assert.False(model.RawData.ContainsKey("payment_providers"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new PaymentConfiguration { };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new PaymentConfiguration
+        {
+            // Null should be interpreted as omitted for these properties
+            PaymentProviders = null,
+        };
+
+        Assert.Null(model.PaymentProviders);
+        Assert.False(model.RawData.ContainsKey("payment_providers"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new PaymentConfiguration
+        {
+            // Null should be interpreted as omitted for these properties
+            PaymentProviders = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new PaymentConfiguration
+        {
+            PaymentProviders =
+            [
+                new()
+                {
+                    ProviderType = PaymentProviderProviderType.Stripe,
+                    DefaultSharedPaymentToken = "default_shared_payment_token",
+                    ExcludedPaymentMethodTypes = ["string"],
+                },
+            ],
+        };
+
+        PaymentConfiguration copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class PaymentProviderTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            DefaultSharedPaymentToken = "default_shared_payment_token",
+            ExcludedPaymentMethodTypes = ["string"],
+        };
+
+        ApiEnum<string, PaymentProviderProviderType> expectedProviderType =
+            PaymentProviderProviderType.Stripe;
+        string expectedDefaultSharedPaymentToken = "default_shared_payment_token";
+        List<string> expectedExcludedPaymentMethodTypes = ["string"];
+
+        Assert.Equal(expectedProviderType, model.ProviderType);
+        Assert.Equal(expectedDefaultSharedPaymentToken, model.DefaultSharedPaymentToken);
+        Assert.NotNull(model.ExcludedPaymentMethodTypes);
+        Assert.Equal(
+            expectedExcludedPaymentMethodTypes.Count,
+            model.ExcludedPaymentMethodTypes.Count
+        );
+        for (int i = 0; i < expectedExcludedPaymentMethodTypes.Count; i++)
+        {
+            Assert.Equal(
+                expectedExcludedPaymentMethodTypes[i],
+                model.ExcludedPaymentMethodTypes[i]
+            );
+        }
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            DefaultSharedPaymentToken = "default_shared_payment_token",
+            ExcludedPaymentMethodTypes = ["string"],
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<PaymentProvider>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            DefaultSharedPaymentToken = "default_shared_payment_token",
+            ExcludedPaymentMethodTypes = ["string"],
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<PaymentProvider>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        ApiEnum<string, PaymentProviderProviderType> expectedProviderType =
+            PaymentProviderProviderType.Stripe;
+        string expectedDefaultSharedPaymentToken = "default_shared_payment_token";
+        List<string> expectedExcludedPaymentMethodTypes = ["string"];
+
+        Assert.Equal(expectedProviderType, deserialized.ProviderType);
+        Assert.Equal(expectedDefaultSharedPaymentToken, deserialized.DefaultSharedPaymentToken);
+        Assert.NotNull(deserialized.ExcludedPaymentMethodTypes);
+        Assert.Equal(
+            expectedExcludedPaymentMethodTypes.Count,
+            deserialized.ExcludedPaymentMethodTypes.Count
+        );
+        for (int i = 0; i < expectedExcludedPaymentMethodTypes.Count; i++)
+        {
+            Assert.Equal(
+                expectedExcludedPaymentMethodTypes[i],
+                deserialized.ExcludedPaymentMethodTypes[i]
+            );
+        }
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            DefaultSharedPaymentToken = "default_shared_payment_token",
+            ExcludedPaymentMethodTypes = ["string"],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            DefaultSharedPaymentToken = "default_shared_payment_token",
+        };
+
+        Assert.Null(model.ExcludedPaymentMethodTypes);
+        Assert.False(model.RawData.ContainsKey("excluded_payment_method_types"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            DefaultSharedPaymentToken = "default_shared_payment_token",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            DefaultSharedPaymentToken = "default_shared_payment_token",
+
+            // Null should be interpreted as omitted for these properties
+            ExcludedPaymentMethodTypes = null,
+        };
+
+        Assert.Null(model.ExcludedPaymentMethodTypes);
+        Assert.False(model.RawData.ContainsKey("excluded_payment_method_types"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            DefaultSharedPaymentToken = "default_shared_payment_token",
+
+            // Null should be interpreted as omitted for these properties
+            ExcludedPaymentMethodTypes = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            ExcludedPaymentMethodTypes = ["string"],
+        };
+
+        Assert.Null(model.DefaultSharedPaymentToken);
+        Assert.False(model.RawData.ContainsKey("default_shared_payment_token"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            ExcludedPaymentMethodTypes = ["string"],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            ExcludedPaymentMethodTypes = ["string"],
+
+            DefaultSharedPaymentToken = null,
+        };
+
+        Assert.Null(model.DefaultSharedPaymentToken);
+        Assert.True(model.RawData.ContainsKey("default_shared_payment_token"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            ExcludedPaymentMethodTypes = ["string"],
+
+            DefaultSharedPaymentToken = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new PaymentProvider
+        {
+            ProviderType = PaymentProviderProviderType.Stripe,
+            DefaultSharedPaymentToken = "default_shared_payment_token",
+            ExcludedPaymentMethodTypes = ["string"],
+        };
+
+        PaymentProvider copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class PaymentProviderProviderTypeTest : TestBase
+{
+    [Theory]
+    [InlineData(PaymentProviderProviderType.Stripe)]
+    public void Validation_Works(PaymentProviderProviderType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, PaymentProviderProviderType> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, PaymentProviderProviderType>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<OrbInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(PaymentProviderProviderType.Stripe)]
+    public void SerializationRoundtrip_Works(PaymentProviderProviderType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, PaymentProviderProviderType> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, PaymentProviderProviderType>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, PaymentProviderProviderType>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, PaymentProviderProviderType>>(
             json,
             ModelBase.SerializerOptions
         );

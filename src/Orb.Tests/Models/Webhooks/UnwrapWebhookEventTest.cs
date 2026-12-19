@@ -782,6 +782,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -916,6 +931,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -1031,6 +1061,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -1158,6 +1203,21 @@ public class UnwrapWebhookEventTest : TestBase
                     PaymentMethodType = PaymentMethodType.Card,
                     ProviderType = "provider_type",
                 },
+                InvoicingProviderConfiguration = new()
+                {
+                    InvoicingProviders =
+                    [
+                        new()
+                        {
+                            ProviderType =
+                                CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                            CustomFields = [new() { Name = "x", Value = "x" }],
+                            Footer = "x",
+                            PaymentMethodTypes = ["string"],
+                            RenderingTemplate = "x",
+                        },
+                    ],
+                },
                 PaymentConfiguration = new()
                 {
                     PaymentProviders =
@@ -1271,6 +1331,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -1440,6 +1515,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -1614,6 +1704,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -1786,6 +1891,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -1955,6 +2075,21 @@ public class UnwrapWebhookEventTest : TestBase
                     ExternalPaymentMethodID = "external_payment_method_id",
                     PaymentMethodType = PaymentMethodType.Card,
                     ProviderType = "provider_type",
+                },
+                InvoicingProviderConfiguration = new()
+                {
+                    InvoicingProviders =
+                    [
+                        new()
+                        {
+                            ProviderType =
+                                CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                            CustomFields = [new() { Name = "x", Value = "x" }],
+                            Footer = "x",
+                            PaymentMethodTypes = ["string"],
+                            RenderingTemplate = "x",
+                        },
+                    ],
                 },
                 PaymentConfiguration = new()
                 {
@@ -10784,6 +10919,21 @@ public class UnwrapWebhookEventTest : TestBase
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
                         },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
+                        },
                         PaymentConfiguration = new()
                         {
                             PaymentProviders =
@@ -11511,6 +11661,21 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPaymentMethodID = "external_payment_method_id",
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
+                        },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
                         },
                         PaymentConfiguration = new()
                         {
@@ -12306,6 +12471,21 @@ public class UnwrapWebhookEventTest : TestBase
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
                         },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
+                        },
                         PaymentConfiguration = new()
                         {
                             PaymentProviders =
@@ -13018,6 +13198,21 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPaymentMethodID = "external_payment_method_id",
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
+                        },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
                         },
                         PaymentConfiguration = new()
                         {
@@ -13777,6 +13972,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -14478,6 +14688,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -15191,6 +15416,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -15892,6 +16132,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -16608,6 +16863,21 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPaymentMethodID = "external_payment_method_id",
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
+                        },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
                         },
                         PaymentConfiguration = new()
                         {
@@ -17599,6 +17869,21 @@ public class UnwrapWebhookEventTest : TestBase
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
                         },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
+                        },
                         PaymentConfiguration = new()
                         {
                             PaymentProviders =
@@ -18303,6 +18588,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -19018,6 +19318,21 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPaymentMethodID = "external_payment_method_id",
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
+                        },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
                         },
                         PaymentConfiguration = new()
                         {
@@ -19736,6 +20051,21 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPaymentMethodID = "external_payment_method_id",
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
+                        },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
                         },
                         PaymentConfiguration = new()
                         {
@@ -20495,6 +20825,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -21197,6 +21542,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -21898,6 +22258,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -22654,6 +23029,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -24128,6 +24518,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -24268,6 +24673,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -24389,6 +24809,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -24522,6 +24957,21 @@ public class UnwrapWebhookEventTest : TestBase
                     PaymentMethodType = PaymentMethodType.Card,
                     ProviderType = "provider_type",
                 },
+                InvoicingProviderConfiguration = new()
+                {
+                    InvoicingProviders =
+                    [
+                        new()
+                        {
+                            ProviderType =
+                                CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                            CustomFields = [new() { Name = "x", Value = "x" }],
+                            Footer = "x",
+                            PaymentMethodTypes = ["string"],
+                            RenderingTemplate = "x",
+                        },
+                    ],
+                },
                 PaymentConfiguration = new()
                 {
                     PaymentProviders =
@@ -24641,6 +25091,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -24816,6 +25281,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -24996,6 +25476,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -25174,6 +25669,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -25349,6 +25859,21 @@ public class UnwrapWebhookEventTest : TestBase
                     ExternalPaymentMethodID = "external_payment_method_id",
                     PaymentMethodType = PaymentMethodType.Card,
                     ProviderType = "provider_type",
+                },
+                InvoicingProviderConfiguration = new()
+                {
+                    InvoicingProviders =
+                    [
+                        new()
+                        {
+                            ProviderType =
+                                CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                            CustomFields = [new() { Name = "x", Value = "x" }],
+                            Footer = "x",
+                            PaymentMethodTypes = ["string"],
+                            RenderingTemplate = "x",
+                        },
+                    ],
                 },
                 PaymentConfiguration = new()
                 {
@@ -34412,6 +34937,21 @@ public class UnwrapWebhookEventTest : TestBase
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
                         },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
+                        },
                         PaymentConfiguration = new()
                         {
                             PaymentProviders =
@@ -35145,6 +35685,21 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPaymentMethodID = "external_payment_method_id",
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
+                        },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
                         },
                         PaymentConfiguration = new()
                         {
@@ -35952,6 +36507,21 @@ public class UnwrapWebhookEventTest : TestBase
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
                         },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
+                        },
                         PaymentConfiguration = new()
                         {
                             PaymentProviders =
@@ -36670,6 +37240,21 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPaymentMethodID = "external_payment_method_id",
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
+                        },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
                         },
                         PaymentConfiguration = new()
                         {
@@ -37435,6 +38020,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -38142,6 +38742,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -38861,6 +39476,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -39568,6 +40198,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -40290,6 +40935,21 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPaymentMethodID = "external_payment_method_id",
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
+                        },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
                         },
                         PaymentConfiguration = new()
                         {
@@ -41311,6 +41971,21 @@ public class UnwrapWebhookEventTest : TestBase
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
                         },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
+                        },
                         PaymentConfiguration = new()
                         {
                             PaymentProviders =
@@ -42021,6 +42696,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -42742,6 +43432,21 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPaymentMethodID = "external_payment_method_id",
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
+                        },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
                         },
                         PaymentConfiguration = new()
                         {
@@ -43466,6 +44171,21 @@ public class UnwrapWebhookEventTest : TestBase
                             ExternalPaymentMethodID = "external_payment_method_id",
                             PaymentMethodType = PaymentMethodType.Card,
                             ProviderType = "provider_type",
+                        },
+                        InvoicingProviderConfiguration = new()
+                        {
+                            InvoicingProviders =
+                            [
+                                new()
+                                {
+                                    ProviderType =
+                                        CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                    CustomFields = [new() { Name = "x", Value = "x" }],
+                                    Footer = "x",
+                                    PaymentMethodTypes = ["string"],
+                                    RenderingTemplate = "x",
+                                },
+                            ],
                         },
                         PaymentConfiguration = new()
                         {
@@ -44231,6 +44951,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -44939,6 +45674,21 @@ public class UnwrapWebhookEventTest : TestBase
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -45646,6 +46396,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -46408,6 +47173,21 @@ public class UnwrapWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {

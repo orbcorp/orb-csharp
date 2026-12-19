@@ -155,6 +155,21 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                         PaymentMethodType = Customers::PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    Customers::CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -852,6 +867,21 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                     ExternalPaymentMethodID = "external_payment_method_id",
                     PaymentMethodType = Customers::PaymentMethodType.Card,
                     ProviderType = "provider_type",
+                },
+                InvoicingProviderConfiguration = new()
+                {
+                    InvoicingProviders =
+                    [
+                        new()
+                        {
+                            ProviderType =
+                                Customers::CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                            CustomFields = [new() { Name = "x", Value = "x" }],
+                            Footer = "x",
+                            PaymentMethodTypes = ["string"],
+                            RenderingTemplate = "x",
+                        },
+                    ],
                 },
                 PaymentConfiguration = new()
                 {
@@ -1557,6 +1587,21 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = Customers::PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    Customers::CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {
@@ -2269,6 +2314,21 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                         PaymentMethodType = Customers::PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    Customers::CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -2975,6 +3035,21 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                     PaymentMethodType = Customers::PaymentMethodType.Card,
                     ProviderType = "provider_type",
                 },
+                InvoicingProviderConfiguration = new()
+                {
+                    InvoicingProviders =
+                    [
+                        new()
+                        {
+                            ProviderType =
+                                Customers::CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                            CustomFields = [new() { Name = "x", Value = "x" }],
+                            Footer = "x",
+                            PaymentMethodTypes = ["string"],
+                            RenderingTemplate = "x",
+                        },
+                    ],
+                },
                 PaymentConfiguration = new()
                 {
                     PaymentProviders =
@@ -3680,6 +3755,21 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                         PaymentMethodType = Customers::PaymentMethodType.Card,
                         ProviderType = "provider_type",
                     },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    Customers::CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
+                    },
                     PaymentConfiguration = new()
                     {
                         PaymentProviders =
@@ -4383,6 +4473,21 @@ public class SubscriptionCancellationUnscheduledWebhookEventTest : TestBase
                         ExternalPaymentMethodID = "external_payment_method_id",
                         PaymentMethodType = Customers::PaymentMethodType.Card,
                         ProviderType = "provider_type",
+                    },
+                    InvoicingProviderConfiguration = new()
+                    {
+                        InvoicingProviders =
+                        [
+                            new()
+                            {
+                                ProviderType =
+                                    Customers::CustomerInvoicingProviderConfigurationInvoicingProviderProviderType.Stripe,
+                                CustomFields = [new() { Name = "x", Value = "x" }],
+                                Footer = "x",
+                                PaymentMethodTypes = ["string"],
+                                RenderingTemplate = "x",
+                            },
+                        ],
                     },
                     PaymentConfiguration = new()
                     {

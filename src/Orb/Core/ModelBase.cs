@@ -1174,18 +1174,31 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Customers::PaymentMethodType>(),
             new ApiEnumConverter<
                 string,
+                Customers::CustomerInvoicingProviderConfigurationInvoicingProviderProviderType
+            >(),
+            new ApiEnumConverter<
+                string,
                 Customers::CustomerPaymentConfigurationPaymentProviderProviderType
             >(),
             new ApiEnumConverter<string, Customers::TaxProvider>(),
             new ApiEnumConverter<string, Customers::NewSphereConfigurationTaxProvider>(),
             new ApiEnumConverter<string, Customers::NewTaxJarConfigurationTaxProvider>(),
             new ApiEnumConverter<string, Customers::ProviderType>(),
+            new ApiEnumConverter<string, Customers::PaymentProviderProviderType>(),
             new ApiEnumConverter<string, Customers::CustomerCreateParamsPaymentProvider>(),
+            new ApiEnumConverter<
+                string,
+                Customers::CustomerUpdateParamsInvoicingProviderConfigurationInvoicingProviderProviderType
+            >(),
             new ApiEnumConverter<
                 string,
                 Customers::CustomerUpdateParamsPaymentConfigurationPaymentProviderProviderType
             >(),
             new ApiEnumConverter<string, Customers::CustomerUpdateParamsPaymentProvider>(),
+            new ApiEnumConverter<
+                string,
+                Customers::CustomerUpdateByExternalIDParamsInvoicingProviderConfigurationInvoicingProviderProviderType
+            >(),
             new ApiEnumConverter<
                 string,
                 Customers::CustomerUpdateByExternalIDParamsPaymentConfigurationPaymentProviderProviderType
