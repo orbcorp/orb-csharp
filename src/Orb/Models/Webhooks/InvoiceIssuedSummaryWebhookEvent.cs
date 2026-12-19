@@ -815,6 +815,20 @@ public sealed record class InvoiceIssuedSummaryWebhookEventInvoice : JsonModel
         init { this._rawData.Set("will_auto_issue", value); }
     }
 
+    /// <summary>
+    /// The date tax is calculated as of, when it differs from the invoice date.
+    /// `null` means the invoice date.
+    /// </summary>
+    public string? TaxDate
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("tax_date");
+        }
+        init { this._rawData.Set("tax_date", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -868,6 +882,7 @@ public sealed record class InvoiceIssuedSummaryWebhookEventInvoice : JsonModel
         _ = this.Total;
         _ = this.VoidedAt;
         _ = this.WillAutoIssue;
+        _ = this.TaxDate;
     }
 
     public InvoiceIssuedSummaryWebhookEventInvoice() { }

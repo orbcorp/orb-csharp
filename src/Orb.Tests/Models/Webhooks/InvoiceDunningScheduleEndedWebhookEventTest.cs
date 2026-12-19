@@ -380,6 +380,7 @@ public class InvoiceDunningScheduleEndedWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -775,6 +776,7 @@ public class InvoiceDunningScheduleEndedWebhookEventTest : TestBase
             Total = "8.00",
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
+            TaxDate = "2026-12-01",
         };
         ApiEnum<string, InvoiceDunningScheduleEndedWebhookEventPayloadStyle> expectedPayloadStyle =
             InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded;
@@ -1185,6 +1187,7 @@ public class InvoiceDunningScheduleEndedWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -1595,6 +1598,7 @@ public class InvoiceDunningScheduleEndedWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -1997,6 +2001,7 @@ public class InvoiceDunningScheduleEndedWebhookEventTest : TestBase
             Total = "8.00",
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
+            TaxDate = "2026-12-01",
         };
         ApiEnum<string, InvoiceDunningScheduleEndedWebhookEventPayloadStyle> expectedPayloadStyle =
             InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded;
@@ -2407,6 +2412,7 @@ public class InvoiceDunningScheduleEndedWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -2811,6 +2817,7 @@ public class InvoiceDunningScheduleEndedWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded,
             Properties = new()

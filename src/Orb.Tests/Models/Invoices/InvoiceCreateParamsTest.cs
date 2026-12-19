@@ -60,6 +60,7 @@ public class InvoiceCreateParamsTest : TestBase
             Memo = "An optional memo for my invoice.",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
             NetTerms = 0,
+            TaxDate = "2026-12-01",
             WillAutoIssue = false,
         };
 
@@ -108,6 +109,7 @@ public class InvoiceCreateParamsTest : TestBase
         string expectedMemo = "An optional memo for my invoice.";
         Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
         long expectedNetTerms = 0;
+        string expectedTaxDate = "2026-12-01";
         bool expectedWillAutoIssue = false;
 
         Assert.Equal(expectedCurrency, parameters.Currency);
@@ -134,6 +136,7 @@ public class InvoiceCreateParamsTest : TestBase
             Assert.Equal(value, parameters.Metadata[item.Key]);
         }
         Assert.Equal(expectedNetTerms, parameters.NetTerms);
+        Assert.Equal(expectedTaxDate, parameters.TaxDate);
         Assert.Equal(expectedWillAutoIssue, parameters.WillAutoIssue);
     }
 
@@ -187,6 +190,7 @@ public class InvoiceCreateParamsTest : TestBase
             Memo = "An optional memo for my invoice.",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
             NetTerms = 0,
+            TaxDate = "2026-12-01",
         };
 
         Assert.Null(parameters.WillAutoIssue);
@@ -243,6 +247,7 @@ public class InvoiceCreateParamsTest : TestBase
             Memo = "An optional memo for my invoice.",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
             NetTerms = 0,
+            TaxDate = "2026-12-01",
 
             // Null should be interpreted as omitted for these properties
             WillAutoIssue = null,
@@ -300,6 +305,8 @@ public class InvoiceCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
         Assert.Null(parameters.NetTerms);
         Assert.False(parameters.RawBodyData.ContainsKey("net_terms"));
+        Assert.Null(parameters.TaxDate);
+        Assert.False(parameters.RawBodyData.ContainsKey("tax_date"));
     }
 
     [Fact]
@@ -339,6 +346,7 @@ public class InvoiceCreateParamsTest : TestBase
             Memo = null,
             Metadata = null,
             NetTerms = null,
+            TaxDate = null,
         };
 
         Assert.Null(parameters.AutoCollection);
@@ -361,6 +369,8 @@ public class InvoiceCreateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("metadata"));
         Assert.Null(parameters.NetTerms);
         Assert.True(parameters.RawBodyData.ContainsKey("net_terms"));
+        Assert.Null(parameters.TaxDate);
+        Assert.True(parameters.RawBodyData.ContainsKey("tax_date"));
     }
 
     [Fact]
@@ -445,6 +455,7 @@ public class InvoiceCreateParamsTest : TestBase
             Memo = "An optional memo for my invoice.",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
             NetTerms = 0,
+            TaxDate = "2026-12-01",
             WillAutoIssue = false,
         };
 

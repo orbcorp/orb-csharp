@@ -117,6 +117,21 @@ public record class InvoiceUpdateParams : ParamsBase
         init { this._rawBodyData.Set("net_terms", value); }
     }
 
+    /// <summary>
+    /// The date tax is calculated as of, when it should differ from the invoice
+    /// date. `null` clears it. Can only be modified on draft invoices whose tax provider
+    /// accepts a tax date.
+    /// </summary>
+    public string? TaxDate
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("tax_date");
+        }
+        init { this._rawBodyData.Set("tax_date", value); }
+    }
+
     public InvoiceUpdateParams() { }
 
 #pragma warning disable CS8618

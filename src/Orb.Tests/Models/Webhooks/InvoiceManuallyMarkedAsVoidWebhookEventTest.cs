@@ -380,6 +380,7 @@ public class InvoiceManuallyMarkedAsVoidWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
@@ -750,6 +751,7 @@ public class InvoiceManuallyMarkedAsVoidWebhookEventTest : TestBase
             Total = "8.00",
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
+            TaxDate = "2026-12-01",
         };
         ApiEnum<string, InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle> expectedPayloadStyle =
             InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle.Expanded;
@@ -1135,6 +1137,7 @@ public class InvoiceManuallyMarkedAsVoidWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
@@ -1520,6 +1523,7 @@ public class InvoiceManuallyMarkedAsVoidWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
@@ -1897,6 +1901,7 @@ public class InvoiceManuallyMarkedAsVoidWebhookEventTest : TestBase
             Total = "8.00",
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
+            TaxDate = "2026-12-01",
         };
         ApiEnum<string, InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle> expectedPayloadStyle =
             InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle.Expanded;
@@ -2282,6 +2287,7 @@ public class InvoiceManuallyMarkedAsVoidWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
@@ -2661,6 +2667,7 @@ public class InvoiceManuallyMarkedAsVoidWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),

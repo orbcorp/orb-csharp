@@ -2497,6 +2497,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -2896,6 +2897,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
                 PayloadStyle =
                     Webhooks::InvoiceAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
@@ -3349,6 +3351,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
                 PayloadStyle =
                     Webhooks::InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded,
@@ -3753,6 +3756,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -4155,6 +4159,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceDunningScheduleResetWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -4555,6 +4560,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
                 PayloadStyle =
                     Webhooks::InvoiceDunningScheduleStepExecutedWebhookEventPayloadStyle.Expanded,
@@ -4945,6 +4951,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
@@ -5573,6 +5580,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceIssueFailedWebhookEventPayloadStyle.Expanded,
             Properties = new("reason"),
@@ -5949,6 +5957,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceIssuedWebhookEventPayloadStyle.Expanded,
             Properties = new(true),
@@ -6079,6 +6088,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceIssuedSummaryWebhookEventPayloadStyle.Expanded,
             Properties = new(true),
@@ -6455,6 +6465,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceManuallyMarkedAsPaidWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -6837,6 +6848,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
@@ -7214,6 +7226,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoicePaymentFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -7595,6 +7608,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoicePaymentProcessingWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -7975,6 +7989,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoicePaymentSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -8357,6 +8372,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -8737,6 +8753,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -9117,6 +9134,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceUndoMarkAsPaidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
@@ -10185,6 +10203,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
                 PayloadStyle =
                     Webhooks::SalesOrderAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
@@ -10585,6 +10604,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
                 PayloadStyle =
                     Webhooks::SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
@@ -25901,6 +25921,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -26306,6 +26327,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
                 PayloadStyle =
                     Webhooks::InvoiceAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
@@ -26777,6 +26799,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
                 PayloadStyle =
                     Webhooks::InvoiceDunningScheduleCreatedWebhookEventPayloadStyle.Expanded,
@@ -27187,6 +27210,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceDunningScheduleEndedWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -27595,6 +27619,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceDunningScheduleResetWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -28001,6 +28026,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
                 PayloadStyle =
                     Webhooks::InvoiceDunningScheduleStepExecutedWebhookEventPayloadStyle.Expanded,
@@ -28397,6 +28423,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
@@ -29031,6 +29058,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceIssueFailedWebhookEventPayloadStyle.Expanded,
             Properties = new("reason"),
@@ -29413,6 +29441,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceIssuedWebhookEventPayloadStyle.Expanded,
             Properties = new(true),
@@ -29549,6 +29578,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceIssuedSummaryWebhookEventPayloadStyle.Expanded,
             Properties = new(true),
@@ -29931,6 +29961,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceManuallyMarkedAsPaidWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -30319,6 +30350,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceManuallyMarkedAsVoidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
@@ -30702,6 +30734,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoicePaymentFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -31089,6 +31122,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoicePaymentProcessingWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -31475,6 +31509,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoicePaymentSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -31863,6 +31898,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceSyncFailedWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -32249,6 +32285,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new()
@@ -32635,6 +32672,7 @@ public class UnwrapWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = Webhooks::InvoiceUndoMarkAsPaidWebhookEventPayloadStyle.Expanded,
             Properties = JsonSerializer.Deserialize<JsonElement>("{}"),
@@ -33781,6 +33819,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
                 PayloadStyle =
                     Webhooks::SalesOrderAccountingSyncFailedWebhookEventPayloadStyle.Expanded,
@@ -34187,6 +34226,7 @@ public class UnwrapWebhookEventTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
                 PayloadStyle =
                     Webhooks::SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,

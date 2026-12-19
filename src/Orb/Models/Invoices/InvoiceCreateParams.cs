@@ -226,6 +226,20 @@ public record class InvoiceCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// The date tax is calculated as of, when it should differ from the invoice
+    /// date. Only for customers whose tax provider accepts a tax date.
+    /// </summary>
+    public string? TaxDate
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("tax_date");
+        }
+        init { this._rawBodyData.Set("tax_date", value); }
+    }
+
+    /// <summary>
     /// When true, auto-issues the invoice on the invoice date. If the invoice date
     /// is today's date or earlier, the invoice will be issued upon creation. When
     /// false, the resulting invoice will require manual review to issue. Defaults

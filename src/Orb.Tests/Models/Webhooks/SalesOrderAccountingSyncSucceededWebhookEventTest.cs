@@ -395,6 +395,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
@@ -782,6 +783,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
             Total = "8.00",
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
+            TaxDate = "2026-12-01",
         };
         ApiEnum<
             string,
@@ -1187,6 +1189,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
@@ -1589,6 +1592,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
@@ -1984,6 +1988,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
             Total = "8.00",
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
+            TaxDate = "2026-12-01",
         };
         ApiEnum<
             string,
@@ -2389,6 +2394,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),
@@ -2784,6 +2790,7 @@ public class SalesOrderAccountingSyncSucceededWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = SalesOrderAccountingSyncSucceededWebhookEventPayloadStyle.Expanded,
             Properties = new("connection_type"),

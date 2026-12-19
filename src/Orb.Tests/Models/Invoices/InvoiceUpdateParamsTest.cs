@@ -19,6 +19,7 @@ public class InvoiceUpdateParamsTest : TestBase
             InvoiceDate = "2023-09-22",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
             NetTerms = 0,
+            TaxDate = "2026-12-01",
         };
 
         string expectedInvoiceID = "invoice_id";
@@ -27,6 +28,7 @@ public class InvoiceUpdateParamsTest : TestBase
         InvoiceDate expectedInvoiceDate = "2023-09-22";
         Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
         long expectedNetTerms = 0;
+        string expectedTaxDate = "2026-12-01";
 
         Assert.Equal(expectedInvoiceID, parameters.InvoiceID);
         Assert.Equal(expectedAutoCollection, parameters.AutoCollection);
@@ -41,6 +43,7 @@ public class InvoiceUpdateParamsTest : TestBase
             Assert.Equal(value, parameters.Metadata[item.Key]);
         }
         Assert.Equal(expectedNetTerms, parameters.NetTerms);
+        Assert.Equal(expectedTaxDate, parameters.TaxDate);
     }
 
     [Fact]
@@ -58,6 +61,8 @@ public class InvoiceUpdateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
         Assert.Null(parameters.NetTerms);
         Assert.False(parameters.RawBodyData.ContainsKey("net_terms"));
+        Assert.Null(parameters.TaxDate);
+        Assert.False(parameters.RawBodyData.ContainsKey("tax_date"));
     }
 
     [Fact]
@@ -72,6 +77,7 @@ public class InvoiceUpdateParamsTest : TestBase
             InvoiceDate = null,
             Metadata = null,
             NetTerms = null,
+            TaxDate = null,
         };
 
         Assert.Null(parameters.AutoCollection);
@@ -84,6 +90,8 @@ public class InvoiceUpdateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("metadata"));
         Assert.Null(parameters.NetTerms);
         Assert.True(parameters.RawBodyData.ContainsKey("net_terms"));
+        Assert.Null(parameters.TaxDate);
+        Assert.True(parameters.RawBodyData.ContainsKey("tax_date"));
     }
 
     [Fact]
@@ -109,6 +117,7 @@ public class InvoiceUpdateParamsTest : TestBase
             InvoiceDate = "2023-09-22",
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
             NetTerms = 0,
+            TaxDate = "2026-12-01",
         };
 
         InvoiceUpdateParams copied = new(parameters);

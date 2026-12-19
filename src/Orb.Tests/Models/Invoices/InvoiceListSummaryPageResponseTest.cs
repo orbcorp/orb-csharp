@@ -135,6 +135,7 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -259,6 +260,7 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
         ];
         PaginationMetadata expectedPaginationMetadata = new()
@@ -401,6 +403,7 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -541,6 +544,7 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -672,6 +676,7 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
         ];
         PaginationMetadata expectedPaginationMetadata = new()
@@ -814,6 +819,7 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },
@@ -948,6 +954,7 @@ public class InvoiceListSummaryPageResponseTest : TestBase
                     Total = "8.00",
                     VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     WillAutoIssue = true,
+                    TaxDate = "2026-12-01",
                 },
             ],
             PaginationMetadata = new() { HasMore = true, NextCursor = "next_cursor" },

@@ -380,6 +380,7 @@ public class InvoiceEditedWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
@@ -1004,6 +1005,7 @@ public class InvoiceEditedWebhookEventTest : TestBase
             Total = "8.00",
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
+            TaxDate = "2026-12-01",
         };
         ApiEnum<string, InvoiceEditedWebhookEventPayloadStyle> expectedPayloadStyle =
             InvoiceEditedWebhookEventPayloadStyle.Expanded;
@@ -1642,6 +1644,7 @@ public class InvoiceEditedWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
@@ -2281,6 +2284,7 @@ public class InvoiceEditedWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
@@ -2912,6 +2916,7 @@ public class InvoiceEditedWebhookEventTest : TestBase
             Total = "8.00",
             VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             WillAutoIssue = true,
+            TaxDate = "2026-12-01",
         };
         ApiEnum<string, InvoiceEditedWebhookEventPayloadStyle> expectedPayloadStyle =
             InvoiceEditedWebhookEventPayloadStyle.Expanded;
@@ -3550,6 +3555,7 @@ public class InvoiceEditedWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
@@ -4183,6 +4189,7 @@ public class InvoiceEditedWebhookEventTest : TestBase
                 Total = "8.00",
                 VoidedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 WillAutoIssue = true,
+                TaxDate = "2026-12-01",
             },
             PayloadStyle = InvoiceEditedWebhookEventPayloadStyle.Expanded,
             Properties = new(
