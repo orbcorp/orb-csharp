@@ -224,6 +224,7 @@ public class ExternalConnectionNameTest : TestBase
     [InlineData(ExternalConnectionName.Anrok)]
     [InlineData(ExternalConnectionName.Numeral)]
     [InlineData(ExternalConnectionName.StripeTax)]
+    [InlineData(ExternalConnectionName.Taxwire)]
     public void Validation_Works(ExternalConnectionName rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -253,6 +254,7 @@ public class ExternalConnectionNameTest : TestBase
     [InlineData(ExternalConnectionName.Anrok)]
     [InlineData(ExternalConnectionName.Numeral)]
     [InlineData(ExternalConnectionName.StripeTax)]
+    [InlineData(ExternalConnectionName.Taxwire)]
     public void SerializationRoundtrip_Works(ExternalConnectionName rawValue)
     {
         // force implicit conversion because Theory can't do that for us

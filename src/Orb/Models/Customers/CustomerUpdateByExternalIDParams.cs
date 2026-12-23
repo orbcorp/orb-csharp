@@ -1400,7 +1400,8 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
                 newSphere: (x) => x.TaxExempt,
                 numeral: (x) => x.TaxExempt,
                 anrok: (x) => x.TaxExempt,
-                stripe: (x) => x.TaxExempt
+                stripe: (x) => x.TaxExempt,
+                taxwire: (x) => x.TaxExempt
             );
         }
     }
@@ -1415,7 +1416,8 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
                 newSphere: (x) => x.AutomaticTaxEnabled,
                 numeral: (x) => x.AutomaticTaxEnabled,
                 anrok: (x) => x.AutomaticTaxEnabled,
-                stripe: (x) => x.AutomaticTaxEnabled
+                stripe: (x) => x.AutomaticTaxEnabled,
+                taxwire: (x) => x.AutomaticTaxEnabled
             );
         }
     }
@@ -1467,6 +1469,15 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
 
     public CustomerUpdateByExternalIDParamsTaxConfiguration(
         CustomerUpdateByExternalIDParamsTaxConfigurationStripe value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public CustomerUpdateByExternalIDParamsTaxConfiguration(
+        CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire value,
         JsonElement? element = null
     )
     {
@@ -1612,6 +1623,29 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickTaxwire(out var value)) {
+    ///     // `value` is of type `CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickTaxwire(
+        [NotNullWhen(true)] out CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire? value
+    )
+    {
+        value = this.Value as CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -1630,7 +1664,8 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
     ///     (NewSphereConfiguration value) =&gt; {...},
     ///     (CustomerUpdateByExternalIDParamsTaxConfigurationNumeral value) =&gt; {...},
     ///     (CustomerUpdateByExternalIDParamsTaxConfigurationAnrok value) =&gt; {...},
-    ///     (CustomerUpdateByExternalIDParamsTaxConfigurationStripe value) =&gt; {...}
+    ///     (CustomerUpdateByExternalIDParamsTaxConfigurationStripe value) =&gt; {...},
+    ///     (CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1641,7 +1676,8 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
         System::Action<NewSphereConfiguration> newSphere,
         System::Action<CustomerUpdateByExternalIDParamsTaxConfigurationNumeral> numeral,
         System::Action<CustomerUpdateByExternalIDParamsTaxConfigurationAnrok> anrok,
-        System::Action<CustomerUpdateByExternalIDParamsTaxConfigurationStripe> stripe
+        System::Action<CustomerUpdateByExternalIDParamsTaxConfigurationStripe> stripe,
+        System::Action<CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire> taxwire
     )
     {
         switch (this.Value)
@@ -1663,6 +1699,9 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
                 break;
             case CustomerUpdateByExternalIDParamsTaxConfigurationStripe value:
                 stripe(value);
+                break;
+            case CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire value:
+                taxwire(value);
                 break;
             default:
                 throw new OrbInvalidDataException(
@@ -1691,7 +1730,8 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
     ///     (NewSphereConfiguration value) =&gt; {...},
     ///     (CustomerUpdateByExternalIDParamsTaxConfigurationNumeral value) =&gt; {...},
     ///     (CustomerUpdateByExternalIDParamsTaxConfigurationAnrok value) =&gt; {...},
-    ///     (CustomerUpdateByExternalIDParamsTaxConfigurationStripe value) =&gt; {...}
+    ///     (CustomerUpdateByExternalIDParamsTaxConfigurationStripe value) =&gt; {...},
+    ///     (CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1702,7 +1742,8 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
         System::Func<NewSphereConfiguration, T> newSphere,
         System::Func<CustomerUpdateByExternalIDParamsTaxConfigurationNumeral, T> numeral,
         System::Func<CustomerUpdateByExternalIDParamsTaxConfigurationAnrok, T> anrok,
-        System::Func<CustomerUpdateByExternalIDParamsTaxConfigurationStripe, T> stripe
+        System::Func<CustomerUpdateByExternalIDParamsTaxConfigurationStripe, T> stripe,
+        System::Func<CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire, T> taxwire
     )
     {
         return this.Value switch
@@ -1713,6 +1754,7 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
             CustomerUpdateByExternalIDParamsTaxConfigurationNumeral value => numeral(value),
             CustomerUpdateByExternalIDParamsTaxConfigurationAnrok value => anrok(value),
             CustomerUpdateByExternalIDParamsTaxConfigurationStripe value => stripe(value),
+            CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire value => taxwire(value),
             _ => throw new OrbInvalidDataException(
                 "Data did not match any variant of CustomerUpdateByExternalIDParamsTaxConfiguration"
             ),
@@ -1743,6 +1785,10 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
         CustomerUpdateByExternalIDParamsTaxConfigurationStripe value
     ) => new(value);
 
+    public static implicit operator CustomerUpdateByExternalIDParamsTaxConfiguration(
+        CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire value
+    ) => new(value);
+
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -1767,7 +1813,8 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
             (newSphere) => newSphere.Validate(),
             (numeral) => numeral.Validate(),
             (anrok) => anrok.Validate(),
-            (stripe) => stripe.Validate()
+            (stripe) => stripe.Validate(),
+            (taxwire) => taxwire.Validate()
         );
     }
 
@@ -1797,6 +1844,7 @@ public record class CustomerUpdateByExternalIDParamsTaxConfiguration : ModelBase
             CustomerUpdateByExternalIDParamsTaxConfigurationNumeral _ => 3,
             CustomerUpdateByExternalIDParamsTaxConfigurationAnrok _ => 4,
             CustomerUpdateByExternalIDParamsTaxConfigurationStripe _ => 5,
+            CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire _ => 6,
             _ => -1,
         };
     }
@@ -1932,6 +1980,27 @@ sealed class CustomerUpdateByExternalIDParamsTaxConfigurationConverter
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<CustomerUpdateByExternalIDParamsTaxConfigurationStripe>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "taxwire":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire>(
                             element,
                             options
                         );
@@ -2292,4 +2361,114 @@ class CustomerUpdateByExternalIDParamsTaxConfigurationStripeFromRaw
     public CustomerUpdateByExternalIDParamsTaxConfigurationStripe FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => CustomerUpdateByExternalIDParamsTaxConfigurationStripe.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(
+    typeof(JsonModelConverter<
+        CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire,
+        CustomerUpdateByExternalIDParamsTaxConfigurationTaxwireFromRaw
+    >)
+)]
+public sealed record class CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire : JsonModel
+{
+    public required bool TaxExempt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("tax_exempt");
+        }
+        init { this._rawData.Set("tax_exempt", value); }
+    }
+
+    public JsonElement TaxProvider
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("tax_provider");
+        }
+        init { this._rawData.Set("tax_provider", value); }
+    }
+
+    /// <summary>
+    /// Whether to automatically calculate tax for this customer. When null, inherits
+    /// from account-level setting. When true or false, overrides the account setting.
+    /// </summary>
+    public bool? AutomaticTaxEnabled
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("automatic_tax_enabled");
+        }
+        init { this._rawData.Set("automatic_tax_enabled", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.TaxExempt;
+        if (!JsonElement.DeepEquals(this.TaxProvider, JsonSerializer.SerializeToElement("taxwire")))
+        {
+            throw new OrbInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.AutomaticTaxEnabled;
+    }
+
+    public CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire()
+    {
+        this.TaxProvider = JsonSerializer.SerializeToElement("taxwire");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire(
+        CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire customerUpdateByExternalIDParamsTaxConfigurationTaxwire
+    )
+        : base(customerUpdateByExternalIDParamsTaxConfigurationTaxwire) { }
+#pragma warning restore CS8618
+
+    public CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+
+        this.TaxProvider = JsonSerializer.SerializeToElement("taxwire");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire(
+        FrozenDictionary<string, JsonElement> rawData
+    )
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="CustomerUpdateByExternalIDParamsTaxConfigurationTaxwireFromRaw.FromRawUnchecked"/>
+    public static CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+
+    [SetsRequiredMembers]
+    public CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire(bool taxExempt)
+        : this()
+    {
+        this.TaxExempt = taxExempt;
+    }
+}
+
+class CustomerUpdateByExternalIDParamsTaxConfigurationTaxwireFromRaw
+    : IFromRawJson<CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire>
+{
+    /// <inheritdoc/>
+    public CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => CustomerUpdateByExternalIDParamsTaxConfigurationTaxwire.FromRawUnchecked(rawData);
 }

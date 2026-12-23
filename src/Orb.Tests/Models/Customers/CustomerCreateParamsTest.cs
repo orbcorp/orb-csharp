@@ -1611,6 +1611,13 @@ public class TaxConfigurationTest : TestBase
     }
 
     [Fact]
+    public void TaxwireValidationWorks()
+    {
+        TaxConfiguration value = new Taxwire() { TaxExempt = true, AutomaticTaxEnabled = true };
+        value.Validate();
+    }
+
+    [Fact]
     public void NewAvalaraSerializationRoundtripWorks()
     {
         TaxConfiguration value = new NewAvalaraTaxConfiguration()
@@ -1695,6 +1702,19 @@ public class TaxConfigurationTest : TestBase
     public void StripeSerializationRoundtripWorks()
     {
         TaxConfiguration value = new Stripe() { TaxExempt = true, AutomaticTaxEnabled = true };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<TaxConfiguration>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void TaxwireSerializationRoundtripWorks()
+    {
+        TaxConfiguration value = new Taxwire() { TaxExempt = true, AutomaticTaxEnabled = true };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<TaxConfiguration>(
             element,
@@ -2027,6 +2047,117 @@ public class StripeTest : TestBase
         var model = new Stripe { TaxExempt = true, AutomaticTaxEnabled = true };
 
         Stripe copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class TaxwireTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new Taxwire { TaxExempt = true, AutomaticTaxEnabled = true };
+
+        bool expectedTaxExempt = true;
+        JsonElement expectedTaxProvider = JsonSerializer.SerializeToElement("taxwire");
+        bool expectedAutomaticTaxEnabled = true;
+
+        Assert.Equal(expectedTaxExempt, model.TaxExempt);
+        Assert.True(JsonElement.DeepEquals(expectedTaxProvider, model.TaxProvider));
+        Assert.Equal(expectedAutomaticTaxEnabled, model.AutomaticTaxEnabled);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new Taxwire { TaxExempt = true, AutomaticTaxEnabled = true };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Taxwire>(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new Taxwire { TaxExempt = true, AutomaticTaxEnabled = true };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Taxwire>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        bool expectedTaxExempt = true;
+        JsonElement expectedTaxProvider = JsonSerializer.SerializeToElement("taxwire");
+        bool expectedAutomaticTaxEnabled = true;
+
+        Assert.Equal(expectedTaxExempt, deserialized.TaxExempt);
+        Assert.True(JsonElement.DeepEquals(expectedTaxProvider, deserialized.TaxProvider));
+        Assert.Equal(expectedAutomaticTaxEnabled, deserialized.AutomaticTaxEnabled);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new Taxwire { TaxExempt = true, AutomaticTaxEnabled = true };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Taxwire { TaxExempt = true };
+
+        Assert.Null(model.AutomaticTaxEnabled);
+        Assert.False(model.RawData.ContainsKey("automatic_tax_enabled"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Taxwire { TaxExempt = true };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new Taxwire
+        {
+            TaxExempt = true,
+
+            AutomaticTaxEnabled = null,
+        };
+
+        Assert.Null(model.AutomaticTaxEnabled);
+        Assert.True(model.RawData.ContainsKey("automatic_tax_enabled"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Taxwire
+        {
+            TaxExempt = true,
+
+            AutomaticTaxEnabled = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new Taxwire { TaxExempt = true, AutomaticTaxEnabled = true };
+
+        Taxwire copied = new(model);
 
         Assert.Equal(model, copied);
     }

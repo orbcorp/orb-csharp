@@ -294,6 +294,7 @@ public enum ExternalConnectionName
     Anrok,
     Numeral,
     StripeTax,
+    Taxwire,
 }
 
 sealed class ExternalConnectionNameConverter : JsonConverter<ExternalConnectionName>
@@ -315,6 +316,7 @@ sealed class ExternalConnectionNameConverter : JsonConverter<ExternalConnectionN
             "anrok" => ExternalConnectionName.Anrok,
             "numeral" => ExternalConnectionName.Numeral,
             "stripe_tax" => ExternalConnectionName.StripeTax,
+            "taxwire" => ExternalConnectionName.Taxwire,
             _ => (ExternalConnectionName)(-1),
         };
     }
@@ -338,6 +340,7 @@ sealed class ExternalConnectionNameConverter : JsonConverter<ExternalConnectionN
                 ExternalConnectionName.Anrok => "anrok",
                 ExternalConnectionName.Numeral => "numeral",
                 ExternalConnectionName.StripeTax => "stripe_tax",
+                ExternalConnectionName.Taxwire => "taxwire",
                 _ => throw new OrbInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

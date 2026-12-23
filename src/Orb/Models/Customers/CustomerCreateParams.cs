@@ -1262,7 +1262,8 @@ public record class TaxConfiguration : ModelBase
                 newSphere: (x) => x.TaxExempt,
                 numeral: (x) => x.TaxExempt,
                 anrok: (x) => x.TaxExempt,
-                stripe: (x) => x.TaxExempt
+                stripe: (x) => x.TaxExempt,
+                taxwire: (x) => x.TaxExempt
             );
         }
     }
@@ -1277,7 +1278,8 @@ public record class TaxConfiguration : ModelBase
                 newSphere: (x) => x.AutomaticTaxEnabled,
                 numeral: (x) => x.AutomaticTaxEnabled,
                 anrok: (x) => x.AutomaticTaxEnabled,
-                stripe: (x) => x.AutomaticTaxEnabled
+                stripe: (x) => x.AutomaticTaxEnabled,
+                taxwire: (x) => x.AutomaticTaxEnabled
             );
         }
     }
@@ -1313,6 +1315,12 @@ public record class TaxConfiguration : ModelBase
     }
 
     public TaxConfiguration(Stripe value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public TaxConfiguration(Taxwire value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -1450,6 +1458,27 @@ public record class TaxConfiguration : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="Taxwire"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickTaxwire(out var value)) {
+    ///     // `value` is of type `Taxwire`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickTaxwire([NotNullWhen(true)] out Taxwire? value)
+    {
+        value = this.Value as Taxwire;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -1468,7 +1497,8 @@ public record class TaxConfiguration : ModelBase
     ///     (NewSphereConfiguration value) =&gt; {...},
     ///     (Numeral value) =&gt; {...},
     ///     (Anrok value) =&gt; {...},
-    ///     (Stripe value) =&gt; {...}
+    ///     (Stripe value) =&gt; {...},
+    ///     (Taxwire value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1479,7 +1509,8 @@ public record class TaxConfiguration : ModelBase
         System::Action<NewSphereConfiguration> newSphere,
         System::Action<Numeral> numeral,
         System::Action<Anrok> anrok,
-        System::Action<Stripe> stripe
+        System::Action<Stripe> stripe,
+        System::Action<Taxwire> taxwire
     )
     {
         switch (this.Value)
@@ -1501,6 +1532,9 @@ public record class TaxConfiguration : ModelBase
                 break;
             case Stripe value:
                 stripe(value);
+                break;
+            case Taxwire value:
+                taxwire(value);
                 break;
             default:
                 throw new OrbInvalidDataException(
@@ -1529,7 +1563,8 @@ public record class TaxConfiguration : ModelBase
     ///     (NewSphereConfiguration value) =&gt; {...},
     ///     (Numeral value) =&gt; {...},
     ///     (Anrok value) =&gt; {...},
-    ///     (Stripe value) =&gt; {...}
+    ///     (Stripe value) =&gt; {...},
+    ///     (Taxwire value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1540,7 +1575,8 @@ public record class TaxConfiguration : ModelBase
         System::Func<NewSphereConfiguration, T> newSphere,
         System::Func<Numeral, T> numeral,
         System::Func<Anrok, T> anrok,
-        System::Func<Stripe, T> stripe
+        System::Func<Stripe, T> stripe,
+        System::Func<Taxwire, T> taxwire
     )
     {
         return this.Value switch
@@ -1551,6 +1587,7 @@ public record class TaxConfiguration : ModelBase
             Numeral value => numeral(value),
             Anrok value => anrok(value),
             Stripe value => stripe(value),
+            Taxwire value => taxwire(value),
             _ => throw new OrbInvalidDataException(
                 "Data did not match any variant of TaxConfiguration"
             ),
@@ -1569,6 +1606,8 @@ public record class TaxConfiguration : ModelBase
     public static implicit operator TaxConfiguration(Anrok value) => new(value);
 
     public static implicit operator TaxConfiguration(Stripe value) => new(value);
+
+    public static implicit operator TaxConfiguration(Taxwire value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -1592,7 +1631,8 @@ public record class TaxConfiguration : ModelBase
             (newSphere) => newSphere.Validate(),
             (numeral) => numeral.Validate(),
             (anrok) => anrok.Validate(),
-            (stripe) => stripe.Validate()
+            (stripe) => stripe.Validate(),
+            (taxwire) => taxwire.Validate()
         );
     }
 
@@ -1622,6 +1662,7 @@ public record class TaxConfiguration : ModelBase
             Numeral _ => 3,
             Anrok _ => 4,
             Stripe _ => 5,
+            Taxwire _ => 6,
             _ => -1,
         };
     }
@@ -1747,6 +1788,23 @@ sealed class TaxConfigurationConverter : JsonConverter<TaxConfiguration?>
                 try
                 {
                     var deserialized = JsonSerializer.Deserialize<Stripe>(element, options);
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "taxwire":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<Taxwire>(element, options);
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -2059,4 +2117,99 @@ class StripeFromRaw : IFromRawJson<Stripe>
     /// <inheritdoc/>
     public Stripe FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Stripe.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(JsonModelConverter<Taxwire, TaxwireFromRaw>))]
+public sealed record class Taxwire : JsonModel
+{
+    public required bool TaxExempt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("tax_exempt");
+        }
+        init { this._rawData.Set("tax_exempt", value); }
+    }
+
+    public JsonElement TaxProvider
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("tax_provider");
+        }
+        init { this._rawData.Set("tax_provider", value); }
+    }
+
+    /// <summary>
+    /// Whether to automatically calculate tax for this customer. When null, inherits
+    /// from account-level setting. When true or false, overrides the account setting.
+    /// </summary>
+    public bool? AutomaticTaxEnabled
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("automatic_tax_enabled");
+        }
+        init { this._rawData.Set("automatic_tax_enabled", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.TaxExempt;
+        if (!JsonElement.DeepEquals(this.TaxProvider, JsonSerializer.SerializeToElement("taxwire")))
+        {
+            throw new OrbInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.AutomaticTaxEnabled;
+    }
+
+    public Taxwire()
+    {
+        this.TaxProvider = JsonSerializer.SerializeToElement("taxwire");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public Taxwire(Taxwire taxwire)
+        : base(taxwire) { }
+#pragma warning restore CS8618
+
+    public Taxwire(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.TaxProvider = JsonSerializer.SerializeToElement("taxwire");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    Taxwire(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="TaxwireFromRaw.FromRawUnchecked"/>
+    public static Taxwire FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+
+    [SetsRequiredMembers]
+    public Taxwire(bool taxExempt)
+        : this()
+    {
+        this.TaxExempt = taxExempt;
+    }
+}
+
+class TaxwireFromRaw : IFromRawJson<Taxwire>
+{
+    /// <inheritdoc/>
+    public Taxwire FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Taxwire.FromRawUnchecked(rawData);
 }
