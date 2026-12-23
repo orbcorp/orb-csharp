@@ -64,9 +64,6 @@ public sealed record class PaymentMethodDeletedWebhookEvent : JsonModel
     /// <summary>
     /// A payment method represents a customer's stored payment instrument held with
     /// an external payment provider (such as Adyen or Stripe).
-    ///
-    /// <para>The serialization is intentionally minimal for now; provider-pulled
-    /// details (e.g. card display metadata) will be added over time.</para>
     /// </summary>
     public required PaymentMethodDeletedWebhookEventPaymentMethod PaymentMethod
     {
@@ -207,9 +204,6 @@ sealed class PaymentMethodDeletedWebhookEventPayloadStyleConverter
 /// <summary>
 /// A payment method represents a customer's stored payment instrument held with an
 /// external payment provider (such as Adyen or Stripe).
-///
-/// <para>The serialization is intentionally minimal for now; provider-pulled details
-/// (e.g. card display metadata) will be added over time.</para>
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<

@@ -472,9 +472,6 @@ public sealed record class Customer : JsonModel
     /// <summary>
     /// A payment method represents a customer's stored payment instrument held with
     /// an external payment provider (such as Adyen or Stripe).
-    ///
-    /// <para>The serialization is intentionally minimal for now; provider-pulled
-    /// details (e.g. card display metadata) will be added over time.</para>
     /// </summary>
     public DefaultPaymentMethod? DefaultPaymentMethod
     {
@@ -940,9 +937,6 @@ sealed class AccountingProviderProviderTypeConverter : JsonConverter<AccountingP
 /// <summary>
 /// A payment method represents a customer's stored payment instrument held with an
 /// external payment provider (such as Adyen or Stripe).
-///
-/// <para>The serialization is intentionally minimal for now; provider-pulled details
-/// (e.g. card display metadata) will be added over time.</para>
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<DefaultPaymentMethod, DefaultPaymentMethodFromRaw>))]
 public sealed record class DefaultPaymentMethod : JsonModel
