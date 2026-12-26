@@ -163,7 +163,10 @@ public record class SubscriptionFetchCostsParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/costs", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/costs",
+                    ParamsBase.EscapePathParam(this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

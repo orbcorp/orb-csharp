@@ -100,7 +100,10 @@ public record class DraftDiscardParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/plans/external_plan_id/{0}/draft", this.ExternalPlanID)
+                + string.Format(
+                    "/plans/external_plan_id/{0}/draft",
+                    ParamsBase.EscapePathParam(this.ExternalPlanID)
+                )
         )
         {
             Query = this.QueryString(options),

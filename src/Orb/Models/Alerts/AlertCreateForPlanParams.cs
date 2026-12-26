@@ -253,7 +253,7 @@ public record class AlertCreateForPlanParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/alerts/plan_id/{0}", this.PlanID)
+                + string.Format("/alerts/plan_id/{0}", ParamsBase.EscapePathParam(this.PlanID))
         )
         {
             Query = this.QueryString(options),

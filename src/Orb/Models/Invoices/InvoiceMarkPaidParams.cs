@@ -156,7 +156,10 @@ public record class InvoiceMarkPaidParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/invoices/{0}/mark_paid", this.InvoiceID)
+                + string.Format(
+                    "/invoices/{0}/mark_paid",
+                    ParamsBase.EscapePathParam(this.InvoiceID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -98,7 +98,8 @@ public record class LicenseRetrieveParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/licenses/{0}", this.LicenseID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/licenses/{0}", ParamsBase.EscapePathParam(this.LicenseID))
         )
         {
             Query = this.QueryString(options),

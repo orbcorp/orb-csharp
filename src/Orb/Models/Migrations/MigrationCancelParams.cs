@@ -99,7 +99,10 @@ public record class MigrationCancelParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/migrations/{0}/cancel", this.MigrationID)
+                + string.Format(
+                    "/migrations/{0}/cancel",
+                    ParamsBase.EscapePathParam(this.MigrationID)
+                )
         )
         {
             Query = this.QueryString(options),

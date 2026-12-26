@@ -116,7 +116,7 @@ public record class SubscriptionUnschedulePendingPlanChangesParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/subscriptions/{0}/unschedule_pending_plan_changes",
-                    this.SubscriptionID
+                    ParamsBase.EscapePathParam(this.SubscriptionID)
                 )
         )
         {

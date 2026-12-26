@@ -329,7 +329,10 @@ public record class SubscriptionPriceIntervalsParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/price_intervals", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/price_intervals",
+                    ParamsBase.EscapePathParam(this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

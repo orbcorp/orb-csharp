@@ -131,7 +131,7 @@ public record class EventDeprecateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/events/{0}/deprecate", this.EventID)
+                + string.Format("/events/{0}/deprecate", ParamsBase.EscapePathParam(this.EventID))
         )
         {
             Query = this.QueryString(options),

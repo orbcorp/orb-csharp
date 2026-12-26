@@ -100,7 +100,7 @@ public record class ItemArchiveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/items/{0}/archive", this.ItemID)
+                + string.Format("/items/{0}/archive", ParamsBase.EscapePathParam(this.ItemID))
         )
         {
             Query = this.QueryString(options),

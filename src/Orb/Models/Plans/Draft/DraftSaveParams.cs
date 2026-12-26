@@ -257,7 +257,8 @@ public record class DraftSaveParams : ParamsBase
     public override System::Uri Url(ClientOptions options)
     {
         return new System::UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/plans/{0}/draft", this.PlanID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/plans/{0}/draft", ParamsBase.EscapePathParam(this.PlanID))
         )
         {
             Query = this.QueryString(options),

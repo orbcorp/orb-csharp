@@ -102,7 +102,10 @@ public record class InvoiceResetHostedInvoiceUrlParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/invoices/{0}/reset_hosted_invoice_url", this.InvoiceID)
+                + string.Format(
+                    "/invoices/{0}/reset_hosted_invoice_url",
+                    ParamsBase.EscapePathParam(this.InvoiceID)
+                )
         )
         {
             Query = this.QueryString(options),

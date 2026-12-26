@@ -109,7 +109,10 @@ public record class CustomerFetchByExternalIDParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/external_customer_id/{0}", this.ExternalCustomerID)
+                + string.Format(
+                    "/customers/external_customer_id/{0}",
+                    ParamsBase.EscapePathParam(this.ExternalCustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

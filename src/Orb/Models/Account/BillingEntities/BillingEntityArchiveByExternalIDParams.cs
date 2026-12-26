@@ -112,7 +112,7 @@ public record class BillingEntityArchiveByExternalIDParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/account/billing_entities/external_billing_entity_id/{0}/archive",
-                    this.ExternalBillingEntityID
+                    ParamsBase.EscapePathParam(this.ExternalBillingEntityID)
                 )
         )
         {

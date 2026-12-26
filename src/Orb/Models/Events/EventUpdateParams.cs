@@ -228,7 +228,8 @@ public record class EventUpdateParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/events/{0}", this.EventID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/events/{0}", ParamsBase.EscapePathParam(this.EventID))
         )
         {
             Query = this.QueryString(options),

@@ -179,7 +179,7 @@ public record class UsageGetUsageParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/licenses/{0}/usage", this.LicenseID)
+                + string.Format("/licenses/{0}/usage", ParamsBase.EscapePathParam(this.LicenseID))
         )
         {
             Query = this.QueryString(options),

@@ -125,8 +125,8 @@ public record class PaymentGatewayConnectionDeleteByExternalIDParams : ParamsBas
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/customers/external_customer_id/{0}/payment_gateway_connections/{1}",
-                    this.ExternalCustomerID,
-                    this.PaymentGatewayConnectionID
+                    ParamsBase.EscapePathParam(this.ExternalCustomerID),
+                    ParamsBase.EscapePathParam(this.PaymentGatewayConnectionID)
                 )
         )
         {

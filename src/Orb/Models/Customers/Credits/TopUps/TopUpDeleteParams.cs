@@ -109,7 +109,11 @@ public record class TopUpDeleteParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/credits/top_ups/{1}", this.CustomerID, this.TopUpID)
+                + string.Format(
+                    "/customers/{0}/credits/top_ups/{1}",
+                    ParamsBase.EscapePathParam(this.CustomerID),
+                    ParamsBase.EscapePathParam(this.TopUpID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -112,7 +112,10 @@ public record class SubscriptionChangeRetrieveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscription_changes/{0}", this.SubscriptionChangeID)
+                + string.Format(
+                    "/subscription_changes/{0}",
+                    ParamsBase.EscapePathParam(this.SubscriptionChangeID)
+                )
         )
         {
             Query = this.QueryString(options),

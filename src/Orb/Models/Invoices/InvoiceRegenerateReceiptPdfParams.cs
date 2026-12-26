@@ -118,7 +118,10 @@ public record class InvoiceRegenerateReceiptPdfParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/invoices/{0}/regenerate_receipt_pdf", this.InvoiceID)
+                + string.Format(
+                    "/invoices/{0}/regenerate_receipt_pdf",
+                    ParamsBase.EscapePathParam(this.InvoiceID)
+                )
         )
         {
             Query = this.QueryString(options),

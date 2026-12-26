@@ -102,7 +102,10 @@ public record class LicenseTypeRetrieveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/license_types/{0}", this.LicenseTypeID)
+                + string.Format(
+                    "/license_types/{0}",
+                    ParamsBase.EscapePathParam(this.LicenseTypeID)
+                )
         )
         {
             Query = this.QueryString(options),

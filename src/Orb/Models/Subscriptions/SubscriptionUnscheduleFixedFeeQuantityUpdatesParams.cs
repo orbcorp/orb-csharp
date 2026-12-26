@@ -136,7 +136,7 @@ public record class SubscriptionUnscheduleFixedFeeQuantityUpdatesParams : Params
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/subscriptions/{0}/unschedule_fixed_fee_quantity_updates",
-                    this.SubscriptionID
+                    ParamsBase.EscapePathParam(this.SubscriptionID)
                 )
         )
         {

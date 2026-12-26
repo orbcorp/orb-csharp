@@ -115,8 +115,8 @@ public record class TopUpDeleteByExternalIDParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/customers/external_customer_id/{0}/credits/top_ups/{1}",
-                    this.ExternalCustomerID,
-                    this.TopUpID
+                    ParamsBase.EscapePathParam(this.ExternalCustomerID),
+                    ParamsBase.EscapePathParam(this.TopUpID)
                 )
         )
         {

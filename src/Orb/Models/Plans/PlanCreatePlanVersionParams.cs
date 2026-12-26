@@ -269,7 +269,7 @@ public record class PlanCreatePlanVersionParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/plans/{0}/versions", this.PlanID)
+                + string.Format("/plans/{0}/versions", ParamsBase.EscapePathParam(this.PlanID))
         )
         {
             Query = this.QueryString(options),

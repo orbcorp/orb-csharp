@@ -137,7 +137,10 @@ public record class SubscriptionListParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/coupons/{0}/subscriptions", this.CouponID)
+                + string.Format(
+                    "/coupons/{0}/subscriptions",
+                    ParamsBase.EscapePathParam(this.CouponID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -109,7 +109,7 @@ public record class CustomerDeleteParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}", this.CustomerID)
+                + string.Format("/customers/{0}", ParamsBase.EscapePathParam(this.CustomerID))
         )
         {
             Query = this.QueryString(options),

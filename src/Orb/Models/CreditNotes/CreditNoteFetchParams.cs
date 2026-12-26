@@ -100,7 +100,7 @@ public record class CreditNoteFetchParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/credit_notes/{0}", this.CreditNoteID)
+                + string.Format("/credit_notes/{0}", ParamsBase.EscapePathParam(this.CreditNoteID))
         )
         {
             Query = this.QueryString(options),

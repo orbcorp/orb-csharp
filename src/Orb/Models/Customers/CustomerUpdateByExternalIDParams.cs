@@ -572,7 +572,10 @@ public record class CustomerUpdateByExternalIDParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/external_customer_id/{0}", this.ID)
+                + string.Format(
+                    "/customers/external_customer_id/{0}",
+                    ParamsBase.EscapePathParam(this.ID)
+                )
         )
         {
             Query = this.QueryString(options),

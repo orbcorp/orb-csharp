@@ -177,7 +177,7 @@ public record class PaymentGatewayConnectionCreateByExternalIDParams : ParamsBas
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/customers/external_customer_id/{0}/payment_gateway_connections",
-                    this.ExternalCustomerID
+                    ParamsBase.EscapePathParam(this.ExternalCustomerID)
                 )
         )
         {

@@ -117,7 +117,10 @@ public record class CreditBlockListInvoicesParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/credit_blocks/{0}/invoices", this.BlockID)
+                + string.Format(
+                    "/credit_blocks/{0}/invoices",
+                    ParamsBase.EscapePathParam(this.BlockID)
+                )
         )
         {
             Query = this.QueryString(options),

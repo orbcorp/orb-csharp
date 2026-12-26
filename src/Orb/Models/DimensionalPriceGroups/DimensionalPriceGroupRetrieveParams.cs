@@ -108,7 +108,10 @@ public record class DimensionalPriceGroupRetrieveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/dimensional_price_groups/{0}", this.DimensionalPriceGroupID)
+                + string.Format(
+                    "/dimensional_price_groups/{0}",
+                    ParamsBase.EscapePathParam(this.DimensionalPriceGroupID)
+                )
         )
         {
             Query = this.QueryString(options),

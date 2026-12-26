@@ -99,7 +99,10 @@ public record class BackfillFetchParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/events/backfills/{0}", this.BackfillID)
+                + string.Format(
+                    "/events/backfills/{0}",
+                    ParamsBase.EscapePathParam(this.BackfillID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -98,7 +98,8 @@ public record class AlertRetrieveParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/alerts/{0}", this.AlertID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/alerts/{0}", ParamsBase.EscapePathParam(this.AlertID))
         )
         {
             Query = this.QueryString(options),

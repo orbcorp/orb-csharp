@@ -102,7 +102,10 @@ public record class BackfillCloseParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/events/backfills/{0}/close", this.BackfillID)
+                + string.Format(
+                    "/events/backfills/{0}/close",
+                    ParamsBase.EscapePathParam(this.BackfillID)
+                )
         )
         {
             Query = this.QueryString(options),

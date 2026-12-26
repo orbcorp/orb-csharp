@@ -187,7 +187,10 @@ public record class SubscriptionRedeemCouponParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/redeem_coupon", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/redeem_coupon",
+                    ParamsBase.EscapePathParam(this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

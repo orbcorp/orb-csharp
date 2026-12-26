@@ -257,7 +257,7 @@ public record class CostListParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/costs", this.CustomerID)
+                + string.Format("/customers/{0}/costs", ParamsBase.EscapePathParam(this.CustomerID))
         )
         {
             Query = this.QueryString(options),

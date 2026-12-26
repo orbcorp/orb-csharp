@@ -99,7 +99,8 @@ public record class CouponFetchParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/coupons/{0}", this.CouponID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/coupons/{0}", ParamsBase.EscapePathParam(this.CouponID))
         )
         {
             Query = this.QueryString(options),

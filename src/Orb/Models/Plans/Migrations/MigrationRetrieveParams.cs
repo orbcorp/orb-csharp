@@ -110,7 +110,11 @@ public record class MigrationRetrieveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/plans/{0}/migrations/{1}", this.PlanID, this.MigrationID)
+                + string.Format(
+                    "/plans/{0}/migrations/{1}",
+                    ParamsBase.EscapePathParam(this.PlanID),
+                    ParamsBase.EscapePathParam(this.MigrationID)
+                )
         )
         {
             Query = this.QueryString(options),

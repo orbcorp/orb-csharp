@@ -101,7 +101,7 @@ public record class CouponArchiveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/coupons/{0}/archive", this.CouponID)
+                + string.Format("/coupons/{0}/archive", ParamsBase.EscapePathParam(this.CouponID))
         )
         {
             Query = this.QueryString(options),

@@ -124,7 +124,10 @@ public record class CreditFetchBalanceParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/credits/balance", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/credits/balance",
+                    ParamsBase.EscapePathParam(this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

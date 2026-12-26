@@ -252,7 +252,7 @@ public record class PriceEvaluateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/prices/{0}/evaluate", this.PriceID)
+                + string.Format("/prices/{0}/evaluate", ParamsBase.EscapePathParam(this.PriceID))
         )
         {
             Query = this.QueryString(options),

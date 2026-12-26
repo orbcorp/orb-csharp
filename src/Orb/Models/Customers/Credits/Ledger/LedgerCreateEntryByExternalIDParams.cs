@@ -246,7 +246,7 @@ public record class LedgerCreateEntryByExternalIDParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/customers/external_customer_id/{0}/credits/ledger_entry",
-                    this.ExternalCustomerID
+                    ParamsBase.EscapePathParam(this.ExternalCustomerID)
                 )
         )
         {

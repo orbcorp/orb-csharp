@@ -100,7 +100,8 @@ public record class MetricFetchParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/metrics/{0}", this.MetricID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/metrics/{0}", ParamsBase.EscapePathParam(this.MetricID))
         )
         {
             Query = this.QueryString(options),

@@ -112,7 +112,10 @@ public record class ExternalPlanIDFetchParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/plans/external_plan_id/{0}", this.ExternalPlanID)
+                + string.Format(
+                    "/plans/external_plan_id/{0}",
+                    ParamsBase.EscapePathParam(this.ExternalPlanID)
+                )
         )
         {
             Query = this.QueryString(options),

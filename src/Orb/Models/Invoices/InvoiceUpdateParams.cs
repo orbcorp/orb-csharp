@@ -221,7 +221,8 @@ public record class InvoiceUpdateParams : ParamsBase
     public override System::Uri Url(ClientOptions options)
     {
         return new System::UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/invoices/{0}", this.InvoiceID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/invoices/{0}", ParamsBase.EscapePathParam(this.InvoiceID))
         )
         {
             Query = this.QueryString(options),

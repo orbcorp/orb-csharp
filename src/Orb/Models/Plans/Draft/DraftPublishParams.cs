@@ -138,7 +138,7 @@ public record class DraftPublishParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/plans/{0}/draft/publish", this.PlanID)
+                + string.Format("/plans/{0}/draft/publish", ParamsBase.EscapePathParam(this.PlanID))
         )
         {
             Query = this.QueryString(options),

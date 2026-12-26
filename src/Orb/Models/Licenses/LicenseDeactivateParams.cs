@@ -134,7 +134,10 @@ public record class LicenseDeactivateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/licenses/{0}/deactivate", this.LicenseID)
+                + string.Format(
+                    "/licenses/{0}/deactivate",
+                    ParamsBase.EscapePathParam(this.LicenseID)
+                )
         )
         {
             Query = this.QueryString(options),

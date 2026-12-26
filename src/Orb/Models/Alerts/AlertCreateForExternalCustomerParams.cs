@@ -187,7 +187,10 @@ public record class AlertCreateForExternalCustomerParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/alerts/external_customer_id/{0}", this.ExternalCustomerID)
+                + string.Format(
+                    "/alerts/external_customer_id/{0}",
+                    ParamsBase.EscapePathParam(this.ExternalCustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

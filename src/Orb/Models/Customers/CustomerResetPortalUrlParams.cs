@@ -101,7 +101,10 @@ public record class CustomerResetPortalUrlParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/reset_portal_url", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/reset_portal_url",
+                    ParamsBase.EscapePathParam(this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -108,7 +108,10 @@ public record class SubscriptionChangeCancelParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscription_changes/{0}/cancel", this.SubscriptionChangeID)
+                + string.Format(
+                    "/subscription_changes/{0}/cancel",
+                    ParamsBase.EscapePathParam(this.SubscriptionChangeID)
+                )
         )
         {
             Query = this.QueryString(options),

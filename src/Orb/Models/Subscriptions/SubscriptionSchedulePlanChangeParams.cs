@@ -737,7 +737,10 @@ public record class SubscriptionSchedulePlanChangeParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/schedule_plan_change", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/schedule_plan_change",
+                    ParamsBase.EscapePathParam(this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

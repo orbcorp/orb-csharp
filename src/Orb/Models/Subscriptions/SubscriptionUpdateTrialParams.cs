@@ -173,7 +173,10 @@ public record class SubscriptionUpdateTrialParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/update_trial", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/update_trial",
+                    ParamsBase.EscapePathParam(this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

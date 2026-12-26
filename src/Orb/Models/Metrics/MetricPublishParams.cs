@@ -101,7 +101,7 @@ public record class MetricPublishParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/metrics/{0}/publish", this.MetricID)
+                + string.Format("/metrics/{0}/publish", ParamsBase.EscapePathParam(this.MetricID))
         )
         {
             Query = this.QueryString(options),

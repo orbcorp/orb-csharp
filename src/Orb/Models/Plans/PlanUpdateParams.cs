@@ -196,7 +196,8 @@ public record class PlanUpdateParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/plans/{0}", this.PlanID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/plans/{0}", ParamsBase.EscapePathParam(this.PlanID))
         )
         {
             Query = this.QueryString(options),

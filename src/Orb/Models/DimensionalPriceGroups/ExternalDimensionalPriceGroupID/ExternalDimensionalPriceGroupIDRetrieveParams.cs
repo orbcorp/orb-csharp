@@ -112,7 +112,7 @@ public record class ExternalDimensionalPriceGroupIDRetrieveParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/dimensional_price_groups/external_dimensional_price_group_id/{0}",
-                    this.ExternalDimensionalPriceGroupID
+                    ParamsBase.EscapePathParam(this.ExternalDimensionalPriceGroupID)
                 )
         )
         {

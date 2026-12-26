@@ -137,7 +137,7 @@ public record class MigrationListParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/plans/{0}/migrations", this.PlanID)
+                + string.Format("/plans/{0}/migrations", ParamsBase.EscapePathParam(this.PlanID))
         )
         {
             Query = this.QueryString(options),

@@ -148,7 +148,10 @@ public record class InvoiceIssueSummaryParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/invoices/summary/{0}/issue", this.InvoiceID)
+                + string.Format(
+                    "/invoices/summary/{0}/issue",
+                    ParamsBase.EscapePathParam(this.InvoiceID)
+                )
         )
         {
             Query = this.QueryString(options),

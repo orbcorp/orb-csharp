@@ -133,7 +133,7 @@ public record class ExternalPlanIDSetDefaultPlanVersionParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/plans/external_plan_id/{0}/set_default_version",
-                    this.ExternalPlanID
+                    ParamsBase.EscapePathParam(this.ExternalPlanID)
                 )
         )
         {

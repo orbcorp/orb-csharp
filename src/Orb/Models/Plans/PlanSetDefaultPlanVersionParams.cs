@@ -131,7 +131,10 @@ public record class PlanSetDefaultPlanVersionParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/plans/{0}/set_default_version", this.PlanID)
+                + string.Format(
+                    "/plans/{0}/set_default_version",
+                    ParamsBase.EscapePathParam(this.PlanID)
+                )
         )
         {
             Query = this.QueryString(options),

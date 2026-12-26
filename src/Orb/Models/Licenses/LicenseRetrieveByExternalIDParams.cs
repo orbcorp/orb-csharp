@@ -132,7 +132,10 @@ public record class LicenseRetrieveByExternalIDParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/licenses/external_license_id/{0}", this.ExternalLicenseID)
+                + string.Format(
+                    "/licenses/external_license_id/{0}",
+                    ParamsBase.EscapePathParam(this.ExternalLicenseID)
+                )
         )
         {
             Query = this.QueryString(options),

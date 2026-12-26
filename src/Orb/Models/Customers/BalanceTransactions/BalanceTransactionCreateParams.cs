@@ -156,7 +156,10 @@ public record class BalanceTransactionCreateParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/balance_transactions", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/balance_transactions",
+                    ParamsBase.EscapePathParam(this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

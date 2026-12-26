@@ -106,7 +106,10 @@ public record class CustomerSyncPaymentMethodsFromGatewayParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/sync_payment_methods_from_gateway", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/sync_payment_methods_from_gateway",
+                    ParamsBase.EscapePathParam(this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -116,7 +116,7 @@ public record class CustomerSyncPaymentMethodsFromGatewayByExternalCustomerIDPar
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/customers/external_customer_id/{0}/sync_payment_methods_from_gateway",
-                    this.ExternalCustomerID
+                    ParamsBase.EscapePathParam(this.ExternalCustomerID)
                 )
         )
         {

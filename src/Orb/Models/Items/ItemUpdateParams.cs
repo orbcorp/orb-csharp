@@ -169,7 +169,8 @@ public record class ItemUpdateParams : ParamsBase
     public override System::Uri Url(ClientOptions options)
     {
         return new System::UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/items/{0}", this.ItemID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/items/{0}", ParamsBase.EscapePathParam(this.ItemID))
         )
         {
             Query = this.QueryString(options),

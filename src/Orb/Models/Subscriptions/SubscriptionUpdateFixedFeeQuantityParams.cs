@@ -209,7 +209,10 @@ public record class SubscriptionUpdateFixedFeeQuantityParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/update_fixed_fee_quantity", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/update_fixed_fee_quantity",
+                    ParamsBase.EscapePathParam(this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

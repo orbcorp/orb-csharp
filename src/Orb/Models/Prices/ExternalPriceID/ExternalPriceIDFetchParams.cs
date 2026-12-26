@@ -102,7 +102,10 @@ public record class ExternalPriceIDFetchParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/prices/external_price_id/{0}", this.ExternalPriceID)
+                + string.Format(
+                    "/prices/external_price_id/{0}",
+                    ParamsBase.EscapePathParam(this.ExternalPriceID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -109,7 +109,7 @@ public record class PaymentGatewayConnectionFetchParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/account/payment_gateway_connections/{0}",
-                    this.PaymentGatewayConnectionID
+                    ParamsBase.EscapePathParam(this.PaymentGatewayConnectionID)
                 )
         )
         {

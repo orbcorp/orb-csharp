@@ -109,7 +109,7 @@ public record class CreditBlockDeleteParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/credit_blocks/{0}", this.BlockID)
+                + string.Format("/credit_blocks/{0}", ParamsBase.EscapePathParam(this.BlockID))
         )
         {
             Query = this.QueryString(options),

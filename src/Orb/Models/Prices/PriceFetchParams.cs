@@ -98,7 +98,8 @@ public record class PriceFetchParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/prices/{0}", this.PriceID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/prices/{0}", ParamsBase.EscapePathParam(this.PriceID))
         )
         {
             Query = this.QueryString(options),

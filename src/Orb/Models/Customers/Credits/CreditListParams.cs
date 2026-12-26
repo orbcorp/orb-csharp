@@ -220,7 +220,10 @@ public record class CreditListParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/credits", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/credits",
+                    ParamsBase.EscapePathParam(this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

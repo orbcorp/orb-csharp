@@ -211,7 +211,10 @@ public record class SubscriptionCancelParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/cancel", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/cancel",
+                    ParamsBase.EscapePathParam(this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

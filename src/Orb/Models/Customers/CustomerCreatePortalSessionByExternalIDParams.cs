@@ -175,7 +175,7 @@ public record class CustomerCreatePortalSessionByExternalIDParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/customers/external_customer_id/{0}/portal_sessions",
-                    this.ExternalCustomerID
+                    ParamsBase.EscapePathParam(this.ExternalCustomerID)
                 )
         )
         {

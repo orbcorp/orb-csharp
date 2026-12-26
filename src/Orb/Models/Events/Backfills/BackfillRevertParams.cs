@@ -105,7 +105,10 @@ public record class BackfillRevertParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/events/backfills/{0}/revert", this.BackfillID)
+                + string.Format(
+                    "/events/backfills/{0}/revert",
+                    ParamsBase.EscapePathParam(this.BackfillID)
+                )
         )
         {
             Query = this.QueryString(options),

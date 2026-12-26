@@ -113,8 +113,8 @@ public record class InvoiceDeleteLineItemParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/invoices/{0}/invoice_line_items/{1}",
-                    this.InvoiceID,
-                    this.LineItemID
+                    ParamsBase.EscapePathParam(this.InvoiceID),
+                    ParamsBase.EscapePathParam(this.LineItemID)
                 )
         )
         {

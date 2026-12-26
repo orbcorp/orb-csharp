@@ -109,7 +109,11 @@ public record class PlanFetchPlanVersionParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/plans/{0}/versions/{1}", this.PlanID, this.Version)
+                + string.Format(
+                    "/plans/{0}/versions/{1}",
+                    ParamsBase.EscapePathParam(this.PlanID),
+                    ParamsBase.EscapePathParam(this.Version)
+                )
         )
         {
             Query = this.QueryString(options),

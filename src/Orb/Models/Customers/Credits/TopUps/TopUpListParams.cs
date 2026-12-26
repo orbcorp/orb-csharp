@@ -163,7 +163,10 @@ public record class TopUpListParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/credits/top_ups", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/credits/top_ups",
+                    ParamsBase.EscapePathParam(this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

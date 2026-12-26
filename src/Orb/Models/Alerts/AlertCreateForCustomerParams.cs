@@ -180,7 +180,10 @@ public record class AlertCreateForCustomerParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/alerts/customer_id/{0}", this.CustomerID)
+                + string.Format(
+                    "/alerts/customer_id/{0}",
+                    ParamsBase.EscapePathParam(this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

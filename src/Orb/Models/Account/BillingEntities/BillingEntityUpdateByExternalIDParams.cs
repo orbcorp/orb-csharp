@@ -257,7 +257,7 @@ public record class BillingEntityUpdateByExternalIDParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/account/billing_entities/external_billing_entity_id/{0}",
-                    this.ExternalBillingEntityID
+                    ParamsBase.EscapePathParam(this.ExternalBillingEntityID)
                 )
         )
         {

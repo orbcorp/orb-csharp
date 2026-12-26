@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Web;
+using Orb.Exceptions;
 
 namespace Orb.Core;
 
@@ -190,6 +191,21 @@ public abstract record class ParamsBase
             }
         }
         return sb.ToString();
+    }
+
+    // Keeps any percent-encoding the value already has.
+    internal static string EscapePathParam(object? value)
+    {
+        var text = value?.ToString() ?? "";
+        if (System.Text.RegularExpressions.Regex.IsMatch(text, @"^(\.|%2[eE]){1,2}\z"))
+        {
+            throw new OrbInvalidDataException("Path parameters can't be '.' or '..'");
+        }
+        return System.Text.RegularExpressions.Regex.Replace(
+            text,
+            @"%(?![0-9A-Fa-f]{2})|[^A-Za-z0-9\-._~!$&'()*+,;=:@%]+",
+            match => Uri.EscapeDataString(match.Value)
+        );
     }
 
     internal abstract void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options);

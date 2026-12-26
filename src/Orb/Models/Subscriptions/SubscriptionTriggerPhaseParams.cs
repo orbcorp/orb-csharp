@@ -147,7 +147,10 @@ public record class SubscriptionTriggerPhaseParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/trigger_phase", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/trigger_phase",
+                    ParamsBase.EscapePathParam(this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -212,7 +212,7 @@ public record class PriceCreateParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/dimensional_price_groups/{0}/prices",
-                    this.DimensionalPriceGroupID
+                    ParamsBase.EscapePathParam(this.DimensionalPriceGroupID)
                 )
         )
         {

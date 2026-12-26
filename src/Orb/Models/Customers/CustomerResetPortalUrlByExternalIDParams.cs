@@ -110,7 +110,7 @@ public record class CustomerResetPortalUrlByExternalIDParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/customers/external_customer_id/{0}/reset_portal_url",
-                    this.ExternalCustomerID
+                    ParamsBase.EscapePathParam(this.ExternalCustomerID)
                 )
         )
         {

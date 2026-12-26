@@ -113,8 +113,8 @@ public record class ExternalPlanIDFetchPlanVersionParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/plans/external_plan_id/{0}/versions/{1}",
-                    this.ExternalPlanID,
-                    this.Version
+                    ParamsBase.EscapePathParam(this.ExternalPlanID),
+                    ParamsBase.EscapePathParam(this.Version)
                 )
         )
         {

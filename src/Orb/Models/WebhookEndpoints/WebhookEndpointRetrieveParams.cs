@@ -106,7 +106,10 @@ public record class WebhookEndpointRetrieveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/webhook_endpoints/{0}", this.WebhookEndpointID)
+                + string.Format(
+                    "/webhook_endpoints/{0}",
+                    ParamsBase.EscapePathParam(this.WebhookEndpointID)
+                )
         )
         {
             Query = this.QueryString(options),

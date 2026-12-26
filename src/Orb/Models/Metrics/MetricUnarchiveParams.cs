@@ -100,7 +100,7 @@ public record class MetricUnarchiveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/metrics/{0}/unarchive", this.MetricID)
+                + string.Format("/metrics/{0}/unarchive", ParamsBase.EscapePathParam(this.MetricID))
         )
         {
             Query = this.QueryString(options),

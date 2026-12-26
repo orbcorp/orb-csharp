@@ -119,7 +119,10 @@ public record class AlertDisableParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/alerts/{0}/disable", this.AlertConfigurationID)
+                + string.Format(
+                    "/alerts/{0}/disable",
+                    ParamsBase.EscapePathParam(this.AlertConfigurationID)
+                )
         )
         {
             Query = this.QueryString(options),

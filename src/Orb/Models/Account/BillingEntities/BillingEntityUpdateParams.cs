@@ -249,7 +249,10 @@ public record class BillingEntityUpdateParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/account/billing_entities/{0}", this.BillingEntityID)
+                + string.Format(
+                    "/account/billing_entities/{0}",
+                    ParamsBase.EscapePathParam(this.BillingEntityID)
+                )
         )
         {
             Query = this.QueryString(options),

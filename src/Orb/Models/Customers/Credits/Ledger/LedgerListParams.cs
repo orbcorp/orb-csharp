@@ -283,7 +283,10 @@ public record class LedgerListParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/credits/ledger", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/credits/ledger",
+                    ParamsBase.EscapePathParam(this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -183,7 +183,10 @@ public record class SubscriptionListParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/migrations/{0}/subscriptions", this.MigrationID)
+                + string.Format(
+                    "/migrations/{0}/subscriptions",
+                    ParamsBase.EscapePathParam(this.MigrationID)
+                )
         )
         {
             Query = this.QueryString(options),

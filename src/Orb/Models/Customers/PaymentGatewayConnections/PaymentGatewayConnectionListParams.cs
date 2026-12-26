@@ -129,7 +129,10 @@ public record class PaymentGatewayConnectionListParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/payment_gateway_connections", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/payment_gateway_connections",
+                    ParamsBase.EscapePathParam(this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

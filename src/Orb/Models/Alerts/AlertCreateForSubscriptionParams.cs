@@ -263,7 +263,10 @@ public record class AlertCreateForSubscriptionParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/alerts/subscription_id/{0}", this.SubscriptionID)
+                + string.Format(
+                    "/alerts/subscription_id/{0}",
+                    ParamsBase.EscapePathParam(this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

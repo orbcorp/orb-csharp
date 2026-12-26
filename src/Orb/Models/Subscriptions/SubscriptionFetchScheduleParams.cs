@@ -178,7 +178,10 @@ public record class SubscriptionFetchScheduleParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/schedule", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/schedule",
+                    ParamsBase.EscapePathParam(this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),
