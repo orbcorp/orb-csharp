@@ -45,6 +45,21 @@ public sealed record class Coupon : JsonModel
         init { this._rawData.Set("archived_at", value); }
     }
 
+    /// <summary>
+    /// The currency or custom pricing unit of an amount discount coupon. The coupon
+    /// can only be redeemed on subscriptions invoiced in it. `null` for percentage
+    /// discount coupons.
+    /// </summary>
+    public required string? Currency
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("currency");
+        }
+        init { this._rawData.Set("currency", value); }
+    }
+
     public required CouponDiscount Discount
     {
         get
@@ -114,6 +129,7 @@ public sealed record class Coupon : JsonModel
     {
         _ = this.ID;
         _ = this.ArchivedAt;
+        _ = this.Currency;
         this.Discount.Validate();
         _ = this.DurationInMonths;
         _ = this.MaxRedemptions;

@@ -562,6 +562,28 @@ public sealed record class Amount : JsonModel
         init { this._rawData.Set("discount_type", value); }
     }
 
+    /// <summary>
+    /// An ISO 4217 currency string for the discount amount. The coupon can only be
+    /// redeemed on subscriptions invoiced in this currency.
+    /// </summary>
+    public string? Currency
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("currency");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("currency", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -570,6 +592,7 @@ public sealed record class Amount : JsonModel
         {
             throw new OrbInvalidDataException("Invalid value given for constant");
         }
+        _ = this.Currency;
     }
 
     public Amount()

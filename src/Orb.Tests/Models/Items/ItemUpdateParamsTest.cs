@@ -24,7 +24,7 @@ public class ItemUpdateParamsTest : TestBase
                 },
             ],
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
-            Name = "name",
+            Name = "x",
         };
 
         string expectedItemID = "item_id";
@@ -37,7 +37,7 @@ public class ItemUpdateParamsTest : TestBase
             },
         ];
         Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
-        string expectedName = "name";
+        string expectedName = "x";
 
         Assert.Equal(expectedItemID, parameters.ItemID);
         Assert.NotNull(parameters.ExternalConnections);
@@ -115,7 +115,7 @@ public class ItemUpdateParamsTest : TestBase
                 },
             ],
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
-            Name = "name",
+            Name = "x",
         };
 
         ItemUpdateParams copied = new(parameters);

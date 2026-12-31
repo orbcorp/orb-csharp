@@ -20,6 +20,7 @@ public class CouponListPageResponseTest : TestBase
                 {
                     ID = "7iz2yanVjQoBZhyH",
                     ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Currency = "USD",
                     Discount = new PercentageDiscount()
                     {
                         DiscountType = PercentageDiscountDiscountType.Percentage,
@@ -51,6 +52,7 @@ public class CouponListPageResponseTest : TestBase
             {
                 ID = "7iz2yanVjQoBZhyH",
                 ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Currency = "USD",
                 Discount = new PercentageDiscount()
                 {
                     DiscountType = PercentageDiscountDiscountType.Percentage,
@@ -98,6 +100,7 @@ public class CouponListPageResponseTest : TestBase
                 {
                     ID = "7iz2yanVjQoBZhyH",
                     ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Currency = "USD",
                     Discount = new PercentageDiscount()
                     {
                         DiscountType = PercentageDiscountDiscountType.Percentage,
@@ -143,6 +146,7 @@ public class CouponListPageResponseTest : TestBase
                 {
                     ID = "7iz2yanVjQoBZhyH",
                     ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Currency = "USD",
                     Discount = new PercentageDiscount()
                     {
                         DiscountType = PercentageDiscountDiscountType.Percentage,
@@ -181,6 +185,7 @@ public class CouponListPageResponseTest : TestBase
             {
                 ID = "7iz2yanVjQoBZhyH",
                 ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Currency = "USD",
                 Discount = new PercentageDiscount()
                 {
                     DiscountType = PercentageDiscountDiscountType.Percentage,
@@ -228,6 +233,7 @@ public class CouponListPageResponseTest : TestBase
                 {
                     ID = "7iz2yanVjQoBZhyH",
                     ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Currency = "USD",
                     Discount = new PercentageDiscount()
                     {
                         DiscountType = PercentageDiscountDiscountType.Percentage,
@@ -267,6 +273,7 @@ public class CouponListPageResponseTest : TestBase
                 {
                     ID = "7iz2yanVjQoBZhyH",
                     ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Currency = "USD",
                     Discount = new PercentageDiscount()
                     {
                         DiscountType = PercentageDiscountDiscountType.Percentage,

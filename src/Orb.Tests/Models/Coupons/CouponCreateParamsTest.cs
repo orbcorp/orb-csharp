@@ -105,7 +105,7 @@ public class DiscountTest : TestBase
     [Fact]
     public void AmountValidationWorks()
     {
-        Discount value = new Amount("amount_discount");
+        Discount value = new Amount() { AmountDiscount = "amount_discount", Currency = "USD" };
         value.Validate();
     }
 
@@ -125,7 +125,7 @@ public class DiscountTest : TestBase
     [Fact]
     public void AmountSerializationRoundtripWorks()
     {
-        Discount value = new Amount("amount_discount");
+        Discount value = new Amount() { AmountDiscount = "amount_discount", Currency = "USD" };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Discount>(
             element,
@@ -207,19 +207,21 @@ public class AmountTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Amount { AmountDiscount = "amount_discount" };
+        var model = new Amount { AmountDiscount = "amount_discount", Currency = "USD" };
 
         string expectedAmountDiscount = "amount_discount";
         JsonElement expectedDiscountType = JsonSerializer.SerializeToElement("amount");
+        string expectedCurrency = "USD";
 
         Assert.Equal(expectedAmountDiscount, model.AmountDiscount);
         Assert.True(JsonElement.DeepEquals(expectedDiscountType, model.DiscountType));
+        Assert.Equal(expectedCurrency, model.Currency);
     }
 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Amount { AmountDiscount = "amount_discount" };
+        var model = new Amount { AmountDiscount = "amount_discount", Currency = "USD" };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Amount>(json, ModelBase.SerializerOptions);
@@ -230,7 +232,7 @@ public class AmountTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Amount { AmountDiscount = "amount_discount" };
+        var model = new Amount { AmountDiscount = "amount_discount", Currency = "USD" };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Amount>(element, ModelBase.SerializerOptions);
@@ -238,13 +240,32 @@ public class AmountTest : TestBase
 
         string expectedAmountDiscount = "amount_discount";
         JsonElement expectedDiscountType = JsonSerializer.SerializeToElement("amount");
+        string expectedCurrency = "USD";
 
         Assert.Equal(expectedAmountDiscount, deserialized.AmountDiscount);
         Assert.True(JsonElement.DeepEquals(expectedDiscountType, deserialized.DiscountType));
+        Assert.Equal(expectedCurrency, deserialized.Currency);
     }
 
     [Fact]
     public void Validation_Works()
+    {
+        var model = new Amount { AmountDiscount = "amount_discount", Currency = "USD" };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Amount { AmountDiscount = "amount_discount" };
+
+        Assert.Null(model.Currency);
+        Assert.False(model.RawData.ContainsKey("currency"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
         var model = new Amount { AmountDiscount = "amount_discount" };
 
@@ -252,9 +273,38 @@ public class AmountTest : TestBase
     }
 
     [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new Amount
+        {
+            AmountDiscount = "amount_discount",
+
+            // Null should be interpreted as omitted for these properties
+            Currency = null,
+        };
+
+        Assert.Null(model.Currency);
+        Assert.False(model.RawData.ContainsKey("currency"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Amount
+        {
+            AmountDiscount = "amount_discount",
+
+            // Null should be interpreted as omitted for these properties
+            Currency = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Amount { AmountDiscount = "amount_discount" };
+        var model = new Amount { AmountDiscount = "amount_discount", Currency = "USD" };
 
         Amount copied = new(model);
 

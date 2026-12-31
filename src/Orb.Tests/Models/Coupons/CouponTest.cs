@@ -15,6 +15,7 @@ public class CouponTest : TestBase
         {
             ID = "7iz2yanVjQoBZhyH",
             ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Currency = "USD",
             Discount = new PercentageDiscount()
             {
                 DiscountType = PercentageDiscountDiscountType.Percentage,
@@ -39,6 +40,7 @@ public class CouponTest : TestBase
 
         string expectedID = "7iz2yanVjQoBZhyH";
         DateTimeOffset expectedArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedCurrency = "USD";
         CouponDiscount expectedDiscount = new PercentageDiscount()
         {
             DiscountType = PercentageDiscountDiscountType.Percentage,
@@ -62,6 +64,7 @@ public class CouponTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedArchivedAt, model.ArchivedAt);
+        Assert.Equal(expectedCurrency, model.Currency);
         Assert.Equal(expectedDiscount, model.Discount);
         Assert.Equal(expectedDurationInMonths, model.DurationInMonths);
         Assert.Equal(expectedMaxRedemptions, model.MaxRedemptions);
@@ -76,6 +79,7 @@ public class CouponTest : TestBase
         {
             ID = "7iz2yanVjQoBZhyH",
             ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Currency = "USD",
             Discount = new PercentageDiscount()
             {
                 DiscountType = PercentageDiscountDiscountType.Percentage,
@@ -111,6 +115,7 @@ public class CouponTest : TestBase
         {
             ID = "7iz2yanVjQoBZhyH",
             ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Currency = "USD",
             Discount = new PercentageDiscount()
             {
                 DiscountType = PercentageDiscountDiscountType.Percentage,
@@ -139,6 +144,7 @@ public class CouponTest : TestBase
 
         string expectedID = "7iz2yanVjQoBZhyH";
         DateTimeOffset expectedArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedCurrency = "USD";
         CouponDiscount expectedDiscount = new PercentageDiscount()
         {
             DiscountType = PercentageDiscountDiscountType.Percentage,
@@ -162,6 +168,7 @@ public class CouponTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedArchivedAt, deserialized.ArchivedAt);
+        Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.Equal(expectedDiscount, deserialized.Discount);
         Assert.Equal(expectedDurationInMonths, deserialized.DurationInMonths);
         Assert.Equal(expectedMaxRedemptions, deserialized.MaxRedemptions);
@@ -176,6 +183,7 @@ public class CouponTest : TestBase
         {
             ID = "7iz2yanVjQoBZhyH",
             ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Currency = "USD",
             Discount = new PercentageDiscount()
             {
                 DiscountType = PercentageDiscountDiscountType.Percentage,
@@ -208,6 +216,7 @@ public class CouponTest : TestBase
         {
             ID = "7iz2yanVjQoBZhyH",
             ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Currency = "USD",
             Discount = new PercentageDiscount()
             {
                 DiscountType = PercentageDiscountDiscountType.Percentage,
