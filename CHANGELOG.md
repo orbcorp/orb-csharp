@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/orbcorp/orb-csharp/compare/v0.2.0...v0.3.0) (2027-01-01)
+
+
+### Features
+
+* **api:** api update ([84bbb3b](https://github.com/orbcorp/orb-csharp/commit/84bbb3b465a63b460166ea108d83ee4bb378d80a))
+
 ## [0.2.0](https://github.com/orbcorp/orb-csharp/compare/v0.1.0...v0.2.0) (2026-12-27)
 
 
